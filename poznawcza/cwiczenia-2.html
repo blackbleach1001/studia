@@ -4,332 +4,76 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>Ćwiczenia 2 · Psychologia poznawcza</title>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet"/>
-<style>
-:root{
-  --paper:#fffdf9;
-  --ink:#2b2118;
-  --ink-soft:#5c4f43;
-  --rule:#e9e0d3;
-  --parchment:#f7f1e7;
-  /* Psychologia poznawcza — pastel dusty blue, H209 S33 L56 */
-  --accent:hsl(209 33% 56%);
-  --accent-deep:hsl(209 36% 36%);
-  --accent-tint:hsl(209 40% 95%);
-  --accent-line:hsl(209 33% 80%);
-  --warn:#9a6a1f;
-  --warn-tint:#fbf3e3;
-  --display:"Playfair Display", Georgia, "Times New Roman", serif;
-  --body:"Source Serif 4", Georgia, "Times New Roman", serif;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-}
-*,*::before,*::after{box-sizing:inherit}
-html{scroll-behavior:smooth;scroll-padding-top:1.5rem}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.7}
-a{color:var(--accent-deep)}
-:focus-visible{outline:2px solid var(--accent-deep);outline-offset:3px;border-radius:3px}
-
-.page{display:grid;grid-template-columns:15rem minmax(0,46rem);gap:3.5rem;max-width:68rem;margin:0 auto;padding:3rem 1.5rem 6rem}
-@media (max-width:900px){.page{grid-template-columns:minmax(0,1fr);gap:1.5rem;padding-top:1.75rem}}
-
-/* ——— Spis treści ——— */
-.toc{position:sticky;top:1.5rem;align-self:start;font-size:.92rem;line-height:1.45;max-height:calc(100vh - 3rem);overflow-y:auto;padding-right:.4rem}
-.toc .grp{font-family:var(--display);font-size:.95rem;color:var(--accent-deep);margin:1.1rem 0 .35rem}
-.toc h2{font-family:var(--display);font-weight:500;font-size:1.05rem;margin:0 0 .75rem}
-.toc ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--accent-line)}
-.toc li a{display:block;padding:.3rem 0 .3rem .9rem;color:var(--ink-soft);text-decoration:none}
-.toc li a:hover{color:var(--accent-deep)}
-.toc li a b{font-weight:600;color:var(--accent-deep);margin-right:.35rem}
-.toc .tools{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.25rem}
-@media (max-width:900px){.toc{max-height:none;position:static;border:1px solid var(--rule);border-radius:10px;padding:1rem 1.1rem;background:var(--parchment)}}
-
-button{font:inherit;font-size:.85rem;color:var(--accent-deep);background:var(--paper);border:1px solid var(--accent-line);border-radius:999px;padding:.3rem .8rem;cursor:pointer}
-button:hover{background:var(--accent-tint)}
-
-/* ——— Nagłówek ——— */
-header.masthead{border-bottom:3px double var(--accent-line);padding-bottom:1.75rem;margin-bottom:2rem}
-.pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.1rem}
-.pill{display:inline-block;font-size:.82rem;padding:.2rem .75rem;border-radius:999px;background:var(--accent);color:#fff;letter-spacing:.01em}
-.pill.ghost{background:transparent;color:var(--accent-deep);border:1px solid var(--accent-line)}
-h1{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,5vw,3.1rem);line-height:1.08;margin:0 0 .6rem;letter-spacing:-.01em}
-.lede{font-size:1.12rem;color:var(--ink-soft);margin:0;max-width:38rem}
-.source-line{margin-top:1.1rem;font-size:.9rem;color:var(--ink-soft)}
-.source-line cite{font-style:italic;color:var(--ink)}
-
-/* ——— Sekcje ——— */
-section.chapter{margin:0 0 3rem}
-.chapter-head{display:flex;align-items:baseline;gap:.9rem;margin:0 0 1rem;padding-bottom:.4rem;border-bottom:1px solid var(--rule)}
-.chapter-head .num{font-family:var(--display);font-size:2.4rem;line-height:1;color:var(--accent)}
-.chapter-head h2{font-family:var(--display);font-weight:500;font-size:1.65rem;line-height:1.2;margin:0}
-.src{display:inline-block;font-size:.78rem;color:var(--accent-deep);background:var(--accent-tint);border-radius:4px;padding:.05rem .45rem;margin-left:.3rem;white-space:nowrap;vertical-align:.1em}
-.divider{display:flex;align-items:center;gap:.75rem;margin:1.75rem 0 1rem;color:var(--accent-deep);font-size:.85rem}
-.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--accent-line)}
-
-h3{font-family:var(--display);font-weight:500;font-size:1.25rem;margin:1.6rem 0 .5rem}
-h4{font-family:var(--body);font-weight:600;font-size:1rem;margin:1.2rem 0 .3rem}
-p{margin:0 0 .9rem}
-ul,ol{margin:0 0 1rem;padding-left:1.35rem}
-li{margin:.25rem 0}
-strong{font-weight:600}
-.term{font-weight:600;color:var(--accent-deep)}
-
-/* ——— Rozwijane bloki ——— */
-details.block{border:1px solid var(--rule);border-radius:10px;background:var(--paper);margin:.9rem 0}
-details.block>summary{cursor:pointer;list-style:none;padding:.8rem 1.1rem;font-family:var(--display);font-size:1.12rem;display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
-details.block>summary::-webkit-details-marker{display:none}
-details.block>summary::after{content:"+";font-family:var(--body);color:var(--accent);font-size:1.3rem;line-height:1}
-details.block[open]>summary::after{content:"–"}
-details.block[open]>summary{border-bottom:1px solid var(--rule)}
-details.block .inner{padding:.9rem 1.2rem .4rem}
-details.block.ramka{background:var(--parchment);border-color:#e3d6c3}
-details.block.ramka>summary .kind{font-family:var(--body);font-size:.8rem;color:var(--ink-soft);margin-right:.5rem}
-
-/* ——— Wyróżnienia ——— */
-.key{border-left:4px solid var(--accent);background:var(--accent-tint);padding:.85rem 1.1rem;border-radius:0 8px 8px 0;margin:1rem 0 1.2rem}
-.key p:last-child{margin-bottom:0}
-.key .label{display:block;font-size:.82rem;color:var(--accent-deep);margin-bottom:.2rem}
-.flag{border-left:4px solid var(--warn);background:var(--warn-tint);padding:.7rem 1rem;border-radius:0 8px 8px 0;margin:1rem 0;font-size:.95rem}
-.flag .label{display:block;font-size:.82rem;color:var(--warn);margin-bottom:.15rem}
-blockquote{margin:1rem 0;padding:.2rem 0 .2rem 1.1rem;border-left:2px solid var(--accent-line);font-style:italic;color:var(--ink-soft)}
-
-/* ——— Tabele ——— */
-.table-wrap{overflow-x:auto;margin:1rem 0 1.3rem}
-table{border-collapse:collapse;width:100%;font-size:.95rem;min-width:30rem}
-th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--rule);vertical-align:top}
-th{font-weight:600;background:var(--accent-tint);color:var(--accent-deep)}
-td:last-child{font-weight:600;white-space:nowrap}
-
-/* ——— Karty postaci ——— */
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(13.5rem,1fr));gap:.8rem;margin:1rem 0 1.5rem}
-.card{background:var(--paper);border:1px solid var(--rule);border-top:3px solid var(--accent);border-radius:8px;padding:.8rem .95rem;font-size:.93rem;line-height:1.5}
-.card h4{margin:0 0 .15rem;font-family:var(--display);font-weight:500;font-size:1.05rem}
-.card .yr{font-size:.8rem;color:var(--accent-deep);display:block;margin-bottom:.35rem}
-.card p{margin:0}
-
-/* ——— Oś czasu ——— */
-.timeline{list-style:none;padding:0;margin:1rem 0 1.5rem;position:relative}
-.timeline::before{content:"";position:absolute;left:4.1rem;top:.4rem;bottom:.4rem;width:2px;background:var(--accent-line)}
-.timeline li{display:grid;grid-template-columns:3.4rem 1fr;gap:1.4rem;margin:0 0 .75rem;position:relative}
-.timeline li::before{content:"";position:absolute;left:3.82rem;top:.62rem;width:.62rem;height:.62rem;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
-.timeline .y{font-family:var(--display);font-weight:500;text-align:right;color:var(--accent-deep)}
-
-/* ——— Wykresy ——— */
-.fig{margin:1.2rem 0;padding:1rem 1rem .6rem;border:1px solid var(--rule);border-radius:10px;background:var(--paper)}
-.fig svg{width:100%;height:auto;display:block}
-.fig figcaption{font-size:.86rem;color:var(--ink-soft);margin-top:.4rem;line-height:1.5}
-.fig-row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
-@media (max-width:640px){.fig-row{grid-template-columns:1fr}}
-
-/* ——— Pytania kontrolne ——— */
-details.q{border-bottom:1px solid var(--rule);padding:.25rem 0}
-details.q>summary{cursor:pointer;padding:.55rem 0;font-weight:600;list-style:none;display:grid;grid-template-columns:1.8rem 1fr;gap:.4rem}
-details.q>summary::-webkit-details-marker{display:none}
-details.q>summary .n{color:var(--accent);font-family:var(--display)}
-details.q .a{padding:0 0 .8rem 2.2rem;font-size:.97rem}
-
-.syl{list-style:none;padding:0;margin:.4rem 0 0}
-.syl li{display:grid;grid-template-columns:1.4rem 1fr;gap:.3rem;margin:.35rem 0}
-.syl li::before{content:"✓";color:var(--accent-deep);font-weight:600}
-.syl a{font-size:.88rem;white-space:nowrap}
-.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.6rem;margin:.6rem 0 1rem}
-.meta-grid div{border:1px solid var(--rule);border-radius:8px;padding:.55rem .75rem;font-size:.9rem;line-height:1.4}
-.meta-grid b{display:block;font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--accent-deep)}
-.part{margin:4.5rem 0 2.5rem;padding:2rem 0 1.5rem;border-top:3px double var(--accent-line);border-bottom:1px solid var(--rule)}
-.part .pills{margin-bottom:.8rem}
-.part-title{font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,4.5vw,2.6rem);line-height:1.1;margin:0 0 .5rem}
-.phases .y{font-size:1.4rem}
-.part-cw{background:var(--accent-tint);border-top:6px solid var(--accent);border-bottom:none;border-radius:0 0 12px 12px;padding:1.6rem 1.4rem 1.4rem;margin-top:6rem}
-.part-cw+.part{margin-top:2rem}
-table.wide{min-width:46rem;font-size:.88rem}
-table.wide td:first-child{font-weight:600;white-space:normal;color:var(--ink)}
-table.wide td{font-weight:400;white-space:normal}
-.toc .grp.cw{border-top:1px solid var(--accent-line);padding-top:.9rem;margin-top:1.4rem}
-footer{margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--rule);font-size:.85rem;color:var(--ink-soft)}
-
-
-/* ——— Zakładki i zwijane tematy ——— */
-.tabs{position:sticky;top:0;z-index:5;display:flex;gap:.4rem;padding:.7rem 0;margin:0 0 1.4rem;background:var(--paper);border-bottom:1px solid var(--rule)}
-.tabs [role=tab]{font-family:var(--display);font-size:1.05rem;padding:.45rem 1.2rem;border-radius:999px;border:1px solid var(--accent-line);color:var(--accent-deep);background:var(--paper)}
-.tabs [role=tab][aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}
-.tabs .count{font-family:var(--body);font-size:.78rem;opacity:.8;margin-left:.25rem}
-.panel-hint{font-size:.92rem;color:var(--ink-soft);margin:0 0 1rem}
-.unit{border:1px solid var(--rule);border-radius:14px;background:var(--paper);margin:0 0 1rem;scroll-margin-top:5rem}
-.unit>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:center;padding:1.2rem 1.3rem;border-radius:14px}
-.unit>summary::-webkit-details-marker{display:none}
-.unit>summary:hover{background:var(--accent-tint)}
-.unit[open]>summary{border-bottom:3px double var(--accent-line);border-radius:14px 14px 0 0}
-.unit .pills{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.55rem}
-.unit-title{display:block;font-family:var(--display);font-weight:700;font-size:clamp(1.45rem,3.6vw,1.95rem);line-height:1.15;margin-bottom:.3rem}
-.unit-lede{display:block;color:var(--ink-soft);font-size:.98rem}
-.unit-toggle{width:2.2rem;height:2.2rem;border-radius:50%;border:1px solid var(--accent-line);display:grid;place-items:center;color:var(--accent-deep);font-size:1.3rem;line-height:1}
-.unit-toggle::before{content:"+"}
-.unit[open] .unit-toggle::before{content:"–"}
-.unit-body{padding:1.6rem 1.3rem .4rem}
-.unit-cw{border-top:4px solid var(--accent)}
-@media (max-width:640px){.unit>summary{padding:1rem}.unit-body{padding:1.2rem .9rem .2rem}}
-.chapter,.block,.q{scroll-margin-top:5rem}
-.zal{margin-bottom:1.6rem}
-.toc .grp a{color:inherit;text-decoration:none}
-.toc .grp a:hover{color:var(--accent-deep)}
-mark{background:linear-gradient(transparent 50%,hsl(46 92% 74% / .75) 50%);color:inherit;padding:0 .08em}
-.note-hl{font-size:.88rem;color:var(--ink-soft)}
-.sdt td{white-space:normal}
-.sdt td.ok{background:hsl(150 30% 95%);color:hsl(150 32% 26%)}
-.sdt td.err{background:#fbf0e6;color:#8a4a1c}
-@media print{.tabs,.panel-hint{display:none}.panel[hidden]{display:block}.unit-toggle{display:none}}
-@media print{
-  .toc,.tools{display:none}
-  .page{display:block;padding:0}
-  details.block,details.q{break-inside:avoid}
-}
-
-/* =========================================================
-   Schematy w notatkach: <figure class="sch"> … <figcaption>
-   flow (łańcuch), tree (korzeń + gałęzie), cols (karty), matrix (2×2),
-   balance (szala), layers (warstwy/piramida), scale (kontinuum)
-   ========================================================= */
-.sch{margin:0 0 1.6em;padding:14px 14px 16px;border-radius:12px;background:var(--st-surface);overflow:hidden;container-type:inline-size}
-.sch figcaption{font:700 .75rem/1.3 "Atkinson Hyperlegible",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--tint);margin:0 0 12px}
-.sch ul,.sch ol{list-style:none;margin:0;padding:0}
-.sch li{margin:0}
-.sch-box,.sch-flow>li,.sch-cols>li,.sch-layers>li,.sch-root{
-  background:var(--card);border-radius:10px;padding:8px 11px;box-shadow:0 0 0 .5px var(--line),0 1px 2px rgba(43,33,24,.05);
-  font-size:.875rem;line-height:1.4;color:var(--ink)}
-.sch b{display:block;font-weight:700;color:var(--ink);margin-bottom:1px}
-.sch strong{font-weight:700;color:var(--ink)}
-.sch li>span,.sch .sub{display:block;color:var(--ink-soft);font-size:.8125rem}
-.sch .hi,.sch li.hi{background:var(--tint);color:#fff;box-shadow:none}
-.sch .hi b,.sch .hi span,.sch .hi strong{color:#fff}
-.sch .soft{background:var(--tint-soft);box-shadow:none}
-figure.sch p.sch-note{margin:12px 0 0;font-size:.875rem;line-height:1.5;color:var(--ink-soft);text-align:left}
-/* łańcuch: pionowo na telefonie, poziomo od 600px */
-.sch-flow{display:flex;flex-direction:column;gap:20px}
-.sch-flow>li{position:relative;flex:1 1 0;min-width:0}
-.sch-flow>li+li::before{content:"↓";position:absolute;left:50%;top:-19px;transform:translateX(-50%);color:var(--tint);font-weight:700;font-size:.9rem;line-height:1}
-@container (min-width:520px){
-  .sch-flow{flex-direction:row;gap:22px;align-items:stretch}
-  .sch-flow>li+li::before{content:"→";left:-17px;top:50%;transform:translateY(-50%)}
-  .sch-flow.v{flex-direction:column;gap:20px}
-  .sch-flow.v>li+li::before{content:"↓";left:50%;top:-19px;transform:translateX(-50%)}
-}
-.sch-flow.loop>li:last-child::after{content:"↺ wraca do początku";display:block;margin-top:4px;font-size:.75rem;color:var(--tint)}
-.sch-flow.loop>li.hi:last-child::after{color:#fff;opacity:.85}
-/* drzewo: korzeń + gałęzie */
-.sch-root{text-align:center;max-width:26em;margin:0 auto 18px;position:relative}
-.sch-root::after{content:"";position:absolute;left:50%;bottom:-14px;width:1.5px;height:10px;background:var(--tint)}
-.sch-cols{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,118px),1fr))}
-.sch-cols>li{border-top:3px solid var(--tint)}
-.sch-cols>li ul{margin-top:4px}
-.sch-cols>li ul li{font-size:.8125rem;color:var(--ink-soft);padding-left:.9em;position:relative}
-.sch-cols>li ul li::before{content:"·";position:absolute;left:.2em;color:var(--tint);font-weight:700}
-.sch-cols.c2{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
-/* macierz 2×2 z osiami */
-.sch-matrix{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;font-size:.8125rem;align-items:stretch}
-.sch-matrix>div{border-radius:8px;padding:8px;line-height:1.35}
-.sch-matrix .ax{color:var(--ink-soft);font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px}
-.sch-matrix .c{background:var(--card);box-shadow:0 0 0 .5px var(--line);text-align:center}
-.sch-matrix .c b{font-size:.875rem}
-.sch-matrix .c.hi{background:var(--tint);box-shadow:none}
-.sch-matrix .c.hi b,.sch-matrix .c.hi .sub{color:#fff}
-/* szala: dwie strony + wynik */
-.sch-balance{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:start}
-.sch-balance>.mid{align-self:center;font-size:1.6rem;color:var(--tint);text-align:center;line-height:1}
-.sch-balance>div:not(.mid){background:var(--card);border-radius:10px;padding:8px 10px;box-shadow:0 0 0 .5px var(--line);font-size:.8125rem}
-.sch-balance .neg{border-top:3px solid hsl(8,55%,55%)}
-.sch-balance .pos{border-top:3px solid hsl(150,35%,40%)}
-.sch-balance ul li{padding-left:.9em;position:relative;color:var(--ink-soft)}
-.sch-balance ul li::before{content:"·";position:absolute;left:.2em;font-weight:700}
-
-@container (max-width:340px){.sch-balance{grid-template-columns:1fr}.sch-balance>.mid{transform:rotate(90deg)}}
-/* warstwy / piramida: każda następna węższa */
-.sch-layers{display:flex;flex-direction:column;align-items:center;gap:6px}
-.sch-layers>li{width:100%;text-align:center}
-.sch-layers>li:nth-child(2){width:88%}.sch-layers>li:nth-child(3){width:76%}.sch-layers>li:nth-child(4){width:64%}.sch-layers>li:nth-child(5){width:52%}
-.sch-layers.flat>li{width:100%!important;text-align:left}
-/* kontinuum */
-.sch-scale{position:relative;padding-top:4px}
-.sch-scale .bar{height:10px;border-radius:5px;background:linear-gradient(90deg,hsl(8,55%,62%),hsl(45,70%,62%),hsl(150,35%,48%))}
-.sch-scale .ends{display:flex;justify-content:space-between;gap:12px;margin-top:6px;font-size:.8125rem;font-weight:700}
-.sch-scale .ends span:last-child{text-align:right}
-.sch-scale .sub{margin-top:4px}
-/* znacznik części w długiej notatce */
-.sch-part{margin:3em 0 -1.2em;padding:6px 0 0;border-top:2px solid var(--tint);font:700 .75rem/1.3 "Atkinson Hyperlegible",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--tint)}
-
-.sch{--st-surface:var(--parchment);--card:#fff;--tint:var(--accent-deep);--tint-soft:var(--accent-tint);--line:var(--rule);--ink-mute:var(--ink-soft)}
-.chapter .sch li,.chapter .sch .sch-cols>li ul li,.chapter .sch .sch-matrix,.chapter .sch li>span,.chapter .sch .sub{font-size:13px;line-height:1.4;margin:0}
-.chapter .sch b,.chapter .sch .sch-root{font-size:14px;line-height:1.35}
-.chapter .sch figcaption{font-size:12px}
-body .chapter .sch li,body .chapter .sch p.sch-note{font-size:13px!important}
-body .chapter figure.sch p.sch-note{font-size:14px!important}
-.chapter .sch .sch-cols>li ul{margin:4px 0 0;padding:0}
-.chapter figure.sch p.sch-note{font-size:14px;line-height:1.5;margin:12px 0 0}
-.sch figcaption{font-family:inherit}
-.sch b{font-family:inherit}
-</style>
-<meta content="noindex, nofollow" name="robots"/><link href="../assets/icon-180.png" rel="apple-touch-icon"/><link href="../assets/overlay.css?v=d21a47bf" rel="stylesheet"/>
+<meta content="noindex, nofollow" name="robots"/>
+<title>Ćwiczenia 2 · Spostrzeganie · Psychologia poznawcza</title>
+<link href="../assets/icon-180.png" rel="apple-touch-icon"/>
+<link href="../assets/study.css?v=1a0b5466" rel="stylesheet"/>
 <link rel="stylesheet" href="../assets/pro.css?v=ec8e35d0">
 <link rel="stylesheet" href="../assets/sesja.css?v=bb6035fa">
 <link rel="stylesheet" href="../assets/czytanie.css?v=e8186382">
-<link rel="stylesheet" href="../assets/sesja-legacy.css?v=5d086602"><style>:root{--st-h:209;--st-s:33%;--st-l:56%}</style><style>.page{grid-template-columns:minmax(0,1fr);max-width:50rem}</style></head>
+<style>:root{--st-h:209;--st-s:33%;--st-l:56%}</style>
+</head>
 <body>
-<div class="page">
-<main><header class="st-hero"><h1>Spostrzeganie</h1><p class="st-meta">Recepcja i percepcja, magazyny sensoryczne, głębia, identyfikacja obiektu, procesy odgórne, twarze i czytanie.</p><p class="st-meta st-src">Nęcka i in. s. 259–266, 269–279, 291–297</p></header><section aria-label="Pojęcia na start" class="st-prime"><p aria-level="2" class="st-prime-h" role="heading">Pojęcia na start</p><dl><div><dt>Proces oddolny i odgórny</dt><dd>Oddolny prowadzi od danych zmysłowych do analizy. Odgórny polega na wpływie wiedzy i oczekiwań na to, co spostrzegamy.</dd></div><div><dt>Detektory cech</dt><dd>Wyspecjalizowane grupy komórek reagujące na konkretne cechy bodźca: linie, ruch, lokalizację.</dd></div><div><dt>Geony</dt><dd>Około 36 prostych brył, z których według Biedermana składamy rozpoznawane obiekty.</dd></div><div><dt>Nastawienie percepcyjne</dt><dd>Wstępne przygotowanie umysłu do odbioru określonej informacji, wywołane instrukcją lub wcześniejszymi bodźcami.</dd></div><div><dt>Afordancje</dt><dd>Według Gibsona bezpośrednio spostrzegane możliwości działania, jakie daje obiekt: drabina do wspinania, krzesło do siedzenia.</dd></div></dl></section>
-<div aria-labelledby="tab-cw" class="panel" id="panel-cw" role="tabpanel">
-<div class="unit-body" id="cw-2">
-<section class="chapter" id="c2-syl">
-<div class="chapter-head"><span class="num">§</span><h2>Wymagania z sylabusa</h2></div>
-<div class="key">
-<span class="label">Ćwiczenia 2: Spostrzeganie — Nęcka, Orzechowski, Szymura, Wichary (2020), s. 259–266, 269–279, 291–297</span>
+<div class="page pz">
+<header class="hero">
+<h1>Spostrzeganie</h1>
+<p class="meta">Nęcka i in. s. 259–266, 269–279, 291–297</p><p class="meta">Recepcja i percepcja, magazyny sensoryczne, głębia, identyfikacja obiektu, procesy odgórne, twarze i czytanie.</p>
+<div class="links"><a class="btn" href="test.html#cwiczenia-2.html">Test z tego materiału</a></div>
+</header>
+<main><section aria-label="Pojęcia na start" class="st-prime"><p aria-level="2" class="st-prime-h" role="heading">Pojęcia na start</p><dl><div><dt>Proces oddolny i odgórny</dt><dd>Oddolny prowadzi od danych zmysłowych do analizy. Odgórny polega na wpływie wiedzy i oczekiwań na to, co spostrzegamy.</dd></div><div><dt>Detektory cech</dt><dd>Wyspecjalizowane grupy komórek reagujące na konkretne cechy bodźca: linie, ruch, lokalizację.</dd></div><div><dt>Geony</dt><dd>Około 36 prostych brył, z których według Biedermana składamy rozpoznawane obiekty.</dd></div><div><dt>Nastawienie percepcyjne</dt><dd>Wstępne przygotowanie umysłu do odbioru określonej informacji, wywołane instrukcją lub wcześniejszymi bodźcami.</dd></div><div><dt>Afordancje</dt><dd>Według Gibsona bezpośrednio spostrzegane możliwości działania, jakie daje obiekt: drabina do wspinania, krzesło do siedzenia.</dd></div></dl></section>
+<div class="flag"><span class="label">Powiązanie z wykładem</span>Ten sam temat był na wykładzie 2 (Maruszewski, rozdz. 2): <a href="wyklad-2.html#r2-1">fazy spostrzegania</a>, stałości, złudzenia, agnozje.</div>
+<div class="must syl-box">
+<p class="must-h">Wymagania z sylabusa</p>
 <ul class="syl">
 <li><span>Spostrzeganie jako proces oddolny i odgórny <a href="#c2-percepcja">→ podstawy</a> <a href="#c2-oddolne">→ oddolny</a> <a href="#c2-odgorne">→ odgórny</a></span></li>
 <li><span>Złudzenia percepcyjne <a href="#c2-odgorne">→ złudzenia, nastawienie, kontekst</a></span></li>
 <li><span>Rozpoznawanie ludzkiej twarzy oraz czytanie <a href="#c2-twarze">→ twarze</a> <a href="#c2-czytanie">→ czytanie</a></span></li>
 </ul>
 </div>
-<div class="flag"><span class="label">Powiązanie z wykładem</span>Ten sam temat był na wykładzie 2 (Maruszewski, rozdz. 2): <a href="wyklad-2.html#r2-1">fazy spostrzegania</a>, stałości, złudzenia, agnozje.</div>
-</section>
-<!-- ============ NĘCKA: PERCEPCJA ============ -->
-<div class="divider">Nęcka i in. (2020), rozdz. 7 <em>Percepcja</em>, s. 259–279 (część „spostrzeganie”)</div>
-<section class="chapter" id="c2-percepcja">
-<div class="chapter-head"><span class="num">P1</span><h2>Podstawowe właściwości percepcji (7.1)</h2></div>
-<p>Pascal: lepiej patrzeć na całość z punktu widzenia jednej rzeczy. Psycholog dodałby: <strong>widzimy przedmiot, a nie tworzące go kształty i kolory</strong>; najpierw rozpoznajemy obiekt, potem ewentualnie jego cechy (prymat całości nad częścią). Do organizmu docierają sygnały pozbawione znaczenia, a system wykonuje ogromną pracę, żeby zidentyfikować ich źródło. <span class="src">s. 259–260</span></p>
-<div class="cards">
+<p class="tldr"><span class="lbl">Jak czytać</span> Nęcka i in., rozdz. 7: najpierw <strong>dwa kierunki spostrzegania</strong> – oddolny i odgórny (część A), potem dwa szczególne przypadki: <strong>twarze i czytanie</strong> (część B).</p>
+<p class="sch-part">A. Spostrzeganie oddolne i odgórne</p>
+<!-- 1 -->
+<h2 data-num="P1" id="c2-percepcja">Podstawowe właściwości percepcji (7.1)</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> <strong>recepcja sensoryczna</strong> jest raczej bierna, <strong>percepcja</strong> to aktywna interpretacja z udziałem kontekstu, nastawienia i wiedzy; jej wynikiem jest <strong>rozpoznanie obiektu</strong>. Widzimy przedmioty, nie kształty i kolory – całość przed częścią. Naiwne koncepcje spostrzegania są mylące; <strong>rozpoznawanie wzorców</strong> wyjaśniają różne teorie.</p>
+<details class="sec" open="">
+<summary>Podstawy</summary>
+<div class="body">
+<p>Pascal: lepiej patrzeć na całość z punktu widzenia jednej rzeczy. Psycholog dodałby: <strong>widzimy przedmiot, a nie tworzące go kształty i kolory</strong>; najpierw rozpoznajemy obiekt, potem ewentualnie jego cechy (prymat całości nad częścią). Do organizmu docierają sygnały pozbawione znaczenia, a system wykonuje ogromną pracę, żeby zidentyfikować ich źródło. <span class="src">s. 259–260</span></p><div class="cards">
 <div class="card"><h4>Recepcja sensoryczna</h4><p>Odzwierciedlenie bodźców w receptorach. Konieczny warunek i pierwszy etap spostrzegania; proces raczej <strong>pasywny</strong>.</p></div>
 <div class="card"><h4>Percepcja (spostrzeganie)</h4><p><strong>Aktywna interpretacja</strong> danych zmysłowych z udziałem wskazówek kontekstu, nastawienia i wiedzy. Wynikiem jest rozpoznanie obiektu. To zbiór procesów, nie jeden proces.</p></div>
 <div class="card"><h4>Bodziec dystalny → proksymalny</h4><p>Dystalny: zewnętrzny, odległy od receptorów. Proksymalny: wewnętrzny, powstaje w kontakcie z narządem zmysłu (odwrócony, pomniejszony obraz na siatkówce; drgania błony bębenkowej).</p></div>
 <div class="card"><h4>Wrażenie vs spostrzeżenie</h4><p><strong>Wrażenie</strong>: najprostszy proces, odzwierciedla pojedynczą właściwość (kolor, wysokość dźwięku; Hebb). <strong>Spostrzeżenie (percept)</strong>: całościowa, obrazowa, nietrwała reprezentacja obiektu, od początku pod wpływem wiedzy.</p></div>
-</div>
-<ul>
+</div><ul>
 <li>Zmysły <strong>bliskie</strong> (kontaktowe: smak, dotyk, węch) i <strong>dalekie</strong> (telereceptory: wzrok, słuch). Percepcja dostarcza też danych o narządach wewnętrznych i położeniu kończyn (<strong>propriocepcja</strong>). <span class="src">s. 260</span></li>
 <li><strong>Stanowisko konstruktywistyczne</strong>: percepcja to aktywne konstruowanie reprezentacji, nie bierne odbicie. Levine i Shefner: człowiek <em>odczuwa</em> obecność stymulacji, a <em>spostrzega</em>, czym ona jest. <strong>Bruner</strong>: spostrzeganie to konfrontacja danych zmysłowych z umysłowymi, prowadząca do kategoryzacji obiektu. <span class="src">s. 261</span></li>
 <li>Percepcja potrzebuje stymulacji w <strong>optymalnej dawce</strong>: <span class="term">deprywacja sensoryczna</span> prowadzi do halucynacji i urojeń, a przed nadmiarem chroni selektywna uwaga. Bodźce <strong>zdegradowane</strong> (niepełne, krótkie) zwiększają udział wnioskowania.</li>
 </ul>
-<details class="block" open="">
+</div>
+</details>
+<details class="sec">
 <summary>Naiwne koncepcje spostrzegania (7.1.2)</summary>
-<div class="inner">
+<div class="body">
 <p>Potoczne koncepcje <strong>ignorują problem przekładu</strong> danych zmysłowych na umysłowe: zmysł tylko przekazuje informację, a ta jest trwale zapisywana w formie zmysłowej (obraz, dźwięk). Źródło: <strong>metafora aparatu fotograficznego</strong> (źrenica = przesłona, soczewka = obiektyw, siatkówka = film). Różnice: siatkówka jest wklęsła, a film płaski; receptory koloru leżą w jednej warstwie, a na filmie warstwy jedna nad drugą; oko nie ma migawki. Najważniejsze: trwałe zapisywanie zmysłowe byłoby <strong>nieekonomiczne</strong> (ta sama twarz zmienia się z wiekiem). Naiwne koncepcje uznano za fałszywe; jedyną teorią odrzucającą trwałe reprezentacje jest <strong>ekologiczna teoria Gibsona</strong> (1966). <span class="src">s. 262–263</span></p>
 </div>
 </details>
-<details class="block" open="">
+<details class="sec">
 <summary>Rozpoznawanie wzorców (7.1.3)</summary>
-<div class="inner">
+<div class="body">
 <p>Problem: jak rozpoznajemy np. literę „a” w tysiącach charakterów pisma? Dwie koncepcje: <strong>modeli</strong> (porównujemy obiekt z wzorcem: egzemplarzem albo prototypem) i <strong>cech</strong> (porównujemy cechy obiektu z cechami kategorii). Obie traktują spostrzeganie jako <strong>kategoryzację</strong> (Bruner, 1957). <span class="src">s. 263–264</span></p>
 <p><strong>Posner i Mitchell (1967)</strong>: czy dwie litery są „takie same”? Trzy warunki: identyczność <strong>fizyczna</strong> („AA”) — 400–500 ms; <strong>nominalna</strong> („Aa”) — o ok. <strong>80 ms</strong> dłużej; według <strong>reguły</strong> (np. obie samogłoski) — o ok. <strong>160 ms</strong> dłużej. Im więcej kategoryzacji, tym dłużej; prosta kategoryzacja percepcyjna trwa ok. 80 ms.</p>
 </div>
-</details>
-<div class="st-check"><button data-check="poznawcza/fiszki:566fe680,poznawcza/fiszki:d06735b1,poznawcza/fiszki:c6777964,poznawcza/fiszki:55dbe358,poznawcza/fiszki:390d2e71" data-title="Podstawowe właściwości percepcji (7.1)" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>5 pytań</span></span></button></div></section>
-<section class="chapter" id="c2-oddolne">
-<div class="chapter-head"><span class="num">P2</span><h2>Spostrzeganie jako proces oddolny (7.2)</h2></div>
+</details><div class="st-check"><button data-check="poznawcza/fiszki:566fe680,poznawcza/fiszki:d06735b1,poznawcza/fiszki:c6777964,poznawcza/fiszki:55dbe358,poznawcza/fiszki:390d2e71" data-title="Podstawowe właściwości percepcji (7.1)" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>5 pytań</span></span></button></div>
+<!-- 2 -->
+<h2 data-num="P2" id="c2-oddolne">Spostrzeganie jako proces oddolny (7.2)</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> proces <strong>oddolny</strong>: od receptorów (pręciki, czopki) przez <strong>detektory cech</strong> (żaba, Hubel i Wiesel) i <strong>magazyny sensoryczne</strong> do <strong>identyfikacji obiektu</strong>; po drodze spostrzeganie <strong>głębi</strong> z wielu wskazówek.</p>
+<figure class="sch"><figcaption>Spostrzeganie oddolne</figcaption>
+<ol class="sch-flow"><li><b>Receptory</b><span>pręciki i czopki</span></li><li><b>Detektory cech</b><span>linie, ruch, położenie</span></li><li><b>Magazyny sensoryczne</b><span>ikoniczny, echoiczny</span></li><li class="hi"><b>Identyfikacja obiektu</b><span>z udziałem wiedzy w LTM</span></li></ol></figure>
+<div class="lead">
 <p>Proces oddolny (<em>bottom-up</em>) biegnie od rejestracji wrażeń do identyfikacji obiektu. Udział biorą kolejno: mechanizm orientacyjny uwagi, detektory cech, magazyny sensoryczne i wiedza w pamięci trwałej. <span class="src">s. 264</span></p>
-<details class="block" open="">
+</div>
+<details class="sec">
 <summary>Odbiór i kodowanie wrażeń: detektory cech (7.2.1)</summary>
-<div class="inner">
+<div class="body">
 <ul>
 <li>Fotoreceptory mierzą natężenie światła: <strong>pręciki</strong> (słabe światło, widzenie nocne, czarno-białe) i <strong>czopki</strong> (dobre oświetlenie, barwy, ostrość). Dalej komórki dwubiegunowe i zwojowe. <span class="src">s. 264–265</span></li>
 <li><span class="term">Detektory cech</span>: wyspecjalizowane grupy komórek reagujące na linie, ruch, lokalizację (Barlow, 1953; Lettvin i in., 1959). <strong>Żaba</strong> ma tylko 4 detektory dla 2 cech (wielkość, ruch): małe i szybkie = pokarm, duże i powolne = ucieczka. <strong>Hubel i Wiesel</strong> (koty): 6 rodzajów detektorów; <strong>Marr</strong> (człowiek): 3. Im bliżej kory, tym detektory złożone i cechy bardziej złożone; kora wzrokowa jest w płatach potylicznych.</li>
@@ -337,9 +81,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </ul>
 </div>
 </details>
-<details class="block" open="">
+<details class="sec">
 <summary>Magazyny informacji sensorycznej (7.2.2)</summary>
-<div class="inner">
+<div class="body">
 <p>Krótkie przechowanie bodźców proksymalnych przed dekodowaniem. Potwierdzono dwa: <span class="term">ikoniczny</span> (wzrok) i <span class="term">echoiczny</span> (słuch); Baddeley sugerował pięć. <span class="src">s. 267</span></p>
 <div class="table-wrap"><table>
 <thead><tr><th></th><th>Magazyn ikoniczny</th><th>Magazyn echoiczny</th></tr></thead>
@@ -353,9 +97,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <p>Ikoniczny przetwarza <strong>holistycznie i równolegle</strong>, echoiczny <strong>parcjalnie i szeregowo</strong>. <span class="src">s. 267–269</span></p>
 </div>
 </details>
-<details class="block" open="">
+<details class="sec">
 <summary>Spostrzeganie głębi (7.2.3)</summary>
-<div class="inner">
+<div class="body">
 <p>Obraz na siatkówce jest dwuwymiarowy, spostrzeżenie trójwymiarowe. Percepcja głębi to ocena dystansu <strong>absolutnego</strong> (obserwator–obiekt) i <strong>względnego</strong> (między obiektami). Bez niej nie byłoby wyodrębnienia przedmiotu z tła, a więc kategoryzowania i myślenia pojęciowego (Lorenz). <span class="src">s. 269</span></p>
 <ul>
 <li><strong>Wskazówki okulomotoryczne</strong>: wysiłek mięśni zmieniających kształt soczewki (<strong>akomodacja</strong>; działa do kilku metrów), dalej siła sygnału z centrum motorycznego.</li>
@@ -364,19 +108,21 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </ul>
 </div>
 </details>
-<details class="block" open="">
+<details class="sec">
 <summary>Identyfikacja obiektu (7.2.4)</summary>
-<div class="inner">
+<div class="body">
 <p><strong>Humphreys i Bruce (1989)</strong>: fazy szeregowe — recepcja → reprezentacja zależna od punktu obserwacji → <strong>klasyfikacja percepcyjna</strong> (porównanie z wiedzą o strukturze) → <strong>semantyczna</strong> (funkcje obiektu) → <strong>leksykalna</strong> (nazwa). Odrębność faz: pacjent <strong>HJA</strong> miał problem z klasyfikacją percepcyjną, nie semantyczną; pacjent <strong>JB</strong> odwrotnie (zapominał funkcje nazwanych obiektów); pacjentce <strong>JCU</strong> pomagał pierwszy fonem nazwy. Silveri i Gainotti (1988): faza leksykalna zależy jednak od wcześniejszych. <span class="src">s. 272–273</span></p>
 <p><strong>Biederman (1987)</strong>: obiekty rozpoznajemy przez <span class="term">geony</span> — ok. <strong>36</strong> prostych brył (walec, blok, sfera, łuk…), podobnie jak 44 fonemy budują wszystkie angielskie słowa. Kubek = walec + łuk. Brak kilku geonów nie przeszkadza w identyfikacji. Przy krótkiej ekspozycji (100 ms) lepiej rozpoznawane są obiekty z brakującym komponentem niż kompletne, ale zdegradowane; przy dłuższej (200 ms) — odwrotnie. <span class="src">s. 273–275</span></p>
 <p>Neuro: identyfikacja wiąże się z mocą EEG w paśmie <strong>gamma</strong> 180–300 ms po bodźcu (Gruber i in., 2002); fMRI: boczna kora potyliczna i dolny płat skroniowy, dla obiektów realnych <strong>zakręt wrzecionowaty</strong> (Vuilleumier i in., 2002).</p>
 </div>
-</details>
-<div class="st-check"><button data-check="poznawcza/fiszki:dd6204a7,poznawcza/fiszki:a0f2b787,poznawcza/fiszki:3d7786a1,poznawcza/fiszki:13d423d7,poznawcza/fiszki:f55041ab,poznawcza/fiszki:bc077835" data-title="Spostrzeganie jako proces oddolny (7.2)" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>6 pytań</span></span></button></div></section>
-<section class="chapter" id="c2-odgorne">
-<div class="chapter-head"><span class="num">P3</span><h2>Spostrzeganie jako proces odgórny (7.3)</h2></div>
-<p>Spostrzeganie jest też procesem odgórnym (<em>top-down</em>): reprezentację percepcyjną konfrontuje się z wiedzą. Daje to stałość spostrzegania, ale też błędy i złudzenia. Dowody z czterech grup badań; wiele wywodzi się z teorii <strong>Gestalt</strong> i nurtu <strong>New Look</strong> (Bruner, koniec lat 40.: oczekiwania, osobowość, motywacja). Krytyka: Firestone i Scholl (2016). <span class="src">s. 276</span></p>
-<div class="table-wrap"><table>
+</details><div class="st-check"><button data-check="poznawcza/fiszki:dd6204a7,poznawcza/fiszki:a0f2b787,poznawcza/fiszki:3d7786a1,poznawcza/fiszki:13d423d7,poznawcza/fiszki:f55041ab,poznawcza/fiszki:bc077835" data-title="Spostrzeganie jako proces oddolny (7.2)" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>6 pytań</span></span></button></div>
+<!-- 3 -->
+<h2 data-num="P3" id="c2-odgorne">Spostrzeganie jako proces odgórny (7.3)</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> proces <strong>odgórny</strong>: wiedza koryguje obraz – stąd <strong>stałość spostrzegania</strong>, ale i błędy. Cztery grupy dowodów: stałość, <strong>nastawienie</strong>, <strong>złudzenia i błędy</strong> oraz <strong>kontekst</strong>; wiele z nich pochodzi z Gestalt i nurtu New Look (Bruner). Krytyka: Firestone i Scholl (2016).</p>
+<details class="sec">
+<summary>Podstawy</summary>
+<div class="body">
+<p>Spostrzeganie jest też procesem odgórnym (<em>top-down</em>): reprezentację percepcyjną konfrontuje się z wiedzą. Daje to stałość spostrzegania, ale też błędy i złudzenia. Dowody z czterech grup badań; wiele wywodzi się z teorii <strong>Gestalt</strong> i nurtu <strong>New Look</strong> (Bruner, koniec lat 40.: oczekiwania, osobowość, motywacja). Krytyka: Firestone i Scholl (2016). <span class="src">s. 276</span></p><div class="table-wrap"><table>
 <thead><tr><th>Grupa dowodów</th><th>Na czym polega</th><th>Przykład</th></tr></thead>
 <tbody>
 <tr><td>1. Stałość spostrzegania</td><td style="font-weight:400;white-space:normal">Spostrzeżenie się nie zmienia mimo zmiany oświetlenia, odległości, perspektywy; wiedza „koryguje” obraz na siatkówce.</td><td style="font-weight:400;white-space:normal">Stałość <strong>wielkości</strong> (Ittelson), <strong>kształtu</strong> (okno pod kątem to trapez, a widzimy prostokąt), <strong>jasności i barwy</strong> (śnieg nocą widzimy jako biały).</td></tr>
@@ -384,55 +130,70 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <tr><td>3. Złudzenia i błędy</td><td style="font-weight:400;white-space:normal">Wiedza i przygotowanie zniekształcają interpretację danych (Gregory, 1970).</td><td style="font-weight:400;white-space:normal"><strong>Figury niemożliwe</strong>: trójkąt Penrose’a, „niemożliwy” sześcian Neckera, Escher. Wynikają z kulturowej konwencji rysowania 3D na płaszczyźnie (Deregowski, 1972).</td></tr>
 <tr><td>4. Kontekst</td><td style="font-weight:400;white-space:normal">Ten sam układ bodźców różnie interpretowany zależnie od bodźców towarzyszących.</td><td style="font-weight:400;white-space:normal">Koło otoczone małymi kołami wydaje się większe niż otoczone dużymi. <strong>Palmer (1975)</strong>: po scenie kuchni chleb rozpoznawany w &gt;80%, obiekt neutralny ok. 60%, skrzynka na listy (podobna, niezgodna) ok. 40%.</td></tr>
 </tbody>
-</table></div>
-<p><span class="src">s. 276–279</span></p>
-<div class="st-check"><button data-check="poznawcza/fiszki:222baa2c,poznawcza/fiszki:8f1d2dff" data-title="Spostrzeganie jako proces odgórny (7.3)" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>2 pytania</span></span></button></div></section>
-<section class="chapter" id="c2-gibson">
-<div class="chapter-head"><span class="num">P4</span><h2>Koniec teorii Gibsona: afordancje (s. 291)</h2></div>
+</table></div><p><span class="src">s. 276–279</span></p>
+</div>
+</details><div class="st-check"><button data-check="poznawcza/fiszki:222baa2c,poznawcza/fiszki:8f1d2dff" data-title="Spostrzeganie jako proces odgórny (7.3)" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>2 pytania</span></span></button></div>
+<!-- 4 -->
+<h2 data-num="P4" id="c2-gibson">Koniec teorii Gibsona: afordancje (s. 291)</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> Gibson: bezpośrednio spostrzegamy też <strong>afordancje</strong> – możliwości działania (drabina = wspinanie). Problem: to wymagałoby przetworzenia bardzo dużo informacji naraz, a teoria w praktyce jest <strong>dwukierunkowa</strong>.</p>
+<details class="sec">
+<summary>Podstawy</summary>
+<div class="body">
 <ul>
 <li>Według Gibsona także cechy związane ze znaczeniem, przede wszystkim <strong>funkcje</strong> obiektów, są <strong>bezpośrednio spostrzegane</strong>. To <span class="term">afordancje</span>: „akty lub zachowania, których wykonanie umożliwiają nam pewne obiekty, miejsca lub zdarzenia” (Michaels i Carello, 1985). Drabina daje możliwość wspinania się, krzesło — siedzenia, skrzynka pocztowa — wysłania listu. <span class="src">s. 291</span></li>
 <li><strong>Problemy teorii:</strong> spostrzeganie niezmienników i korygowanie danych informacją zwrotną z mózgu wymaga przetworzenia dużych porcji informacji naraz, a mózg przyjmuje ok. <strong>12 bitów na 100 ms</strong> (Gregory, 1970). Gibson traktuje też spostrzeganie raz jako oddolne, raz jako korygowane odgórnie przez wyuczone niezmienniki — to w zasadzie koncepcja dwukierunkowa.</li>
 <li><strong>Wkład Gibsona:</strong> bodziec wzrokowy zawiera <strong>więcej informacji, niż się wydaje</strong>, zwłaszcza gdy obserwator się porusza; ruch pozwala łatwo wykryć właściwości, które inne teorie przypisują „wyższym piętrom” przetwarzania.</li>
 </ul>
-<div class="st-check"><button data-check="poznawcza/fiszki:804643b1" data-title="Koniec teorii Gibsona: afordancje (s. 291)" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div></section>
-<section class="chapter" id="c2-twarze">
-<div class="chapter-head"><span class="num">P5</span><h2>Spostrzeganie twarzy (7.5.1)</h2></div>
-<p>Twarz to bodziec <strong>specyficzny</strong>. Pacjenci z <span class="term">prozopagnozją</span> nie rozpoznają twarzy innych ludzi (czasem nawet własnej w lustrze), choć rozpoznają inne obiekty i identyfikują osoby po głosie, dotyku czy imieniu. DeRenzi (1986): świetnie rozróżniają obiekty różniące się niewieloma cechami (np. monety), a mimo to nie radzą sobie z twarzami. Spostrzeganie twarzy jest więc <strong>jakościowo swoistym</strong> procesem, a nie tylko trudniejszym rozpoznawaniem obiektów. <span class="src">s. 291</span></p>
-<details class="block" open="">
-<summary>Mózgowe podłoże</summary>
-<div class="inner">
-<ul>
-<li>Sergent, Ohta i MacDonald (1992): przy twarzach mózg jest znacznie aktywniejszy niż przy innych obiektach; szczególnie ważna jest <strong>prawa półkula</strong> (jej uszkodzenia występują u pacjentów z prozopagnozją). <span class="src">s. 292</span></li>
-<li><strong>Kanwisher</strong> i in. (1997, 2004): w płacie skroniowym, w <strong>zakręcie wrzecionowatym</strong>, jest <span class="term">obszar percepcji twarzy</span> (<em>fusiform face area</em>, FFA) — reaguje na twarze, a słabo lub wcale na inne złożone obiekty. U małp elektrody w tym obszarze pokazały ponad <strong>50 razy</strong> większą aktywność dla twarzy (Tsao i in., 2006).</li>
-<li><strong>Farah (1992)</strong>: dwa niezależne podsystemy rozpoznawania — <strong>analityczny</strong> (rozkład na listę cech; zwykłe obiekty; zgodny z teorią cech) i <strong>holistyczny</strong> (zestawienie obrazu sensorycznego z umysłowym; obiekty specjalne, jak twarze; zgodny z koncepcją modeli).</li>
-</ul>
 </div>
 </details>
-<div class="table-wrap"><table>
+<p class="sch-part">B. Twarze i czytanie</p><div class="st-check"><button data-check="poznawcza/fiszki:804643b1" data-title="Koniec teorii Gibsona: afordancje (s. 291)" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div>
+<!-- 5 -->
+<h2 data-num="P5" id="c2-twarze">Spostrzeganie twarzy (7.5.1)</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> twarz to bodziec <strong>specyficzny</strong>: przy <strong>prozopagnozji</strong> ludzie nie rozpoznają twarzy, choć rozpoznają inne obiekty. Ważna jest <strong>prawa półkula</strong> i obszar w <strong>zakręcie wrzecionowatym</strong> (FFA, Kanwisher), który reaguje na twarze, a słabo na inne obiekty.</p>
+<details class="sec">
+<summary>Podstawy</summary>
+<div class="body">
+<p>Twarz to bodziec <strong>specyficzny</strong>. Pacjenci z <span class="term">prozopagnozją</span> nie rozpoznają twarzy innych ludzi (czasem nawet własnej w lustrze), choć rozpoznają inne obiekty i identyfikują osoby po głosie, dotyku czy imieniu. DeRenzi (1986): świetnie rozróżniają obiekty różniące się niewieloma cechami (np. monety), a mimo to nie radzą sobie z twarzami. Spostrzeganie twarzy jest więc <strong>jakościowo swoistym</strong> procesem, a nie tylko trudniejszym rozpoznawaniem obiektów. <span class="src">s. 291</span></p><div class="table-wrap"><table>
 <thead><tr><th></th><th>Koncepcja modeli</th><th>Koncepcja cech</th></tr></thead>
 <tbody>
 <tr><td>Założenie</td><td style="font-weight:400;white-space:normal">Twarz reprezentowana jako <strong>obraz o określonej rozdzielczości</strong> (Ellis, 1975); identyfikacja = ocena przystawania obrazu sensorycznego i umysłowego.</td><td style="font-weight:400;white-space:normal">Twarz przechowywana jako <strong>lista cech</strong>.</td></tr>
 <tr><td>Dowody</td><td style="font-weight:400;white-space:normal">Neuroobrazowanie: mały, wyspecjalizowany obszar wrażliwy na konfigurację twarzy (FFA).</td><td style="font-weight:400;white-space:normal">Ellis, Shepherd i Davies (1979): opis twarzy w stałym porządku — włosy i oczy, potem nos, usta, brwi, na końcu policzki i czoło. Roberts i Bruce (1988): najważniejsze oczy, najmniej nos. Twarze <strong>znane</strong> — najpierw cechy wewnętrzne (oczy, nos, usta); <strong>nieznane</strong> — zewnętrzne (włosy, kształt głowy). Malone i in. (1982): pacjenci z deficytem albo dla twarzy znanych, albo nieznanych.</td></tr>
 <tr><td>Problemy</td><td style="font-weight:400;white-space:normal">Trzy pytania: rozpoznanie z dużej odległości (brak rozdzielczości), z różnych kątów, po latach. Ellis: <strong>normalizacja</strong> (rotacje, skalowanie obrazu — może przez wyobraźnię) rozwiązuje dwa pierwsze; problemu czasu nie rozwiązuje.</td><td style="font-weight:400;white-space:normal">Uwzględnianie cech i relacji między nimi to za dużo informacji jak na tak szybki proces; nie wyjaśnia też rozpoznawania po latach, bo lista cech się zmienia (Sergent, 1984).</td></tr>
 </tbody>
-</table></div>
-<p><strong>Relacje między cechami</strong> też się liczą: <strong>Young, Hellawell i Hay (1987)</strong> — zdjęcia złożone z połówek dwóch twarzy znanych osób trudno rozpoznać, zwłaszcza gdy połówki dobrze do siebie pasują. Valentine (1988) — trudność z twarzami <strong>odwróconymi</strong>; Bruce i Valentine (1985) — z twarzami o „przemieszanych” elementach; Tanaka i Sengco (1997) — nawet samo zbliżenie oczu utrudnia rozpoznanie. <span class="src">s. 293</span></p>
-<div class="flag"><span class="label">Wniosek Nęcki</span>Lepiej uzasadniona jest <strong>teoria modeli</strong> (specyficzny obszar mózgu wrażliwy na konfigurację twarzy). Rozpoznawanie twarzy wykształciło się ewolucyjnie jako proces szybki i efektywny, obarczony raczej <strong>fałszywymi alarmami</strong> niż błędami ominięcia. <span class="src">s. 294</span></div>
-<div class="st-check"><button data-check="poznawcza/fiszki:cda2dd04,poznawcza/fiszki:1fc3450a,poznawcza/fiszki:263feddc,poznawcza/fiszki:cc87b573" data-title="Spostrzeganie twarzy (7.5.1)" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>4 pytania</span></span></button></div></section>
-<section class="chapter" id="c2-czytanie">
-<div class="chapter-head"><span class="num">P6</span><h2>Czytanie słów (7.5.2)</h2></div>
-<details class="block" open="">
+</table></div><p><strong>Relacje między cechami</strong> też się liczą: <strong>Young, Hellawell i Hay (1987)</strong> — zdjęcia złożone z połówek dwóch twarzy znanych osób trudno rozpoznać, zwłaszcza gdy połówki dobrze do siebie pasują. Valentine (1988) — trudność z twarzami <strong>odwróconymi</strong>; Bruce i Valentine (1985) — z twarzami o „przemieszanych” elementach; Tanaka i Sengco (1997) — nawet samo zbliżenie oczu utrudnia rozpoznanie. <span class="src">s. 293</span></p><div class="flag"><span class="label">Wniosek Nęcki</span>Lepiej uzasadniona jest <strong>teoria modeli</strong> (specyficzny obszar mózgu wrażliwy na konfigurację twarzy). Rozpoznawanie twarzy wykształciło się ewolucyjnie jako proces szybki i efektywny, obarczony raczej <strong>fałszywymi alarmami</strong> niż błędami ominięcia. <span class="src">s. 294</span></div>
+</div>
+</details>
+<details class="sec">
+<summary>Mózgowe podłoże</summary>
+<div class="body">
+<ul>
+<li>Sergent, Ohta i MacDonald (1992): przy twarzach mózg jest znacznie aktywniejszy niż przy innych obiektach; szczególnie ważna jest <strong>prawa półkula</strong> (jej uszkodzenia występują u pacjentów z prozopagnozją). <span class="src">s. 292</span></li>
+<li><strong>Kanwisher</strong> i in. (1997, 2004): w płacie skroniowym, w <strong>zakręcie wrzecionowatym</strong>, jest <span class="term">obszar percepcji twarzy</span> (<em>fusiform face area</em>, FFA) — reaguje na twarze, a słabo lub wcale na inne złożone obiekty. U małp elektrody w tym obszarze pokazały ponad <strong>50 razy</strong> większą aktywność dla twarzy (Tsao i in., 2006).</li>
+<li><strong>Farah (1992)</strong>: dwa niezależne podsystemy rozpoznawania — <strong>analityczny</strong> (rozkład na listę cech; zwykłe obiekty; zgodny z teorią cech) i <strong>holistyczny</strong> (zestawienie obrazu sensorycznego z umysłowym; obiekty specjalne, jak twarze; zgodny z koncepcją modeli).</li>
+</ul>
+</div>
+</details><div class="st-check"><button data-check="poznawcza/fiszki:cda2dd04,poznawcza/fiszki:1fc3450a,poznawcza/fiszki:263feddc,poznawcza/fiszki:cc87b573" data-title="Spostrzeganie twarzy (7.5.1)" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>4 pytania</span></span></button></div>
+<!-- 6 -->
+<h2 data-num="P6" id="c2-czytanie">Czytanie słów (7.5.2)</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> czytanie to <strong>fiksacje</strong> (ok. 200–225 ms) i <strong>sakkady</strong> (25–30 ms), ok. 4 razy na sekundę; informację kodujemy tylko ok. 100 ms na fiksację. Procesy <strong>oddolne</strong> (pole widzenia większe w kierunku czytania) łączą się z <strong>odgórnymi</strong> (słowo i kontekst ułatwiają rozpoznanie liter).</p>
+<figure class="sch"><figcaption>Rytm czytania</figcaption>
+<ol class="sch-flow"><li><b>Fiksacja</b><span>200–225 ms, z tego ok. 100 ms kodowania</span></li><li><b>Sakkada</b><span>25–30 ms, tłumienie widzenia</span></li><li class="hi"><b>Następna fiksacja</b><span>ok. 4 na sekundę</span></li></ol></figure>
+<div class="lead">
+<p><strong>Wniosek:</strong> czytanie angażuje <strong>oba</strong> kierunki spostrzegania — oddolny (asymetria, poprzedzanie) i odgórny (przewaga słowa, uzupełnianie braków).</p>
+<div class="key"><span class="label">Podsumowanie rozdziału (7.6)</span>Świat nie jest taki, jaki się wydaje: bodźce to energia (fale optyczne, akustyczne, cząsteczki, nacisk), która po długim przetwarzaniu daje percept. Percepcja to podłoże pamięci, myślenia i języka; jest procesem oddolnym i odgórnym (kontekst, nastawienie, uwaga, pamięć). Spostrzeżeniu zwykle towarzyszy subiektywne doznanie, ale istnieje też percepcja bez udziału świadomości. <span class="src">s. 297</span></div>
+</div>
+<details class="sec">
 <summary>Fiksacje i sakkady</summary>
-<div class="inner">
+<div class="body">
 <ul>
 <li>Oko zmienia <span class="term">punkt fiksacji</span> ok. <strong>4 razy na sekundę</strong> (Rayner, 1997); fiksacja trwa 200–225 ms, sakkada 25–30 ms. <span class="src">s. 294</span></li>
 <li>Połowa fiksacji to okres refrakcji — <span class="term">tłumienie sakkadowe</span> (McConkie, 1983). Informacja jest kodowana tylko przez ok. <strong>100 ms</strong> na fiksację, czyli ok. 400 ms na sekundę; reszta to praca motoryczna. Dlatego kluczowa jest umiejętność trafnej fiksacji.</li>
 </ul>
 </div>
 </details>
-<details class="block" open="">
+<details class="sec">
 <summary>Procesy oddolne w czytaniu</summary>
-<div class="inner">
+<div class="body">
 <ul>
 <li><span class="term">Asymetria wokół punktu fiksacji</span> (Rayner, Well i Pollatsek, 1980): u czytających po angielsku obszar na prawo od fiksacji jest <strong>3 razy większy</strong> niż na lewo; u czytających po hebrajsku — odwrotnie (Pollatsek i in., 1981). Obszar jest zawsze większy <strong>w kierunku czytania</strong>; przy japońskim pewnie poniżej punktu. <span class="src">s. 294–295</span></li>
 <li>Lepiej czytamy w języku ojczystym. U dwujęzycznych asymetria zależy od intensywności praktyki i zmienia się po zmianie języka z opóźnieniem (Inhoff, 1989).</li>
@@ -441,9 +202,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </ul>
 </div>
 </details>
-<details class="block" open="">
+<details class="sec">
 <summary>Procesy odgórne w czytaniu</summary>
-<div class="inner">
+<div class="body">
 <ul>
 <li><span class="term">Efekt przewagi słowa nad literami</span> (<em>word superiority effect</em>; <strong>Reicher, 1969</strong>): łatwiej zidentyfikować literę, gdy jest częścią sensownego, znanego słowa (np. czy czwarta litera w „PRACA” to „C”). Najkrótsze czasy dla słów, dłuższe dla wymawialnych zbitek, najdłuższe dla losowych. <span class="src">s. 296</span></li>
 <li><strong>Frisby (1979)</strong>: czytający nie zauważają braku liter, a nawet słów („sring” zamiast „spring” w tekście o wiosennym repertuarze teatru) — uzupełniają komunikat do całości, zgodnie z zasadami spostrzegania postaciowego.</li>
@@ -452,77 +213,17 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </ul>
 </div>
 </details>
-<p><strong>Wniosek:</strong> czytanie angażuje <strong>oba</strong> kierunki spostrzegania — oddolny (asymetria, poprzedzanie) i odgórny (przewaga słowa, uzupełnianie braków).</p>
-<div class="key"><span class="label">Podsumowanie rozdziału (7.6)</span>Świat nie jest taki, jaki się wydaje: bodźce to energia (fale optyczne, akustyczne, cząsteczki, nacisk), która po długim przetwarzaniu daje percept. Percepcja to podłoże pamięci, myślenia i języka; jest procesem oddolnym i odgórnym (kontekst, nastawienie, uwaga, pamięć). Spostrzeżeniu zwykle towarzyszy subiektywne doznanie, ale istnieje też percepcja bez udziału świadomości. <span class="src">s. 297</span></div>
-<div class="st-check"><button data-check="poznawcza/fiszki:43ff2606,poznawcza/fiszki:59c2c2b2,poznawcza/fiszki:e6350717" data-title="Czytanie słów (7.5.2)" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>3 pytania</span></span></button></div></section>
-<section class="chapter" id="pytania-c2">
-<div class="chapter-head"><span class="num">?</span><h2>Pytania kontrolne — ćwiczenia 2</h2></div>
-<p>Pytania do ćwiczeń 2, dobre na wyjściówkę.</p>
-<p class="fiszki-link">Pytania sprawdzające <a href="test.html#cwiczenia-2.html">Test z tego materiału</a></p>
-</section>
-</div>
-</div>
-<footer>
-  Wykłady: Maruszewski, T. (2017). <cite>Psychologia poznania. Umysł i świat</cite>. Gdańsk: GWP, rozdz. 1 (s. 13–41), 2 (s. 43–83), 3 (s. 85–131), 4 (s. 133–175) i 5 (s. 177–221).
-  Ćwiczenia: Sternberg, R. J. (2001). <cite>Psychologia poznawcza</cite>. Warszawa: WSiP, s. 23–31; Nęcka, E., Orzechowski, J., Szymura, B., Wichary, S. <cite>Psychologia poznawcza</cite>. Warszawa: PWN 2020, s. 33–39, 168–174, 222–246, 258–279 (+ starsze wydanie, s. 266–276).
-  Wykresy i schematy to uproszczone rysunki odtworzone na podstawie rycin podręczników — wartości przybliżone. Fragmenty spoza lektur są oznaczone.
+<div class="st-check unit"><button data-check="poznawcza/fiszki:566fe680,poznawcza/fiszki:d06735b1,poznawcza/fiszki:c6777964,poznawcza/fiszki:55dbe358,poznawcza/fiszki:390d2e71,poznawcza/fiszki:dd6204a7,poznawcza/fiszki:a0f2b787,poznawcza/fiszki:3d7786a1,poznawcza/fiszki:13d423d7,poznawcza/fiszki:f55041ab,poznawcza/fiszki:bc077835,poznawcza/fiszki:222baa2c,poznawcza/fiszki:8f1d2dff,poznawcza/fiszki:804643b1,poznawcza/fiszki:cda2dd04,poznawcza/fiszki:1fc3450a,poznawcza/fiszki:263feddc,poznawcza/fiszki:cc87b573,poznawcza/fiszki:43ff2606,poznawcza/fiszki:59c2c2b2,poznawcza/fiszki:e6350717,poznawcza/fiszki:97cfca01" data-title="Ćwiczenia 2" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź całe ćwiczenia</b><span>22 pytania</span></span></button></div><nav aria-label="Części przedmiotu" class="st-pager"><a class="prev" href="cwiczenia-1.html"><span>Poprzednia</span><b>Ćwiczenia 1</b><i>Psychologia poznawcza w relacji do innych dziedzin</i></a><a class="next" href="cwiczenia-3.html"><span>Następna</span><b>Ćwiczenia 3</b><i>Uwaga i kontrola poznawcza</i></a></nav><div class="st-check"><button data-check="poznawcza/fiszki:43ff2606,poznawcza/fiszki:59c2c2b2,poznawcza/fiszki:e6350717" data-title="Czytanie słów (7.5.2)" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>3 pytania</span></span></button></div>
+<footer class="sources">
+<p>Wykłady: Maruszewski, T. (2017). <cite>Psychologia poznania. Umysł i świat</cite>. Gdańsk: GWP, rozdz. 1 (s. 13–41), 2 (s. 43–83), 3 (s. 85–131), 4 (s. 133–175) i 5 (s. 177–221).</p>
+<p>Ćwiczenia: Sternberg, R. J. (2001). <cite>Psychologia poznawcza</cite>. Warszawa: WSiP, s. 23–31; Nęcka, E., Orzechowski, J., Szymura, B., Wichary, S. <cite>Psychologia poznawcza</cite>. Warszawa: PWN 2020, s. 33–39, 168–174, 222–246, 258–279 (+ starsze wydanie, s. 266–276).</p>
+<p>Wykresy i schematy to uproszczone rysunki odtworzone na podstawie rycin podręczników — wartości przybliżone. Fragmenty spoza lektur są oznaczone.</p>
 </footer>
-<div class="st-check unit"><button data-check="poznawcza/fiszki:566fe680,poznawcza/fiszki:d06735b1,poznawcza/fiszki:c6777964,poznawcza/fiszki:55dbe358,poznawcza/fiszki:390d2e71,poznawcza/fiszki:dd6204a7,poznawcza/fiszki:a0f2b787,poznawcza/fiszki:3d7786a1,poznawcza/fiszki:13d423d7,poznawcza/fiszki:f55041ab,poznawcza/fiszki:bc077835,poznawcza/fiszki:222baa2c,poznawcza/fiszki:8f1d2dff,poznawcza/fiszki:804643b1,poznawcza/fiszki:cda2dd04,poznawcza/fiszki:1fc3450a,poznawcza/fiszki:263feddc,poznawcza/fiszki:cc87b573,poznawcza/fiszki:43ff2606,poznawcza/fiszki:59c2c2b2,poznawcza/fiszki:e6350717,poznawcza/fiszki:97cfca01" data-title="Ćwiczenia 2" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź całe ćwiczenia</b><span>22 pytania</span></span></button></div><nav aria-label="Części przedmiotu" class="st-pager"><a class="prev" href="cwiczenia-1.html"><span>Poprzednia</span><b>Ćwiczenia 1</b><i>Psychologia poznawcza w relacji do innych dziedzin</i></a><a class="next" href="cwiczenia-3.html"><span>Następna</span><b>Ćwiczenia 3</b><i>Uwaga i kontrola poznawcza</i></a></nav></main>
+</main>
 </div>
-<script>
-(function(){
-  var KEY_TAB='pp-tab', KEY_OPEN='pp-open';
-  function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-  function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
-  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
-  function setTab(name,focus){
-    tabs.forEach(function(t){
-      var on=t.dataset.tab===name;
-      t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;
-      document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
-      if(on&&focus)t.focus();
-    });
-    document.querySelectorAll('.toc-panel').forEach(function(p){p.hidden=p.dataset.for!==name});
-    store(KEY_TAB,name);
-  }
-  tabs.forEach(function(t,i){
-    t.addEventListener('click',function(){setTab(t.dataset.tab);window.scrollTo({top:0})});
-    t.addEventListener('keydown',function(e){
-      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];setTab(n.dataset.tab,true);e.preventDefault()}
-    });
-  });
-  function saveOpen(){
-    var ids=[].slice.call(document.querySelectorAll('details.unit[open]')).map(function(d){return d.id});
-    store(KEY_OPEN,ids.join(','));
-  }
-  document.querySelectorAll('details.unit').forEach(function(d){d.addEventListener('toggle',saveOpen)});
-  function reveal(el){
-    var panel=el.closest('.panel'); if(panel)setTab(panel.id==='panel-cw'?'cw':'wyk');
-    var p=el; while(p){ if(p.tagName==='DETAILS')p.open=true; p=p.parentElement; }
-    if(el.tagName==='DETAILS')el.open=true;
-    requestAnimationFrame(function(){el.scrollIntoView({block:'start'})});
-  }
-  document.addEventListener('click',function(e){
-    var a=e.target.closest('a[href^="#"]'); if(!a)return;
-    var t=document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))); if(!t)return;
-    e.preventDefault(); reveal(t);
-    try{history.replaceState(null,'','#'+t.id)}catch(err){}
-  });
-  document.querySelectorAll('[data-toggle]').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      var open=btn.dataset.toggle==='open';
-      var panel=document.querySelector('.panel:not([hidden])');
-      panel.querySelectorAll('details').forEach(function(d){d.open=open});
-      document.getElementById('zaliczenie').open=false;
-    });
-  });
-  var saved=load(KEY_OPEN);
-  if(saved)saved.split(',').forEach(function(id){var d=document.getElementById(id);if(d&&d.classList.contains('unit'))d.open=true});
-  var h=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));
-  if(h)reveal(h); else setTab(load(KEY_TAB)==='cw'?'cw':'wyk');
-})();
-</script>
-<script src="../assets/srs.js?v=304c63b2"></script><script src="../assets/flashcards.js?v=76b8deb4"></script><script src="cards.js?v=9732bf1f"></script><script src="../assets/check.js?v=23cf51fb"></script><script data-back="./" data-back-label="Poznawcza" data-home="../" data-title="Ćwiczenia 2" src="../assets/reader.js?v=68eed08c"></script><script src="../assets/sesja.js?v=90983177"></script>
+<script src="../assets/srs.js?v=304c63b2"></script><script src="../assets/flashcards.js?v=76b8deb4"></script><script src="cards.js?v=8d1b6575"></script><script src="../assets/check.js?v=23cf51fb"></script><script data-back="./" data-back-label="Poznawcza" data-home="../" data-title="Ćwiczenia 2" src="../assets/reader.js?v=68eed08c"></script>
+<script src="../assets/pro.js?v=a4b6b162"></script>
+<script src="../assets/sesja.js?v=90983177"></script>
 <script src="../assets/glossary-index.js?v=0da36d42"></script>
 <script src="../assets/pojecia.js?v=35bf4e0d"></script>
 <script src="../assets/czytanie.js?v=bd027525"></script>

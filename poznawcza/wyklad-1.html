@@ -4,288 +4,25 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>Wykład 1 · Psychologia poznawcza</title>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet"/>
-<style>
-:root{
-  --paper:#fffdf9;
-  --ink:#2b2118;
-  --ink-soft:#5c4f43;
-  --rule:#e9e0d3;
-  --parchment:#f7f1e7;
-  /* Psychologia poznawcza — pastel dusty blue, H209 S33 L56 */
-  --accent:hsl(209 33% 56%);
-  --accent-deep:hsl(209 36% 36%);
-  --accent-tint:hsl(209 40% 95%);
-  --accent-line:hsl(209 33% 80%);
-  --warn:#9a6a1f;
-  --warn-tint:#fbf3e3;
-  --display:"Playfair Display", Georgia, "Times New Roman", serif;
-  --body:"Source Serif 4", Georgia, "Times New Roman", serif;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-}
-*,*::before,*::after{box-sizing:inherit}
-html{scroll-behavior:smooth;scroll-padding-top:1.5rem}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.7}
-a{color:var(--accent-deep)}
-:focus-visible{outline:2px solid var(--accent-deep);outline-offset:3px;border-radius:3px}
-
-.page{display:grid;grid-template-columns:15rem minmax(0,46rem);gap:3.5rem;max-width:68rem;margin:0 auto;padding:3rem 1.5rem 6rem}
-@media (max-width:900px){.page{grid-template-columns:minmax(0,1fr);gap:1.5rem;padding-top:1.75rem}}
-
-/* ——— Spis treści ——— */
-.toc{position:sticky;top:1.5rem;align-self:start;font-size:.92rem;line-height:1.45;max-height:calc(100vh - 3rem);overflow-y:auto;padding-right:.4rem}
-.toc .grp{font-family:var(--display);font-size:.95rem;color:var(--accent-deep);margin:1.1rem 0 .35rem}
-.toc h2{font-family:var(--display);font-weight:500;font-size:1.05rem;margin:0 0 .75rem}
-.toc ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--accent-line)}
-.toc li a{display:block;padding:.3rem 0 .3rem .9rem;color:var(--ink-soft);text-decoration:none}
-.toc li a:hover{color:var(--accent-deep)}
-.toc li a b{font-weight:600;color:var(--accent-deep);margin-right:.35rem}
-.toc .tools{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.25rem}
-@media (max-width:900px){.toc{max-height:none;position:static;border:1px solid var(--rule);border-radius:10px;padding:1rem 1.1rem;background:var(--parchment)}}
-
-button{font:inherit;font-size:.85rem;color:var(--accent-deep);background:var(--paper);border:1px solid var(--accent-line);border-radius:999px;padding:.3rem .8rem;cursor:pointer}
-button:hover{background:var(--accent-tint)}
-
-/* ——— Nagłówek ——— */
-header.masthead{border-bottom:3px double var(--accent-line);padding-bottom:1.75rem;margin-bottom:2rem}
-.pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.1rem}
-.pill{display:inline-block;font-size:.82rem;padding:.2rem .75rem;border-radius:999px;background:var(--accent);color:#fff;letter-spacing:.01em}
-.pill.ghost{background:transparent;color:var(--accent-deep);border:1px solid var(--accent-line)}
-h1{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,5vw,3.1rem);line-height:1.08;margin:0 0 .6rem;letter-spacing:-.01em}
-.lede{font-size:1.12rem;color:var(--ink-soft);margin:0;max-width:38rem}
-.source-line{margin-top:1.1rem;font-size:.9rem;color:var(--ink-soft)}
-.source-line cite{font-style:italic;color:var(--ink)}
-
-/* ——— Sekcje ——— */
-section.chapter{margin:0 0 3rem}
-.chapter-head{display:flex;align-items:baseline;gap:.9rem;margin:0 0 1rem;padding-bottom:.4rem;border-bottom:1px solid var(--rule)}
-.chapter-head .num{font-family:var(--display);font-size:2.4rem;line-height:1;color:var(--accent)}
-.chapter-head h2{font-family:var(--display);font-weight:500;font-size:1.65rem;line-height:1.2;margin:0}
-.src{display:inline-block;font-size:.78rem;color:var(--accent-deep);background:var(--accent-tint);border-radius:4px;padding:.05rem .45rem;margin-left:.3rem;white-space:nowrap;vertical-align:.1em}
-.divider{display:flex;align-items:center;gap:.75rem;margin:1.75rem 0 1rem;color:var(--accent-deep);font-size:.85rem}
-.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--accent-line)}
-
-h3{font-family:var(--display);font-weight:500;font-size:1.25rem;margin:1.6rem 0 .5rem}
-h4{font-family:var(--body);font-weight:600;font-size:1rem;margin:1.2rem 0 .3rem}
-p{margin:0 0 .9rem}
-ul,ol{margin:0 0 1rem;padding-left:1.35rem}
-li{margin:.25rem 0}
-strong{font-weight:600}
-.term{font-weight:600;color:var(--accent-deep)}
-
-/* ——— Rozwijane bloki ——— */
-details.block{border:1px solid var(--rule);border-radius:10px;background:var(--paper);margin:.9rem 0}
-details.block>summary{cursor:pointer;list-style:none;padding:.8rem 1.1rem;font-family:var(--display);font-size:1.12rem;display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
-details.block>summary::-webkit-details-marker{display:none}
-details.block>summary::after{content:"+";font-family:var(--body);color:var(--accent);font-size:1.3rem;line-height:1}
-details.block[open]>summary::after{content:"–"}
-details.block[open]>summary{border-bottom:1px solid var(--rule)}
-details.block .inner{padding:.9rem 1.2rem .4rem}
-details.block.ramka{background:var(--parchment);border-color:#e3d6c3}
-details.block.ramka>summary .kind{font-family:var(--body);font-size:.8rem;color:var(--ink-soft);margin-right:.5rem}
-
-/* ——— Wyróżnienia ——— */
-.key{border-left:4px solid var(--accent);background:var(--accent-tint);padding:.85rem 1.1rem;border-radius:0 8px 8px 0;margin:1rem 0 1.2rem}
-.key p:last-child{margin-bottom:0}
-.key .label{display:block;font-size:.82rem;color:var(--accent-deep);margin-bottom:.2rem}
-.flag{border-left:4px solid var(--warn);background:var(--warn-tint);padding:.7rem 1rem;border-radius:0 8px 8px 0;margin:1rem 0;font-size:.95rem}
-.flag .label{display:block;font-size:.82rem;color:var(--warn);margin-bottom:.15rem}
-blockquote{margin:1rem 0;padding:.2rem 0 .2rem 1.1rem;border-left:2px solid var(--accent-line);font-style:italic;color:var(--ink-soft)}
-
-/* ——— Tabele ——— */
-.table-wrap{overflow-x:auto;margin:1rem 0 1.3rem}
-table{border-collapse:collapse;width:100%;font-size:.95rem;min-width:30rem}
-th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--rule);vertical-align:top}
-th{font-weight:600;background:var(--accent-tint);color:var(--accent-deep)}
-td:last-child{font-weight:600;white-space:nowrap}
-
-/* ——— Karty postaci ——— */
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(13.5rem,1fr));gap:.8rem;margin:1rem 0 1.5rem}
-.card{background:var(--paper);border:1px solid var(--rule);border-top:3px solid var(--accent);border-radius:8px;padding:.8rem .95rem;font-size:.93rem;line-height:1.5}
-.card h4{margin:0 0 .15rem;font-family:var(--display);font-weight:500;font-size:1.05rem}
-.card .yr{font-size:.8rem;color:var(--accent-deep);display:block;margin-bottom:.35rem}
-.card p{margin:0}
-
-/* ——— Oś czasu ——— */
-.timeline{list-style:none;padding:0;margin:1rem 0 1.5rem;position:relative}
-.timeline::before{content:"";position:absolute;left:4.1rem;top:.4rem;bottom:.4rem;width:2px;background:var(--accent-line)}
-.timeline li{display:grid;grid-template-columns:3.4rem 1fr;gap:1.4rem;margin:0 0 .75rem;position:relative}
-.timeline li::before{content:"";position:absolute;left:3.82rem;top:.62rem;width:.62rem;height:.62rem;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
-.timeline .y{font-family:var(--display);font-weight:500;text-align:right;color:var(--accent-deep)}
-
-/* ——— Wykresy ——— */
-.fig{margin:1.2rem 0;padding:1rem 1rem .6rem;border:1px solid var(--rule);border-radius:10px;background:var(--paper)}
-.fig svg{width:100%;height:auto;display:block}
-.fig figcaption{font-size:.86rem;color:var(--ink-soft);margin-top:.4rem;line-height:1.5}
-.fig-row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
-@media (max-width:640px){.fig-row{grid-template-columns:1fr}}
-
-/* ——— Pytania kontrolne ——— */
-details.q{border-bottom:1px solid var(--rule);padding:.25rem 0}
-details.q>summary{cursor:pointer;padding:.55rem 0;font-weight:600;list-style:none;display:grid;grid-template-columns:1.8rem 1fr;gap:.4rem}
-details.q>summary::-webkit-details-marker{display:none}
-details.q>summary .n{color:var(--accent);font-family:var(--display)}
-details.q .a{padding:0 0 .8rem 2.2rem;font-size:.97rem}
-
-.syl{list-style:none;padding:0;margin:.4rem 0 0}
-.syl li{display:grid;grid-template-columns:1.4rem 1fr;gap:.3rem;margin:.35rem 0}
-.syl li::before{content:"✓";color:var(--accent-deep);font-weight:600}
-.syl a{font-size:.88rem;white-space:nowrap}
-.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.6rem;margin:.6rem 0 1rem}
-.meta-grid div{border:1px solid var(--rule);border-radius:8px;padding:.55rem .75rem;font-size:.9rem;line-height:1.4}
-.meta-grid b{display:block;font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--accent-deep)}
-.part{margin:4.5rem 0 2.5rem;padding:2rem 0 1.5rem;border-top:3px double var(--accent-line);border-bottom:1px solid var(--rule)}
-.part .pills{margin-bottom:.8rem}
-.part-title{font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,4.5vw,2.6rem);line-height:1.1;margin:0 0 .5rem}
-.phases .y{font-size:1.4rem}
-.part-cw{background:var(--accent-tint);border-top:6px solid var(--accent);border-bottom:none;border-radius:0 0 12px 12px;padding:1.6rem 1.4rem 1.4rem;margin-top:6rem}
-.part-cw+.part{margin-top:2rem}
-table.wide{min-width:46rem;font-size:.88rem}
-table.wide td:first-child{font-weight:600;white-space:normal;color:var(--ink)}
-table.wide td{font-weight:400;white-space:normal}
-.toc .grp.cw{border-top:1px solid var(--accent-line);padding-top:.9rem;margin-top:1.4rem}
-footer{margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--rule);font-size:.85rem;color:var(--ink-soft)}
-
-
-/* ——— Zakładki i zwijane tematy ——— */
-.tabs{position:sticky;top:0;z-index:5;display:flex;gap:.4rem;padding:.7rem 0;margin:0 0 1.4rem;background:var(--paper);border-bottom:1px solid var(--rule)}
-.tabs [role=tab]{font-family:var(--display);font-size:1.05rem;padding:.45rem 1.2rem;border-radius:999px;border:1px solid var(--accent-line);color:var(--accent-deep);background:var(--paper)}
-.tabs [role=tab][aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}
-.tabs .count{font-family:var(--body);font-size:.78rem;opacity:.8;margin-left:.25rem}
-.panel-hint{font-size:.92rem;color:var(--ink-soft);margin:0 0 1rem}
-.unit{border:1px solid var(--rule);border-radius:14px;background:var(--paper);margin:0 0 1rem;scroll-margin-top:5rem}
-.unit>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:center;padding:1.2rem 1.3rem;border-radius:14px}
-.unit>summary::-webkit-details-marker{display:none}
-.unit>summary:hover{background:var(--accent-tint)}
-.unit[open]>summary{border-bottom:3px double var(--accent-line);border-radius:14px 14px 0 0}
-.unit .pills{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.55rem}
-.unit-title{display:block;font-family:var(--display);font-weight:700;font-size:clamp(1.45rem,3.6vw,1.95rem);line-height:1.15;margin-bottom:.3rem}
-.unit-lede{display:block;color:var(--ink-soft);font-size:.98rem}
-.unit-toggle{width:2.2rem;height:2.2rem;border-radius:50%;border:1px solid var(--accent-line);display:grid;place-items:center;color:var(--accent-deep);font-size:1.3rem;line-height:1}
-.unit-toggle::before{content:"+"}
-.unit[open] .unit-toggle::before{content:"–"}
-.unit-body{padding:1.6rem 1.3rem .4rem}
-.unit-cw{border-top:4px solid var(--accent)}
-@media (max-width:640px){.unit>summary{padding:1rem}.unit-body{padding:1.2rem .9rem .2rem}}
-.chapter,.block,.q{scroll-margin-top:5rem}
-.zal{margin-bottom:1.6rem}
-.toc .grp a{color:inherit;text-decoration:none}
-.toc .grp a:hover{color:var(--accent-deep)}
-mark{background:linear-gradient(transparent 50%,hsl(46 92% 74% / .75) 50%);color:inherit;padding:0 .08em}
-.note-hl{font-size:.88rem;color:var(--ink-soft)}
-.sdt td{white-space:normal}
-.sdt td.ok{background:hsl(150 30% 95%);color:hsl(150 32% 26%)}
-.sdt td.err{background:#fbf0e6;color:#8a4a1c}
-@media print{.tabs,.panel-hint{display:none}.panel[hidden]{display:block}.unit-toggle{display:none}}
-@media print{
-  .toc,.tools{display:none}
-  .page{display:block;padding:0}
-  details.block,details.q{break-inside:avoid}
-}
-
-/* =========================================================
-   Schematy w notatkach: <figure class="sch"> … <figcaption>
-   flow (łańcuch), tree (korzeń + gałęzie), cols (karty), matrix (2×2),
-   balance (szala), layers (warstwy/piramida), scale (kontinuum)
-   ========================================================= */
-.sch{margin:0 0 1.6em;padding:14px 14px 16px;border-radius:12px;background:var(--st-surface);overflow:hidden;container-type:inline-size}
-.sch figcaption{font:700 .75rem/1.3 "Atkinson Hyperlegible",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--tint);margin:0 0 12px}
-.sch ul,.sch ol{list-style:none;margin:0;padding:0}
-.sch li{margin:0}
-.sch-box,.sch-flow>li,.sch-cols>li,.sch-layers>li,.sch-root{
-  background:var(--card);border-radius:10px;padding:8px 11px;box-shadow:0 0 0 .5px var(--line),0 1px 2px rgba(43,33,24,.05);
-  font-size:.875rem;line-height:1.4;color:var(--ink)}
-.sch b{display:block;font-weight:700;color:var(--ink);margin-bottom:1px}
-.sch strong{font-weight:700;color:var(--ink)}
-.sch li>span,.sch .sub{display:block;color:var(--ink-soft);font-size:.8125rem}
-.sch .hi,.sch li.hi{background:var(--tint);color:#fff;box-shadow:none}
-.sch .hi b,.sch .hi span,.sch .hi strong{color:#fff}
-.sch .soft{background:var(--tint-soft);box-shadow:none}
-figure.sch p.sch-note{margin:12px 0 0;font-size:.875rem;line-height:1.5;color:var(--ink-soft);text-align:left}
-/* łańcuch: pionowo na telefonie, poziomo od 600px */
-.sch-flow{display:flex;flex-direction:column;gap:20px}
-.sch-flow>li{position:relative;flex:1 1 0;min-width:0}
-.sch-flow>li+li::before{content:"↓";position:absolute;left:50%;top:-19px;transform:translateX(-50%);color:var(--tint);font-weight:700;font-size:.9rem;line-height:1}
-@container (min-width:520px){
-  .sch-flow{flex-direction:row;gap:22px;align-items:stretch}
-  .sch-flow>li+li::before{content:"→";left:-17px;top:50%;transform:translateY(-50%)}
-  .sch-flow.v{flex-direction:column;gap:20px}
-  .sch-flow.v>li+li::before{content:"↓";left:50%;top:-19px;transform:translateX(-50%)}
-}
-.sch-flow.loop>li:last-child::after{content:"↺ wraca do początku";display:block;margin-top:4px;font-size:.75rem;color:var(--tint)}
-.sch-flow.loop>li.hi:last-child::after{color:#fff;opacity:.85}
-/* drzewo: korzeń + gałęzie */
-.sch-root{text-align:center;max-width:26em;margin:0 auto 18px;position:relative}
-.sch-root::after{content:"";position:absolute;left:50%;bottom:-14px;width:1.5px;height:10px;background:var(--tint)}
-.sch-cols{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,118px),1fr))}
-.sch-cols>li{border-top:3px solid var(--tint)}
-.sch-cols>li ul{margin-top:4px}
-.sch-cols>li ul li{font-size:.8125rem;color:var(--ink-soft);padding-left:.9em;position:relative}
-.sch-cols>li ul li::before{content:"·";position:absolute;left:.2em;color:var(--tint);font-weight:700}
-.sch-cols.c2{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
-/* macierz 2×2 z osiami */
-.sch-matrix{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;font-size:.8125rem;align-items:stretch}
-.sch-matrix>div{border-radius:8px;padding:8px;line-height:1.35}
-.sch-matrix .ax{color:var(--ink-soft);font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px}
-.sch-matrix .c{background:var(--card);box-shadow:0 0 0 .5px var(--line);text-align:center}
-.sch-matrix .c b{font-size:.875rem}
-.sch-matrix .c.hi{background:var(--tint);box-shadow:none}
-.sch-matrix .c.hi b,.sch-matrix .c.hi .sub{color:#fff}
-/* szala: dwie strony + wynik */
-.sch-balance{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:start}
-.sch-balance>.mid{align-self:center;font-size:1.6rem;color:var(--tint);text-align:center;line-height:1}
-.sch-balance>div:not(.mid){background:var(--card);border-radius:10px;padding:8px 10px;box-shadow:0 0 0 .5px var(--line);font-size:.8125rem}
-.sch-balance .neg{border-top:3px solid hsl(8,55%,55%)}
-.sch-balance .pos{border-top:3px solid hsl(150,35%,40%)}
-.sch-balance ul li{padding-left:.9em;position:relative;color:var(--ink-soft)}
-.sch-balance ul li::before{content:"·";position:absolute;left:.2em;font-weight:700}
-
-@container (max-width:340px){.sch-balance{grid-template-columns:1fr}.sch-balance>.mid{transform:rotate(90deg)}}
-/* warstwy / piramida: każda następna węższa */
-.sch-layers{display:flex;flex-direction:column;align-items:center;gap:6px}
-.sch-layers>li{width:100%;text-align:center}
-.sch-layers>li:nth-child(2){width:88%}.sch-layers>li:nth-child(3){width:76%}.sch-layers>li:nth-child(4){width:64%}.sch-layers>li:nth-child(5){width:52%}
-.sch-layers.flat>li{width:100%!important;text-align:left}
-/* kontinuum */
-.sch-scale{position:relative;padding-top:4px}
-.sch-scale .bar{height:10px;border-radius:5px;background:linear-gradient(90deg,hsl(8,55%,62%),hsl(45,70%,62%),hsl(150,35%,48%))}
-.sch-scale .ends{display:flex;justify-content:space-between;gap:12px;margin-top:6px;font-size:.8125rem;font-weight:700}
-.sch-scale .ends span:last-child{text-align:right}
-.sch-scale .sub{margin-top:4px}
-/* znacznik części w długiej notatce */
-.sch-part{margin:3em 0 -1.2em;padding:6px 0 0;border-top:2px solid var(--tint);font:700 .75rem/1.3 "Atkinson Hyperlegible",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--tint)}
-
-.sch{--st-surface:var(--parchment);--card:#fff;--tint:var(--accent-deep);--tint-soft:var(--accent-tint);--line:var(--rule);--ink-mute:var(--ink-soft)}
-.chapter .sch li,.chapter .sch .sch-cols>li ul li,.chapter .sch .sch-matrix,.chapter .sch li>span,.chapter .sch .sub{font-size:13px;line-height:1.4;margin:0}
-.chapter .sch b,.chapter .sch .sch-root{font-size:14px;line-height:1.35}
-.chapter .sch figcaption{font-size:12px}
-body .chapter .sch li,body .chapter .sch p.sch-note{font-size:13px!important}
-body .chapter figure.sch p.sch-note{font-size:14px!important}
-.chapter .sch .sch-cols>li ul{margin:4px 0 0;padding:0}
-.chapter figure.sch p.sch-note{font-size:14px;line-height:1.5;margin:12px 0 0}
-.sch figcaption{font-family:inherit}
-.sch b{font-family:inherit}
-</style>
-<meta content="noindex, nofollow" name="robots"/><link href="../assets/icon-180.png" rel="apple-touch-icon"/><link href="../assets/overlay.css?v=d21a47bf" rel="stylesheet"/>
+<meta content="noindex, nofollow" name="robots"/>
+<title>Wykład 1 · Czym zajmuje się psychologia poznawcza? · Psychologia poznawcza</title>
+<link href="../assets/icon-180.png" rel="apple-touch-icon"/>
+<link href="../assets/study.css?v=1a0b5466" rel="stylesheet"/>
 <link rel="stylesheet" href="../assets/pro.css?v=ec8e35d0">
 <link rel="stylesheet" href="../assets/sesja.css?v=bb6035fa">
 <link rel="stylesheet" href="../assets/czytanie.css?v=e8186382">
-<link rel="stylesheet" href="../assets/sesja-legacy.css?v=5d086602"><style>:root{--st-h:209;--st-s:33%;--st-l:56%}</style><style>.page{grid-template-columns:minmax(0,1fr);max-width:50rem}</style></head>
+<style>:root{--st-h:209;--st-s:33%;--st-l:56%}</style>
+</head>
 <body>
-<div class="page">
-<main><header class="st-hero"><h1>Czym zajmuje się psychologia poznawcza?</h1><p class="st-meta">Procesy poznawcze, historia dziedziny, szerokie i wąskie ujęcie, paradygmat, poznanie społeczne.</p><p class="st-meta st-src">Maruszewski, rozdz. 1, s. 13–41</p></header><a class="sim-link" href="modele-wyklad-1.html"><span class="ic"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="6" cy="6" r="2.5"></circle><circle cx="18" cy="7" r="2.5"></circle><circle cx="12" cy="18" r="2.5"></circle><path d="M8.3 7l7.3.1M7.2 8.2l3.7 7.6M16.9 9.3l-3.7 6.6"></path></svg></span><span><b>Mapa modeli i teorii</b><span class="s">Wszystkie koncepcje z wykładu i powiązania między nimi</span></span></a><section aria-label="Pojęcia na start" class="st-prime"><p aria-level="2" class="st-prime-h" role="heading">Pojęcia na start</p><dl><div><dt>Psychologia poznawcza</dt><dd>Dział psychologii zajmujący się procesami nabywania, przetwarzania i wykorzystywania informacji.</dd></div><div><dt>Reprezentacja poznawcza</dt><dd>Umysłowy odpowiednik obiektu realnego, fikcyjnego lub hipotetycznego: słowo, obraz albo sąd o relacjach.</dd></div><div><dt>Paradygmat (Kuhn)</dt><dd>Fundamentalne osiągnięcie, które wyznacza sposób uprawiania nauki normalnej i jest otwarte na nowe problemy.</dd></div><div><dt>Introspekcja</dt><dd>Wgląd we własne przeżycia. Dziś nie jest jedynym źródłem wiedzy o procesach poznawczych.</dd></div><div><dt>Wskaźniki behawioralne</dt><dd>Czas reakcji, liczba błędów i poprawność odpowiedzi, z których wnioskuje się o przebiegu procesów poznawczych.</dd></div></dl></section>
-<div aria-labelledby="tab-wyk" class="panel" id="panel-wyk" role="tabpanel">
-<div class="unit-body" id="rozdzial-1">
-<section class="chapter" id="syl-1">
-<div class="chapter-head"><span class="num">§</span><h2>Wymagania z sylabusa</h2></div>
-<div class="key">
-<span class="label">Wykład 1: Czym zajmuje się psychologia poznawcza? (dr Anna Kamza)</span>
+<div class="page pz">
+<header class="hero">
+<h1>Czym zajmuje się psychologia poznawcza?</h1>
+<p class="meta">Maruszewski, rozdz. 1, s. 13–41</p><p class="meta">Procesy poznawcze, historia dziedziny, szerokie i wąskie ujęcie, paradygmat, poznanie społeczne.</p>
+<div class="links"><a class="btn" href="test.html#wyklad-1.html">Test z tego materiału</a><a class="btn" href="modele-wyklad-1.html">Mapa modeli i teorii</a></div>
+</header>
+<main><section aria-label="Pojęcia na start" class="st-prime"><p aria-level="2" class="st-prime-h" role="heading">Pojęcia na start</p><dl><div><dt>Psychologia poznawcza</dt><dd>Dział psychologii zajmujący się procesami nabywania, przetwarzania i wykorzystywania informacji.</dd></div><div><dt>Reprezentacja poznawcza</dt><dd>Umysłowy odpowiednik obiektu realnego, fikcyjnego lub hipotetycznego: słowo, obraz albo sąd o relacjach.</dd></div><div><dt>Paradygmat (Kuhn)</dt><dd>Fundamentalne osiągnięcie, które wyznacza sposób uprawiania nauki normalnej i jest otwarte na nowe problemy.</dd></div><div><dt>Introspekcja</dt><dd>Wgląd we własne przeżycia. Dziś nie jest jedynym źródłem wiedzy o procesach poznawczych.</dd></div><div><dt>Wskaźniki behawioralne</dt><dd>Czas reakcji, liczba błędów i poprawność odpowiedzi, z których wnioskuje się o przebiegu procesów poznawczych.</dd></div></dl></section>
+<div class="must syl-box">
+<p class="must-h">Wymagania z sylabusa</p>
 <ul class="syl">
 <li><span>Podstawowe założenia paradygmatu poznawczego <a href="#r1-5">→ 1.5, Reynolds i Flagg</a></span></li>
 <li><span>Przedmiot zainteresowań psychologii poznawczej <a href="#r1-1">→ 1.1</a></span></li>
@@ -294,21 +31,30 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <li><span>Pojęcie procesu przetwarzania informacji <a href="#przetwarzanie">→ 1.4, ujęcie wąskie</a></span></li>
 </ul>
 </div>
-</section>
-<!-- ============ WSTĘP ============ -->
-<section class="chapter" id="wstep">
-<div class="chapter-head"><span class="num">0</span><h2>Wstęp do rozdziału</h2></div>
-<p>Rozdział ma zorientować, na czym polega specyfika badań nad procesami poznawczymi, jak badacze je rozumieją (i gdzie nie ma zgody) oraz jak wyglądają klasyczne badania. <span class="src">s. 13–14</span></p>
-<ul>
+<p class="tldr"><span class="lbl">Jak czytać</span> rozdział wprowadza w dziedzinę: <strong>czym się zajmuje</strong> (A), <strong>skąd się wzięła</strong> (B), <strong>jak szeroko rozumieć procesy poznawcze</strong> i czy mamy paradygmat (C). Na końcu zestawienia: dylematy, oś czasu, nazwiska.</p>
+<figure class="sch">
+<figcaption>Psychologia poznawcza w jednym zdaniu</figcaption>
+<ol class="sch-flow"><li><b>Nabywanie</b><span>spostrzeganie, uwaga</span></li><li><b>Przetwarzanie</b><span>pamięć, myślenie, pojęcia</span></li><li class="hi"><b>Wykorzystywanie</b><span>rozwiązywanie problemów, działanie</span></li></ol>
+<p class="sch-note">Ujęcie abstrakcyjne: <strong>tworzenie wewnętrznych reprezentacji</strong> i <strong>operacje</strong> na nich.</p>
+</figure>
+<p class="sch-part">A. Przedmiot psychologii poznawczej</p>
+<!-- 1 -->
+<h2 data-num="0" id="wstep">Wstęp do rozdziału</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> o procesach poznawczych wiemy już nie tylko z introspekcji – są wyrafinowane wskaźniki, np. obrazowanie mózgu. Badania mają <strong>znaczenie praktyczne</strong> (telefon w aucie), a procesy poznawcze nie biegną w „głowie izolowanego człowieka” – kształtuje je <strong>otoczenie społeczne</strong>.</p>
+<details class="sec" open="">
+<summary>Podstawy</summary>
+<div class="body">
+<p>Rozdział ma zorientować, na czym polega specyfika badań nad procesami poznawczymi, jak badacze je rozumieją (i gdzie nie ma zgody) oraz jak wyglądają klasyczne badania. <span class="src">s. 13–14</span></p><ul>
 <li><strong>Introspekcja</strong> dawno przestała być jedynym źródłem wiedzy o procesach poznawczych. Współczesne wskaźniki są bardzo wyrafinowane, np. nieinwazyjna rejestracja pracy mózgu podczas zadań.</li>
 <li>Badania mają <strong>znaczenie praktyczne</strong>. Przykład autora: dopuszczenie rozmowy przez telefon w czasie jazdy, gdy auto ma zestaw głośnomówiący, jest niezgodne ze współczesną wiedzą (por. <a href="#ramka-1-6">ramka 1.6</a>).</li>
 <li>Procesy poznawcze nie przebiegają tylko w „głowie izolowanego człowieka”. <strong>Otoczenie społeczne</strong> modyfikuje ich przebieg i dostarcza specyficznych danych.</li>
-</ul>
-<p>Z przedmowy: autor świadomie nazywa podręcznik <em>psychologią poznania</em> (drugi rzeczownik w dopełniaczu, jak w ang. <em>psychology of cognition</em>), a nie „psychologią poznawczą” — uważa to za poprawniejsze językowo. <span class="src">s. 12</span></p>
-<div class="st-check"><button data-check="poznawcza/fiszki:f93c7677" data-title="Wstęp do rozdziału" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div></section>
-<!-- ============ 1.1 ============ -->
-<section class="chapter" id="r1-1">
-<div class="chapter-head"><span class="num">1.1</span><h2>Przedmiot psychologii poznawczej</h2></div>
+</ul><p>Z przedmowy: autor świadomie nazywa podręcznik <em>psychologią poznania</em> (drugi rzeczownik w dopełniaczu, jak w ang. <em>psychology of cognition</em>), a nie „psychologią poznawczą” — uważa to za poprawniejsze językowo. <span class="src">s. 12</span></p>
+</div>
+</details><div class="st-check"><button data-check="poznawcza/fiszki:f93c7677" data-title="Wstęp do rozdziału" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div>
+<!-- 2 -->
+<h2 data-num="1.1" id="r1-1">Przedmiot psychologii poznawczej</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> <strong>psychologia poznawcza</strong> zajmuje się procesami <strong>nabywania, przetwarzania i wykorzystywania informacji</strong> – u dorosłych, dzieci i zwierząt. Nie ma dobrej definicji procesów poznawczych, bo nie wszystkie są dostępne introspekcji, dlatego definiuje się je <strong>przez wyliczenie</strong> (tab. 1.1).</p>
+<div class="lead">
 <div class="key">
 <span class="label">Definicja do zapamiętania</span>
 <p>Psychologia poznawcza to dział psychologii zajmujący się <strong>procesami nabywania, przetwarzania i wykorzystywania informacji</strong>.</p>
@@ -319,7 +65,10 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <li>Najprościej byłoby uznać, że to procesy znane dorosłemu z introspekcji — ale małe dziecko coś zapamiętuje, choć nie umie o tym powiedzieć, a szympans usuwający czerwony znak z czoła, patrząc w lustro, „rozumie”, że to on. Nie wszystkie procesy poznawcze są takie, jak jawią się w introspekcji.</li>
 <li>Dlatego definiuje się je przez <span class="term">enumerację</span> — wyliczenie.</li>
 </ul>
-<h3>Tabela 1.1 — Lista podstawowych procesów poznawczych <span class="src">s. 15</span></h3>
+</div>
+<details class="sec">
+<summary>Tabela 1.1 — Lista podstawowych procesów poznawczych <span class="src">s. 15</span></summary>
+<div class="body">
 <div class="table-wrap">
 <table>
 <thead><tr><th>Co robi proces</th><th>Nazwa rodzajowa</th></tr></thead>
@@ -336,7 +85,11 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </tbody>
 </table>
 </div>
-<h3>Przypadki graniczne</h3>
+</div>
+</details>
+<details class="sec">
+<summary>Przypadki graniczne</summary>
+<div class="body">
 <ul>
 <li><strong>Język</strong> tradycyjnie dołącza się do listy, ale <strong>język nie jest procesem</strong>. Jest narzędziem poznania, traktowanym raczej jako struktura odrębna od procesów — stąd puste pole w ostatnim wierszu tabeli. <span class="src">s. 16</span></li>
 <li>W niektórych podręcznikach omawia się osobno <strong>świadomość, wiedzę, reprezentacje czy uczenie się</strong>.</li>
@@ -344,14 +97,22 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <li><strong>Procesy oceny</strong> (ustosunkowanie): jedni badacze zaliczają je do emocjonalnych (Materska, 1997), inni do poznawczych (Stein, Trabasso i Liwag, 2005).</li>
 <li>W praktyce badacze myślą przede wszystkim o <strong>typowych procesach</strong> z listy; rzadziej sięgają do tych na obrzeżach kategorii. Tę strategię przyjmuje też podręcznik.</li>
 </ul>
-<div class="st-check"><button data-check="poznawcza/fiszki:4d8e65b6" data-title="Przedmiot psychologii poznawczej" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div></section>
-<!-- ============ 1.2 ============ -->
-<section class="chapter" id="r1-2">
-<div class="chapter-head"><span class="num">1.2</span><h2>Prekursorzy psychologii poznawczej</h2></div>
+</div>
+</details>
+<p class="sch-part">B. Historia: od filozofii do neuronauki</p><div class="st-check"><button data-check="poznawcza/fiszki:4d8e65b6" data-title="Przedmiot psychologii poznawczej" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div>
+<!-- 3 -->
+<h2 data-num="1.2" id="r1-2">Prekursorzy psychologii poznawczej</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> prekursorzy: <strong>Kartezjusz</strong> (dualizm) i <strong>empiryści brytyjscy</strong> (spostrzeżenia, ich „blade kopie” i łączenie przez skojarzenia), <strong>Wundt</strong> (1879, introspekcja) i <strong>Ebbinghaus</strong> (pamięć, zgłoski bezsensowne), a w czasach behawioryzmu wyłomy: <strong>Tolman</strong> (mapy poznawcze), <strong>Köhler</strong> (wgląd), <strong>Hebb</strong> (STM ≠ LTM).</p>
+<figure class="sch">
+<figcaption>Zanim powstała psychologia poznawcza</figcaption>
+<ol class="sch-flow"><li><b>Filozofia</b><span>Kartezjusz, empiryści</span></li><li><b>Psychologia naukowa</b><span>Wundt 1879, Ebbinghaus 1885</span></li><li><b>Wyłomy w behawioryzmie</b><span>Tolman, Köhler, Hebb</span></li><li class="hi"><b>1956: MIT</b><span>Chomsky, Simon, Miller</span></li></ol>
+</figure>
+<div class="lead">
 <p>Zanim psychologia poznawcza stała się samodzielną dyscypliną, o procesach poznawczych rozważali filozofowie i przedstawiciele innych kierunków psychologii. <span class="src">s. 16–18</span></p>
-<details class="block" open="">
+</div>
+<details class="sec">
 <summary>Filozofia: Kartezjusz i empiryści brytyjscy</summary>
-<div class="inner">
+<div class="body">
 <h4>Kartezjusz</h4>
 <ul>
 <li><strong>Dualistyczny</strong> pogląd na człowieka: wolna wola, dusza, zdolność sądzenia — a zarazem organizm działający jak maszyna, opisywalny prawami biologii.</li>
@@ -367,9 +128,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <p><strong>Hume</strong> podkreślał łatwość tych transformacji: dzięki nim tworzymy obrazy nowych istot. Jego zdaniem nie wymaga to więcej wysiłku niż pojmowanie istot dobrze znanych.</p>
 </div>
 </details>
-<details class="block" open="">
+<details class="sec">
 <summary>Narodziny psychologii naukowej: Wundt i Ebbinghaus</summary>
-<div class="inner">
+<div class="body">
 <ul>
 <li>Psychologia wyodrębniła się z filozofii w <strong>drugiej połowie XIX w.</strong> Umowna data: <strong>1879</strong>, Uniwersytet w Lipsku (Wundt) — data raczej symboliczna i administracyjna; wyodrębnianie to długi proces zmiany sposobu myślenia i metod.</li>
 <li><strong>Hermann Ebbinghaus</strong> — jedne z pierwszych badań nad pamięcią i zapominaniem, opublikowane w książce <em>O pamięci</em> (<strong>1885</strong>).</li>
@@ -377,9 +138,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <div class="flag"><span class="label">Uwaga przy nauce</span>Podręcznik pisze o „powołaniu pierwszej katedry” w 1879 r. W większości źródeł to samo wydarzenie opisuje się jako założenie przez Wundta pierwszego <strong>laboratorium</strong> psychologii eksperymentalnej. Na egzaminie warto znać oba sformułowania.</div>
 </div>
 </details>
-<details class="block" open="">
+<details class="sec">
 <summary>Behawioryzm i jego wyłomy: Tolman, Köhler, Hebb</summary>
-<div class="inner">
+<div class="body">
 <p>Początek XX w. był dla badań poznawczych niełaskawy — <strong>dominacja behawioryzmu</strong>. Psychologia <span class="term">S–R</span> (<em>stimulus–response</em>) badała kształtowanie nawyków i nie wnikała w to, co dzieje się między bodźcem a reakcją. Mimo to pojawiały się badania wskazujące nowy kierunek — szczególnie w obszarze uczenia się labiryntów.</p>
 <h4>Edward Tolman (1948) — mapy poznawcze</h4>
 <ul>
@@ -406,17 +167,22 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </ul>
 </div>
 </details>
-</section>
-<!-- ============ 1.3 ============ -->
-<section class="chapter" id="r1-3">
-<div class="chapter-head"><span class="num">1.3</span><h2>Dwa słowa na temat historii psychologii poznawczej</h2></div>
+<!-- 4 -->
+<h2 data-num="1.3" id="r1-3">Dwa słowa na temat historii psychologii poznawczej</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> umowna data narodzin to <strong>konferencja w MIT, 1956</strong>: <strong>Chomsky</strong> (język nie z warunkowania, gramatyka uniwersalna), <strong>Miller</strong> (7 ± 2), <strong>Simon</strong> (sztuczna inteligencja). Dalej <strong>Bruner</strong> (strategie tworzenia pojęć) i <strong>Neisser</strong> (<em>Cognitive psychology</em>, 1967, potem cykl percepcyjny). Rozwój poszedł w stronę <strong>koneksjonizmu (PDP)</strong>, <strong>neuronauki poznawczej</strong> i <strong>poznania społecznego</strong>.</p>
+<figure class="sch">
+<figcaption>Trzy kierunki rozwoju po 1956</figcaption>
+<ul class="sch-cols"><li><b>Koneksjonizm</b><ul><li>przetwarzanie równoległe i rozproszone</li><li>Rumelhart i McClelland</li></ul></li><li><b>Neuronauka poznawcza</b><ul><li>procesy poznawcze a mózg</li><li>nieinwazyjne techniki (ramka 1.2)</li></ul></li><li><b>Poznanie społeczne</b><ul><li>jak poznajemy ludzi</li><li>od Heidera (1958)</li></ul></li></ul>
+</figure>
+<div class="lead">
 <div class="key">
 <span class="label">Data umowna</span>
 <p>Za datę wyodrębnienia się psychologii poznawczej uznaje się często <strong>konferencję w MIT (Massachusetts Institute of Technology) w 1956 r.</strong> Uczestnicy m.in.: <strong>Noam Chomsky, Herbert Simon, George Miller</strong>. Każda taka data jest oczywiście umowna i ustalana <em>ex post</em>. <span class="src">s. 18</span></p>
 </div>
-<details class="block" open="">
+</div>
+<details class="sec">
 <summary>Noam Chomsky — język a behawioryzm</summary>
-<div class="inner">
+<div class="body">
 <ul>
 <li>Twórca <span class="term">gramatyki generatywno-transformacyjnej</span>; podważał tezę behawiorystów, że język jest wyłącznie wynikiem uczenia się (złożonych procesów warunkowania, nagradzania poprawnych form przez rodziców).</li>
 <li>W krytyce książki Skinnera <em>Verbal behavior</em> (1957) wykazał, że to niemożliwe: człowiek potrafi tworzyć <strong>praktycznie nieskończenie wiele poprawnych zdań</strong> — nauczenie się ich warunkowaniem trwałoby w nieskończoność.</li>
@@ -426,9 +192,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </ul>
 </div>
 </details>
-<details class="block" open="">
+<details class="sec">
 <summary>George Miller — magiczna liczba 7 ± 2</summary>
-<div class="inner">
+<div class="body">
 <ul>
 <li>Artykuł <em>The magical number seven, plus or minus two</em> (<strong>1956</strong>), wygłoszony na konferencji w MIT.</li>
 <li>Ograniczenia zdolności przetwarzania informacji: <strong>wąskim gardłem jest pamięć krótkotrwała</strong>, w której jednocześnie może być nie więcej niż <strong>7 ± 2 elementy</strong>. Nowy element wypiera któryś z obecnych (autor porównuje to do komórki do wynajęcia z nadmiarem chętnych).</li>
@@ -437,9 +203,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </ul>
 </div>
 </details>
-<details class="block" open="">
+<details class="sec">
 <summary>Herbert Simon — narodziny sztucznej inteligencji</summary>
-<div class="inner">
+<div class="body">
 <ul>
 <li>W 1956 r. narodziło się też pojęcie <strong>sztucznej inteligencji</strong>. Simon należał do twórców pierwszych programów symulujących myślenie.</li>
 <li><strong>Logic Theorist</strong> (Newell, Shaw i Simon, 1957a) — przeprowadzał dowody twierdzeń logicznych.</li>
@@ -448,9 +214,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </ul>
 </div>
 </details>
-<details class="block ramka" id="ramka-1-1">
+<details class="sec ramka">
 <summary><span><span class="kind">Ramka 1.1</span>Test Turinga</span></summary>
-<div class="inner">
+<div class="body">
 <ul>
 <li><strong>Alan Turing, 1950</strong> — artykuł, który stał się punktem wyjścia rozważań nad możliwościami komputerów. Szukał <strong>empirycznego kryterium</strong> odpowiedzi na pytanie, czy komputer może myśleć. <span class="src">s. 20</span></li>
 <li>Pomysł: zadajemy te same pytania komputerowi i człowiekowi. Obserwator, widząc tylko odpowiedzi, ma rozstrzygnąć, które pochodzą od komputera, a które od człowieka.</li>
@@ -462,9 +228,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </ul>
 </div>
 </details>
-<details class="block" open="">
+<details class="sec">
 <summary>Bruner, Goodnow i Austin (1956) — <em>A study of thinking</em></summary>
-<div class="inner">
+<div class="body">
 <ul>
 <li>Obszerne badania nad <strong>strategiami tworzenia pojęć</strong>. Nie pytano badanych, jak tworzą reprezentacje — dawano im złożone zadania: odgadnąć pojęcie, o którym myśli badacz.</li>
 <li>Procedura (wersja z kartami do gry): badacz pokazuje kartę-egzemplarz pojęcia (np. dziewiątkę kier); badany wskazuje karty i dostaje informację zwrotną. Hipotezy: „wszystkie kiery”, „dziewiątki”, „karty czerwone”, „nieparzyste kiery”… Aby sprawdzić „wszystkie kiery”, można wskazać ósemkę kier; przy odpowiedzi „tak” — piątkę trefl.</li>
@@ -473,9 +239,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <div class="key"><span class="label">Znaczenie badania</span><p>(1) Złożone procesy myślowe można badać <strong>bez odwoływania się do introspekcji</strong>. (2) Istnieją znaczne <strong>różnice indywidualne</strong> w strategiach — psychologia poznawcza długo je ignorowała, szukając prawidłowości ogólnych.</p></div>
 </div>
 </details>
-<details class="block" open="">
+<details class="sec">
 <summary>Ulric Neisser — od <em>Cognitive psychology</em> do <em>Multiple systems</em></summary>
-<div class="inner">
+<div class="body">
 <p>Ewolucja poglądów Neissera obejmuje lata <strong>1967–1994</strong> i doprowadziła go do odejścia od tradycyjnej psychologii poznawczej. W tym czasie zmieniła się też sama dziedzina: ukształtowała się neuronauka poznawcza, wyodrębnił się nurt poznania społecznego. <span class="src">s. 21–23</span></p>
 <h4>1957 — Pandemonium (z Oliverem Selfridge’em)</h4>
 <p>Jeden z pierwszych modeli symulujących <strong>proces spostrzegania</strong>. Dzisiejsze czytniki (np. kodów kreskowych) działają inaczej, ale Pandemonium było ważnym krokiem do zrozumienia rozpoznawania obiektów przez człowieka.</p>
@@ -516,9 +282,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </ul>
 </div>
 </details>
-<details class="block" open="">
+<details class="sec">
 <summary>Dwie drogi rozwoju psychologii poznawczej</summary>
-<div class="inner">
+<div class="body">
 <div class="table-wrap">
 <table>
 <thead><tr><th>Droga 1: mikroteorie</th><th>Droga 2: koncepcja człowieka</th></tr></thead>
@@ -532,9 +298,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <p>Baddeley (1991) z sarkazmem: nasza wiedza często ogranicza się do zagadnień łatwych do zbadania, a nie ważnych — psychologia nie może ograniczać się do laboratorium. Eksperyment laboratoryjny trwa krótko, a głównym motywem badanego bywa chęć <strong>pomocy eksperymentatorowi</strong>. Czy psychologia poznawcza powinna badać głównie to? <span class="src">s. 23</span></p>
 </div>
 </details>
-<details class="block" open="">
+<details class="sec">
 <summary>Koneksjonizm i równoległe rozproszone przetwarzanie (PDP)</summary>
-<div class="inner">
+<div class="body">
 <ul>
 <li>Połowa lat 80.: prace podważające założenie, że operacje umysłowe przebiegają <strong>sekwencyjnie</strong> (każdy krok dopiero po zakończeniu poprzedniego).</li>
 <li>Inspiracja: <strong>Edelman i Mountcastle (1978)</strong> — w mózgu obok połączeń łańcuchowych są liczne połączenia równoległe.</li>
@@ -544,9 +310,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </ul>
 </div>
 </details>
-<details class="block" open="">
+<details class="sec">
 <summary>Neuronauka poznawcza i neuropsychologia poznawcza</summary>
-<div class="inner">
+<div class="body">
 <ul>
 <li>Przełom lat 70. i 80.: nowa dziedzina — <span class="term">neuronauka poznawcza</span> (<em>cognitive neuroscience</em>); niektórzy nazywają ją nowym paradygmatem. Pionier: Mountcastle.</li>
 <li>Termin wymyślili <strong>Michael Gazzaniga</strong> (badania z Rogerem Sperrym nad konsekwencjami rozdzielenia półkul mózgowych) i <strong>George Miller</strong> — podczas wspólnej jazdy nowojorską taksówką.</li>
@@ -557,9 +323,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </ul>
 </div>
 </details>
-<details class="block ramka" id="ramka-1-2">
+<details class="sec ramka">
 <summary><span><span class="kind">Ramka 1.2</span>Nieinwazyjne techniki badania pracy mózgu</span></summary>
-<div class="inner">
+<div class="body">
 <p>Pytanie o związek procesów w mózgu z procesami umysłowymi ma tradycję filozoficzną. Filozofowie ostrzegają przed <strong>redukcjonizmem</strong> — przekonaniem, że opis procesów psychicznych można zredukować do opisu procesów mózgowych (Paprzycka, 2010). <span class="src">s. 25</span></p>
 <div class="table-wrap">
 <table>
@@ -579,9 +345,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </ul>
 </div>
 </details>
-<details class="block" open="">
+<details class="sec">
 <summary>Poznanie społeczne (<em>social cognition</em>)</summary>
-<div class="inner">
+<div class="body">
 <ul>
 <li>Nurt ukształtował się w pełni w <strong>latach 80.</strong>, ale za jego początek uważa się pracę <strong>Heidera (1958)</strong>. <span class="src">s. 24–26</span></li>
 <li>Analiza procesów poznawczych w kontekście społecznym to nie tylko nowe metody, ale uznanie, że procesy poznawcze w toku <strong>ewolucji</strong> musiały przystosować się do specyficznego typu informacji.</li>
@@ -593,9 +359,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </ul>
 </div>
 </details>
-<details class="block ramka" id="ramka-1-3">
+<details class="sec ramka">
 <summary><span><span class="kind">Ramka 1.3</span>Specyficzne okolice mózgu dla informacji społecznych?</span></summary>
-<div class="inner">
+<div class="body">
 <ul>
 <li><strong>Mitchell, Heatherton i Macrae (2002)</strong>: badani oceniali pary słów — czy drugie słowo (przymiotnik) może opisywać pierwsze. Pierwsze słowo to albo imię osoby (np. „Leon”, „Janek”), albo nazwa obiektu (np. „kamień”, „kij”). <span class="src">s. 27</span></li>
 <li>Rejestracja <strong>fMRI</strong>: przy decyzjach o ludziach aktywowały się <strong>inne okolice mózgu</strong> niż przy decyzjach o obiektach.</li>
@@ -603,10 +369,15 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </ul>
 </div>
 </details>
-</section>
-<!-- ============ 1.4 ============ -->
-<section class="chapter" id="r1-4">
-<div class="chapter-head"><span class="num">1.4</span><h2>Szerokie i wąskie rozumienie procesów poznawczych</h2></div>
+<p class="sch-part">C. Jak rozumieć procesy poznawcze</p>
+<!-- 5 -->
+<h2 data-num="1.4" id="r1-4">Szerokie i wąskie rozumienie procesów poznawczych</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> dwa ujęcia: <strong>szerokie</strong> – procesy poznawcze służą celom, wartościom i emocjom podmiotu (Markus; Frijda: emocja wymaga interpretacji), i <strong>wąskie</strong> – to <strong>przetwarzanie informacji</strong>, czyli porównywanie nowych danych z wiedzą. Wąskie miało skłonności „imperialistyczne” (Zajonc). Ramki pokazują badania naturalne: alkohol u płetwonurków i kierowców, telefon w aucie.</p>
+<figure class="sch">
+<figcaption>Szeroko czy wąsko?</figcaption>
+<ul class="sch-cols c2"><li><b>Ujęcie szerokie</b><ul><li>poznanie w służbie celów i wartości</li><li>to samo zachowanie, różne znaczenia (Markus)</li></ul></li><li><b>Ujęcie wąskie</b><ul><li>przetwarzanie informacji</li><li>wąż czy lina: interpretacja przez porównanie z wiedzą</li></ul></li></ul>
+</figure>
+<div class="lead">
 <div class="table-wrap">
 <table>
 <thead><tr><th>Ujęcie szerokie</th><th>Ujęcie wąskie</th></tr></thead>
@@ -618,9 +389,10 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </tbody>
 </table>
 </div>
-<details class="block" open="">
+</div>
+<details class="sec">
 <summary>Ujęcie szerokie</summary>
-<div class="inner">
+<div class="body">
 <ul>
 <li><strong>Hazel Markus (1993)</strong>: to samo zachowanie może mieć różne znaczenie, gdy poznamy motywy, zamiary i emocje. Kultura, uprzejmość, liczne kontakty mogą być autoprezentacją osoby dobrze wychowanej — albo sposobem ukrywania dążenia do panowania nad drugą osobą, które prowadzi do przemocy.</li>
 <li><strong>Hermann (1999)</strong>: sprawcy przemocy w związkach bardzo dbają o to, by na zewnątrz związek wyglądał idealnie.</li>
@@ -638,9 +410,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </ul>
 </div>
 </details>
-<details class="block ramka" id="ramka-1-4">
+<details class="sec ramka">
 <summary><span><span class="kind">Ramka 1.4</span>Alkohol a funkcje poznawcze płetwonurków — eksperyment naturalny</span></summary>
-<div class="inner">
+<div class="body">
 <p>Baddeley zauważył, że picie alkoholu ma charakter <strong>społeczny</strong>: rzadko pije się w samotności, nie na pusty żołądek, a ilość reguluje m.in. dostępność pieniędzy. (Nie badał nałogowych alkoholików.) <span class="src">s. 29–31</span></p>
 <ul>
 <li><strong>Badani:</strong> 14 płetwonurków na obozie treningowym w czasie świąt wielkanocnych; mieszkali w pensjonacie, dzień — treningi, wieczór — czas wolny.</li>
@@ -695,21 +467,21 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </div>
 </div>
 </details>
-<details class="block ramka" id="ramka-1-5">
+<details class="sec ramka">
 <summary><span><span class="kind">Ramka 1.5</span>Alkohol a wypadki drogowe</span></summary>
-<div class="inner">
+<div class="body">
 <ul>
 <li><strong>Brewer i Sandow (1980)</strong>, Adelajda: przez rok jeździli z policją do losowo wybranych wypadków; mieli wgląd w wyniki badań krwi kierowców; przeprowadzali wywiad o czynnościach i manewrach tuż przed wypadkiem (bardziej szczegółowy — tydzień lub dwa później). <span class="src">s. 31</span></li>
 <li>403 wywiady, 305 z pełnymi danymi.</li>
 <li>Wynik: statystycznie istotna <strong>zależność między piciem a wykonywaniem dodatkowych czynności</strong> tuż przed wypadkiem (np. strojenie radia, sięganie po papierosy).</li>
 </ul>
-<div class="key"><span class="label">Wniosek</span><p>Alkohol przede wszystkim <strong>zaburza wykonywanie zadań podwójnych</strong>, obniżając ilość dostępnych zasobów uwagi (por. <a href="wyklad-3.html#r3-podwojne">rozdz. 3</a>). Zmniejszona sprawność motoryczna odgrywa rolę drugoplanową.</p></div>
+<div class="key"><span class="label">Wniosek</span><p>Alkohol przede wszystkim <strong>zaburza wykonywanie zadań podwójnych</strong>, obniżając ilość dostępnych zasobów uwagi (por. <a href="#r3-podwojne">rozdz. 3</a>). Zmniejszona sprawność motoryczna odgrywa rolę drugoplanową.</p></div>
 <p><strong>Badania naturalne vs laboratoryjne:</strong> naturalne pozwalają określić <strong>korelaty</strong> zjawiska; laboratoryjne umożliwiają wskazanie (z pewnym prawdopodobieństwem) jego <strong>przyczyn</strong>.</p>
 </div>
 </details>
-<details class="block ramka" id="ramka-1-6">
+<details class="sec ramka">
 <summary><span><span class="kind">Ramka 1.6</span>Zajęte ręce czy przeciążenie uwagi?</span></summary>
-<div class="inner">
+<div class="body">
 <ul>
 <li><strong>Redelmeier i Tibshirani (1997)</strong>: analiza 699 wypadków — w <strong>24%</strong> kierowca rozmawiał przez telefon bezpośrednio przed kolizją lub w ciągu 10 minut przed nią. Struktura badania nie pozwalała stwierdzić <strong>związku przyczynowego</strong>. <span class="src">s. 32–33</span></li>
 <li><strong>Strayer i Johnston (2001)</strong>: studenci „prowadzili” auto w prostym symulatorze. Trzy grupy: (1) tradycyjny telefon, (2) zestaw głośnomówiący, (3) kontrolna — słuchanie radia. Na ekranie zielone lub czerwone światła; na czerwone — hamować jak najszybciej.</li>
@@ -761,9 +533,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <div class="key"><span class="label">Lekcja metodologiczna</span><p>Kontrola laboratoryjna daje <strong>precyzję</strong>, ale świat laboratorium różni się od realnego: reakcje mają ograniczony czas (symulacja u Strayera trwała ok. pół godziny, kierowca spędza za kółkiem dużo więcej), a w życiu musimy nieustannie selekcjonować mnóstwo bodźców.</p></div>
 </div>
 </details>
-<details class="block" id="przetwarzanie" open="">
+<details class="sec">
 <summary>Ujęcie wąskie — przetwarzanie informacji</summary>
-<div class="inner">
+<div class="body">
 <ul>
 <li>Przetwarzanie informacji = analizowanie i przekształcanie napływających danych, by tworzyć nową wiedzę i programować działanie. Interpretacja polega na <strong>porównywaniu nowych danych z już posiadanymi</strong>. <span class="src">s. 34</span></li>
 <li>Impulsy powstające pod wpływem światła na siatkówce same w sobie nic nie znaczą. Dopiero gdy zinterpretujemy je jako pełznącego węża albo przesuwającą się linę — mówimy o przetwarzaniu informacji. Interpretacja może zachodzić na różnych poziomach, od prostych po złożone (wymagające myślenia i sięgania do doświadczenia).</li>
@@ -788,10 +560,12 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </ul>
 </div>
 </details>
-</section>
-<!-- ============ 1.5 ============ -->
-<section class="chapter" id="r1-5">
-<div class="chapter-head"><span class="num">1.5</span><h2>Czy istnieje paradygmat poznawczy?</h2></div>
+<!-- 6 -->
+<h2 data-num="1.5" id="r1-5">Czy istnieje paradygmat poznawczy?</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> czy mamy <strong>paradygmat</strong> w sensie Kuhna? Autor: <strong>nie ma prostej odpowiedzi</strong> – psychologia poznawcza nie ma swojego Newtona, powstała przez erozję starych koncepcji, a „rewolucja poznawcza” się nie dokonała. Łączy ją raczej zbiór <strong>wspólnych założeń</strong> (Reynolds i Flagg): ograniczona pojemność, kontrola strategii, aktywny umysł i inne.</p>
+<details class="sec">
+<summary>Podstawy</summary>
+<div class="body">
 <div class="key">
 <span class="label">Paradygmat według Kuhna</span>
 <p>Pojęcie wprowadził <strong>Thomas Kuhn</strong> w 1962 r. (pol. przekład: <em>Struktura rewolucji naukowych</em>, 1968). Odnosi się do <strong>nauki normalnej (instytucjonalnej)</strong>. Paradygmaty to fundamentalne osiągnięcia wyznaczające sposób uprawiania dyscypliny przez całe grupy uczonych, mające dwie właściwości:</p>
@@ -800,8 +574,7 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <li>na tyle <strong>otwarty</strong>, że zostawia nowej szkole rozmaite problemy do rozwiązania. <span class="src">s. 35</span></li>
 </ol>
 <p>Przykłady: fizyka po Newtonie, chemia po Lavoisierze.</p>
-</div>
-<ul>
+</div><ul>
 <li>Niektórzy traktują psychologię poznawczą jako nowy paradygmat („tam już prawie wszystko wiadomo, a to, co wiadomo, wiadomo na pewno”). Autor: <strong>nie ma prostej odpowiedzi</strong>.</li>
 <li>Psychologia poznawcza <strong>nie znalazła swojego Newtona</strong> — takiego, jakim dla lingwistyki był Chomsky. Powstała z wysiłku wielu badaczy, nie z rewolucji, lecz raczej na skutek <strong>erozji</strong> pewnych koncepcji w dyscyplinach szczegółowych. Tytułowa „rewolucja poznawcza” jeszcze się nie dokonała.</li>
 <li>Obecny stan: <span class="term">zbiór mikroparadygmatów</span> dotyczących różnych procesów (Nowakowska, 1980), pozostających w pewnej izolacji (np. nowe koncepcje spostrzegania mają niewielki wpływ na koncepcje myślenia).</li>
@@ -812,7 +585,11 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <li><strong>Efekt Stroopa</strong> (przypis): podawanie nazw kolorów, którymi wydrukowano słowa; przy niezgodności (słowo „niebieski” w czerwonym kolorze) czas wydłuża się. Tworzy się tu niesłychanie precyzyjne teorie automatyzacji, ale nie dają one materiału do zrozumienia ogólnych reguł przebiegu procesów poznawczych. <span class="src">s. 37</span></li>
 <li><strong>Dwie drogi wyjścia z rozdrobnienia:</strong> (1) humanistyczna — ciernista, grozi dyskursem postmodernistycznym; (2) nauk przyrodniczych — grozi postępującą fragmentaryzacją. <strong>Łukaszewski (2002)</strong> pisze o kryzysie psychologii poznawczej: detalizacja, atomizacja, niechęć do uogólnień. Analogia z biologią (Gould i Lewontin należą do rzadkości).</li>
 </ul>
-<h3>Wspólne założenia psychologów poznawczych — Reynolds i Flagg (1983) <span class="src">s. 37–38</span></h3>
+</div>
+</details>
+<details class="sec">
+<summary>Wspólne założenia psychologów poznawczych — Reynolds i Flagg (1983) <span class="src">s. 37–38</span></summary>
+<div class="body">
 <ol>
 <li><strong>Ograniczona pojemność umysłu</strong> → informacje podlegają selekcji. Pojemność nie jest jednak sztywną przeszkodą: mózg potrafi elastycznie zmieniać strategie radzenia sobie z informacją, więc pojemność nie musi być stała. Stała jest w warunkach laboratoryjnych, gdzie brak możliwości wyboru strategii.</li>
 <li><strong>Wybór strategii</strong> przetwarzania jest pod kontrolą świadomości; modyfikacja może następować w trakcie zadania. Uruchomione procesy biegną jednak niezależnie od kontroli. Kontrola włącza się, gdy pojawiają się przeszkody — świadomość jako <strong>„detektor trudności”</strong> (Langer, 1978; Vallacher i Wegner, 1987; Kowalczyk, 1995). Od lat 70. wiadomo, że wiele procesów jest nieintencjonalnych, a kontrola niedoskonała (Tallis, 1999); świadomość raczej „zatwierdza” wyniki i uruchamia się późno (Maruszewski, 2008).</li>
@@ -822,18 +599,20 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <li><strong>Przetwarzanie na każdym poziomie zależy od kontekstu</strong> — wpływa on na spostrzeganie, uwagę, pamięć, myślenie. Przykład: <span class="term">pamięć tunelowa</span> — w sytuacji traumatycznej pole widzenia zawęża się do najważniejszych aspektów; pamięć jest wybiórcza, bo pewne rzeczy nie zostały zarejestrowane (Christianson i Engelberg, 1999; Christianson i Safer, 1996; Olszanowski, 2007).</li>
 <li><strong>Przetwarzanie na różnych poziomach jest interakcyjne</strong>, nie autonomiczne. Gdy chcemy coś podkreślić, zmieniamy intonację i dobór słów — poziom <strong>ekspresyjny</strong> i <strong>deskryptywny</strong> komunikacji werbalnej.</li>
 <li><strong>Procesy poznawcze są aktywne</strong> — nie są rodzajem odzwierciedlenia. Nie znaczy to, że wszystkie są pod kontrolą świadomości: istnieje <strong>przedświadome przetwarzanie</strong> (poznanie utajone). Nie oznacza to akceptacji tezy psychoanalityków o nieświadomości pełnej wyłącznie emocji i popędów (freudowskie id).</li>
-</ol>
-<p>Nie wszystkie punkty uzyskałyby pełną akceptację, ale większość psychologów poznawczych zaakceptowałaby przynajmniej kilka. Kanon nie jest jednolity, co nie przeszkadza traktować psychologii poznawczej jako jednej dyscypliny (analogia: ludzie zgadzają się, co jest stołem, choć teorie pojęć tego nie rozstrzygają precyzyjnie). Większość posługuje się ogólnym pojęciem „psychologia poznawcza” lub węższym „psychologia procesów poznawczych”. <span class="src">s. 38–39</span></p>
-<div class="st-check"><button data-check="poznawcza/fiszki:1c3d3529" data-title="Czy istnieje paradygmat poznawczy?" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div></section>
-<!-- ============ 1.6 ============ -->
-<section class="chapter" id="r1-6">
-<div class="chapter-head"><span class="num">1.6</span><h2>Czy istnieją specyficzne właściwości procesów poznawczych w interakcjach społecznych?</h2></div>
+</ol><p>Nie wszystkie punkty uzyskałyby pełną akceptację, ale większość psychologów poznawczych zaakceptowałaby przynajmniej kilka. Kanon nie jest jednolity, co nie przeszkadza traktować psychologii poznawczej jako jednej dyscypliny (analogia: ludzie zgadzają się, co jest stołem, choć teorie pojęć tego nie rozstrzygają precyzyjnie). Większość posługuje się ogólnym pojęciem „psychologia poznawcza” lub węższym „psychologia procesów poznawczych”. <span class="src">s. 38–39</span></p>
+</div>
+</details><div class="st-check"><button data-check="poznawcza/fiszki:1c3d3529" data-title="Czy istnieje paradygmat poznawczy?" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div>
+<!-- 7 -->
+<h2 data-num="1.6" id="r1-6">Czy istnieją specyficzne właściwości procesów poznawczych w interakcjach społecznych?</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> czy poznawanie ludzi różni się od poznawania rzeczy? Badania laboratoryjne używają sztucznego materiału, a Fiske i Taylor wyliczają <strong>osiem różnic</strong> poznania społecznego: m.in. ludzie zmieniają otoczenie, działa <strong>wzajemność</strong>, poznanie obejmuje <strong>Ja</strong>, inni się <strong>autoprezentują</strong>, wnioskujemy o <strong>ukrytych cechach</strong>, a trafność trudniej sprawdzić.</p>
+<details class="sec">
+<summary>Podstawy</summary>
+<div class="body">
 <ul>
 <li>Pytanie: czy procesy poznawcze zmieniają się wtedy, gdy zmienia się ich przedmiot? Laboratoryjne eksperymenty używają sztucznego materiału (losowe kropki, zgłoski bezsensowne) — w realnym życiu takiego nie spostrzegamy. Nasz mózg „nauczył się” organizować materiał w sensowne struktury, stąd trudność w przenoszeniu wyników laboratoryjnych na realne sytuacje. <span class="src">s. 39</span></li>
 <li><strong>Ostrom (1984)</strong>: argumenty zwolenników tezy, że można wyodrębnić uniwersalne cechy procesów poznawczych bez względu na przedmiot. Przykładem takiego rozwiązania może być lista 1.3 (Reynolds i Flagg).</li>
 <li>Jednak przy złożonym materiale społecznym procesy dostosowują się do jego właściwości. Lista różnic wg <strong>Fiske i Taylor (1991)</strong> oraz <strong>Moskowitza (2005/2009)</strong>:</li>
-</ul>
-<div class="cards">
+</ul><div class="cards">
 <div class="card"><h4>1. Kontrola otoczenia</h4><p>Ludzie zmieniają otoczenie, próbując je kontrolować — głównie otoczenie <strong>społeczne</strong>. Procesy poznawcze dotyczą więc otoczenia częściowo stworzonego przez samą jednostkę lub innych.</p></div>
 <div class="card"><h4>2. Zasada wzajemności</h4><p>Nasz sposób poznawania zmienia innych. Jeśli spostrzegamy kogoś jako niegodnego zaufania, zachowujemy się asekuracyjnie — to wzbudza jego podejrzliwość i też przestaje nam ufać.</p></div>
 <div class="card"><h4>3. Poznanie obejmuje Ja</h4><p>Poznajemy innych przez pryzmat własnych potrzeb i wartości; inni dostarczają też informacji o nas. Druga osoba jest bardziej podobna do nas niż jakikolwiek obiekt fizyczny — widząc jej zmiany, wyobrażamy sobie własne reakcje.</p></div>
@@ -842,18 +621,21 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <div class="card"><h4>6. Ludzie zmieniają się szybciej</h4><p>Niż obiekty fizyczne — zmiany wynikają z otoczenia i ze stanów wewnętrznych (emocje, plany, intencje). Dlatego <strong>stałość spostrzegania</strong> (np. pomidor oświetlony zielonym światłem nadal wydaje się czerwony) ma mniejsze znaczenie przy spostrzeganiu ludzi. Kolega spotkany po latach zmienił się wyraźnie; telewizor — dużo mniej.</p></div>
 <div class="card"><h4>7. Trudniej sprawdzić trafność</h4><p>Łatwiej zweryfikować wnioski o przedmiotach niż o ludziach — przedmioty nie zmieniają się, gdy je badamy, i nie trzeba pytać ich o zgodę. Zachowanie ludzi jest złożone, więc łatwo znaleźć przykłady potwierdzające (lub przeczące) każdej interpretacji.</p></div>
 <div class="card"><h4>8. Schematyzacja</h4><p>Poznawanie zawsze obejmuje schematyzację i upraszczanie; im bardziej złożony obiekt, tym większe. Ludzie są złożeni, więc schematyzacja jest silniejsza. Umysł jest jednak elastyczny: może przejść od przetwarzania schematowego (upraszczającego, mniej wysiłku) do analitycznego (szczegóły, spory wysiłek).</p></div>
-</div>
-<div class="key">
+</div><div class="key">
 <span class="label">Wnioski z rozdziału</span>
 <p>Procesy poznawcze wykazują duży stopień <strong>elastyczności adaptacyjnej</strong>: zmieniają się w zależności od przedmiotu, jego treści i złożoności. W interpretacji danych o innych kluczowe są <strong>intencje</strong>; wnioskowanie daje jednostce <strong>poczucie kontroli</strong> (a nie samą kontrolę) nad sytuacją.</p>
 <p>Granica między procesem poznawczym a emocjonalnym (np. ocena bodźca) jest według autora <strong>sztuczna</strong> — tworzy ją język, a w naturze takiej nieciągłości nie ma (Maruszewski, 2001a). <span class="src">s. 41</span></p>
 </div>
-<div class="st-check"><button data-check="poznawcza/fiszki:d237de07" data-title="Czy istnieją specyficzne właściwości procesów poznawczych w interakcjach społecznych?" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div></section>
-<!-- ============ DYLEMATY ============ -->
-<section class="chapter" id="dylematy">
-<div class="chapter-head"><span class="num"></span><h2>Kluczowe dylematy psychologii poznawczej</h2></div>
-<p>Maruszewski nie zbiera ich w jedną listę. To zestawienie spornych kwestii, które przewijają się przez cały rozdział 1, z odesłaniem do miejsc w tekście.</p>
-<div class="cards">
+</div>
+</details>
+<p class="sch-part">D. Zestawienia i slajdy</p><div class="st-check"><button data-check="poznawcza/fiszki:d237de07" data-title="Czy istnieją specyficzne właściwości procesów poznawczych w interakcjach społecznych?" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div>
+<!-- 8 -->
+<h2 data-num="•" id="dylematy">Kluczowe dylematy psychologii poznawczej</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> spory, które przewijają się przez cały rozdział: <strong>wrodzone czy wyuczone</strong>, <strong>szeroko czy wąsko</strong>, <strong>czy umysł to komputer</strong>, <strong>sekwencyjnie czy równolegle</strong>, <strong>umysł reaktywny czy aktywny</strong>, <strong>laboratorium czy życie</strong>.</p>
+<details class="sec">
+<summary>Podstawy</summary>
+<div class="body">
+<p>Maruszewski nie zbiera ich w jedną listę. To zestawienie spornych kwestii, które przewijają się przez cały rozdział 1, z odesłaniem do miejsc w tekście.</p><div class="cards">
 <div class="card"><h4>Wrodzone czy wyuczone?</h4><p>Empiryści i behawioryści (język z warunkowania) vs Chomsky (gramatyka uniwersalna, LAD). U Neissera: systemy bezpośredniej percepcji wrodzone, systemy rozpoznawania wyuczone i najbardziej plastyczne. <a href="#r1-3">1.3</a></p></div>
 <div class="card"><h4>Szeroko czy wąsko?</h4><p>Procesy poznawcze jako służebne wobec celów podmiotu (Markus; Ja robocze) vs wyłącznie przetwarzanie informacji. <a href="#r1-4">1.4</a></p></div>
 <div class="card"><h4>Czy umysł to komputer?</h4><p>Metafora komputerowa i test Turinga vs Bolter (mózg i komputer się uzupełniają) i Neisser (świadomość to nie okno na fazę przetwarzania). <a href="#r1-4">1.4</a> <a href="#ramka-1-1">R 1.1</a></p></div>
@@ -866,10 +648,14 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <div class="card"><h4>Jedna dyscyplina czy mozaika?</h4><p>Paradygmat w sensie Kuhna vs zbiór mikroparadygmatów; <em>Multiple systems</em> Neissera; kryzys fragmentaryzacji (Łukaszewski). <a href="#r1-5">1.5</a></p></div>
 <div class="card"><h4>Procesy uniwersalne czy zależne od przedmiotu?</h4><p>Ostrom (uniwersalne cechy) vs specyfika poznania społecznego (Fiske i Taylor, Moskowitz). <a href="#r1-6">1.6</a></p></div>
 </div>
-<div class="st-check"><button data-check="poznawcza/fiszki:2d65a947,poznawcza/fiszki:eb73f5f3,poznawcza/fiszki:6562b1e4" data-title="Kluczowe dylematy psychologii poznawczej" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>3 pytania</span></span></button></div></section>
-<!-- ============ OŚ CZASU ============ -->
-<section class="chapter" id="os-czasu">
-<div class="chapter-head"><span class="num"></span><h2>Oś czasu</h2></div>
+</div>
+</details><div class="st-check"><button data-check="poznawcza/fiszki:2d65a947,poznawcza/fiszki:eb73f5f3,poznawcza/fiszki:6562b1e4" data-title="Kluczowe dylematy psychologii poznawczej" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>3 pytania</span></span></button></div>
+<!-- 9 -->
+<h2 data-num="•" id="os-czasu">Oś czasu</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> najważniejsze daty: <strong>1879</strong> Wundt, <strong>1956</strong> MIT, <strong>1967</strong> Neisser, <strong>1974</strong> Baddeley i Hitch.</p>
+<details class="sec">
+<summary>Podstawy</summary>
+<div class="body">
 <ol class="timeline">
 <li><span class="y">1879</span><span>Lipsk — umowna data powstania psychologii jako samodzielnej nauki (Wundt).</span></li>
 <li><span class="y">1885</span><span>Ebbinghaus, <em>O pamięci</em> — pamięć i zapominanie, zgłoski bezsensowne.</span></li>
@@ -899,10 +685,14 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <li><span class="y">2001</span><span>Strayer i Johnston — rozmowa telefoniczna w symulatorze; Cowan — pojemność STM mniejsza niż 7 ± 2.</span></li>
 <li><span class="y">2002</span><span>Mitchell, Heatherton i Macrae — fMRI, osoby vs obiekty.</span></li>
 </ol>
-</section>
-<!-- ============ KTO JEST KIM ============ -->
-<section class="chapter" id="kto">
-<div class="chapter-head"><span class="num"></span><h2>Kto jest kim</h2></div>
+</div>
+</details>
+<!-- 10 -->
+<h2 data-num="•" id="kto">Kto jest kim</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> nazwiska z rozdziału: kto, kiedy i z czym się kojarzy.</p>
+<details class="sec">
+<summary>Podstawy</summary>
+<div class="body">
 <div class="cards">
 <div class="card"><h4>Tolman</h4><span class="yr">1948</span><p>Behawiorysta; mapy poznawcze, uczenie się utajone u szczurów.</p></div>
 <div class="card"><h4>Köhler</h4><span class="yr">lata 20.–30.</span><p>Szympansy i banany; nagłe rozwiązanie jako restrukturyzacja poznawcza.</p></div>
@@ -927,95 +717,40 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <div class="card"><h4>Strayer i Johnston</h4><span class="yr">2001</span><p>Rozmowa przez telefon (także głośnomówiący) pogarsza jazdę; słuchanie radia — nie.</p></div>
 <div class="card"><h4>Fiske i Taylor</h4><span class="yr">1984, 1991</span><p>Poznanie społeczne; różnice między spostrzeganiem ludzi i obiektów.</p></div>
 </div>
-</section>
-<!-- ============ PYTANIA ============ -->
-<section class="chapter" id="wyk-1">
-<div class="chapter-head"><span class="num">W</span><h2>Ze slajdów wykładu: wprowadzenie</h2></div>
+</div>
+</details>
+<!-- 11 -->
+<h2 data-num="W" id="wyk-1">Ze slajdów wykładu: wprowadzenie</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> wykład definiuje psychologię poznawczą jako naukę o procesach <strong>nabywania, przetwarzania i wykorzystywania informacji</strong>, również w działaniu, i podaje założenia: przetwarzanie to <strong>manipulowanie reprezentacjami poznawczymi</strong> w świetle dotychczasowej wiedzy.</p>
+<div class="lead">
 <p>Wykład dr Anny Kamzy, blok 1 (2026/2027). <span class="src">slajdy 2–12</span></p>
 <p><strong>Psychologia</strong> to nauka o procesach umysłowych (<em>mental processes</em>) i zachowaniu (<em>behaviour</em>). <strong>Psychologia poznawcza</strong> to nauka o procesach umysłowych związanych z <strong>nabywaniem, przetwarzaniem i wykorzystywaniem informacji</strong>, również w działaniu. Jej przedmiot to: spostrzeganie, uwaga, pamięć krótkotrwała (robocza) i długotrwała, wyobraźnia, myślenie, rozwiązywanie problemów i tworzenie pojęć. <span class="src">sl. 5–7</span></p>
 <p><strong>„Narodziny” dziedziny: 1956 r.</strong> Maruszewski (2011, s. 9): z perspektywy życia ludzkiego psychologia poznania osiągnęła wiek późnej dorosłości, ale z perspektywy trwania nauki to wczesne dzieciństwo, „a może nawet przełom wieku poniemowlęcego i przedszkolnego”. <span class="src">sl. 8</span></p>
-<h3>Podstawowe założenia</h3>
-<p><strong>Przetwarzanie informacji</strong> polega na manipulowaniu reprezentacjami poznawczymi świata po to, aby można je było zinterpretować w świetle dotychczasowej wiedzy i wykorzystać do tworzenia nowych reprezentacji. <span class="src">sl. 9</span></p>
-<p><strong>Reprezentacja poznawcza</strong> to umysłowy odpowiednik obiektów: realnie istniejących, fikcyjnych lub hipotetycznych. Jej podstawowa funkcja to przedstawianie w obrębie umysłu przedmiotów, osób, zdarzeń, kategorii i relacji. Rodzaje: <strong>słowa</strong> (kod werbalny), <strong>obrazy</strong> (kod niewerbalny), <strong>sądy o relacjach</strong> (kod propozycjonalny).</p>
-<div class="cards">
+</div>
+<details class="sec">
+<summary>Podstawowe założenia</summary>
+<div class="body">
+<p><strong>Przetwarzanie informacji</strong> polega na manipulowaniu reprezentacjami poznawczymi świata po to, aby można je było zinterpretować w świetle dotychczasowej wiedzy i wykorzystać do tworzenia nowych reprezentacji. <span class="src">sl. 9</span></p><p><strong>Reprezentacja poznawcza</strong> to umysłowy odpowiednik obiektów: realnie istniejących, fikcyjnych lub hipotetycznych. Jej podstawowa funkcja to przedstawianie w obrębie umysłu przedmiotów, osób, zdarzeń, kategorii i relacji. Rodzaje: <strong>słowa</strong> (kod werbalny), <strong>obrazy</strong> (kod niewerbalny), <strong>sądy o relacjach</strong> (kod propozycjonalny).</p><div class="cards">
 <div class="card"><h4>1. Ograniczone możliwości</h4><p>Umysł ma ograniczone możliwości przetwarzania i pojemność: <strong>„skąpiec poznawczy”</strong>.</p></div>
 <div class="card"><h4>2. Spójny system</h4><p>Poszczególne części umysłu tworzą względnie spójny system…</p></div>
 <div class="card"><h4>3. Wielopoziomowość</h4><p>…a ów system poznawczy ma charakter <strong>wielopoziomowy</strong>.</p></div>
 <div class="card"><h4>4. Kontekst</h4><p>Przetwarzanie informacji jest uzależnione od <strong>kontekstu</strong>.</p></div>
 <div class="card"><h4>5. Aktywność</h4><p>Procesy poznawcze mają zawsze charakter <strong>aktywny</strong>.</p></div>
 <div class="card"><h4>6. Elastyczność</h4><p>Procesy poznawcze wykazują duży stopień <strong>elastyczności adaptacyjnej</strong>.</p></div>
+</div><p><strong>Metody badawcze:</strong> kontrolowane eksperymenty laboratoryjne, badania psychobiologiczne, symulacje komputerowe i sztuczna inteligencja, studium przypadku, obserwacje naturalistyczne, techniki samoopisowe. <span class="src">sl. 11</span></p><p><strong>Powiązania:</strong> psychologia poznawcza łączy się z psychologią rozwoju, społeczną, kliniczną, sądową i innymi. <span class="src">sl. 12</span></p><p><strong>Egzamin</strong> (wykłady): pisemny, z treści ćwiczeń, wykładów i literatury obowiązkowej (sylabus i Classroom); pytania zamknięte jednokrotnego wyboru; 0–56 pkt, zaliczenie od 29 pkt. Slajdy są udostępniane po zakończeniu bloku tematycznego. <span class="src">sl. 2</span></p>
 </div>
-<p><strong>Metody badawcze:</strong> kontrolowane eksperymenty laboratoryjne, badania psychobiologiczne, symulacje komputerowe i sztuczna inteligencja, studium przypadku, obserwacje naturalistyczne, techniki samoopisowe. <span class="src">sl. 11</span></p>
-<p><strong>Powiązania:</strong> psychologia poznawcza łączy się z psychologią rozwoju, społeczną, kliniczną, sądową i innymi. <span class="src">sl. 12</span></p>
-<p><strong>Egzamin</strong> (wykłady): pisemny, z treści ćwiczeń, wykładów i literatury obowiązkowej (sylabus i Classroom); pytania zamknięte jednokrotnego wyboru; 0–56 pkt, zaliczenie od 29 pkt. Slajdy są udostępniane po zakończeniu bloku tematycznego. <span class="src">sl. 2</span></p>
-<div class="st-check"><button data-check="poznawcza/fiszki:59b79cab,poznawcza/fiszki:fac8a8c3" data-title="Ze slajdów wykładu: wprowadzenie" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>2 pytania</span></span></button></div></section>
-<section class="chapter" id="pytania">
-<div class="chapter-head"><span class="num">?</span><h2>Pytania kontrolne</h2></div>
-<p class="fiszki-link">Pytania sprawdzające <a href="test.html#wyklad-1.html">Test z tego materiału</a></p>
-</section>
-</div>
-</div>
-<footer>
-  Wykłady: Maruszewski, T. (2017). <cite>Psychologia poznania. Umysł i świat</cite>. Gdańsk: GWP, rozdz. 1 (s. 13–41), 2 (s. 43–83), 3 (s. 85–131), 4 (s. 133–175) i 5 (s. 177–221).
-  Ćwiczenia: Sternberg, R. J. (2001). <cite>Psychologia poznawcza</cite>. Warszawa: WSiP, s. 23–31; Nęcka, E., Orzechowski, J., Szymura, B., Wichary, S. <cite>Psychologia poznawcza</cite>. Warszawa: PWN 2020, s. 33–39, 168–174, 222–246, 258–279 (+ starsze wydanie, s. 266–276).
-  Wykresy i schematy to uproszczone rysunki odtworzone na podstawie rycin podręczników — wartości przybliżone. Fragmenty spoza lektur są oznaczone.
+</details>
+<div class="st-check unit"><button data-check="poznawcza/fiszki:4d8e65b6,poznawcza/fiszki:f93c7677,poznawcza/fiszki:22955a81,poznawcza/fiszki:d237de07,poznawcza/fiszki:1c3d3529,poznawcza/fiszki:2d65a947,poznawcza/fiszki:eb73f5f3,poznawcza/fiszki:6562b1e4,poznawcza/fiszki:1c9e4cb8,poznawcza/fiszki:59b79cab,poznawcza/fiszki:fac8a8c3" data-title="Wykład 1" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź cały wykład</b><span>11 pytań</span></span></button></div><nav aria-label="Części przedmiotu" class="st-pager"><span></span><a class="next" href="wyklad-2.html"><span>Następna</span><b>Wykład 2</b><i>W jaki sposób spostrzegamy świat?</i></a></nav><div class="st-check"><button data-check="poznawcza/fiszki:1c9e4cb8,poznawcza/fiszki:59b79cab,poznawcza/fiszki:fac8a8c3" data-title="Ze slajdów wykładu: wprowadzenie" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>3 pytania</span></span></button></div>
+<footer class="sources">
+<p>Wykłady: Maruszewski, T. (2017). <cite>Psychologia poznania. Umysł i świat</cite>. Gdańsk: GWP, rozdz. 1 (s. 13–41), 2 (s. 43–83), 3 (s. 85–131), 4 (s. 133–175) i 5 (s. 177–221).</p>
+<p>Ćwiczenia: Sternberg, R. J. (2001). <cite>Psychologia poznawcza</cite>. Warszawa: WSiP, s. 23–31; Nęcka, E., Orzechowski, J., Szymura, B., Wichary, S. <cite>Psychologia poznawcza</cite>. Warszawa: PWN 2020, s. 33–39, 168–174, 222–246, 258–279 (+ starsze wydanie, s. 266–276).</p>
+<p>Wykresy i schematy to uproszczone rysunki odtworzone na podstawie rycin podręczników — wartości przybliżone. Fragmenty spoza lektur są oznaczone.</p>
 </footer>
-<div class="st-check unit"><button data-check="poznawcza/fiszki:4d8e65b6,poznawcza/fiszki:f93c7677,poznawcza/fiszki:22955a81,poznawcza/fiszki:d237de07,poznawcza/fiszki:1c3d3529,poznawcza/fiszki:2d65a947,poznawcza/fiszki:eb73f5f3,poznawcza/fiszki:6562b1e4,poznawcza/fiszki:1c9e4cb8,poznawcza/fiszki:59b79cab,poznawcza/fiszki:fac8a8c3" data-title="Wykład 1" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź cały wykład</b><span>11 pytań</span></span></button></div><nav aria-label="Części przedmiotu" class="st-pager"><span></span><a class="next" href="wyklad-2.html"><span>Następna</span><b>Wykład 2</b><i>W jaki sposób spostrzegamy świat?</i></a></nav></main>
+</main>
 </div>
-<script>
-(function(){
-  var KEY_TAB='pp-tab', KEY_OPEN='pp-open';
-  function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-  function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
-  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
-  function setTab(name,focus){
-    tabs.forEach(function(t){
-      var on=t.dataset.tab===name;
-      t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;
-      document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
-      if(on&&focus)t.focus();
-    });
-    document.querySelectorAll('.toc-panel').forEach(function(p){p.hidden=p.dataset.for!==name});
-    store(KEY_TAB,name);
-  }
-  tabs.forEach(function(t,i){
-    t.addEventListener('click',function(){setTab(t.dataset.tab);window.scrollTo({top:0})});
-    t.addEventListener('keydown',function(e){
-      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];setTab(n.dataset.tab,true);e.preventDefault()}
-    });
-  });
-  function saveOpen(){
-    var ids=[].slice.call(document.querySelectorAll('details.unit[open]')).map(function(d){return d.id});
-    store(KEY_OPEN,ids.join(','));
-  }
-  document.querySelectorAll('details.unit').forEach(function(d){d.addEventListener('toggle',saveOpen)});
-  function reveal(el){
-    var panel=el.closest('.panel'); if(panel)setTab(panel.id==='panel-cw'?'cw':'wyk');
-    var p=el; while(p){ if(p.tagName==='DETAILS')p.open=true; p=p.parentElement; }
-    if(el.tagName==='DETAILS')el.open=true;
-    requestAnimationFrame(function(){el.scrollIntoView({block:'start'})});
-  }
-  document.addEventListener('click',function(e){
-    var a=e.target.closest('a[href^="#"]'); if(!a)return;
-    var t=document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))); if(!t)return;
-    e.preventDefault(); reveal(t);
-    try{history.replaceState(null,'','#'+t.id)}catch(err){}
-  });
-  document.querySelectorAll('[data-toggle]').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      var open=btn.dataset.toggle==='open';
-      var panel=document.querySelector('.panel:not([hidden])');
-      panel.querySelectorAll('details').forEach(function(d){d.open=open});
-      document.getElementById('zaliczenie').open=false;
-    });
-  });
-  var saved=load(KEY_OPEN);
-  if(saved)saved.split(',').forEach(function(id){var d=document.getElementById(id);if(d&&d.classList.contains('unit'))d.open=true});
-  var h=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));
-  if(h)reveal(h); else setTab(load(KEY_TAB)==='cw'?'cw':'wyk');
-})();
-</script>
-<script src="../assets/srs.js?v=304c63b2"></script><script src="../assets/flashcards.js?v=76b8deb4"></script><script src="cards.js?v=9732bf1f"></script><script src="../assets/check.js?v=23cf51fb"></script><script data-back="./" data-back-label="Poznawcza" data-home="../" data-title="Wykład 1" src="../assets/reader.js?v=68eed08c"></script><script src="../assets/sesja.js?v=90983177"></script>
+<script src="../assets/srs.js?v=304c63b2"></script><script src="../assets/flashcards.js?v=76b8deb4"></script><script src="cards.js?v=8d1b6575"></script><script src="../assets/check.js?v=23cf51fb"></script><script data-back="./" data-back-label="Poznawcza" data-home="../" data-title="Wykład 1" src="../assets/reader.js?v=68eed08c"></script>
+<script src="../assets/pro.js?v=a4b6b162"></script>
+<script src="../assets/sesja.js?v=90983177"></script>
 <script src="../assets/glossary-index.js?v=0da36d42"></script>
 <script src="../assets/pojecia.js?v=35bf4e0d"></script>
 <script src="../assets/czytanie.js?v=bd027525"></script>

@@ -5,7 +5,8 @@ a dla każdego przedmiotu buduje stronę przedmiotu (index.html).
 
 Uruchom z katalogu repozytorium:  python3 tools/build_units.py
 """
-import copy, html, json, re
+import copy, html, json, re, sys
+sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
 from pathlib import Path
 from bs4 import BeautifulSoup
 
@@ -86,8 +87,16 @@ def drop(*els):
 # Psychologia poznawcza
 # ------------------------------------------------------------------
 def build_poznawcza(subj):
+    import build_poznawcza as bp
     units = subj["units"]
+    src = load("poznawcza")
+    extra = bp.load_extra(SRC / "poznawcza_extra.html")
+    foot = src.select_one("main > footer")
+    foot_html = "<p>" + foot.decode_contents().strip().replace("\n  ", "</p>\n<p>") + "</p>" if foot else ""
     for u in units:
+        if u["kind"] != "info":                 # wykłady i ćwiczenia: nowy układ
+            (ROOT / subj["dir"] / u["file"]).write_text(bp.page(subj, u, units, src, extra, foot_html), encoding="utf-8")
+            continue
         soup = load("poznawcza")
         drop(soup.select_one(".page > nav.toc"), soup.select_one("header.masthead"), soup.select_one("div.tabs"))
         # bez spisu treści strona ma jedną kolumnę (inaczej treść trafia do wąskiej kolumny spisu)

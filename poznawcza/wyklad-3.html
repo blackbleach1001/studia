@@ -4,288 +4,25 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>Wykład 3 · Psychologia poznawcza</title>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet"/>
-<style>
-:root{
-  --paper:#fffdf9;
-  --ink:#2b2118;
-  --ink-soft:#5c4f43;
-  --rule:#e9e0d3;
-  --parchment:#f7f1e7;
-  /* Psychologia poznawcza — pastel dusty blue, H209 S33 L56 */
-  --accent:hsl(209 33% 56%);
-  --accent-deep:hsl(209 36% 36%);
-  --accent-tint:hsl(209 40% 95%);
-  --accent-line:hsl(209 33% 80%);
-  --warn:#9a6a1f;
-  --warn-tint:#fbf3e3;
-  --display:"Playfair Display", Georgia, "Times New Roman", serif;
-  --body:"Source Serif 4", Georgia, "Times New Roman", serif;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-}
-*,*::before,*::after{box-sizing:inherit}
-html{scroll-behavior:smooth;scroll-padding-top:1.5rem}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.7}
-a{color:var(--accent-deep)}
-:focus-visible{outline:2px solid var(--accent-deep);outline-offset:3px;border-radius:3px}
-
-.page{display:grid;grid-template-columns:15rem minmax(0,46rem);gap:3.5rem;max-width:68rem;margin:0 auto;padding:3rem 1.5rem 6rem}
-@media (max-width:900px){.page{grid-template-columns:minmax(0,1fr);gap:1.5rem;padding-top:1.75rem}}
-
-/* ——— Spis treści ——— */
-.toc{position:sticky;top:1.5rem;align-self:start;font-size:.92rem;line-height:1.45;max-height:calc(100vh - 3rem);overflow-y:auto;padding-right:.4rem}
-.toc .grp{font-family:var(--display);font-size:.95rem;color:var(--accent-deep);margin:1.1rem 0 .35rem}
-.toc h2{font-family:var(--display);font-weight:500;font-size:1.05rem;margin:0 0 .75rem}
-.toc ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--accent-line)}
-.toc li a{display:block;padding:.3rem 0 .3rem .9rem;color:var(--ink-soft);text-decoration:none}
-.toc li a:hover{color:var(--accent-deep)}
-.toc li a b{font-weight:600;color:var(--accent-deep);margin-right:.35rem}
-.toc .tools{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.25rem}
-@media (max-width:900px){.toc{max-height:none;position:static;border:1px solid var(--rule);border-radius:10px;padding:1rem 1.1rem;background:var(--parchment)}}
-
-button{font:inherit;font-size:.85rem;color:var(--accent-deep);background:var(--paper);border:1px solid var(--accent-line);border-radius:999px;padding:.3rem .8rem;cursor:pointer}
-button:hover{background:var(--accent-tint)}
-
-/* ——— Nagłówek ——— */
-header.masthead{border-bottom:3px double var(--accent-line);padding-bottom:1.75rem;margin-bottom:2rem}
-.pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.1rem}
-.pill{display:inline-block;font-size:.82rem;padding:.2rem .75rem;border-radius:999px;background:var(--accent);color:#fff;letter-spacing:.01em}
-.pill.ghost{background:transparent;color:var(--accent-deep);border:1px solid var(--accent-line)}
-h1{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,5vw,3.1rem);line-height:1.08;margin:0 0 .6rem;letter-spacing:-.01em}
-.lede{font-size:1.12rem;color:var(--ink-soft);margin:0;max-width:38rem}
-.source-line{margin-top:1.1rem;font-size:.9rem;color:var(--ink-soft)}
-.source-line cite{font-style:italic;color:var(--ink)}
-
-/* ——— Sekcje ——— */
-section.chapter{margin:0 0 3rem}
-.chapter-head{display:flex;align-items:baseline;gap:.9rem;margin:0 0 1rem;padding-bottom:.4rem;border-bottom:1px solid var(--rule)}
-.chapter-head .num{font-family:var(--display);font-size:2.4rem;line-height:1;color:var(--accent)}
-.chapter-head h2{font-family:var(--display);font-weight:500;font-size:1.65rem;line-height:1.2;margin:0}
-.src{display:inline-block;font-size:.78rem;color:var(--accent-deep);background:var(--accent-tint);border-radius:4px;padding:.05rem .45rem;margin-left:.3rem;white-space:nowrap;vertical-align:.1em}
-.divider{display:flex;align-items:center;gap:.75rem;margin:1.75rem 0 1rem;color:var(--accent-deep);font-size:.85rem}
-.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--accent-line)}
-
-h3{font-family:var(--display);font-weight:500;font-size:1.25rem;margin:1.6rem 0 .5rem}
-h4{font-family:var(--body);font-weight:600;font-size:1rem;margin:1.2rem 0 .3rem}
-p{margin:0 0 .9rem}
-ul,ol{margin:0 0 1rem;padding-left:1.35rem}
-li{margin:.25rem 0}
-strong{font-weight:600}
-.term{font-weight:600;color:var(--accent-deep)}
-
-/* ——— Rozwijane bloki ——— */
-details.block{border:1px solid var(--rule);border-radius:10px;background:var(--paper);margin:.9rem 0}
-details.block>summary{cursor:pointer;list-style:none;padding:.8rem 1.1rem;font-family:var(--display);font-size:1.12rem;display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
-details.block>summary::-webkit-details-marker{display:none}
-details.block>summary::after{content:"+";font-family:var(--body);color:var(--accent);font-size:1.3rem;line-height:1}
-details.block[open]>summary::after{content:"–"}
-details.block[open]>summary{border-bottom:1px solid var(--rule)}
-details.block .inner{padding:.9rem 1.2rem .4rem}
-details.block.ramka{background:var(--parchment);border-color:#e3d6c3}
-details.block.ramka>summary .kind{font-family:var(--body);font-size:.8rem;color:var(--ink-soft);margin-right:.5rem}
-
-/* ——— Wyróżnienia ——— */
-.key{border-left:4px solid var(--accent);background:var(--accent-tint);padding:.85rem 1.1rem;border-radius:0 8px 8px 0;margin:1rem 0 1.2rem}
-.key p:last-child{margin-bottom:0}
-.key .label{display:block;font-size:.82rem;color:var(--accent-deep);margin-bottom:.2rem}
-.flag{border-left:4px solid var(--warn);background:var(--warn-tint);padding:.7rem 1rem;border-radius:0 8px 8px 0;margin:1rem 0;font-size:.95rem}
-.flag .label{display:block;font-size:.82rem;color:var(--warn);margin-bottom:.15rem}
-blockquote{margin:1rem 0;padding:.2rem 0 .2rem 1.1rem;border-left:2px solid var(--accent-line);font-style:italic;color:var(--ink-soft)}
-
-/* ——— Tabele ——— */
-.table-wrap{overflow-x:auto;margin:1rem 0 1.3rem}
-table{border-collapse:collapse;width:100%;font-size:.95rem;min-width:30rem}
-th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--rule);vertical-align:top}
-th{font-weight:600;background:var(--accent-tint);color:var(--accent-deep)}
-td:last-child{font-weight:600;white-space:nowrap}
-
-/* ——— Karty postaci ——— */
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(13.5rem,1fr));gap:.8rem;margin:1rem 0 1.5rem}
-.card{background:var(--paper);border:1px solid var(--rule);border-top:3px solid var(--accent);border-radius:8px;padding:.8rem .95rem;font-size:.93rem;line-height:1.5}
-.card h4{margin:0 0 .15rem;font-family:var(--display);font-weight:500;font-size:1.05rem}
-.card .yr{font-size:.8rem;color:var(--accent-deep);display:block;margin-bottom:.35rem}
-.card p{margin:0}
-
-/* ——— Oś czasu ——— */
-.timeline{list-style:none;padding:0;margin:1rem 0 1.5rem;position:relative}
-.timeline::before{content:"";position:absolute;left:4.1rem;top:.4rem;bottom:.4rem;width:2px;background:var(--accent-line)}
-.timeline li{display:grid;grid-template-columns:3.4rem 1fr;gap:1.4rem;margin:0 0 .75rem;position:relative}
-.timeline li::before{content:"";position:absolute;left:3.82rem;top:.62rem;width:.62rem;height:.62rem;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
-.timeline .y{font-family:var(--display);font-weight:500;text-align:right;color:var(--accent-deep)}
-
-/* ——— Wykresy ——— */
-.fig{margin:1.2rem 0;padding:1rem 1rem .6rem;border:1px solid var(--rule);border-radius:10px;background:var(--paper)}
-.fig svg{width:100%;height:auto;display:block}
-.fig figcaption{font-size:.86rem;color:var(--ink-soft);margin-top:.4rem;line-height:1.5}
-.fig-row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
-@media (max-width:640px){.fig-row{grid-template-columns:1fr}}
-
-/* ——— Pytania kontrolne ——— */
-details.q{border-bottom:1px solid var(--rule);padding:.25rem 0}
-details.q>summary{cursor:pointer;padding:.55rem 0;font-weight:600;list-style:none;display:grid;grid-template-columns:1.8rem 1fr;gap:.4rem}
-details.q>summary::-webkit-details-marker{display:none}
-details.q>summary .n{color:var(--accent);font-family:var(--display)}
-details.q .a{padding:0 0 .8rem 2.2rem;font-size:.97rem}
-
-.syl{list-style:none;padding:0;margin:.4rem 0 0}
-.syl li{display:grid;grid-template-columns:1.4rem 1fr;gap:.3rem;margin:.35rem 0}
-.syl li::before{content:"✓";color:var(--accent-deep);font-weight:600}
-.syl a{font-size:.88rem;white-space:nowrap}
-.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.6rem;margin:.6rem 0 1rem}
-.meta-grid div{border:1px solid var(--rule);border-radius:8px;padding:.55rem .75rem;font-size:.9rem;line-height:1.4}
-.meta-grid b{display:block;font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--accent-deep)}
-.part{margin:4.5rem 0 2.5rem;padding:2rem 0 1.5rem;border-top:3px double var(--accent-line);border-bottom:1px solid var(--rule)}
-.part .pills{margin-bottom:.8rem}
-.part-title{font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,4.5vw,2.6rem);line-height:1.1;margin:0 0 .5rem}
-.phases .y{font-size:1.4rem}
-.part-cw{background:var(--accent-tint);border-top:6px solid var(--accent);border-bottom:none;border-radius:0 0 12px 12px;padding:1.6rem 1.4rem 1.4rem;margin-top:6rem}
-.part-cw+.part{margin-top:2rem}
-table.wide{min-width:46rem;font-size:.88rem}
-table.wide td:first-child{font-weight:600;white-space:normal;color:var(--ink)}
-table.wide td{font-weight:400;white-space:normal}
-.toc .grp.cw{border-top:1px solid var(--accent-line);padding-top:.9rem;margin-top:1.4rem}
-footer{margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--rule);font-size:.85rem;color:var(--ink-soft)}
-
-
-/* ——— Zakładki i zwijane tematy ——— */
-.tabs{position:sticky;top:0;z-index:5;display:flex;gap:.4rem;padding:.7rem 0;margin:0 0 1.4rem;background:var(--paper);border-bottom:1px solid var(--rule)}
-.tabs [role=tab]{font-family:var(--display);font-size:1.05rem;padding:.45rem 1.2rem;border-radius:999px;border:1px solid var(--accent-line);color:var(--accent-deep);background:var(--paper)}
-.tabs [role=tab][aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}
-.tabs .count{font-family:var(--body);font-size:.78rem;opacity:.8;margin-left:.25rem}
-.panel-hint{font-size:.92rem;color:var(--ink-soft);margin:0 0 1rem}
-.unit{border:1px solid var(--rule);border-radius:14px;background:var(--paper);margin:0 0 1rem;scroll-margin-top:5rem}
-.unit>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:center;padding:1.2rem 1.3rem;border-radius:14px}
-.unit>summary::-webkit-details-marker{display:none}
-.unit>summary:hover{background:var(--accent-tint)}
-.unit[open]>summary{border-bottom:3px double var(--accent-line);border-radius:14px 14px 0 0}
-.unit .pills{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.55rem}
-.unit-title{display:block;font-family:var(--display);font-weight:700;font-size:clamp(1.45rem,3.6vw,1.95rem);line-height:1.15;margin-bottom:.3rem}
-.unit-lede{display:block;color:var(--ink-soft);font-size:.98rem}
-.unit-toggle{width:2.2rem;height:2.2rem;border-radius:50%;border:1px solid var(--accent-line);display:grid;place-items:center;color:var(--accent-deep);font-size:1.3rem;line-height:1}
-.unit-toggle::before{content:"+"}
-.unit[open] .unit-toggle::before{content:"–"}
-.unit-body{padding:1.6rem 1.3rem .4rem}
-.unit-cw{border-top:4px solid var(--accent)}
-@media (max-width:640px){.unit>summary{padding:1rem}.unit-body{padding:1.2rem .9rem .2rem}}
-.chapter,.block,.q{scroll-margin-top:5rem}
-.zal{margin-bottom:1.6rem}
-.toc .grp a{color:inherit;text-decoration:none}
-.toc .grp a:hover{color:var(--accent-deep)}
-mark{background:linear-gradient(transparent 50%,hsl(46 92% 74% / .75) 50%);color:inherit;padding:0 .08em}
-.note-hl{font-size:.88rem;color:var(--ink-soft)}
-.sdt td{white-space:normal}
-.sdt td.ok{background:hsl(150 30% 95%);color:hsl(150 32% 26%)}
-.sdt td.err{background:#fbf0e6;color:#8a4a1c}
-@media print{.tabs,.panel-hint{display:none}.panel[hidden]{display:block}.unit-toggle{display:none}}
-@media print{
-  .toc,.tools{display:none}
-  .page{display:block;padding:0}
-  details.block,details.q{break-inside:avoid}
-}
-
-/* =========================================================
-   Schematy w notatkach: <figure class="sch"> … <figcaption>
-   flow (łańcuch), tree (korzeń + gałęzie), cols (karty), matrix (2×2),
-   balance (szala), layers (warstwy/piramida), scale (kontinuum)
-   ========================================================= */
-.sch{margin:0 0 1.6em;padding:14px 14px 16px;border-radius:12px;background:var(--st-surface);overflow:hidden;container-type:inline-size}
-.sch figcaption{font:700 .75rem/1.3 "Atkinson Hyperlegible",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--tint);margin:0 0 12px}
-.sch ul,.sch ol{list-style:none;margin:0;padding:0}
-.sch li{margin:0}
-.sch-box,.sch-flow>li,.sch-cols>li,.sch-layers>li,.sch-root{
-  background:var(--card);border-radius:10px;padding:8px 11px;box-shadow:0 0 0 .5px var(--line),0 1px 2px rgba(43,33,24,.05);
-  font-size:.875rem;line-height:1.4;color:var(--ink)}
-.sch b{display:block;font-weight:700;color:var(--ink);margin-bottom:1px}
-.sch strong{font-weight:700;color:var(--ink)}
-.sch li>span,.sch .sub{display:block;color:var(--ink-soft);font-size:.8125rem}
-.sch .hi,.sch li.hi{background:var(--tint);color:#fff;box-shadow:none}
-.sch .hi b,.sch .hi span,.sch .hi strong{color:#fff}
-.sch .soft{background:var(--tint-soft);box-shadow:none}
-figure.sch p.sch-note{margin:12px 0 0;font-size:.875rem;line-height:1.5;color:var(--ink-soft);text-align:left}
-/* łańcuch: pionowo na telefonie, poziomo od 600px */
-.sch-flow{display:flex;flex-direction:column;gap:20px}
-.sch-flow>li{position:relative;flex:1 1 0;min-width:0}
-.sch-flow>li+li::before{content:"↓";position:absolute;left:50%;top:-19px;transform:translateX(-50%);color:var(--tint);font-weight:700;font-size:.9rem;line-height:1}
-@container (min-width:520px){
-  .sch-flow{flex-direction:row;gap:22px;align-items:stretch}
-  .sch-flow>li+li::before{content:"→";left:-17px;top:50%;transform:translateY(-50%)}
-  .sch-flow.v{flex-direction:column;gap:20px}
-  .sch-flow.v>li+li::before{content:"↓";left:50%;top:-19px;transform:translateX(-50%)}
-}
-.sch-flow.loop>li:last-child::after{content:"↺ wraca do początku";display:block;margin-top:4px;font-size:.75rem;color:var(--tint)}
-.sch-flow.loop>li.hi:last-child::after{color:#fff;opacity:.85}
-/* drzewo: korzeń + gałęzie */
-.sch-root{text-align:center;max-width:26em;margin:0 auto 18px;position:relative}
-.sch-root::after{content:"";position:absolute;left:50%;bottom:-14px;width:1.5px;height:10px;background:var(--tint)}
-.sch-cols{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,118px),1fr))}
-.sch-cols>li{border-top:3px solid var(--tint)}
-.sch-cols>li ul{margin-top:4px}
-.sch-cols>li ul li{font-size:.8125rem;color:var(--ink-soft);padding-left:.9em;position:relative}
-.sch-cols>li ul li::before{content:"·";position:absolute;left:.2em;color:var(--tint);font-weight:700}
-.sch-cols.c2{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
-/* macierz 2×2 z osiami */
-.sch-matrix{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;font-size:.8125rem;align-items:stretch}
-.sch-matrix>div{border-radius:8px;padding:8px;line-height:1.35}
-.sch-matrix .ax{color:var(--ink-soft);font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px}
-.sch-matrix .c{background:var(--card);box-shadow:0 0 0 .5px var(--line);text-align:center}
-.sch-matrix .c b{font-size:.875rem}
-.sch-matrix .c.hi{background:var(--tint);box-shadow:none}
-.sch-matrix .c.hi b,.sch-matrix .c.hi .sub{color:#fff}
-/* szala: dwie strony + wynik */
-.sch-balance{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:start}
-.sch-balance>.mid{align-self:center;font-size:1.6rem;color:var(--tint);text-align:center;line-height:1}
-.sch-balance>div:not(.mid){background:var(--card);border-radius:10px;padding:8px 10px;box-shadow:0 0 0 .5px var(--line);font-size:.8125rem}
-.sch-balance .neg{border-top:3px solid hsl(8,55%,55%)}
-.sch-balance .pos{border-top:3px solid hsl(150,35%,40%)}
-.sch-balance ul li{padding-left:.9em;position:relative;color:var(--ink-soft)}
-.sch-balance ul li::before{content:"·";position:absolute;left:.2em;font-weight:700}
-
-@container (max-width:340px){.sch-balance{grid-template-columns:1fr}.sch-balance>.mid{transform:rotate(90deg)}}
-/* warstwy / piramida: każda następna węższa */
-.sch-layers{display:flex;flex-direction:column;align-items:center;gap:6px}
-.sch-layers>li{width:100%;text-align:center}
-.sch-layers>li:nth-child(2){width:88%}.sch-layers>li:nth-child(3){width:76%}.sch-layers>li:nth-child(4){width:64%}.sch-layers>li:nth-child(5){width:52%}
-.sch-layers.flat>li{width:100%!important;text-align:left}
-/* kontinuum */
-.sch-scale{position:relative;padding-top:4px}
-.sch-scale .bar{height:10px;border-radius:5px;background:linear-gradient(90deg,hsl(8,55%,62%),hsl(45,70%,62%),hsl(150,35%,48%))}
-.sch-scale .ends{display:flex;justify-content:space-between;gap:12px;margin-top:6px;font-size:.8125rem;font-weight:700}
-.sch-scale .ends span:last-child{text-align:right}
-.sch-scale .sub{margin-top:4px}
-/* znacznik części w długiej notatce */
-.sch-part{margin:3em 0 -1.2em;padding:6px 0 0;border-top:2px solid var(--tint);font:700 .75rem/1.3 "Atkinson Hyperlegible",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--tint)}
-
-.sch{--st-surface:var(--parchment);--card:#fff;--tint:var(--accent-deep);--tint-soft:var(--accent-tint);--line:var(--rule);--ink-mute:var(--ink-soft)}
-.chapter .sch li,.chapter .sch .sch-cols>li ul li,.chapter .sch .sch-matrix,.chapter .sch li>span,.chapter .sch .sub{font-size:13px;line-height:1.4;margin:0}
-.chapter .sch b,.chapter .sch .sch-root{font-size:14px;line-height:1.35}
-.chapter .sch figcaption{font-size:12px}
-body .chapter .sch li,body .chapter .sch p.sch-note{font-size:13px!important}
-body .chapter figure.sch p.sch-note{font-size:14px!important}
-.chapter .sch .sch-cols>li ul{margin:4px 0 0;padding:0}
-.chapter figure.sch p.sch-note{font-size:14px;line-height:1.5;margin:12px 0 0}
-.sch figcaption{font-family:inherit}
-.sch b{font-family:inherit}
-</style>
-<meta content="noindex, nofollow" name="robots"/><link href="../assets/icon-180.png" rel="apple-touch-icon"/><link href="../assets/overlay.css?v=d21a47bf" rel="stylesheet"/>
+<meta content="noindex, nofollow" name="robots"/>
+<title>Wykład 3 · Natura i funkcje uwagi · Psychologia poznawcza</title>
+<link href="../assets/icon-180.png" rel="apple-touch-icon"/>
+<link href="../assets/study.css?v=1a0b5466" rel="stylesheet"/>
 <link rel="stylesheet" href="../assets/pro.css?v=ec8e35d0">
 <link rel="stylesheet" href="../assets/sesja.css?v=bb6035fa">
 <link rel="stylesheet" href="../assets/czytanie.css?v=e8186382">
-<link rel="stylesheet" href="../assets/sesja-legacy.css?v=5d086602"><style>:root{--st-h:209;--st-s:33%;--st-l:56%}</style><style>.page{grid-template-columns:minmax(0,1fr);max-width:50rem}</style></head>
+<style>:root{--st-h:209;--st-s:33%;--st-l:56%}</style>
+</head>
 <body>
-<div class="page">
-<main><header class="st-hero"><h1>Natura i funkcje uwagi</h1><p class="st-meta">Funkcje i mechanizmy uwagi, czujność, przeszukiwanie, filtry i zasoby, automatyzmy, refleksyjność, świadomość.</p><p class="st-meta st-src">Maruszewski, rozdz. 3, s. 85–131</p></header><a class="sim-link" href="modele-wyklad-3.html"><span class="ic"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="6" cy="6" r="2.5"></circle><circle cx="18" cy="7" r="2.5"></circle><circle cx="12" cy="18" r="2.5"></circle><path d="M8.3 7l7.3.1M7.2 8.2l3.7 7.6M16.9 9.3l-3.7 6.6"></path></svg></span><span><b>Mapa modeli i teorii</b><span class="s">Wszystkie koncepcje z wykładu i powiązania między nimi</span></span></a><section aria-label="Pojęcia na start" class="st-prime"><p aria-level="2" class="st-prime-h" role="heading">Pojęcia na start</p><dl><div><dt>Uwaga</dt><dd>Mechanizm selekcji informacji, który pozwala skupić się na jednych bodźcach kosztem innych.</dd></div><div><dt>Czujność</dt><dd>Zdolność do wykrywania przez dłuższy czas specyficznych bodźców spośród wielu innych.</dd></div><div><dt>Zasoby uwagi</dt><dd>Ograniczona „energia” przetwarzania, o którą konkurują zadania wykonywane jednocześnie.</dd></div><div><dt>Dystraktory</dt><dd>Bodźce odwracające uwagę od zadania, zewnętrzne lub wewnętrzne.</dd></div><div><dt>Czynności automatyczne i kontrolowane</dt><dd>Automatyczne są szybkie i przeuczone. Kontrolowane wymagają uwagi i dotyczą zadań nowych lub trudnych.</dd></div></dl></section>
-<div aria-labelledby="tab-wyk" class="panel" id="panel-wyk" role="tabpanel">
-<div class="unit-body" id="rozdzial-3">
-<section class="chapter" id="syl-3">
-<div class="chapter-head"><span class="num">§</span><h2>Wymagania z sylabusa</h2></div>
-<div class="key">
-<span class="label">Wykład 3: Natura i funkcje uwagi</span>
+<div class="page pz">
+<header class="hero">
+<h1>Natura i funkcje uwagi</h1>
+<p class="meta">Maruszewski, rozdz. 3, s. 85–131</p><p class="meta">Funkcje i mechanizmy uwagi, czujność, przeszukiwanie, filtry i zasoby, automatyzmy, refleksyjność, świadomość.</p>
+<div class="links"><a class="btn" href="test.html#wyklad-3.html">Test z tego materiału</a><a class="btn" href="modele-wyklad-3.html">Mapa modeli i teorii</a></div>
+</header>
+<main><section aria-label="Pojęcia na start" class="st-prime"><p aria-level="2" class="st-prime-h" role="heading">Pojęcia na start</p><dl><div><dt>Uwaga</dt><dd>Mechanizm selekcji informacji, który pozwala skupić się na jednych bodźcach kosztem innych.</dd></div><div><dt>Czujność</dt><dd>Zdolność do wykrywania przez dłuższy czas specyficznych bodźców spośród wielu innych.</dd></div><div><dt>Zasoby uwagi</dt><dd>Ograniczona „energia” przetwarzania, o którą konkurują zadania wykonywane jednocześnie.</dd></div><div><dt>Dystraktory</dt><dd>Bodźce odwracające uwagę od zadania, zewnętrzne lub wewnętrzne.</dd></div><div><dt>Czynności automatyczne i kontrolowane</dt><dd>Automatyczne są szybkie i przeuczone. Kontrolowane wymagają uwagi i dotyczą zadań nowych lub trudnych.</dd></div></dl></section>
+<div class="must syl-box">
+<p class="must-h">Wymagania z sylabusa</p>
 <ul class="syl">
 <li><span>Mechanizm selekcji danych na różnych etapach przetwarzania informacji <a href="#r3-1">→ 3.1</a> <a href="#r3-3c">→ 3.3.3</a></span></li>
 <li><span>Zasada przetargu pomiędzy szybkością a poprawnością <a href="#r3-przetarg">→ spoza rozdziału</a></span></li>
@@ -297,42 +34,61 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <li><span>Uwaga a świadomość <a href="#r3-7">→ 3.7</a></span></li>
 </ul>
 </div>
-<p class="note-hl">Fragmenty zaznaczone tak to miejsca, które zakreśliłaś w swoim skanie.</p>
-</section>
-<section class="chapter" id="wstep-3">
-<div class="chapter-head"><span class="num">0</span><h2>Wstęp do rozdziału</h2></div>
+<p class="tldr"><span class="lbl">Jak czytać</span> najpierw <strong>co to jest uwaga i po co</strong> (A), potem <strong>cztery zjawiska</strong>, które bada się osobno: czujność, przeszukiwanie, selekcja, zasoby (B), dalej <strong>dystrakcja, automatyzmy i refleksyjność</strong> (C) i <strong>świadomość</strong> (D). Slajdy z wykładu są w części E. Pod każdym nagłówkiem jest „W skrócie” i schemat – szczegóły i badania rozwijasz w sekcjach.</p>
+<figure class="sch">
+<figcaption>Mapa rozdziału: uwaga</figcaption>
+<div class="sch-root hi"><b>Uwaga</b><span>selekcja informacji i gospodarowanie zasobami – chroni przed przeładowaniem</span></div>
+<ul class="sch-cols"><li><b>Czujność (3.3.1)</b><ul><li>wykrywanie rzadkich sygnałów przez długi czas</li><li>detekcja sygnałów: d′ i kryterium</li></ul></li><li><b>Przeszukiwanie (3.3.2)</b><ul><li>nie wiadomo, gdzie i kiedy</li><li>cecha, koniunkcja, dysjunkcja</li></ul></li><li><b>Selekcja (3.3.3)</b><ul><li>Broadbent: jeden filtr</li><li>Treisman: wiele filtrów, priorytety</li></ul></li><li><b>Zasoby (3.3.4)</b><ul><li>Kahneman: pojemność i alokacja</li><li>jedna pula czy wiele pul</li></ul></li></ul>
+<p class="sch-note">Dalej: czynności <strong>automatyczne a kontrolowane</strong> (3.5), <strong>refleksyjność</strong> Langer (3.6), uwaga a <strong>świadomość</strong> (3.7).</p>
+</figure>
+<p class="sch-part">A. Czym jest uwaga i jak działa w mózgu</p>
+<!-- 1 -->
+<h2 data-num="0" id="wstep-3">Wstęp do rozdziału</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> uwaga robi dwie rzeczy: <strong>wybiera bodźce</strong> i <strong>wybiera reakcje</strong>, więc umysł nie tonie w nadmiarze danych. Przeszkadzają jej <strong>dystraktory</strong>. Dwa zadania naraz są możliwe przy <strong>osobnych zasobach</strong> albo gdy jedno jest <strong>zautomatyzowane</strong> – automat oszczędza wysiłek, ale myli się, gdy warunki nagle się zmienią.</p>
+<div class="lead">
 <ul>
 <li>Gdyby człowiek reagował na wszystkie bodźce, jego zachowanie byłoby chaotyczne. Uwaga pozwala <strong>selekcjonować bodźce</strong> i zarazem <strong>wybierać sposoby reagowania</strong>. Umysł pracuje pod mniejszym obciążeniem i może skupić się na sprawach najważniejszych. <span class="src">s. 85–86</span></li>
 <li><span class="term">Dystraktory</span> utrudniają to zadanie: odwracają uwagę od aktualnego działania.</li>
 <li>Uwaga decyduje też o <strong>ukierunkowaniu energii poznawczej</strong>: przy niektórych zadaniach zużywamy wszystkie zasoby na jeden cel. Więcej niż jedno zadanie naraz jest możliwe, gdy korzystamy z <strong>niezależnych zbiorów zasobów</strong> albo czynność jest <strong>zautomatyzowana</strong>.</li>
 <li>Czynności zautomatyzowane pochłaniają mniej wysiłku, ale prowadzą do błędów, gdy nagle zmienią się warunki. Zachowanie <strong>bezrefleksyjne</strong> („automatyczny pilot”) sprawdza się w sytuacjach powtarzalnych, zawodzi w nowych.</li>
 </ul>
-</section>
-<!-- ============ 3.1 ============ -->
-<section class="chapter" id="r3-1">
-<div class="chapter-head"><span class="num">3.1</span><h2>Czym jest uwaga i jakie pełni funkcje</h2></div>
+</div>
+<!-- 2 -->
+<h2 data-num="3.1" id="r3-1">Czym jest uwaga i jakie pełni funkcje</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> liczba bodźców (pilot, kierowca, rozmowa) przekracza możliwości przetwarzania, dlatego potrzebna jest uwaga – <strong>system selekcji, który chroni przed przeładowaniem</strong> (Nęcka i in.). Pełni <strong>cztery funkcje</strong>: selekcja (na trzech poziomach), ukierunkowanie (centrum i peryferie pola uwagi), określanie ilości zasobów i podtrzymywanie zaangażowania.</p>
+<figure class="sch">
+<figcaption>Cztery funkcje uwagi</figcaption>
+<ul class="sch-cols c2"><li><b>1. Selekcja</b><ul><li>narządy zmysłów (126 mln receptorów → 1 mln włókien)</li><li>przejście STM → LTM</li><li>wybór wiedzy do planowania działania</li></ul></li><li><b>2. Ukierunkowanie</b><ul><li>centrum: wyraźnie, szczegóły</li><li>peryferie: tylko „że coś jest”</li><li>uwaga intensywna i ekstensywna (Kolańczyk)</li></ul></li><li><b>3. Ilość zasobów</b><ul><li>ile „energii” na zadanie</li><li>czynności balistyczne (sztućce, Monsell)</li></ul></li><li><b>4. Podtrzymywanie</b><ul><li>zaangażowanie w czasie</li><li>maszynista i „czuwak”</li><li>mrugnięcie uwagi (ramka 3.1)</li></ul></li></ul>
+</figure>
+<details class="sec" open="">
+<summary>Podstawy</summary>
+<div class="body">
 <ul>
 <li><strong>Pilot w kokpicie</strong>: setki wskaźników, widok za oknem, wieża kontrolna, drugi pilot, załoga, narząd równowagi (kanały półkoliste) konfrontowany ze wzrokiem. Gdy samolot zbliża się do <strong>ukośnej chmury</strong>, pilot widzi tylko chmurę, leci równolegle do niej i jest przekonany, że leci poziomo — gdy podstawa chmury jest nisko, ziemię widzi za późno (przykład Hanny Bednarek). Do tego zapachy, wibracje, myśli o racie kredytu. Liczba informacji <strong>przekracza możliwości ich przetworzenia</strong>. <span class="src">s. 87</span></li>
-<li><strong>Kierowca</strong>: mniej wskaźników — kluczowe (prędkość) i peryferyjne (stacja radiowa). Mogą działać bodźce rozpraszające uwagę, czyli dystraktory. Rozmowa przez telefon, także głośnomówiący, ponad dwukrotnie zwiększa częstość przeoczenia czerwonego światła (Strayer i Johnston, 2001; por. <a href="wyklad-1.html#ramka-1-6">ramka 1.6</a>).</li>
+<li><strong>Kierowca</strong>: mniej wskaźników — kluczowe (prędkość) i peryferyjne (stacja radiowa). Mogą działać bodźce rozpraszające uwagę, czyli dystraktory. Rozmowa przez telefon, także głośnomówiący, ponad dwukrotnie zwiększa częstość przeoczenia czerwonego światła (Strayer i Johnston, 2001; por. <a href="#ramka-1-6">ramka 1.6</a>).</li>
 <li>Nawet w trakcie zwykłej rozmowy występuje znaczne zaangażowanie uwagi: słuchamy, przygotowujemy odpowiedź, ważymy konsekwencje, obserwujemy ekspresję rozmówcy. Ważymy wskaźniki trudne do kontroli: mniej liczy się uniesienie kącików ust, bardziej — mięśnie wokół oczu. <span class="src">s. 87–88</span></li>
 <li>Mikroekspresje trwają zbyt krótko, by je świadomie zarejestrować, ale wpływają na ocenę drugiej osoby (Ohme, Niemczyk i Ulatowska, 2008; Ulatowska, 2009). Ekspresje są przetwarzane przeduwagowo, ale obciążają uwagę, gdy pojawiają się ze znaczną częstością i są zmienne (negocjacje, poker).</li>
-</ul>
-<div class="key">
+</ul><div class="key">
 <span class="label">Dwie definicje do zapamiętania</span>
 <p><strong>William James (1890, s. 403)</strong>: uwaga „jest obejmowaniem w posiadanie przez umysł w jasnej i żywej postaci jednego z wielu możliwych obiektów pojawiających się w strumieniu myśli. Jej istotą jest skupienie czy koncentracja świadomości. Obejmuje ona oddzielenie się od pewnych rzeczy po to, aby efektywnie radzić sobie z innymi”. James wskazuje związek ze świadomością i <strong>aktywny</strong> charakter uwagi („obejmowanie w posiadanie”) — uwaga kontroluje całe życie psychiczne.</p>
 <p><strong>Nęcka, Orzechowski i Szymura (2006, s. 178)</strong>: „Uwaga to system odpowiedzialny za selekcję informacji i zapobieganie negatywnym skutkom przeładowania systemu poznawczego przez nadmiar danych”.</p>
+</div><p>Uwaga ogranicza liczbę odbieranych bodźców, możliwość podejmowania wysiłku i wykonywania kilku czynności naraz. Niektóre czynności można jednak bezkarnie łączyć (chodzenie i żucie gumy). <span class="src">s. 88</span></p>
 </div>
-<p>Uwaga ogranicza liczbę odbieranych bodźców, możliwość podejmowania wysiłku i wykonywania kilku czynności naraz. Niektóre czynności można jednak bezkarnie łączyć (chodzenie i żucie gumy). <span class="src">s. 88</span></p>
-<h3>Cztery funkcje uwagi</h3>
+</details>
+<details class="sec">
+<summary>Cztery funkcje uwagi</summary>
+<div class="body">
 <div class="cards">
 <div class="card"><h4>1. Selekcja</h4><p>Selekcjonowanie bodźców docierających do jednostki.</p></div>
 <div class="card"><h4>2. Ukierunkowanie</h4><p>Ukierunkowanie procesów poznawczych.</p></div>
 <div class="card"><h4>3. Wielkość zasobów</h4><p>Określanie wielkości wykorzystywanych zasobów poznawczych, poświęcanych na realizację różnych zadań.</p></div>
 <div class="card"><h4>4. Podtrzymywanie</h4><p>Podtrzymywanie zaangażowania poznawczego podczas wykonywania różnych czynności.</p></div>
 </div>
-<details class="block" open="">
+</div>
+</details>
+<details class="sec">
 <summary>Funkcja 1: selekcja na trzech poziomach</summary>
-<div class="inner">
+<div class="body">
 <p>Funkcja selekcjonująca to rozwiązanie ewolucyjne. Reagowanie na bodźce bez znaczenia przystosowawczego to strata energii albo przeoczenie ważnego sygnału (zapatrzeni w trawę nie zauważymy furtki; reagując na każdy trzask w lesie, sparaliżuje nas strach). Bodźców jest zbyt wiele, abyśmy mogli prawidłowo na wszystkie zareagować. Dlatego też konieczne jest ich selekcjonowanie. <span class="src">s. 88–89</span></p>
 <p>Dawniejsze koncepcje wyróżniały trzy poziomy selekcji, oparte na magazynowym modelu pamięci: magazyn informacji sensorycznej, pamięć krótkotrwała i pamięć trwała (Waugh i Norman, 1965; Atkinson i Shiffrin, 1968). Przy przejściu między magazynami następuje selekcja. Dziś kwestionuje się jakościowe rozróżnienie STM i LTM: STM to zaktywizowana część LTM (Cowan, 1999). U Cowana proces selekcji to nie tyle eliminowanie zbędnych informacji, co aktywizowanie specyficznych informacji potrzebnych do zadania.</p>
 <div class="table-wrap"><table>
@@ -353,10 +109,10 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <p>Mężczyzna wycierał sztućce i odkładał je do szuflady. Żona poprosiła, by zostawił je na wierzchu — skończył wycierać i dopiero wtedy wyjął potrzebne. To zaburzenie uwagi: usłyszał prośbę, ale nie zmodyfikował programu. Wycieranie pochłaniało niemal wszystkie dostępne mu zasoby poznawcze. Była to czynność o charakterze balistycznym (jak lot pocisku — po rozpoczęciu musi się zakończyć). Taki charakter mają przede wszystkim czynności o wysokim stopniu automatyzacji, więc niemożliwe było modyfikowanie jej przebiegu. <span class="src">s. 90–91</span></p>
 </div>
 </details>
-<details class="block" open="">
+<details class="sec">
 <summary>Funkcja 2: ukierunkowanie — centrum i peryferie pola uwagi</summary>
-<div class="inner">
-<p>Uwaga nie tylko oddziela ważne od nieważnego, ale <strong>poszukuje</strong> przydatnych informacji: procesy eksploracji percepcyjnej pozwalają wykrywać nowe informacje (por. <a href="wyklad-2.html#cykl">cykl percepcyjny, 2.4.4</a>). Pole uwagi dzielimy na część centralną i peryferyjną. <span class="src">s. 91</span></p>
+<div class="body">
+<p>Uwaga nie tylko oddziela ważne od nieważnego, ale <strong>poszukuje</strong> przydatnych informacji: procesy eksploracji percepcyjnej pozwalają wykrywać nowe informacje (por. <a href="#cykl">cykl percepcyjny, 2.4.4</a>). Pole uwagi dzielimy na część centralną i peryferyjną. <span class="src">s. 91</span></p>
 <div class="fig-row">
 <figure class="fig">
 <svg aria-label="Pole uwagi: centrum otoczone peryferiami" role="img" viewbox="0 0 220 170">
@@ -378,9 +134,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <div class="key"><span class="label">Uwaga intensywna i ekstensywna — Alina Kolańczyk</span><p>(Kolańczyk, 1991; 1997; Szymura i Kolańczyk, 2006). Uwaga intensywna ma stosunkowo wąski zakres, ale pozwala na głębokie przetwarzanie informacji będących w jej zasięgu, natomiast uwaga ekstensywna ma zakres stosunkowo szeroki, ale przetwarzanie dostępnych jej informacji jest dość płytkie. Uwaga ekstensywna połączona z motywacją paratelicznej może stymulować twórczość.</p></div>
 </div>
 </details>
-<details class="block" open="">
+<details class="sec">
 <summary>Funkcja 3: ile zasobów — i jak je zwiększyć</summary>
-<div class="inner">
+<div class="body">
 <p>Uwaga decyduje o tym, ile energii psychicznej poświęcimy na wykonanie pewnego zadania — większą lub mniejszą porcję energii, zależnie od ważności zadania. <span class="src">s. 91–92</span></p>
 <ul>
 <li>Jak ocenić ważność? Jedną z możliwości jest ocena własnego napięcia emocjonalnego wobec zadania. Ale silne napięcie lękowe skupia uwagę na nim samym, a nie na zadaniu (Szymura i Kolańczyk, 2006): procesom wzrostu zaangażowania uwagi może towarzyszyć przeniesienie centrum pola uwagi na inny obiekt.</li>
@@ -396,16 +152,16 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </table></div>
 </div>
 </details>
-<details class="block" open="">
+<details class="sec">
 <summary>Funkcja 4: podtrzymywanie zaangażowania — maszynista i „czuwak”</summary>
-<div class="inner">
+<div class="body">
 <p>Najbardziej podstawowa funkcja: podtrzymywanie zaangażowania poznawczego w ogóle — czasowa dynamika uwagi. Maszynista wykonuje monotonną pracę i może przeoczyć czerwone światło, bo „wyłączył się” na chwilę. W kabinie montuje się <strong>„czuwak”</strong>: co pewien czas zapala się lampka i trzeba nacisnąć przycisk; brak reakcji → sygnał dźwiękowy → automatyczne hamulce. <span class="src">s. 88, 92–93</span></p>
 <p>Oczywista zależność: długotrwałe wykonywanie monotonnej czynności powoduje spadek koncentracji uwagi. Inne zależności są kontrintuicyjne — ramka 3.1.</p>
 </div>
 </details>
-<details class="block ramka" id="ramka-3-1">
+<details class="sec ramka">
 <summary><span><span class="kind">Ramka 3.1</span>Mrugnięcie uwagi i ślepota na powtórzenia</span></summary>
-<div class="inner">
+<div class="body">
 <p>Oba zjawiska bada się szybką ekspozycją sekwencyjną: bodźce trwają kilkadziesiąt ms, przerwy kilkanaście ms. <span class="src">s. 93</span></p>
 <h4>Mrugnięcie uwagi (<em>attentional blink</em>)</h4>
 <ul>
@@ -419,14 +175,18 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </ul>
 <p>Nie wykazano, by oba zjawiska miały wspólny mechanizm, i nie wiadomo, jaką pełnią funkcję. Autor poleca film Rensinka z migającymi obrazami sceny, w którym trzeba wykryć zmianę — to inne zadanie, ale daje wyobrażenie o technice.</p>
 </div>
-</details>
-<div class="st-check"><button data-check="poznawcza/fiszki:c7ab7594" data-title="Czym jest uwaga i jakie pełni funkcje" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div></section>
-<!-- ============ 3.2 ============ -->
-<section class="chapter" id="r3-2">
-<div class="chapter-head"><span class="num">3.2</span><h2>Fizjologiczne mechanizmy uwagi</h2></div>
-<details class="block" open="">
+</details><div class="st-check"><button data-check="poznawcza/fiszki:c7ab7594" data-title="Czym jest uwaga i jakie pełni funkcje" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div>
+<!-- 3 -->
+<h2 data-num="3.2" id="r3-2">Fizjologiczne mechanizmy uwagi</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> trzy mechanizmy fizjologiczne: <strong>odruch orientacyjny</strong> (uwaga niespecyficzna, reakcja na nowość; Sokołow: komparator + wzmacnianie), <strong>indukcja ujemna</strong> (pobudzenie jednej okolicy hamuje sąsiednie – uwaga zogniskowana; dominanta Uchtomskiego) i <strong>układ siatkowaty</strong> z <strong>trójkątem LaBerge’a</strong>: ekspresja, wzmacnianie, kontrola.</p>
+<figure class="sch">
+<figcaption>Trójkąt uwagowy LaBerge’a</figcaption>
+<ul class="sch-cols"><li><b>Ekspresja</b><ul><li>przednie i tylne części kory</li><li>spostrzeganie, plany działania</li></ul></li><li><b>Wzmacnianie</b><ul><li>neurony <strong>wzgórza</strong></li><li>wybiórczo pobudza okolice kory</li></ul></li><li><b>Kontrola</b><ul><li>sieci w <strong>korze czołowej</strong></li><li>stan motywacyjny (ze zwojów podstawy)</li></ul></li></ul>
+<p class="sch-note">Uwaga pojawia się, gdy reprezentacja obiektu połączy się z <strong>Ja</strong>. Odruch orientacyjny = uwaga <strong>niespecyficzna</strong>; indukcja ujemna = uwaga <strong>specyficzna, zogniskowana</strong>.</p>
+</figure>
+<details class="sec">
 <summary>3.2.1 Odruch orientacyjny</summary>
-<div class="inner">
+<div class="body">
 <ul>
 <li>Polega na skierowaniu receptorów na źródło stymulacji, z aktywnością motoryczną ułatwiającą odbiór (Lewicki, 1960; Woodworth i Schlosberg, 1963; Sosnowski, 2000). Rośnie wrażliwość wszystkich receptorów — organizm otwiera się na dopływ nowej stymulacji; rośnie też poziom aktywacji organizmu. <span class="src">s. 94</span></li>
 <li><strong>Berlyne (1960)</strong>: odruch zależy od bodźców sygnałowych — niespodziewaność, złożoność, niepewność, niespójność, konflikt.</li>
@@ -436,9 +196,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </ul>
 </div>
 </details>
-<details class="block" open="">
+<details class="sec">
 <summary>3.2.2 Indukcja ujemna</summary>
-<div class="inner">
+<div class="body">
 <ul>
 <li><strong>Pawłow</strong>: pobudzenie w pewnej okolicy kory mózgowej wywołuje hamowanie w okolicach sąsiednich, więc pobudzenie jest zogniskowane, a nie rozlane. Na początku warunkowania pobudzenie jest rozlane — reakcja pojawia się nie tylko na właściwy bodziec, ale także na bodźce do niego podobne (generalizacja). Indukcję ujemną widać dopiero po wytworzeniu odruchu. <span class="src">s. 94–95</span></li>
 <li>Uchtomski — dominanta: organizm koncentruje się na jednej reakcji, a reakcje alternatywne są niemal całkowicie zahamowane; ośrodek pobudzony „ściąga” inne pobudzenia.</li>
@@ -447,9 +207,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <div class="key"><span class="label">Porównanie</span><p>Odruch orientacyjny = mechanizm uwagi niespecyficznej (nowe bodźce). Indukcja ujemna uruchamia uwagę specyficzną albo uwagę zogniskowaną.</p></div>
 </div>
 </details>
-<details class="block" open="">
+<details class="sec">
 <summary>3.2.3 Aktywność układu siatkowatego i trójkąt LaBerge’a</summary>
-<div class="inner">
+<div class="body">
 <ul>
 <li>Układ siatkowaty to sieć włókien nerwowych oplatających okolice podkorowe, odpowiadająca za procesy zasilania. Włókna pobudzające i hamujące: noradrenergiczne, cholinergiczne, dopaminergiczne i serotonergiczne. Docierają do pól asocjacyjnych i pierwotnych pól sensorycznych (wzrokowych czy słuchowych) (Domańska, 1998). <span class="src">s. 95</span></li>
 <li>Część wstępująca, w okolicach wzgórza, pobudza wybiórczo okolice kory — raz uwrażliwia na bodźce słuchowe, raz na wzrokowe. Pozostałe części działają niespecyficznie, pobudzając różne okolice kory (Hoyenga i Hoyenga, 1988).</li>
@@ -492,10 +252,11 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </ul>
 </div>
 </details>
-</section>
-<!-- ============ 3.3 ============ -->
-<section class="chapter" id="r3-3">
-<div class="chapter-head"><span class="num">3.3</span><h2>Podstawowe rodzaje zjawisk analizowanych w badaniach nad uwagą</h2></div>
+<p class="sch-part">B. Cztery zjawiska uwagi: czujność, przeszukiwanie, selekcja, zasoby</p>
+<!-- 4 -->
+<h2 data-num="3.3" id="r3-3">Podstawowe rodzaje zjawisk analizowanych w badaniach nad uwagą</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> uwagę bada się w dwóch ujęciach: jako <strong>selekcję</strong> (teorie filtrów) i jako <strong>gospodarowanie zasobami</strong> (teorie zasobów). Warunkiem obu jest <strong>czujność</strong>; szczególnym przypadkiem selekcji jest <strong>detekcja sygnałów</strong>, a aktywną odmianą – <strong>przeszukiwanie</strong>.</p>
+<div class="lead">
 <p>Dwa podstawowe ujęcia: uwaga jako proces selekcji lub jako proces odpowiedzialny za gospodarowanie zasobami poznawczymi → teorie selekcji i teorie zasobów. Do tego czujność (<em>vigilance</em>), warunek zarówno selekcji, jak i gospodarowania zasobami, oraz detekcja sygnałów — szczególny przypadek selekcji z własną terminologią i zastosowaniami (Coombs, Daves i Tversky, 1977). <span class="src">s. 96</span></p>
 <div class="cards">
 <div class="card"><h4>Czujność i detekcja</h4><p>Wykrywanie rzadkich sygnałów w długim czasie. <a href="#r3-3a">3.3.1</a></p></div>
@@ -503,74 +264,103 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <div class="card"><h4>Teorie selekcji</h4><p>Broadbent, Treisman. <a href="#r3-3c">3.3.3</a></p></div>
 <div class="card"><h4>Teorie zasobów</h4><p>Neisser, Kahneman, Gopher i Navon. <a href="#r3-3d">3.3.4</a></p></div>
 </div>
-</section>
-<section class="chapter" id="r3-3a">
-<div class="chapter-head"><span class="num">3.3.1</span><h2>Czujność i detekcja sygnałów</h2></div>
-<div class="key"><span class="label">Definicja</span><p>Czujność to zdolność lub stan, dzięki któremu jednostka potrafi w dłuższym okresie wykrywać bodźce specyficzne spośród wielu możliwych bodźców pojawiających się w jej środowisku. <span class="src">s. 96</span></p></div>
-<ul>
+</div>
+<!-- 5 -->
+<h2 data-num="3.3.1" id="r3-3a">Czujność i detekcja sygnałów</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> <strong>czujność</strong> to zdolność długotrwałego wykrywania rzadkich, określonych bodźców. Mackworth (zegar): po ok. 30 min badani pomijają ok. 25% sygnałów – nie przez spadek wrażliwości, tylko przez <strong>rosnące wątpliwości</strong>. Spadek nasila się przy ponad 24 bodźcach na minutę i tylko w zadaniach percepcyjnych. <strong>Teoria detekcji sygnałów</strong> oddziela wrażliwość obserwatora od jego <strong>kryterium decyzji</strong>.</p>
+<figure class="sch">
+<figcaption>Detekcja sygnałów: cztery wyniki</figcaption>
+<div class="sch-matrix" style="grid-template-columns:auto 1fr 1fr">
+<div></div><div class="ax">Reakcja „jest”</div><div class="ax">Reakcja „nie ma”</div>
+<div class="ax">Sygnał jest</div><div class="c hi"><b>trafienie</b></div><div class="c"><b>pominięcie</b></div>
+<div class="ax">Sygnału nie ma</div><div class="c"><b>fałszywy alarm</b></div><div class="c hi"><b>poprawne odrzucenie</b></div>
+</div>
+<p class="sch-note">Liberalne kryterium: więcej trafień, ale i fałszywych alarmów. Konserwatywne: mniej alarmów, więcej pominięć. Kryterium przesuwa <strong>koszt błędu</strong> i oczekiwania (macierz wypłat).</p>
+</figure>
+<details class="sec">
+<summary>Podstawy</summary>
+<div class="body">
+<div class="key"><span class="label">Definicja</span><p>Czujność to zdolność lub stan, dzięki któremu jednostka potrafi w dłuższym okresie wykrywać bodźce specyficzne spośród wielu możliwych bodźców pojawiających się w jej środowisku. <span class="src">s. 96</span></p></div><ul>
 <li>Wymaga pewnego poziomu aktywacji — to warunek <strong>konieczny, ale niewystarczający</strong>. Przy optymalnym pobudzeniu możemy nie wykryć bodźca krytycznego, bo długo działały monotonne bodźce albo oczekujemy, że bodziec się nie pojawi (zielone światło na przejściu → nie spodziewamy się samochodu).</li>
 <li><strong>Mackworth (1948)</strong>: tarcza zegara z sekundnikiem; trzeba nacisnąć klucz, gdy wskazówka przeskoczy o 2 sekundy. Po <strong>pół godzinie</strong> sprawność gwałtownie spadła — badani pomijali ok. <strong>25%</strong> podwójnych skoków. Przyczyną było nie tyle spadek wrażliwości badanych, ile wzrost ich wątpliwości dotyczących własnych obserwacji. <span class="src">s. 97</span></li>
 <li><strong>Parasuraman i Davies (1977)</strong>: przy długotrwałym wykonywaniu powtarzających się zadań detekcyjnych czujność się obniża. Czynnik krytyczny: duża częstość bodźców — powyżej <strong>24 na minutę</strong> spadek jest bardzo wyraźny.</li>
 <li><strong>Koelega, Brinkman, Hendriks i Verbaten (1989)</strong> stwierdzili, że spadek taki obserwuje się tylko wtedy, kiedy zadaniem badanych jest reagowanie na percepcyjne właściwości bodźców, takie jak spadek jasności, szybkość ruchu i tym podobne. Nie występuje w zadaniach „poznawczych”, wymagających kategoryzacji (np. pomiń cyfry, reaguj na litery).</li>
 </ul>
-<h3>Detekcja sygnałów <span class="src">s. 97–100</span></h3>
-<p>Operator radaru wnioskuje z błysków na ekranie, czy nadlatuje samolot wroga, czy to własny samolot albo latawiec z folią (ryc. 3.3). Lekarz ocenia, czy cień na zdjęciu to objaw choroby. Bodziec krytyczny może wystąpić albo nie. Możliwe są dwie reakcje: reakcja na sygnał (odpalenie rakiety, skierowanie na operację) albo reakcja negatywna, adekwatna, kiedy nie ma sygnału. Teoria detekcji sygnałów: Peterson, Birdsall i Fox (1954).</p>
-<h4>Tabela 3.1 — Model sytuacji detekcji sygnałów (przykład operatora radaru)</h4>
-<div class="table-wrap"><table class="sdt">
+</div>
+</details>
+<details class="sec">
+<summary>Detekcja sygnałów <span class="src">s. 97–100</span></summary>
+<div class="body">
+<p>Operator radaru wnioskuje z błysków na ekranie, czy nadlatuje samolot wroga, czy to własny samolot albo latawiec z folią (ryc. 3.3). Lekarz ocenia, czy cień na zdjęciu to objaw choroby. Bodziec krytyczny może wystąpić albo nie. Możliwe są dwie reakcje: reakcja na sygnał (odpalenie rakiety, skierowanie na operację) albo reakcja negatywna, adekwatna, kiedy nie ma sygnału. Teoria detekcji sygnałów: Peterson, Birdsall i Fox (1954).</p><h4>Tabela 3.1 — Model sytuacji detekcji sygnałów (przykład operatora radaru)</h4><div class="table-wrap"><table class="sdt">
 <thead><tr><th>Interpretacja ↓ / rzeczywistość →</th><th>samolot wroga jest</th><th>samolotu wroga brak</th></tr></thead>
 <tbody>
 <tr><td>„nadlatuje samolot wroga”</td><td class="ok">prawidłowa detekcja (a)</td><td class="err">fałszywy alarm (b)</td></tr>
 <tr><td>„nie ma samolotu wroga”</td><td class="err">pominięcie (c)</td><td class="ok">prawidłowe odrzucenie (d)</td></tr>
 </tbody>
-</table></div>
-<ul>
+</table></div><ul>
 <li>Teoria bada związek między częstością występowania poprawnych detekcji i fałszywych alarmów. Pozostałe reakcje to dopełnienie do jedności: poprawne detekcje 0,7 → pominięcia 0,3; fałszywe alarmy 0,2 → prawidłowe odrzucenia 0,8 (równe jedności pomniejszonej o częstość fałszywych alarmów).</li>
 <li>Krzywa relacji poprawnych detekcji do fałszywych alarmów to krzywa charakterystyki funkcjonowania obserwatora (Coombs, Daves i Tversky, 1977; Falkowski, 2000; przykłady u Falkowskiego).</li>
 <li><strong>Fakt nieintuicyjny</strong>: wzrost poprawnych detekcji nie zawsze idzie w parze ze spadkiem fałszywych alarmów. Przy <strong>czerniaku</strong> (groźny, szybko się rozwija) lekarz traktuje każdy objaw poważnie, więc rosną i poprawne detekcje, i fałszywe alarmy. Fałszywy alarm oznacza stres, ale szkoda jest mniejsza niż przy przeoczeniu nowotworu.</li>
-</ul>
-<h4>Trzy grupy czynników</h4>
-<div class="cards">
+</ul><h4>Trzy grupy czynników</h4><div class="cards">
 <div class="card"><h4>1. Stosunek sygnału do szumu</h4><p>Stosunek siły sygnału do siły szumu. Im większy, tym łatwiej odróżnić sygnał od szumu — chodzi o większą łatwość różnicowania. Ponadto silne sygnały łatwiej przyciągają uwagę obserwatora.</p></div>
 <div class="card"><h4>2. Macierz wypłat</h4><p>Techniczne określenie czynników wpływających na motywacyjne konsekwencje podjęcia określonych decyzji. Choroba niegroźna, z którą organizm sam sobie poradzi → lekarz częściej mówi „zdrowy”, spadają poprawne detekcje i fałszywe alarmy. Nasza uwaga uzależniona jest od motywacji: inaczej wykrywamy bodźce bardzo ważne; gdy sprawa mniej istotna, niezareagowanie na jakiś bodziec nie pociąga za sobą poważnych konsekwencji negatywnych.</p></div>
 <div class="card"><h4>3. Oczekiwania</h4><p>Zależą od częstości występowania sygnałów w pewnych sytuacjach (środowisko narażone na UV → częstsze diagnozy czerniaka i fałszywe alarmy), ale mogą wynikać tylko z przekonań: w kraju ogarniętym psychozą strachu operatorzy częściej będą reagowali na błyski na ekranie radaru. Latem, gdy prasa pisze o opalaniu, pacjenci częściej zgłaszają zmiany skórne. Zwolennicy lustracji: wzrostowi liczby poprawnych detekcji będzie towarzyszył wzrost liczby fałszywych alarmów.</p></div>
-</div>
-<ul>
+</div><ul>
 <li>Sytuacje detekcyjne są też częste w życiu osobistym: w bliskim związku obserwujemy wskaźniki wierności, lojalności czy skłonności do manipulacji i trafiamy zarówno na prawidłowe reakcje detekcyjne, jak i na błędy. Fałszywy alarm może prowadzić do patologicznej zazdrości; pominięcie — do przeoczenia, że partner jest uczciwy i lojalny. <span class="src">s. 99</span></li>
 <li>Krytyka: teoria detekcji sygnałów pomijała ten wymiar i traktowała wszystkie sytuacje detekcyjne jako sytuacje identyczne, niezależnie od osobistego zaangażowania. Powód: najważniejszym kryterium jest dla badaczy możliwość dokonywania precyzyjnego pomiaru i manipulowania zmiennymi. Z tego względu możliwości aplikacyjne opisanych wcześniej badań — jakkolwiek potencjalnie są dość duże — rzadko bywają wykorzystywane w praktyce. <span class="src">s. 100</span></li>
-</ul>
-<div class="flag"><span class="label">Uwaga przy nauce</span>Podręcznik pisze „Coombs, <strong>Daves</strong> i Tversky, 1977”. Chodzi o Robyna <strong>Dawesa</strong> (Coombs, Dawes i Tversky, <em>Wprowadzenie do psychologii matematycznej</em>) — to najpewniej literówka.</div>
-<div class="st-check"><button data-check="poznawcza/fiszki:ec35e3a5" data-title="Czujność i detekcja sygnałów" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div></section>
-<section class="chapter" id="r3-3b">
-<div class="chapter-head"><span class="num">3.3.2</span><h2>Przeszukiwanie</h2></div>
-<p>Detekcja to wykrywanie bodźców w określonym miejscu (ekran radaru, organizm pacjenta). Przeszukiwanie zaś jest procesem aktywnym, ponieważ nie wiadomo, kiedy jakiś bodziec może wystąpić, nie wiadomo też, gdzie może on wystąpić. Przykłady: pirat drogowy wypatrujący patrolu, grzybiarz z „atlasem grzybów” w pamięci (schematy, a nie obrazy wszystkich grzybów). Sukces zależy od ostrości wzroku i od <strong>strategii przeszukiwania</strong>. <span class="src">s. 100</span></p>
-<ul>
+</ul><div class="flag"><span class="label">Uwaga przy nauce</span>Podręcznik pisze „Coombs, <strong>Daves</strong> i Tversky, 1977”. Chodzi o Robyna <strong>Dawesa</strong> (Coombs, Dawes i Tversky, <em>Wprowadzenie do psychologii matematycznej</em>) — to najpewniej literówka.</div>
+</div>
+</details><div class="st-check"><button data-check="poznawcza/fiszki:ec35e3a5" data-title="Czujność i detekcja sygnałów" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div>
+<!-- 6 -->
+<h2 data-num="3.3.2" id="r3-3b">Przeszukiwanie</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> przeszukiwanie to <strong>aktywne</strong> szukanie bodźca, gdy nie wiadomo, kiedy ani gdzie się pojawi (grzybiarz). Pojedynczą cechę znajdujemy łatwo; <strong>koniunkcja cech</strong> wymaga sekwencyjnego łączenia – uwaga to „klej” cech (Treisman) i pojawia się <strong>efekt wielkości zbioru</strong>. Reguły <strong>dysjunkcyjne</strong> („lub”) działają równolegle. Nakayama: niektóre koniunkcje są „naturalne”.</p>
+<figure class="sch">
+<figcaption>Trzy rodzaje przeszukiwania</figcaption>
+<ul class="sch-cols"><li><b>Pojedyncza cecha</b><ul><li>najprostsze</li><li>dystraktory przeszkadzają tylko bardzo podobne</li></ul></li><li class="hi"><b>Koniunkcja („i”)</b><ul><li>sekwencyjne łączenie cech</li><li>im większy zbiór, tym dłużej</li><li>uwaga = „klej” (Treisman)</li></ul></li><li><b>Dysjunkcja („lub”)</b><ul><li>równoległe, automatyczne</li><li>bez efektu wielkości zbioru</li></ul></li></ul>
+</figure>
+<details class="sec">
+<summary>Podstawy</summary>
+<div class="body">
+<p>Detekcja to wykrywanie bodźców w określonym miejscu (ekran radaru, organizm pacjenta). Przeszukiwanie zaś jest procesem aktywnym, ponieważ nie wiadomo, kiedy jakiś bodziec może wystąpić, nie wiadomo też, gdzie może on wystąpić. Przykłady: pirat drogowy wypatrujący patrolu, grzybiarz z „atlasem grzybów” w pamięci (schematy, a nie obrazy wszystkich grzybów). Sukces zależy od ostrości wzroku i od <strong>strategii przeszukiwania</strong>. <span class="src">s. 100</span></p><ul>
 <li>Ważny czynnik: obecność dystraktorów, czyli bodźców odwracających uwagę. Szukanie ulubionego szamponu wśród kilkunastu tysięcy produktów i napisów „Promocja” jest bardzo trudne. Ryc. 3.4 (Solso, 2001): pogrubione krzyżyki silnie przyciągają uwagę, więc nie dostrzegamy odmiennych liter T w prawym dolnym rogu.</li>
-</ul>
-<div class="table-wrap"><table>
+</ul><div class="table-wrap"><table>
 <thead><tr><th>Rodzaj przeszukiwania</th><th>Przebieg</th><th>Przykład z grzybami</th></tr></thead>
 <tbody>
 <tr><td>Wykrywanie pojedynczych cech</td><td style="font-weight:400;white-space:normal">Najprostsze. Dystraktory nie przeszkadzają, chyba że są bardzo podobne pod względem cechy krytycznej (Sternberg, 1996).</td><td style="font-weight:400;white-space:normal">Tylko ciemnobrązowe kapelusze → znajdziemy głównie podgrzybki i część borowików; pominiemy kurki, kozaki, maślaki.</td></tr>
 <tr><td>Koniunkcja cech („i”)</td><td style="font-weight:400;white-space:normal">Im większa liczba cech wchodzi w skład koniunkcji, tym trudniej. Efekt wielkości zbioru: im większy zbiór, tym więcej czasu. Uwaga to „<strong>klej</strong>” spajający cechy (Treisman, 1986). Proces łączenia cech przebiega w sposób sekwencyjny, dlatego też analiza większej liczby cech i obiektów pochłania więcej czasu.</td><td style="font-weight:400;white-space:normal">Wypukły kapelusz <em>i</em> rurkowaty miąższ. Trzecia cecha (kolor) utrudnia: mniej grzybów spełnia wszystkie warunki, a silne dystraktory spełniają dwa z trzech (brązowe kamienie, liście).</td></tr>
 <tr><td>Reguły dysjunkcyjne („lub”)</td><td style="font-weight:400;white-space:normal">Nie pojawia się efekt wielkości zbioru — przeszukiwanie nie ma charakteru sekwencyjnego, lecz równoległy. Przebiega w sposób automatyczny (Solso, 2001). Częste w życiu, rzadko uwzględniane w modelach.</td><td style="font-weight:400;white-space:normal">Jadalne = rurkowaty miąższ <em>lub</em> pomarańczowe blaszki.</td></tr>
 </tbody>
-</table></div>
-<ul>
+</table></div><ul>
 <li>Nakayama (1990) pokazał słabość koncepcji Treisman: niektóre cechy łączymy ze sobą łatwiej niż inne. Szukanie dużych czerwonych kół wśród małych czerwonych, dużych zielonych i małych zielonych trwa tyle co szukanie czerwonych wśród niebieskich — koniunkcja barwy i wielkości jest równie łatwa jak jedna cecha. Niektóre zbiory cech są „naturalne” i łączą się bez wysiłku. <span class="src">s. 101</span></li>
 <li><strong>McLeod, Driver, Dienes i Crisp (1991)</strong>: dodanie <strong>ruchu</strong> raz ułatwia, raz utrudnia. Poruszające się O i X wśród liter znajdujemy szybciej, a poruszające się litery pochylone w prawo — wolniej. <span class="src">s. 102</span></li>
 <li>Teoria integracji cech Treisman okazała się zbyt prosta. Badania laboratoryjne pomijają, że w warunkach naturalnych występują również inne zasady łączenia elementów.</li>
-</ul>
-<div class="flag"><span class="label">Przypis autora</span>Reguła „wypukły kapelusz + rurkowaty miąższ” nie wyklucza np. goryczaka żółciowego czy borowika szatańskiego: świat grzybów — jak widać — jest bogatszy niż koncepcja przeszukiwania.</div>
-</section>
-<section class="chapter" id="r3-3c">
-<div class="chapter-head"><span class="num">3.3.3</span><h2>Procesy selekcji — teorie selekcji uwagowej</h2></div>
+</ul><div class="flag"><span class="label">Przypis autora</span>Reguła „wypukły kapelusz + rurkowaty miąższ” nie wyklucza np. goryczaka żółciowego czy borowika szatańskiego: świat grzybów — jak widać — jest bogatszy niż koncepcja przeszukiwania.</div>
+</div>
+</details>
+<!-- 7 -->
+<h2 data-num="3.3.3" id="r3-3c">Procesy selekcji — teorie selekcji uwagowej</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> teorie selekcji: uwaga działa już na poziomie percepcji. <strong>Broadbent (1958)</strong>: jeden <strong>filtr „wszystko albo nic”</strong> według cech fizycznych, po STM (cieniowanie: z ucha nieśledzonego tylko cechy fizyczne, ok. 20 s). Nie wyjaśnia <strong>efektu cocktail party</strong>. <strong>Treisman</strong>: <strong>wiele filtrów</strong> po kolejnych fazach analizy, sterowanych <strong>priorytetami</strong> – selekcja uwzględnia też znaczenie.</p>
+<figure class="sch">
+<figcaption>Broadbent a Treisman</figcaption>
+<div class="sch-matrix" style="grid-template-columns:auto 1fr 1fr">
+<div></div><div class="ax">Broadbent</div><div class="ax">Treisman</div>
+<div class="ax">Filtr</div><div class="c"><b>jeden, „wszystko albo nic”</b></div><div class="c hi"><b>wiele, na kolejnych etapach</b></div>
+<div class="ax">Kryterium</div><div class="c"><b>cechy fizyczne</b></div><div class="c"><b>fizyczne → znaczenie, priorytety</b></div>
+<div class="ax">Dowody</div><div class="c"><b>cieniowanie (Cherry, Moray)</b></div><div class="c"><b>przeskok między uszami, „Dear Aunt Jane”</b></div>
+</div>
+<ol class="sch-flow"><li><b>Analiza fizyczna</b><span>krzyk → reakcja</span></li><li><b>Stałe priorytety</b><span>interesy, wartości</span></li><li><b>Bieżące priorytety</b><span>zadanie, nastrój</span></li><li class="hi"><b>Analiza znaczenia</b><span>albo zignoruj</span></li></ol>
+<p class="sch-note">Dolny pasek: wieloetapowa selekcja według Treisman (ryc. 3.7).</p>
+</figure>
+<div class="lead">
 <ul>
 <li>Założenie: uwaga działa na poziomie procesów percepcyjnych i tam już następuje selekcja informacji. Informacja, na którą nie zwracamy uwagi, nie zostaje spostrzeżona; umysł nie musi analizować wszystkiego. O tym, co zostanie odrzucone, decydują z góry określone właściwości <strong>fizyczne</strong> bodźców, bo są analizowane najwcześniej. <span class="src">s. 102</span></li>
 <li>Gdyby kryterium było znaczenie, właściwa selekcja następowałaby na podstawie analizy znaczenia tych informacji — ale wtedy traci się to, co jest podstawową funkcją uwagi: redukcję wysiłku poznawczego.</li>
 <li>Takie ujęcie jest mechaniczne i mało elastyczne. Bardziej wyrafinowane teorie przyjmują, że selekcja jest procesem przebiegającym online: w trakcie wykonywania czynności pobierane są próbki informacji i na podstawie tych próbek podejmowana jest decyzja, czy je odfiltrować, czy analizować dokładniej.</li>
 </ul>
-<details class="block" open="">
+</div>
+<details class="sec">
 <summary>3.3.3.1 Teoria filtra uwagowego Broadbenta</summary>
-<div class="inner">
+<div class="body">
 <p>Broadbent, <em>Perception and communication</em> (<strong>1958</strong>) — jedna z pierwszych prób zastosowania teorii informacji i komunikacji w psychologii. Uwaga jest <strong>filtrem</strong> działającym jak <strong>zwrotnica</strong>: przepuszcza jedną grupę bodźców i blokuje drugą. Filtr działa na zasadzie „wszystko albo nic” — odbiór komunikatu 1 wyklucza komunikat 2 i odwrotnie. <span class="src">s. 102–103</span></p>
 <h4>Technika cieniowania</h4>
 <ul>
@@ -606,9 +396,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </ul>
 </div>
 </details>
-<details class="block" open="">
+<details class="sec">
 <summary>3.3.3.2 Teoria wielu filtrów uwagowych Treisman</summary>
-<div class="inner">
+<div class="body">
 <h4>Dowody, że selekcja uwzględnia znaczenie</h4>
 <ul>
 <li><strong>Treisman (1960; 1964a)</strong>: do lewego ucha „Obiecanki cacanki, dopóki się ucho nie urwie”, do prawego „Dopóty dzban wodę nosi, a głupiemu radość”. Badany powtarzający prawe ucho słyszy: „Dopóty dzban wodę nosi, dopóki się ucho nie urwie” — przeskok między uszami oparty na znaczeniu bodźca, jak w efekcie cocktail party. <span class="src">s. 104</span></li>
@@ -649,21 +439,28 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <li>Jeśli mało istotny z punktu widzenia interesów ogólnych → sprawdzenie interesów chwilowych. Mało ważny → zignorować; ważny → pełna analiza znaczenia. Faktycznie chodzi o interesy w dłuższej perspektywie czasowej, związane z wyznawaną hierarchią wartości, albo o interesy bieżące.</li>
 <li>Wieloetapowość procesu uwagi: analiza semantyczna zachodzi bardzo szybko, gdy informacja jest ważna dla potrzeb i motywów. Fazy początkowe są automatyczne, późniejsze coraz bardziej uzależnione od świadomości oraz od analizy znaczenia bodźców.</li>
 <li>Każdy bodziec ma swój <strong>próg dostępu do uwagi</strong>; próg zmienia się pod wpływem oczekiwań („Pies ścigał, ujadając, miauczącego…” → łatwo rozpoznamy „kota”). To efekt torowania albo efekt poprzedzania (<em>priming</em>). Może mieć wartość ujemną: w tym zdaniu „hipopotam” zostałby rozpoznany trudniej.</li>
-<li>Priorytety to hierarchia motywów, u której podstaw leży hierarchia wartości. Koncepcja odchodzi od mechanistycznego ujęcia uwagi i od wyjaśniania zachowania za pomocą samych procesów poznawczych. Podobna idea 40 lat później: pamięć autobiograficzna (Conway i Pleydell-Pearce, 2000; Conway, Meares i Standard, 2004; por. <a href="wyklad-1.html#przetwarzanie">Ja robocze, 1.4</a>). <span class="src">s. 106</span></li>
+<li>Priorytety to hierarchia motywów, u której podstaw leży hierarchia wartości. Koncepcja odchodzi od mechanistycznego ujęcia uwagi i od wyjaśniania zachowania za pomocą samych procesów poznawczych. Podobna idea 40 lat później: pamięć autobiograficzna (Conway i Pleydell-Pearce, 2000; Conway, Meares i Standard, 2004; por. <a href="#przetwarzanie">Ja robocze, 1.4</a>). <span class="src">s. 106</span></li>
 </ul>
 <div class="flag"><span class="label">Spoza rozdziału — do pytania kontrolnego 1</span>W literaturze model Broadbenta nazywa się teorią <strong>ścisłej selekcji</strong> (wczesnej, „wszystko albo nic”), a model Treisman — teorią <strong>osłabiania</strong> (<em>attenuation</em>): nieśledzony komunikat nie jest blokowany, tylko osłabiany, więc ważne treści (imię, sens) mogą przekroczyć próg. Maruszewski nie używa słowa „osłabianie”, ale pytanie kontrolne na końcu rozdziału go wymaga.</div>
 </div>
-</details>
-<div class="st-check"><button data-check="poznawcza/fiszki:7caadc8a" data-title="Procesy selekcji — teorie selekcji uwagowej" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div></section>
-<section class="chapter" id="r3-3d">
-<div class="chapter-head"><span class="num">3.3.4</span><h2>Alokacja zasobów uwagi — teorie zasobów</h2></div>
+</details><div class="st-check"><button data-check="poznawcza/fiszki:7caadc8a" data-title="Procesy selekcji — teorie selekcji uwagowej" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div>
+<!-- 8 -->
+<h2 data-num="3.3.4" id="r3-3d">Alokacja zasobów uwagi — teorie zasobów</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> teorie zasobów: uwaga to <strong>ograniczona pula „energii”</strong>, którą rozdzielamy między zadania. <strong>Neisser</strong> odrzuca filtry: pobieramy z otoczenia to, czego potrzebujemy, kierowani schematami (nałożone nagrania). <strong>Kahneman</strong>: pojemność zależy od <strong>trudności zadania</strong>, <strong>pobudzenia</strong> i <strong>polityki alokacji</strong>. Spór: <strong>jedna pula</strong> (Kahneman) czy <strong>zasoby specyficzne</strong> dla modalności (Gopher i Navon).</p>
+<figure class="sch">
+<figcaption>Model zasobów Kahnemana (1973)</figcaption>
+<ol class="sch-flow"><li><b>Pobudzenie</b><span>zależy od trudności zadania</span></li><li><b>Dostępne zasoby</b><span>pojemność uwagi</span></li><li class="hi"><b>Polityka alokacji</b><span>trwałe dyspozycje, chwilowe intencje, ocena zapotrzebowania</span></li><li><b>Działanie</b></li></ol>
+<p class="sch-note">Zadanie podwójne (Spelke, Hirst, Neisser): po 6 tygodniach ćwiczeń czytanie i dyktando przestają ze sobą kolidować.</p>
+</figure>
+<div class="lead">
 <p><strong>Daniel Kahneman (1973)</strong>: teoria zasobów uwagi — w odróżnieniu od teorii selekcji wiąże uwagę z całością psychiki jednostki, a nie tylko z procesami poznawczymi. Mieści się w nurcie przetwarzania informacji, ale nawiązuje do ekologicznej teorii Gibsona. <span class="src">s. 106–107</span></p>
-<details class="block" open="">
+</div>
+<details class="sec">
 <summary>Neisser: krytyka filtrów i badanie z nałożonymi nagraniami</summary>
-<div class="inner">
+<div class="body">
 <ul>
 <li>Neisser (1976), badania z Robertem Becklenem (Neisser i Becklen, 1975), krytykuje teorie filtrów jako absurdalne z fizycznego i racjonalnego punktu widzenia. W teorii informacji i komunikacji filtr to urządzenie, przez które informacja docierająca do wejścia nie ma wpływu na wyjście, czyli na zachowanie — w tym sensie bylibyśmy filtrami promieni kosmicznych czy feromonów owadów. <span class="src">s. 107</span></li>
-<li>Nie odfiltrowujemy docierających bodźców, ale pobieramy takie bodźce z otoczenia, które są nam potrzebne. Uwaga jest aktywna, nie pasywna; pobieraniem kierują schematy — wynika to z teorii cyklu percepcyjnego (<a href="wyklad-2.html#cykl">2.4.4</a>).</li>
+<li>Nie odfiltrowujemy docierających bodźców, ale pobieramy takie bodźce z otoczenia, które są nam potrzebne. Uwaga jest aktywna, nie pasywna; pobieraniem kierują schematy — wynika to z teorii cyklu percepcyjnego (<a href="#cykl">2.4.4</a>).</li>
 <li><strong>Kahneman (1973, s. 2)</strong>: główną funkcją terminu „uwaga” jest „dostarczenie etykiety dla pewnego mechanizmu wewnętrznego, który determinuje ważność bodźców, a tym samym uniemożliwia przewidywanie zachowania tylko i wyłącznie na podstawie samych bodźców”.</li>
 <li>Uwaga jest mechanizmem wybierającym bodźce, na które należy zareagować — ważne dla jednostki, a nie o z góry określonych cechach fizycznych. Nie reagujemy na wrzaski, ale na cichy szept, jeśli niesie ważną informację. To uwolnienie się od zdeterminowania zachowania przez same tylko właściwości bodźców.</li>
 </ul>
@@ -677,9 +474,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </ul>
 </div>
 </details>
-<details class="block" open="">
+<details class="sec">
 <summary>Kahneman: pojemność uwagi i polityka alokacji</summary>
-<div class="inner">
+<div class="body">
 <p>Pojemność uwagi to ilość zasobów poznawczych, które możemy poświęcić na problemy i zadania. Zależy od: <span class="src">s. 108–109</span></p>
 <div class="cards">
 <div class="card"><h4>1. Trudność zadania</h4><p>Trudność zadania: łatwe — mało zasobów, trudne — dużo. Przy zadaniach łatwych możemy robić coś innego (liczyć koszt trzech kart po 27 zł i słuchać radia), ale nie przy wypełnianiu PIT-u.</p></div>
@@ -717,9 +514,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </figure>
 </div>
 </details>
-<details class="block" id="r3-podwojne" open="">
+<details class="sec">
 <summary>Podzielność uwagi: zadanie podwójne i pule zasobów</summary>
-<div class="inner">
+<div class="body">
 <ul>
 <li>Jednostka dysponuje jednym źródłem zasobów uwagi. Przy uwadze podzielnej (dwa zadania naraz) sprawność się zmniejsza. Zmniejszenie wysiłku na którymkolwiek zadaniu doprowadzi do utrzymania pierwotnej sprawności — wysiłek zmniejsza dobre opanowanie zadania. <span class="src">s. 109–110</span></li>
 <li>Spelke, Hirst i Neisser (1976) — zadanie podwójne: ciche czytanie tekstu i jednoczesne pisanie dyktanda. Po <strong>6 tygodniach</strong> ćwiczeń: dyktando bez błędów, czytanie z pełnym zrozumieniem. Ludzie dysponują ograniczoną pulą zasobów uwagi; po ćwiczeniu zadania przestają ze sobą interferować.</li>
@@ -765,40 +562,47 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </ul>
 </div>
 </details>
-<div class="st-check"><button data-check="poznawcza/fiszki:8dc50b56" data-title="Alokacja zasobów uwagi — teorie zasobów" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div></section>
-<!-- ============ 3.4 ============ -->
-<section class="chapter" id="r3-4">
-<div class="chapter-head"><span class="num">3.4</span><h2>Dystraktory</h2></div>
+<p class="sch-part">C. Dystrakcja, automatyzmy i refleksyjność</p><div class="st-check"><button data-check="poznawcza/fiszki:8dc50b56" data-title="Alokacja zasobów uwagi — teorie zasobów" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div>
+<!-- 9 -->
+<h2 data-num="3.4" id="r3-4">Dystraktory</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> <strong>dystraktory</strong> mogą być <strong>zewnętrzne</strong> albo <strong>wewnętrzne</strong> (własne myśli), a zakłócana czynność też zewnętrzna albo wewnętrzna – razem cztery pola (tab. 3.2). Najgorsze dla człowieka i najtrudniejsze do badania: myśli zakłócające myślenie. Próba tłumienia myśli daje <strong>efekt rykoszetu</strong> (Wegner, białe niedźwiedzie).</p>
+<figure class="sch">
+<figcaption>Klasyfikacja dystraktorów (tab. 3.2)</figcaption>
+<div class="sch-matrix" style="grid-template-columns:auto 1fr 1fr">
+<div></div><div class="ax">Czynność zewnętrzna</div><div class="ax">Czynność wewnętrzna</div>
+<div class="ax">Dystraktor zewnętrzny</div><div class="c"><b>karetka zagłusza rozmowę</b></div><div class="c"><b>muzyka sąsiada przy planowaniu</b></div>
+<div class="ax">Dystraktor wewnętrzny</div><div class="c"><b>myśli o spotkaniu przy jeździe</b></div><div class="c hi"><b>myśli o odrzuceniu przy pisaniu</b></div>
+</div>
+</figure>
+<details class="sec">
+<summary>Podstawy</summary>
+<div class="body">
 <ul>
 <li>Dystraktory to bodźce odwracające uwagę. Mogą pochodzić z zewnątrz albo jednostka niejako sama sobie je eksponuje. Większość badań dotyczy dystraktorów zewnętrznych, które nie są kontrolowane przez jednostkę, lecz przez badacza. <span class="src">s. 112</span></li>
 <li>Często sama jednostka zadaje sobie różne procesy, które mogą zakłócać jej aktywność poznawczą, zwykle nieintencjonalnie: zastanawiamy się, czy wykonamy zadanie mistrzowsko → przypominamy sobie porażki → nabieramy przekonania o niskich kompetencjach → mniej się staramy.</li>
 <li>Aktywność też może mieć charakter zewnętrzny (np. przepisywanie tekstu) albo wewnętrzny (rozważanie problemów, planowanie). Skrzyżowanie obu podziałów daje tabelę 3.2.</li>
-</ul>
-<h4>Tabela 3.2 — Klasyfikacja dystraktorów w relacji do typu aktywności</h4>
-<div class="table-wrap"><table>
+</ul><h4>Tabela 3.2 — Klasyfikacja dystraktorów w relacji do typu aktywności</h4><div class="table-wrap"><table>
 <thead><tr><th>Dystraktor ↓ / czynność →</th><th>czynność zewnętrzna</th><th>czynność wewnętrzna</th></tr></thead>
 <tbody>
 <tr><td>zewnętrzny</td><td style="font-weight:400;white-space:normal">odgłos karetki zagłuszający rozmowę</td><td style="font-weight:400;white-space:normal">muzyka u sąsiada w czasie planowania referatu</td></tr>
 <tr><td>wewnętrzny</td><td style="font-weight:400;white-space:normal">myśli o nieprzyjemnym spotkaniu w czasie prowadzenia samochodu</td><td style="font-weight:400;white-space:normal">myśli o odrzuceniu w czasie pisania artykułu</td></tr>
 </tbody>
-</table></div>
-<ul>
+</table></div><ul>
 <li>Badacze zajmują się głównie górnym wierszem: peryferyjnymi oddziaływaniami bodźców zewnętrznych, czyli uwagą selektywną i podzielną; rzadziej aktywnością zewnętrzną zakłócaną przez dystraktory wewnętrzne. <span class="src">s. 113</span></li>
 <li>Ostatnie pole (dystraktor wewnętrzny + czynność wewnętrzna) jest awersyjne dla badaczy (słaba kontrola zmiennych), a dla wielu ludzi to udręka: myśli intruzywne albo ruminacje.</li>
-</ul>
-<div class="cards">
+</ul><div class="cards">
 <div class="card"><h4>Myśli intruzywne</h4><p>Myśli i obrazy pojawiające się niezależnie od woli, natrętne, zwykle nieprzyjemne. Próby usunięcia dają efekt paradoksalny — jeszcze większą częstość, czyli efekt rykoszetu (Wegner, 1989; <a href="#ramka-3-2">ramka 3.2</a>). Spotyka się to w psychoterapii.</p></div>
 <div class="card"><h4>Ruminacje</h4><p>„Przeżuwanie” pewnych myśli — wielokrotne powracanie do problemów. W przeciwieństwie do myśli intruzywnych nie mają charakteru przymusowego, choć stają się motywem przewodnim myślenia.</p></div>
-</div>
-<h4>Funkcja adaptacyjna myśli intruzywnych</h4>
-<ul>
+</div><h4>Funkcja adaptacyjna myśli intruzywnych</h4><ul>
 <li>Tallis (1999), w perspektywie ewolucjonistycznej: myśli intruzywne sprzyjają adaptacji, bo poszerzają repertuar czynności psychicznych oraz zachowań organizmu; pozwalają wyjść poza schematy i sprzyjają twórczości. Są dla rozwoju intelektualnego jak przypadkowe mutacje genów dla procesu ewolucji; ceną plastyczności jest „strumień piekła” (metafora D.H. Lawrence’a). <span class="src">s. 113</span></li>
 <li>Barlow (1988): zjawiska intruzywne to prymitywny system alarmowy, przygotowujący do działania zaradczego. Musi być niespecyficzny i niezawodny, bo przeoczenie sygnału bywa groźne — jak w teorii detekcji sygnałów, przy wysokich kosztach pominięcia lepiej o fałszywy alarm. Widać to w PTSD (alarmy od bodźców przypadkowo skojarzonych z traumą) i gdy dopływ stymulacji z zewnątrz jest wyraźnie zredukowany (wieczór, noc) — wtedy wielu ludzi szuka stymulacji, by odpędzić niepożądane myśli i obrazy. <span class="src">s. 113–114</span></li>
 <li>Problem „Ja myślę” vs „Pomyślało mi się” prowadzi do rozróżnienia czynności automatycznych i kontrolowanych (<a href="#r3-5">3.5</a>).</li>
 </ul>
-<details class="block ramka" id="ramka-3-2">
+</div>
+</details>
+<details class="sec ramka">
 <summary><span><span class="kind">Ramka 3.2</span>Efekt rykoszetu — czyli niemyślenie o białych niedźwiedziach</span></summary>
-<div class="inner">
+<div class="body">
 <blockquote>„Zniesienie tłumienia prowadzi do rykoszetu w zakresie ekspresji, a to wymaga coraz silniejszego tłumienia w celu wyeliminowania niepożądanych myśli. To silniejsze tłumienie z kolei daje jeszcze silniejszy rykoszet […]” (Wegner, 1989, s. 170).</blockquote>
 <ul>
 <li><strong>Wegner i in. (1987)</strong>: przez 5 minut badani relacjonowali na głos wszystkie myśli, starając się nie myśleć o białych niedźwiedziach. W porównaniu z grupą kontrolną myśleli o nich znacznie częściej. <span class="src">s. 114</span></li>
@@ -811,14 +615,25 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <li><strong>Wegner, Schneider, Carter i White (1987)</strong>: czy dołączenie zewnętrznego dystraktora zmniejszy częstość zakazanych myśli? Grupa 2 miała, gdy pojawi się niedźwiedź, natychmiast pomyśleć o <strong>czerwonym volkswagenie</strong>. Po 5 minutach myślała o niedźwiedziach rzadziej niż grupa 1 — działa „autodystrakcja”. Dlatego ludzie słuchają muzyki przy pracy: przeszkadza, ale chroni przed myślami intruzywnymi.</li>
 </ul>
 </div>
-</details>
-<div class="st-check"><button data-check="poznawcza/fiszki:e0d5161b,poznawcza/fiszki:f9bf3de6,poznawcza/fiszki:cb2f7953" data-title="Dystraktory" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>3 pytania</span></span></button></div></section>
-<!-- ============ 3.5 ============ -->
-<section class="chapter" id="r3-5">
-<div class="chapter-head"><span class="num">3.5</span><h2>Czynności automatyczne i kontrolowane</h2></div>
-<p>Kolega pukał do drzwi, które chciał otworzyć od środka, i czekał na „Proszę”; ktoś podlewa sztuczne kwiaty. Istnieje wiele czynności wykonywanych poza świadomą kontrolą — nie tylko zjawiska intruzywne, ale też czynności bardzo dobrze opanowane, przeuczone (pisanie, prowadzenie samochodu). Rozróżnienie wprowadzili Posner i Snyder (1975) oraz Schneider i Shiffrin (1977). <span class="src">s. 115</span></p>
-<h4>Tabela 3.3 — Porównanie procesów automatycznych i kontrolowanych</h4>
-<div class="table-wrap"><table>
+</details><div class="st-check"><button data-check="poznawcza/fiszki:e0d5161b,poznawcza/fiszki:f9bf3de6,poznawcza/fiszki:cb2f7953" data-title="Dystraktory" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>3 pytania</span></span></button></div>
+<!-- 10 -->
+<h2 data-num="3.5" id="r3-5">Czynności automatyczne i kontrolowane</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> rozróżnienie Posnera i Snydera oraz Schneidera i Shiffrina: procesy <strong>automatyczne</strong> są szybkie, równoległe, nieświadome i mało kosztowne; <strong>kontrolowane</strong> – wolne, sekwencyjne, świadome i kosztowne. Przetwarzanie przeduwagowe pokazują Corteen i Wood. Logan i Nęcka: to <strong>kontinuum</strong>, a nie dychotomia. Automaty dają typowe <strong>błędy</strong> (tab. 3.4) i <strong>efekt Stroopa</strong>.</p>
+<figure class="sch">
+<figcaption>Automatyczne a kontrolowane (tab. 3.3)</figcaption>
+<div class="sch-matrix" style="grid-template-columns:auto 1fr 1fr">
+<div></div><div class="ax">Automatyczne</div><div class="ax">Kontrolowane</div>
+<div class="ax">Świadomość</div><div class="c"><b>nie angażują</b></div><div class="c"><b>angażują</b></div>
+<div class="ax">Zasoby uwagi</div><div class="c hi"><b>małe</b></div><div class="c"><b>duże</b></div>
+<div class="ax">Przebieg</div><div class="c"><b>równoległy</b></div><div class="c"><b>sekwencyjny</b></div>
+<div class="ax">Zadania</div><div class="c"><b>znane, łatwe</b></div><div class="c hi"><b>nowe, trudne</b></div>
+<div class="ax">Szybkość</div><div class="c hi"><b>duża</b></div><div class="c"><b>mała</b></div>
+</div>
+</figure>
+<details class="sec">
+<summary>Podstawy</summary>
+<div class="body">
+<p>Kolega pukał do drzwi, które chciał otworzyć od środka, i czekał na „Proszę”; ktoś podlewa sztuczne kwiaty. Istnieje wiele czynności wykonywanych poza świadomą kontrolą — nie tylko zjawiska intruzywne, ale też czynności bardzo dobrze opanowane, przeuczone (pisanie, prowadzenie samochodu). Rozróżnienie wprowadzili Posner i Snyder (1975) oraz Schneider i Shiffrin (1977). <span class="src">s. 115</span></p><h4>Tabela 3.3 — Porównanie procesów automatycznych i kontrolowanych</h4><div class="table-wrap"><table>
 <thead><tr><th>Procesy automatyczne</th><th>Procesy kontrolowane</th></tr></thead>
 <tbody>
 <tr><td style="font-weight:400">nie angażują świadomości</td><td style="font-weight:400">angażują świadomość</td></tr>
@@ -829,9 +644,11 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <tr><td style="font-weight:400">proste procesy poznawcze</td><td style="font-weight:400">złożone procesy poznawcze</td></tr>
 </tbody>
 </table></div>
-<details class="block" open="">
+</div>
+</details>
+<details class="sec">
 <summary>Przetwarzanie przeduwagowe: Corteen i Wood (1972)</summary>
-<div class="inner">
+<div class="body">
 <ul>
 <li>Do procesów automatycznych należą procesy przetwarzania przeduwagowego. <span class="src">s. 115–116</span></li>
 <li>Corteen i Wood (1972): najpierw warunkowy odruch z negatywną emocją — nazwy miast łączono z lekkim prądem, co podnosiło przewodnictwo skóry (GSR). Potem słuchanie dwuuszne: badani powtarzali tekst z jednego ucha, a do drugiego trafiały słowa, wśród nich nazwy miast.</li>
@@ -840,9 +657,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <div class="key"><span class="label">Generalizacja semantyczna — dwa mechanizmy</span><p>(1) Podczas warunkowania badany zorientował się, że prąd towarzyszy nazwom miast, więc w pamięci semantycznej wszystkie nazwy miast skojarzyły się w pewnym stopniu z szokiem. (2) Podczas słuchania dwuusznego nazwy niewzmacniane pobudzały reprezentacje w słowniku wewnętrznym, a aktywizacja rozprzestrzeniała się na pozycje sąsiednie semantycznie. Ten drugi mechanizm może działać bez udziału świadomości.</p></div>
 </div>
 </details>
-<details class="block" open="">
+<details class="sec">
 <summary>Podział nie jest dychotomiczny: Logan i Nęcka</summary>
-<div class="inner">
+<div class="body">
 <ul>
 <li>Gordon Logan (1988): podział automatyczne/kontrolowane to duże uproszczenie; obie grupy są niejednorodne. Do automatycznych należy efekt torowania percepcyjnego — ułatwienie spostrzegania wskutek odebrania wcześniej innego bodźca, którego nie można uświadomić ani świadomie zmienić. Wiązanie krawata jest automatyczne, ale z wysiłkiem można uświadomić sobie jego fazy. <span class="src">s. 116</span></li>
 <li>Nęcka (2002): cztery właściwości procesów automatycznych — nieodwołalność, balistyczny charakter, bezwysiłkowość i nieświadomość — wszystkie stopniowalne. Procesy przypominają raczej pociski samonaprowadzające (rakiety cruise) niż zwykłe pociski: mogą zmieniać swoje właściwości w czasie stosownie do warunków. Podział ma charakter ciągły.</li>
@@ -858,9 +675,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </table></div>
 </div>
 </details>
-<details class="block" open="">
+<details class="sec">
 <summary>Tabela 3.4 — Błędy wynikające z działania procesów automatycznych</summary>
-<div class="inner">
+<div class="body">
 <p>Procesy automatyczne ułatwiają nam funkcjonowanie poznawcze, ale mogą prowadzić do deficytów (za: Sternberg, 1996). <span class="src">s. 117–118</span></p>
 <div class="table-wrap"><table>
 <thead><tr><th>Rodzaj błędu</th><th>Na czym polega</th><th>Przykład</th></tr></thead>
@@ -877,9 +694,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <p>Ryc. 3.12 (rysunek Andrzeja Mleczki): ilustracja błędu zależnego od danych albo błędu opisu.</p>
 </div>
 </details>
-<details class="block ramka" id="ramka-3-3">
+<details class="sec ramka">
 <summary><span><span class="kind">Ramka 3.3</span>Efekt Stroopa i jego odmiany</span></summary>
-<div class="inner">
+<div class="body">
 <p>Technika Stroopa (1935) służy do badania procesów poznawczych i emocjonalnych, zwłaszcza tego, jak dzięki procesowi automatyzacji jednostka uczy się ignorować część komunikatów i reagować tylko na pozostałe. <span class="src">s. 118–122</span></p>
 <ul>
 <li>Zadanie: jak najszybciej odczytywać kolory, którymi wydrukowano słowa, ignorując ich treść. Słowo „niebieski” wydrukowane na czerwono → poprawna odpowiedź „czerwony”, ale automatyczne czytanie podsuwa „niebieski”. Badani muszą powstrzymywać reakcję automatyczną i reagować tylko na sensoryczne właściwości bodźca. Pojawia się interferencja — wolniejsze odpowiedzi i więcej błędów — czyli efekt Stroopa. Słabszy konflikt daje np. „niebo” wydrukowane na zielono.</li>
@@ -903,25 +720,31 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <li>Emocjonalny test Stroopa wykorzystywano jako pośredni wskaźnik postępów psychoterapii. Foa i in. (1991): kobiety po gwałcie nazywały kolory słów neutralnych i związanych z sytuacją („duszenie”, „ziemia”, „wstyd”); w miarę terapii efekt malał. Ostrożnie: jednak i tam mógł występować efekt automatyzacji, który mógł być błędnie przypisywany postępom psychoterapii. Przegląd: Williams, Mathews i McLeod (1996).</li>
 </ul>
 </div>
-</details>
-<div class="st-check"><button data-check="poznawcza/fiszki:4fef2f81" data-title="Czynności automatyczne i kontrolowane" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div></section>
-<!-- ============ 3.6 ============ -->
-<section class="chapter" id="r3-6">
-<div class="chapter-head"><span class="num">3.6</span><h2>Refleksyjność i bezrefleksyjność</h2></div>
-<p>Teoria refleksyjności została sformułowana przez Ellen Langer (1978; 1993; Chanowitz i Langer, 1980). Nawiązuje do teorii kierowania zasobami uwagi i do rozróżnienia czynności automatycznych i kontrolowanych. <span class="src">s. 122–123</span></p>
-<ul>
+</details><div class="st-check"><button data-check="poznawcza/fiszki:4fef2f81" data-title="Czynności automatyczne i kontrolowane" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div>
+<!-- 11 -->
+<h2 data-num="3.6" id="r3-6">Refleksyjność i bezrefleksyjność</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> <strong>Ellen Langer</strong>: <strong>refleksyjność</strong> to aktywne tworzenie nowych kategorii i rozróżnień, stan gotowości całej osoby (nie tylko kontrola uwagi). <strong>Bezrefleksyjność</strong> to działanie według starych kategorii, m.in. przez <strong>przedwczesne związanie poznawcze</strong>. Informacja przyjęta bezrefleksyjnie potrafi pogorszyć nawet proste zadanie percepcyjne (ramka 3.4).</p>
+<figure class="sch">
+<figcaption>Refleksyjność a kontrola</figcaption>
+<div class="sch-balance"><div class="pos"><b>Refleksyjność</b><ul><li>nowe kategorie i rozróżnienia</li><li>otwartość na nowe informacje</li><li>więcej niż jedna perspektywa</li></ul></div><div aria-hidden="true" class="mid">↔</div><div class="neg"><b>Bezrefleksyjność</b><ul><li>stare kategorie, sztywne</li><li>przedwczesne związanie poznawcze</li><li>działanie z jednej perspektywy</li></ul></div></div>
+<p class="sch-note">Pozór: automatyczne ≈ bezrefleksyjne, kontrolowane ≈ refleksyjne – u Langer refleksyjność dotyczy <strong>osobowości jako całości</strong>.</p>
+</figure>
+<details class="sec">
+<summary>Podstawy</summary>
+<div class="body">
+<p>Teoria refleksyjności została sformułowana przez Ellen Langer (1978; 1993; Chanowitz i Langer, 1980). Nawiązuje do teorii kierowania zasobami uwagi i do rozróżnienia czynności automatycznych i kontrolowanych. <span class="src">s. 122–123</span></p><ul>
 <li>Refleksyjność to adaptacyjne tworzenie kategorii, które dobrze określają zmieniającą się naturę otoczenia jednostki, zwłaszcza społecznego. Związek z czynnościami automatycznymi i kontrolowanymi polega na pozornym podobieństwie czynności automatycznych do stanu bezrefleksyjności, czynności kontrolowanych zaś — do stanu refleksyjności.</li>
-</ul>
-<blockquote>Langer (1993, s. 139): refleksyjność i bezrefleksyjność to „podstawowe stany organizmu jako całości (sposoby istnienia), które obejmują zarówno czynniki poznawcze, jak i afektywne. […] Refleksyjność uważam za swoiście manifestowany stan gotowości i żywej świadomości. Ogólnie refleksyjność przejawia się w aktywnym przetwarzaniu danych, odznaczających się poznawczym różnicowaniem: tworzeniem nowych kategorii i rozróżnień”.</blockquote>
-<ul>
+</ul><blockquote>Langer (1993, s. 139): refleksyjność i bezrefleksyjność to „podstawowe stany organizmu jako całości (sposoby istnienia), które obejmują zarówno czynniki poznawcze, jak i afektywne. […] Refleksyjność uważam za swoiście manifestowany stan gotowości i żywej świadomości. Ogólnie refleksyjność przejawia się w aktywnym przetwarzaniu danych, odznaczających się poznawczym różnicowaniem: tworzeniem nowych kategorii i rozróżnień”.</blockquote><ul>
 <li>Refleksyjność dotyczy osobowości jako całości. Tradycyjnie kontrola to „intencjonalne manipulowanie materiałem w celu uzyskania pożądanych wyników” (Chanowitz i Langer, 1980, s. 98); koncepcje automatyczne/kontrolowane koncentrują się na zewnętrznych objawach kontroli. U Langer kontrola obejmuje osiąganie pożądanych wyników w zmieniających się okolicznościach, lecz także zmiany Ja.</li>
 <li>Poszukiwanie sensu, które prowadzi do odczucia piękna, jest czynnością refleksyjną — dokonujemy nowych rozróżnień albo wprowadzamy nowe kategoryzacje. Tablice „Sunrise Point” i „Sunset Point” w Wielkim Kanionie skłaniają do czynności bezrefleksyjnych: tłumy bezrefleksyjnie utrwalają te same widoki.</li>
 <li>Dokonywanie rozróżnień i wprowadzanie nowych kategoryzacji jest możliwe w każdym momencie opanowania pewnej czynności, także dobrze opanowanej. Tej samej płyty można słuchać refleksyjnie (nowe elementy, wzruszenia) albo bezrefleksyjnie (oczekiwanie, że wszystko będzie jak poprzednio). Doświadczenie daje nam możliwość robienia tego na różne sposoby.</li>
 <li>Kontrola nie polega na tym, by uzyskiwać powtarzalne efekty. To proces prowadzący do uzyskiwania efektów w zmieniającym się środowisku, interakcja między zmieniającym się środowiskiem a zmieniającym się Ja. George Mallory zapytany o Everest: „Bo on istnieje”; Chanowitz i Langer dopowiadają: „…a ja jestem tutaj”. Dla narciarza Yuichiro Miury ta sama góra była miejscem do zjazdu. W terminach Jamesa Gibsona: ten sam obiekt stanowi różne „afordancje” dla różnych osób, czyli różne możliwości do działania (<a href="wyklad-2.html#r2-5">2.5.2</a>). <span class="src">s. 123–124</span></li>
 </ul>
-<details class="block" open="">
+</div>
+</details>
+<details class="sec">
 <summary>Przedwczesne związanie poznawcze</summary>
-<div class="inner">
+<div class="body">
 <ul>
 <li>Po utworzeniu kategorii funkcjonowanie się stabilizuje. W skrajnych przypadkach człowiek może zostać usidlony przez kategorie, które sobie wcześniej stworzył i poza które nie potrafi wyjść w żaden sposób. Nawet jednorazowy kontakt może prowadzić do <strong>przedwczesnego związania poznawczego</strong>, czyli sztywnego interpretowania informacji zaakceptowanych w sposób bezrefleksyjny. <span class="src">s. 124</span></li>
 <li>Przykład (Chanowitz i Langer, 1981): dziewczyna mimochodem słyszy, że ofiary przemocy seksualnej są „same sobie winne”. Jeśli przyjmie to bez refleksji, a sama stanie się ofiarą, może poczuć silną winę i nie zauważyć, że odpowiedzialny jest sprawca.</li>
@@ -929,9 +752,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </ul>
 </div>
 </details>
-<details class="block ramka" id="ramka-3-4">
+<details class="sec ramka">
 <summary><span><span class="kind">Ramka 3.4</span>Konsekwencje bezrefleksyjności</span></summary>
-<div class="inner">
+<div class="body">
 <ul>
 <li>Chanowitz i Langer (1981): informacja przyjęta bezrefleksyjnie obniża wykonanie prostego zadania percepcyjnego (zależność od pola). Badani dowiadywali się o zaburzeniu percepcyjnym występującym u <strong>10%</strong> albo u <strong>80%</strong> populacji; grupa kontrolna nie dostała tej informacji. Połowę każdej grupy proszono, by zastanowiła się, jak by to było, gdyby sama miała to zaburzenie („myślenie”), połowę nie („niemyślenie”). Wszyscy dowiedzieli się potem, że mają to zaburzenie. <span class="src">s. 124–125</span></li>
 <li>Test niezależności od pola: ocena, czy linia jest pionowa, na tle przechylonej ramki w zaciemnionym pokoju (ramka to dystraktor); druga wersja — figury ukryte w tle.</li>
@@ -957,9 +780,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </ul>
 </div>
 </details>
-<details class="block" open="">
+<details class="sec">
 <summary>Skąd refleksyjność, jakie ma skutki i czym różni się od kontroli</summary>
-<div class="inner">
+<div class="body">
 <ul>
 <li>Czy refleksyjność wynika wyłącznie z wewnętrznego nastawienia jednostki, czy może być wyzwalana przez rozmaite czynniki zewnętrzne? Doliński i współpracownicy: bezrefleksyjność bywa skutkiem huśtawki emocjonalnej — nagłe ustanie źródła emocji (np. lęku) stawia umysł w stanie „między programami”, w którym dowolny bodziec może uruchomić w sposób bezrefleksyjny jakieś zachowanie (Doliński, 2003). <span class="src">s. 126</span></li>
 <li>Langer (1993): refleksyjność ma ważne konsekwencje dla zdrowia człowieka. Pozornie bezrefleksyjność jest korzystniejsza, bo pozwala uniknąć wysiłku poznawczego czy napięcia. Tymczasem w domu opieki pensjonariusze ćwiczący „uważność” (medytacja, zachęta do aktywnego stosunku do regulaminu) po 2 latach mieli <strong>czterokrotnie niższą śmiertelność</strong> niż grupa funkcjonująca „tradycyjnie”, podporządkowana regulaminowi.</li>
@@ -968,9 +791,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </ul>
 </div>
 </details>
-<details class="block ramka" id="ramka-3-5">
+<details class="sec ramka">
 <summary><span><span class="kind">Ramka 3.5</span>Udzielanie pomocy — bezrefleksyjne?</span></summary>
-<div class="inner">
+<div class="body">
 <p><strong>Langer, Blank i Chanowitz (1978)</strong>: w bibliotece działa tylko jedna kserokopiarka, tworzy się kolejka. Współpracownik badaczy prosi o wpuszczenie jedną z trzech próśb: <span class="src">s. 127</span></p>
 <ol type="a">
 <li>„Przepraszam, czy mogę skorzystać z ksero?” — bez uzasadnienia;</li>
@@ -998,18 +821,28 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </ul>
 </div>
 </details>
-<div class="st-check"><button data-check="poznawcza/fiszki:ceb8a5c7" data-title="Refleksyjność i bezrefleksyjność" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div></section>
-<!-- ============ 3.7 ============ -->
-<section class="chapter" id="r3-7">
-<div class="chapter-head"><span class="num">3.7</span><h2>Uwaga a świadomość</h2></div>
+<p class="sch-part">D. Uwaga a świadomość</p><div class="st-check"><button data-check="poznawcza/fiszki:ceb8a5c7" data-title="Refleksyjność i bezrefleksyjność" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div>
+<!-- 12 -->
+<h2 data-num="3.7" id="r3-7">Uwaga a świadomość</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> to, co jest w centrum uwagi, jest świadome – ale <strong>świadomość nie selekcjonuje</strong>, raczej <strong>rejestruje</strong> zdarzenia psychiczne. Spór o introspekcję (Kreutz, Lewicki) i przełom Ericssona i Simona: uświadomienie procesu może go zmienić. <strong>Baars</strong>: świadomość jako <strong>teatr umysłu</strong> – globalna przestrzeń robocza (scena), która udostępnia informacje tysiącom nieświadomych systemów eksperckich.</p>
+<figure class="sch">
+<figcaption>Teatr umysłu Baarsa</figcaption>
+<ol class="sch-flow"><li><b>Kora sensoryczna</b><span>treści z zewnątrz i z pamięci</span></li><li class="hi"><b>Scena: przestrzeń robocza</b><span>świadomość, mała pojemność; oświetla ją uwaga</span></li><li><b>Widownia: systemy eksperckie</b><span>nieświadome, tworzą koalicje i rywalizują</span></li></ol>
+<p class="sch-note">Za kulisami <strong>konteksty</strong> (reżyser) – nieświadome czynniki, które decydują, co trafia na scenę. Świadomość <strong>nie selekcjonuje</strong>, tylko <strong>daje dostęp</strong> do informacji całemu systemowi.</p>
+</figure>
+<details class="sec">
+<summary>Podstawy</summary>
+<div class="body">
 <ul>
 <li>Najprościej: kiedy coś znajduje się w centrum pola uwagi, to jednocześnie jest świadome. Ale świadomość nie pełni funkcji uwagi — nie selekcjonuje bodźców ani nie określa zaangażowania. Bardziej przypomina wewnętrzne oko przyglądające się procesom psychicznym albo strumień światła punktowego oświetlający fragment naszego życia psychicznego; nie kontroluje, lecz jest rejestratorem zdarzeń psychicznych. <span class="src">s. 126–128</span></li>
 <li>W psychologii introspekcyjnej uważano, że przez świadomość można poznać inne procesy psychiczne, a introspekcja (badanie świadomości) jest główną metodą. Mieczysław Kreutz (<em>Metody współczesnej psychologii</em>, 1962) bronił użyteczności introspekcji. Andrzej Lewicki (1965): najpierw trzeba poznać jej mechanizm psychologiczny; introspekcja nie jest peryskopem, jest metodą pośrednią (np. przez język), a jej wiarygodność trudno sprawdzić.</li>
 <li>Przełom: Ericsson i Simon (1980) — uświadamianie sobie własnych procesów psychicznych może zmieniać ich przebieg: czasem daje nowe rozwiązania, czasem zmienia intensywność (uświadomiona emocja słabnie — siła tej emocji maleje — albo przechodzi w inną). Przywrócili zainteresowanie świadomością i technikami głośnego myślenia.</li>
 </ul>
-<details class="block" open="">
+</div>
+</details>
+<details class="sec">
 <summary>Teoria Bernarda Baarsa — świadomość jako teatr umysłu</summary>
-<div class="inner">
+<div class="body">
 <p>Teoria Bernarda Baarsa ma na celu wyjaśnienie procesu sterowania zachowaniem w długiej perspektywie czasowej (pamięć operacyjna działa w krótkiej). Uwagę „skupiamy”, „poświęcamy”, „kierujemy” (Baars, 1999), a świadomość można „mieć”, ale można ją też „stracić”. Świadomość nie selekcjonuje informacji, lecz daje do nich dostęp. <em>Reportability</em> („sprawozdawalność”) jest czymś więcej aniżeli zdolność do werbalizowania treści świadomości — artyści wyrażają ją przez obraz, muzykę, taniec. <span class="src">s. 128</span></p>
 <div class="table-wrap"><table>
 <thead><tr><th>Plan funkcjonalny</th><th>Plan strukturalny</th></tr></thead>
@@ -1058,98 +891,112 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <li>Zaleta: wyjaśnia zachowanie w dłuższej perspektywie czasowej, a nie tylko to, co dzieje się w laboratorium podczas eksperymentu.</li>
 </ul>
 </div>
-</details>
-<div class="st-check"><button data-check="poznawcza/fiszki:93ebc327" data-title="Uwaga a świadomość" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div></section>
-<!-- ============ PRZETARG ============ -->
-<section class="chapter" id="r3-przetarg">
-<div class="chapter-head"><span class="num">+</span><h2>Przetarg między szybkością a poprawnością</h2></div>
-<div class="flag"><span class="label">Spoza rozdziału — do potwierdzenia na wykładzie</span>Sylabus wymienia ten punkt, ale rozdział 3 Maruszewskiego go nie omawia. Poniżej krótka wiedza podręcznikowa.</div>
-<ul>
+</details><div class="st-check"><button data-check="poznawcza/fiszki:93ebc327" data-title="Uwaga a świadomość" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div>
+<!-- 13 -->
+<h2 data-num="+" id="r3-przetarg">Przetarg między szybkością a poprawnością</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> punkt z sylabusa spoza rozdziału: <strong>im szybciej, tym więcej błędów</strong> – i odwrotnie. Osoba badana sama ustawia ten kompromis, więc sprawności <strong>nie ocenia się tylko po czasie albo tylko po błędach</strong>. Kompromis przesuwają instrukcja, nagrody i koszt błędu, podobnie jak kryterium w detekcji sygnałów.</p>
+<details class="sec">
+<summary>Podstawy</summary>
+<div class="body">
+<div class="flag"><span class="label">Spoza rozdziału — do potwierdzenia na wykładzie</span>Sylabus wymienia ten punkt, ale rozdział 3 Maruszewskiego go nie omawia. Poniżej krótka wiedza podręcznikowa.</div><ul>
 <li><strong>Przetarg między szybkością a poprawnością</strong> (<em>speed–accuracy trade-off</em>, SAT): im szybciej odpowiadamy, tym więcej popełniamy błędów, a im staranniej unikamy błędów, tym wolniej reagujemy. Osoba badana sama, często nieświadomie, ustala ten kompromis.</li>
 <li>Wniosek metodologiczny: nie da się ocenić sprawności tylko po czasie reakcji albo tylko po liczbie błędów. Krótszy czas przy większej liczbie błędów może oznaczać zmianę strategii, a nie lepsze przetwarzanie. Por. <a href="cwiczenia-1.html#c1-cr">czas reakcji i błędy, ćwiczenia 1</a>.</li>
 <li>Na przetarg wpływają m.in. instrukcja („odpowiadaj jak najszybciej” vs „jak najdokładniej”), nagrody i kary oraz koszt błędu — podobnie jak <a href="#r3-3a">macierz wypłat</a> w detekcji sygnałów.</li>
 <li>Powiązania z rozdziałem: w <a href="#ramka-3-3">zadaniu Stroopa</a> interferencja przejawia się i wolniejszymi odpowiedziami, i większą liczbą błędów. U Mackwortha błędy wynikały z wątpliwości obserwatora, czyli z ustawienia kryterium decyzji, a nie ze spadku wrażliwości.</li>
 </ul>
-</section>
-<!-- ============ KTO JEST KIM ============ -->
-<section class="chapter" id="wyk-3">
-<div class="chapter-head"><span class="num">W</span><h2>Ze slajdów wykładu: procesy uwagi</h2></div>
+</div>
+</details>
+<p class="sch-part">E. Ze slajdów wykładu</p>
+<!-- 14 -->
+<h2 data-num="W" id="wyk-3">Ze slajdów wykładu: procesy uwagi</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> wykład (dr Anna Kamza, blok 2) porządkuje uwagę wokół <strong>czterech funkcji</strong>, <strong>ślepoty z nieuwagi</strong>, modeli selekcji (<strong>Broadbent, Treisman, Lavie</strong>), <strong>primingu podprogowego</strong>, <strong>podzielności</strong> (Kahneman, Wickens, multitasking) i <strong>kontroli</strong>: automatyczne a kontrolowane, hamowanie, Stroop, paradoks tłumienia myśli.</p>
+<div class="lead">
 <p>Wykład dr Anny Kamzy, blok 2: pojęcie i funkcje uwagi, modele uwagi selektywnej, uwaga a świadomość (priming podprogowy), uwaga podzielna i multitasking, procesy automatyczne i kontrolowane, hamowanie, paradoks tłumienia myśli. <span class="src">slajdy 1–52</span></p>
 <figure class="sch"><figcaption>Mapa bloku: uwaga</figcaption>
 <div class="sch-root hi"><b>Uwaga</b><span>system selekcji informacji, który chroni przed przeładowaniem systemu poznawczego</span></div>
 <ul class="sch-cols"><li><b>Selekcja</b><span>Broadbent, Treisman, Lavie</span></li><li><b>Świadomość</b><span>priming podprogowy</span></li><li><b>Podzielność</b><span>Kahneman, Wickens, multitasking</span></li><li><b>Kontrola</b><span>automatyczne vs kontrolowane, hamowanie, Stroop, Wegner</span></li></ul>
 </figure>
-<h3>Czym jest uwaga i jakie ma funkcje</h3>
-<p><strong>Uwaga</strong> – system odpowiedzialny za <strong>selekcję informacji</strong> i zapobieganie negatywnym skutkom <strong>przeładowania</strong> systemu poznawczego nadmiarem danych. Jej przedmiotem są bodźce <strong>zewnętrzne</strong> i <strong>wewnętrzne</strong>. <span class="src">sl. 4</span></p>
-<div class="table-wrap"><table>
+</div>
+<details class="sec">
+<summary>Czym jest uwaga i jakie ma funkcje</summary>
+<div class="body">
+<p><strong>Uwaga</strong> – system odpowiedzialny za <strong>selekcję informacji</strong> i zapobieganie negatywnym skutkom <strong>przeładowania</strong> systemu poznawczego nadmiarem danych. Jej przedmiotem są bodźce <strong>zewnętrzne</strong> i <strong>wewnętrzne</strong>. <span class="src">sl. 4</span></p><div class="table-wrap"><table>
 <thead><tr><th>Funkcja</th><th>Na czym polega</th></tr></thead>
 <tbody>
 <tr><td>Selektywność</td><td style="font-weight:400">selekcjonowanie, redukcja nadmiaru bodźców, kontrola nadmiaru możliwych reakcji</td></tr>
 <tr><td>Przeszukiwanie pola percepcyjnego</td><td style="font-weight:400">ukierunkowanie procesów poznawczych; zakres ogniskowania: uwaga <strong>intensywna</strong> i <strong>ekstensywna</strong></td></tr>
 <tr><td>Przerzutność i podzielność</td><td style="font-weight:400">ile zasobów poznawczych poświęcamy na różne zadania</td></tr>
 <tr><td>Czujność</td><td style="font-weight:400">podtrzymywanie zaangażowania poznawczego podczas wykonywania czynności</td></tr>
-</tbody></table></div>
-<p class="src">sl. 5</p>
-<h3>Patrzeć to nie widzieć</h3>
+</tbody></table></div><p class="src">sl. 5</p>
+</div>
+</details>
+<details class="sec">
+<summary>Patrzeć to nie widzieć</summary>
+<div class="body">
 <ul>
 <li><strong>Ślepota z nieuwagi</strong> (<em>inattentional blindness</em>; Simons, 2010 – „Monkey Business Illusion”): niedostrzeganie obiektów lub zdarzeń w polu widzenia, na które <strong>nie zwrócono uwagi</strong> – zwykle takich, których się nie spodziewamy. Jest <strong>mniejsza</strong>, gdy bodziec jest zagrażający albo zgodny z osobistymi celami; <strong>znika</strong>, jeśli osoba wie, że bodziec może się pojawić. Pokrewne zjawisko: niezauważanie zmiany rozmówcy (Simons i Levin, 1998). <span class="src">sl. 6–7</span></li>
 <li><strong>Mrugnięcie uwagowe</strong> (<em>attentional blink</em>; Shapiro, 1997): przejściowe pogorszenie wykrywania bodźca, który pojawia się <strong>krótko po innym ważnym bodźcu</strong> w szybkim strumieniu bodźców wzrokowych; wyjaśnienie: <strong>refrakcja neuronalna</strong>, <strong>miejsce sinawe</strong> (<em>locus coeruleus</em>). <span class="src">sl. 8</span></li>
-</ul>
-<div class="key"><strong>Patrzeć ≠ widzieć</strong> (percepcja bez uwagi vs z uwagą): do efektywnej percepcji potrzebna jest uwaga, a zaangażowanie jej w jedno zadanie może sprawić, że przegapimy nawet wyraźne zdarzenia. <span class="src">sl. 9</span></div>
-<h3>Modele uwagi selektywnej: Broadbent i Treisman</h3>
-<p>Wspólne założenie: <strong>ograniczona przepustowość</strong> przetwarzania informacji – metafora <strong>„szyjki od butelki”</strong> (<em>bottleneck</em>). Badania prowadzono w paradygmacie <strong>słuchania dychotycznego</strong> (Cherry, 1953): do każdego ucha inny komunikat, jeden trzeba powtarzać (<em>shadowing</em>). Z komunikatu ignorowanego ludzie pamiętają tylko cechy fizyczne (np. „głos męski, niski”), ale nie treść. <span class="src">sl. 11–14</span></p>
-<figure class="sch"><figcaption>Gdzie działa selekcja</figcaption>
+</ul><div class="key"><strong>Patrzeć ≠ widzieć</strong> (percepcja bez uwagi vs z uwagą): do efektywnej percepcji potrzebna jest uwaga, a zaangażowanie jej w jedno zadanie może sprawić, że przegapimy nawet wyraźne zdarzenia. <span class="src">sl. 9</span></div>
+</div>
+</details>
+<details class="sec">
+<summary>Modele uwagi selektywnej: Broadbent i Treisman</summary>
+<div class="body">
+<p>Wspólne założenie: <strong>ograniczona przepustowość</strong> przetwarzania informacji – metafora <strong>„szyjki od butelki”</strong> (<em>bottleneck</em>). Badania prowadzono w paradygmacie <strong>słuchania dychotycznego</strong> (Cherry, 1953): do każdego ucha inny komunikat, jeden trzeba powtarzać (<em>shadowing</em>). Z komunikatu ignorowanego ludzie pamiętają tylko cechy fizyczne (np. „głos męski, niski”), ale nie treść. <span class="src">sl. 11–14</span></p><figure class="sch"><figcaption>Gdzie działa selekcja</figcaption>
 <div class="sch-matrix" style="grid-template-columns:auto 1fr 1fr">
 <div></div><div class="ax">Broadbent (1958): filtr</div><div class="ax">Treisman (1964): osłabiacz</div>
 <div class="ax">Kanał ignorowany</div><div class="c"><b>zablokowany</b><span class="sub">filtr wybiera kanał</span></div><div class="c hi"><b>osłabiony</b><span class="sub">przechodzi dalej słabszy</span></div>
 <div class="ax">Analiza</div><div class="c"><b>tylko cechy fizyczne</b><span class="sub">bez znaczenia</span></div><div class="c"><b>kilka etapów selekcji</b><span class="sub">może dojść do znaczenia</span></div>
 <div class="ax">Słabość / dowód</div><div class="c"><b>mechaniczna, „bezrefleksyjna”</b></div><div class="c"><b>efekt cocktail party</b><span class="sub">własne imię, „Mysz zjadła ser”</span></div>
-</div></figure>
-<ul>
+</div></figure><ul>
 <li><strong>Broadbent</strong>: informacje nieobjęte uwagą są analizowane wstępnie <strong>wyłącznie ze względu na właściwości fizyczne</strong>; selekcja wynika z ograniczonej przepustowości kanału na <strong>wczesnych</strong> etapach. Wada: mechaniczne działanie uwagi. <span class="src">sl. 15</span></li>
 <li><strong>Treisman – hipoteza osłabiacza</strong>: informacje ignorowane <strong>nie są całkowicie blokowane</strong>, lecz <strong>osłabiane</strong>; w słabszej postaci przechodzą dalej, gdzie mogą zostać objęte uwagą i uświadomione. Wniosek: jest <strong>kilka etapów selekcji</strong>. Dowody: <strong>efekt cocktail party</strong> (przeniesienie uwagi na kanał ignorowany po usłyszeniu własnego imienia; Moray, 1959 – odsetek: zob. uwagę poniżej) oraz łączenie treści z obu uszu w sensowną całość („Mysz zjadła ser. Dwa-cztery-sześć”). <span class="src">sl. 17–19</span></li>
-</ul>
-<div class="flag"><span class="label">Uwaga przy nauce: ile osób słyszy własne imię?</span><strong>Slajd 17:</strong> „w 51% prób nastąpiło przeniesienie uwagi” (Moray, 1959). <strong>Podręczniki z sylabusa</strong> (Maruszewski, r. 3; Nęcka i in., ćw. 3) w naszych notatkach <strong>nie podają odsetka</strong> – opisują tylko samo zjawisko. <strong>W literaturze</strong> wynik Moraya to <strong>ok. 1/3 badanych (33%)</strong>: 4 z 12 osób zauważyło swoje imię w kanale ignorowanym; Wood i Cowan (1995) w replikacji – <strong>34,6%</strong>. Conway, Cowan i Bunting (2001): <strong>65%</strong> osób o małej i <strong>20%</strong> o dużej pojemności pamięci roboczej. Na egzaminie: jeśli pytanie dotyczy slajdu – 51%, jeśli badania Moraya – ok. 1/3; najważniejszy jest wniosek, że ważne treści (własne imię) przechodzą przez „filtr”, co przemawia za Treisman.</div>
-<figure class="sch"><figcaption>Etapy selekcji według Treisman</figcaption>
+</ul><div class="flag"><span class="label">Uwaga przy nauce: ile osób słyszy własne imię?</span><strong>Slajd 17:</strong> „w 51% prób nastąpiło przeniesienie uwagi” (Moray, 1959). <strong>Podręczniki z sylabusa</strong> (Maruszewski, r. 3; Nęcka i in., ćw. 3) w naszych notatkach <strong>nie podają odsetka</strong> – opisują tylko samo zjawisko. <strong>W literaturze</strong> wynik Moraya to <strong>ok. 1/3 badanych (33%)</strong>: 4 z 12 osób zauważyło swoje imię w kanale ignorowanym; Wood i Cowan (1995) w replikacji – <strong>34,6%</strong>. Conway, Cowan i Bunting (2001): <strong>65%</strong> osób o małej i <strong>20%</strong> o dużej pojemności pamięci roboczej. Na egzaminie: jeśli pytanie dotyczy slajdu – 51%, jeśli badania Moraya – ok. 1/3; najważniejszy jest wniosek, że ważne treści (własne imię) przechodzą przez „filtr”, co przemawia za Treisman.</div><figure class="sch"><figcaption>Etapy selekcji według Treisman</figcaption>
 <ol class="sch-flow v"><li><b>1. Analiza właściwości sensorycznych</b><span>automatyczna, nieświadoma; przyciągają cechy priorytetowe: ruch, kolor (bodźce dystynktywne)</span></li><li><b>2. Identyfikacja</b><span>zauważenie: „co to za hałas?”</span></li><li><b>3. Nadanie znaczenia</b><span>zależy od konsekwencji, ważności, kontekstu, nastawienia i primingu</span></li><li class="hi"><b>Dalsze operacje poznawcze</b><span>bodźce ignorowane mogą tu dotrzeć w wersji osłabionej</span></li></ol>
-</figure>
-<ul>
+</figure><ul>
 <li><strong>Próg dostępu na etapie 1</strong>: uwagę automatycznie przyciągają <strong>cechy priorytetowe</strong> – <strong>ruch</strong> (źródło ewolucyjne) i <strong>kolor</strong> (jaskrawość, odmienność); to wczesne, oddolne <strong>procesy przeduwagowe</strong>, więc takie bodźce mogą działać jako <strong>dystraktory</strong>. <span class="src">sl. 21</span></li>
 <li><strong>Dalsze progi</strong> zależą od: <strong>konsekwencji</strong> bodźca dla jednostki (zagrożenie, dobrostan), jego <strong>ważności i powszechności</strong>, <strong>kontekstu</strong> (zgodność z oczekiwaniami), ukierunkowania przez <strong>nastawienie percepcyjne, schematy</strong> i <strong>priming</strong>. Przykład ze szczekającym psem: ta sama analiza sensoryczna, ale różne znaczenie – dla jednej osoby „to tylko pies sąsiada”, dla innej, pogryzionej miesiąc temu, sygnał niebezpieczeństwa uruchamiający dalsze operacje. <span class="src">sl. 22–23</span></li>
 </ul>
-<h3>Uwaga a świadomość: priming podprogowy</h3>
+</div>
+</details>
+<details class="sec">
+<summary>Uwaga a świadomość: priming podprogowy</summary>
+<div class="body">
 <div class="table-wrap"><table>
 <thead><tr><th>Proces świadomy (Velmans)</th><th>Proces nieświadomy (Baars)</th></tr></thead>
 <tbody>
 <tr><td style="font-weight:400">zdajemy sobie sprawę z jego przebiegu</td><td style="font-weight:400">brak subiektywnego doświadczenia</td></tr>
 <tr><td style="font-weight:400">mamy wiedzę o jego rezultatach</td><td style="font-weight:400">nie można go zrelacjonować</td></tr>
 <tr><td style="font-weight:400">świadomość wpływa na jego przebieg</td><td style="font-weight:400">ujawniają się jednak obiektywne skutki jego działania</td></tr>
-</tbody></table></div>
-<ul>
+</tbody></table></div><ul>
 <li><strong>Priming (torowanie)</strong>: wpływ bodźca wcześniejszego (<strong>prymy</strong>) na przetwarzanie bodźca późniejszego. <strong>Nadprogowy</strong> – pryma przetwarzana świadomie; <strong>podprogowy</strong> – pryma nie jest świadomie rozpoznawana: ekspozycja prymy (np. 17, 33 lub 50 ms) → <strong>maska</strong> → bodziec docelowy; efekt mierzy się czasem reakcji i poprawnością. <span class="src">sl. 26</span></li>
 <li><strong>Dehaene i in. (1998)</strong>: zamaskowana cyfra przyspieszała reakcję na widoczną cyfrę, gdy obie wymagały tej samej odpowiedzi (obie większe od 5), średnio o <strong>24 ms</strong>; zamaskowana cyfra aktywowała <strong>korę ruchową</strong>. Mózg może nieświadomie przetworzyć znaczenie symbolu i przygotować ruch. <span class="src">sl. 27</span></li>
 <li><strong>Nava i Turati (2020)</strong>: u <strong>trzymiesięcznych niemowląt</strong> podprogowa twarz (zwłaszcza zagniewana) przed neutralnym obiektem zmieniała reakcję fizjologiczną (przewodnictwo skóry) na ten obiekt, także później. <span class="src">sl. 28</span></li>
 <li><strong>Del Cul i in. (2007)</strong>: przy przetwarzaniu podprogowym aktywność ogranicza się do <strong>kory potylicznej</strong> (wczesne obszary wzrokowe); świadome przetwarzanie obejmuje też wyższe obszary i <strong>korę przedczołową</strong>. <span class="src">sl. 29</span></li>
-</ul>
-<div class="key">Informacje nieobjęte świadomą uwagą <strong>mogą wpływać</strong> na emocje i zachowanie, jeśli bodźce podprogowe są <strong>stosunkowo proste</strong>, a zadanie <strong>mało wymagające</strong> (niska zajętość systemu poznawczego). <span class="src">sl. 30</span></div>
-<figure class="sch"><figcaption>Teoria obciążenia percepcyjnego (Lavie, 1995; 2000)</figcaption>
+</ul><div class="key">Informacje nieobjęte świadomą uwagą <strong>mogą wpływać</strong> na emocje i zachowanie, jeśli bodźce podprogowe są <strong>stosunkowo proste</strong>, a zadanie <strong>mało wymagające</strong> (niska zajętość systemu poznawczego). <span class="src">sl. 30</span></div><figure class="sch"><figcaption>Teoria obciążenia percepcyjnego (Lavie, 1995; 2000)</figcaption>
 <div class="sch-matrix" style="grid-template-columns:auto 1fr 1fr">
 <div></div><div class="ax">Duże obciążenie</div><div class="ax">Małe obciążenie</div>
 <div class="ax">Przykład</div><div class="c"><b>dużo bodźców, trudne zadanie</b></div><div class="c"><b>łatwe zadanie</b><span class="sub">proste rachunki</span></div>
 <div class="ax">Selekcja</div><div class="c hi"><b>wczesna</b><span class="sub">szybka blokada dystraktorów</span></div><div class="c hi"><b>późna</b><span class="sub">przechodzi więcej bodźców</span></div>
 <div class="ax">Priming</div><div class="c"><b>słaby albo brak</b></div><div class="c"><b>silniejszy</b><span class="sub">prymy też przechodzą</span></div>
 </div><p class="sch-note">Lavie godzi spór o wczesną i późną selekcję: <strong>moment selekcji zależy od obciążenia</strong>. <span class="src">sl. 31–32</span></p></figure>
-<h3>Podzielność uwagi i multitasking</h3>
-<p><strong>Podzielność uwagi</strong> – możliwość koncentracji na dwóch lub więcej źródłach informacji i kontroli czynności jednoczesnych. <span class="src">sl. 34</span></p>
-<figure class="sch"><figcaption>Czy uwaga jest jednorodna?</figcaption>
+</div>
+</details>
+<details class="sec">
+<summary>Podzielność uwagi i multitasking</summary>
+<div class="body">
+<p><strong>Podzielność uwagi</strong> – możliwość koncentracji na dwóch lub więcej źródłach informacji i kontroli czynności jednoczesnych. <span class="src">sl. 34</span></p><figure class="sch"><figcaption>Czy uwaga jest jednorodna?</figcaption>
 <ul class="sch-cols c2"><li><b>Model holistyczny (Kahneman)</b><span>jedna, jednorodna pula zasobów; przy czynnościach jednoczesnych <strong>interferencja zasobowa</strong></span></li><li><b>Model wielozasobowy (Wickens)</b><span>osobne kanały (wzrokowy, słuchowy, dotykowy) z własnymi filtrami; ten sam kanał → <strong>interferencja strukturalna</strong>, różne kanały → można nadzorować oba</span></li></ul>
-</figure>
-<ul>
+</figure><ul>
 <li><strong>Multitasking</strong>: kilka czynności jednocześnie (dzielenie uwagi) albo naprzemiennie (przerzucanie uwagi); „pokolenie multitaskingu” (Walls), „ciągła częściowa uwaga” (Stone). <span class="src">sl. 38</span></li>
 <li>Koszty (Carrier i in.; Otto i in.; Bergen i in.; Madore i Wagner): <strong>stres i kortyzol</strong> → wyczerpanie i wypalenie; gorsze <strong>zapamiętywanie</strong>; osłabienie <strong>przedniego zakrętu obręczy</strong>; ok. 1/3 dnia na czynności bez rezultatu; strata do 50% czasu przy przełączaniu; powrót do zadania nawet do <strong>25 min</strong>; niższa kreatywność i empatia; o 50% więcej błędów. <strong>Trening nie usuwa</strong> kosztów, jeśli zadania wymagają uwagi. <span class="src">sl. 39–40</span></li>
 <li>Multitasking działa bez większych kosztów, gdy czynności są <strong>proste</strong>, angażują <strong>różne kanały</strong> albo są <strong>zautomatyzowane</strong>; problem pojawia się przy łączeniu <strong>czynności kontrolowanych</strong>. <span class="src">sl. 41</span></li>
 </ul>
-<h3>Procesy automatyczne i kontrolowane</h3>
+</div>
+</details>
+<details class="sec">
+<summary>Procesy automatyczne i kontrolowane</summary>
+<div class="body">
 <div class="table-wrap"><table>
 <thead><tr><th>Automatyczne</th><th>Kontrolowane (Posner i Snyder, 1975)</th></tr></thead>
 <tbody>
@@ -1157,23 +1004,25 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <tr><td style="font-weight:400">małe zapotrzebowanie na zasoby uwagi</td><td style="font-weight:400">duże zapotrzebowanie</td></tr>
 <tr><td style="font-weight:400">równoległe, szybkie</td><td style="font-weight:400">szeregowe, wolne</td></tr>
 <tr><td style="font-weight:400">proste procesy; zadania znane i łatwe</td><td style="font-weight:400">złożone procesy; zadania nowe i trudne</td></tr>
-</tbody></table></div>
-<ul>
+</tbody></table></div><ul>
 <li><strong>Automatyzmy pierwotne</strong>: wrodzone, bezwysiłkowe, uruchamiane <strong>nieintencjonalnie</strong> (przetwarzanie podprogowe, odruchy). <strong>Wtórne</strong>: dawniej kontrolowane, zautomatyzowane przez <strong>wprawę</strong>; poza kontrolą świadomości, ale uruchamiane <strong>intencjonalnie</strong> (rower, pisanie na klawiaturze, PIN, chodzenie). <span class="src">sl. 43</span></li>
 <li>Automatyczne i kontrolowane nie są przeciwieństwem: to <strong>kontinuum</strong> od znikomego do znacznego obciążenia uwagi (np. jazda samochodem u kierowcy wprawnego i kursanta; chodzenie u dorosłego, dziecka i osoby w rehabilitacji). <span class="src">sl. 44–46</span></li>
-</ul>
-<figure class="sch"><figcaption>Hamowanie: kontrola nad automatyzmami</figcaption>
+</ul><figure class="sch"><figcaption>Hamowanie: kontrola nad automatyzmami</figcaption>
 <ol class="sch-flow v"><li><b>Automatyzm wtórny</b><span>np. czytanie słowa</span></li><li><b>Hamowanie (inhibicja)</b><span>powstrzymanie automatycznej reakcji niepasującej do zadania; dążenie do celu mimo dystraktorów</span></li><li class="hi"><b>Zadanie Stroopa</b><span>wskaźnik interferencji = RT niespójne − RT spójne; im wyższy, tym <strong>gorsze</strong> hamowanie</span></li></ol>
-<p class="sch-note">Hamowanie to jedna z <strong>trzech funkcji wykonawczych</strong> (obok giętkości poznawczej i pamięci roboczej); podłoże: <strong>płaty czołowe</strong>. <span class="src">sl. 47–49</span></p></figure>
-<ul>
+<p class="sch-note">Hamowanie to jedna z <strong>trzech funkcji wykonawczych</strong> (obok giętkości poznawczej i pamięci roboczej); podłoże: <strong>płaty czołowe</strong>. <span class="src">sl. 47–49</span></p></figure><ul>
 <li><strong>Kultura a hamowanie</strong>: <strong>kontrola proaktywna</strong> (aktywne utrzymywanie celu zadania, by sprawnie zareagować) – częstsza u osób z <strong>Azji Wschodniej</strong> (silniejsza aktywacja lewego dolnego zakrętu czołowego; zgodna z wartością harmonii społecznej); <strong>kontrola reaktywna</strong> (natychmiastowe hamowanie po pojawieniu się bodźca) – częstsza na <strong>Zachodzie</strong> (wartość niezależności). <span class="src">sl. 50</span></li>
-</ul>
-<figure class="sch"><figcaption>Efekt rykoszetu: paradoks tłumienia myśli (Wegner)</figcaption>
+</ul><figure class="sch"><figcaption>Efekt rykoszetu: paradoks tłumienia myśli (Wegner)</figcaption>
 <ul class="sch-cols c2"><li><b>Proces wykonawczy</b><span>utrzymuje w świadomości treści zgodne z celem (myśli zastępcze); <strong>wysiłkowy</strong>, wymaga zasobów uwagi</span></li><li><b>Proces monitorujący</b><span>sprawdza, czy cel jest osiągnięty („czy nie myślę o białym misiu?”); <strong>automatyczny</strong>, bezwysiłkowy</span></li></ul>
 <p class="sch-note">Problem: monitorowanie <strong>ciągle aktywuje</strong> niechcianą myśl, więc gdy zabraknie zasobów na proces wykonawczy, myśl wraca silniej. Ratunek: <strong>autodystrakcja</strong> (zajęcie uwagi czymś innym). <span class="src">sl. 51</span></p></figure>
-<div class="st-check"><button data-check="poznawcza/fiszki:7d4c683c,poznawcza/fiszki:95493802,poznawcza/fiszki:7dd21dd7,poznawcza/fiszki:d81c665c,poznawcza/fiszki:a1421804,poznawcza/fiszki:a04bf799,poznawcza/fiszki:1fc2ad8b,poznawcza/fiszki:f16e26c2" data-title="Ze slajdów wykładu: procesy uwagi" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>8 pytań</span></span></button></div></section>
-<section class="chapter" id="kto-3">
-<div class="chapter-head"><span class="num"></span><h2>Kto jest kim — rozdział 3</h2></div>
+</div>
+</details>
+<p class="sch-part">F. Powtórka</p><div class="st-check"><button data-check="poznawcza/fiszki:7d4c683c,poznawcza/fiszki:95493802,poznawcza/fiszki:7dd21dd7,poznawcza/fiszki:d81c665c,poznawcza/fiszki:a1421804,poznawcza/fiszki:a04bf799,poznawcza/fiszki:1fc2ad8b,poznawcza/fiszki:f16e26c2" data-title="Ze slajdów wykładu: procesy uwagi" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>8 pytań</span></span></button></div>
+<!-- 15 -->
+<h2 data-num="•" id="kto-3">Kto jest kim — rozdział 3</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> nazwiska z rozdziału w jednym miejscu: kto, kiedy i z czym się kojarzy.</p>
+<details class="sec">
+<summary>Podstawy</summary>
+<div class="body">
 <div class="cards">
 <div class="card"><h4>William James</h4><span class="yr">1890</span><p>Klasyczna definicja uwagi: „obejmowanie w posiadanie przez umysł”.</p></div>
 <div class="card"><h4>Nęcka, Orzechowski, Szymura</h4><span class="yr">2006</span><p>Uwaga jako system selekcji chroniący przed przeładowaniem.</p></div>
@@ -1217,76 +1066,19 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <div class="card"><h4>Baars</h4><span class="yr">1997–2003</span><p>Globalna przestrzeń robocza, teatr umysłu.</p></div>
 <div class="card"><h4>Dennett</h4><span class="yr">1978</span><p>Krytyka: kartezjański teatr umysłu.</p></div>
 </div>
-</section>
-<!-- ============ PYTANIA ============ -->
-<section class="chapter" id="pytania-3">
-<div class="chapter-head"><span class="num">?</span><h2>Pytania kontrolne — rozdział 3</h2></div>
-<p>Pytania z końca rozdziału (s. 131) i dwa dodatkowe z sylabusa.</p>
-<p class="fiszki-link">Pytania sprawdzające <a href="test.html#wyklad-3.html">Test z tego materiału</a></p>
-</section>
 </div>
-</div>
-<footer>
-  Wykłady: Maruszewski, T. (2017). <cite>Psychologia poznania. Umysł i świat</cite>. Gdańsk: GWP, rozdz. 1 (s. 13–41), 2 (s. 43–83), 3 (s. 85–131), 4 (s. 133–175) i 5 (s. 177–221).
-  Ćwiczenia: Sternberg, R. J. (2001). <cite>Psychologia poznawcza</cite>. Warszawa: WSiP, s. 23–31; Nęcka, E., Orzechowski, J., Szymura, B., Wichary, S. <cite>Psychologia poznawcza</cite>. Warszawa: PWN 2020, s. 33–39, 168–174, 222–246, 258–279 (+ starsze wydanie, s. 266–276).
-  Wykresy i schematy to uproszczone rysunki odtworzone na podstawie rycin podręczników — wartości przybliżone. Fragmenty spoza lektur są oznaczone.
+</details>
+<div class="st-check unit"><button data-check="poznawcza/fiszki:7caadc8a,poznawcza/fiszki:ec35e3a5,poznawcza/fiszki:e0d5161b,poznawcza/fiszki:4fef2f81,poznawcza/fiszki:f9bf3de6,poznawcza/fiszki:ceb8a5c7,poznawcza/fiszki:4e0328aa,poznawcza/fiszki:93ebc327,poznawcza/fiszki:c7ab7594,poznawcza/fiszki:8dc50b56,poznawcza/fiszki:5c56d8c5,poznawcza/fiszki:47dca26a,poznawcza/fiszki:ffbf2a42,poznawcza/fiszki:7d4c683c,poznawcza/fiszki:95493802,poznawcza/fiszki:7dd21dd7,poznawcza/fiszki:d81c665c,poznawcza/fiszki:a1421804,poznawcza/fiszki:a04bf799,poznawcza/fiszki:1fc2ad8b,poznawcza/fiszki:f16e26c2,poznawcza/fiszki:bcdbe665,poznawcza/fiszki:0791d39e,poznawcza/fiszki:b8507d85,poznawcza/fiszki:cb2f7953" data-title="Wykład 3" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź cały wykład</b><span>25 pytań</span></span></button></div><nav aria-label="Części przedmiotu" class="st-pager"><a class="prev" href="wyklad-2.html"><span>Poprzednia</span><b>Wykład 2</b><i>W jaki sposób spostrzegamy świat?</i></a><a class="next" href="wyklad-4.html"><span>Następna</span><b>Wykład 4</b><i>Rozumienie pamięci — zdolność czy proces?</i></a></nav>
+<footer class="sources">
+<p>Wykłady: Maruszewski, T. (2017). <cite>Psychologia poznania. Umysł i świat</cite>. Gdańsk: GWP, rozdz. 1 (s. 13–41), 2 (s. 43–83), 3 (s. 85–131), 4 (s. 133–175) i 5 (s. 177–221).</p>
+<p>Ćwiczenia: Sternberg, R. J. (2001). <cite>Psychologia poznawcza</cite>. Warszawa: WSiP, s. 23–31; Nęcka, E., Orzechowski, J., Szymura, B., Wichary, S. <cite>Psychologia poznawcza</cite>. Warszawa: PWN 2020, s. 33–39, 168–174, 222–246, 258–279 (+ starsze wydanie, s. 266–276).</p>
+<p>Wykresy i schematy to uproszczone rysunki odtworzone na podstawie rycin podręczników — wartości przybliżone. Fragmenty spoza lektur są oznaczone.</p>
 </footer>
-<div class="st-check unit"><button data-check="poznawcza/fiszki:7caadc8a,poznawcza/fiszki:ec35e3a5,poznawcza/fiszki:e0d5161b,poznawcza/fiszki:4fef2f81,poznawcza/fiszki:f9bf3de6,poznawcza/fiszki:ceb8a5c7,poznawcza/fiszki:4e0328aa,poznawcza/fiszki:93ebc327,poznawcza/fiszki:c7ab7594,poznawcza/fiszki:8dc50b56,poznawcza/fiszki:5c56d8c5,poznawcza/fiszki:47dca26a,poznawcza/fiszki:ffbf2a42,poznawcza/fiszki:7d4c683c,poznawcza/fiszki:95493802,poznawcza/fiszki:7dd21dd7,poznawcza/fiszki:d81c665c,poznawcza/fiszki:a1421804,poznawcza/fiszki:a04bf799,poznawcza/fiszki:1fc2ad8b,poznawcza/fiszki:f16e26c2,poznawcza/fiszki:bcdbe665,poznawcza/fiszki:0791d39e,poznawcza/fiszki:b8507d85,poznawcza/fiszki:cb2f7953" data-title="Wykład 3" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź cały wykład</b><span>25 pytań</span></span></button></div><nav aria-label="Części przedmiotu" class="st-pager"><a class="prev" href="wyklad-2.html"><span>Poprzednia</span><b>Wykład 2</b><i>W jaki sposób spostrzegamy świat?</i></a><a class="next" href="wyklad-4.html"><span>Następna</span><b>Wykład 4</b><i>Rozumienie pamięci — zdolność czy proces?</i></a></nav></main>
+</main>
 </div>
-<script>
-(function(){
-  var KEY_TAB='pp-tab', KEY_OPEN='pp-open';
-  function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-  function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
-  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
-  function setTab(name,focus){
-    tabs.forEach(function(t){
-      var on=t.dataset.tab===name;
-      t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;
-      document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
-      if(on&&focus)t.focus();
-    });
-    document.querySelectorAll('.toc-panel').forEach(function(p){p.hidden=p.dataset.for!==name});
-    store(KEY_TAB,name);
-  }
-  tabs.forEach(function(t,i){
-    t.addEventListener('click',function(){setTab(t.dataset.tab);window.scrollTo({top:0})});
-    t.addEventListener('keydown',function(e){
-      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];setTab(n.dataset.tab,true);e.preventDefault()}
-    });
-  });
-  function saveOpen(){
-    var ids=[].slice.call(document.querySelectorAll('details.unit[open]')).map(function(d){return d.id});
-    store(KEY_OPEN,ids.join(','));
-  }
-  document.querySelectorAll('details.unit').forEach(function(d){d.addEventListener('toggle',saveOpen)});
-  function reveal(el){
-    var panel=el.closest('.panel'); if(panel)setTab(panel.id==='panel-cw'?'cw':'wyk');
-    var p=el; while(p){ if(p.tagName==='DETAILS')p.open=true; p=p.parentElement; }
-    if(el.tagName==='DETAILS')el.open=true;
-    requestAnimationFrame(function(){el.scrollIntoView({block:'start'})});
-  }
-  document.addEventListener('click',function(e){
-    var a=e.target.closest('a[href^="#"]'); if(!a)return;
-    var t=document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))); if(!t)return;
-    e.preventDefault(); reveal(t);
-    try{history.replaceState(null,'','#'+t.id)}catch(err){}
-  });
-  document.querySelectorAll('[data-toggle]').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      var open=btn.dataset.toggle==='open';
-      var panel=document.querySelector('.panel:not([hidden])');
-      panel.querySelectorAll('details').forEach(function(d){d.open=open});
-      document.getElementById('zaliczenie').open=false;
-    });
-  });
-  var saved=load(KEY_OPEN);
-  if(saved)saved.split(',').forEach(function(id){var d=document.getElementById(id);if(d&&d.classList.contains('unit'))d.open=true});
-  var h=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));
-  if(h)reveal(h); else setTab(load(KEY_TAB)==='cw'?'cw':'wyk');
-})();
-</script>
-<script src="../assets/srs.js?v=304c63b2"></script><script src="../assets/flashcards.js?v=76b8deb4"></script><script src="cards.js?v=9732bf1f"></script><script src="../assets/check.js?v=23cf51fb"></script><script data-back="./" data-back-label="Poznawcza" data-home="../" data-title="Wykład 3" src="../assets/reader.js?v=68eed08c"></script><script src="../assets/sesja.js?v=90983177"></script>
+<script src="../assets/srs.js?v=304c63b2"></script><script src="../assets/flashcards.js?v=76b8deb4"></script><script src="cards.js?v=8d1b6575"></script><script src="../assets/check.js?v=23cf51fb"></script><script data-back="./" data-back-label="Poznawcza" data-home="../" data-title="Wykład 3" src="../assets/reader.js?v=68eed08c"></script>
+<script src="../assets/pro.js?v=a4b6b162"></script>
+<script src="../assets/sesja.js?v=90983177"></script>
 <script src="../assets/glossary-index.js?v=0da36d42"></script>
 <script src="../assets/pojecia.js?v=35bf4e0d"></script>
 <script src="../assets/czytanie.js?v=bd027525"></script>

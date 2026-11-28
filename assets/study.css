@@ -402,3 +402,58 @@ figure.sch p.sch-note{margin:12px 0 0;font-size:.875rem;line-height:1.5;color:va
 .must-tag{display:inline-block;margin:-.2em 0 .8em;padding:3px 9px;border-radius:6px;background:var(--tint);color:#fff;font:700 .75rem/1.4 "Atkinson Hyperlegible",system-ui,sans-serif}
 .must-tag::before{content:"★ "}
 figure.sch.must-fig{box-shadow:inset 0 0 0 2px var(--tint)}
+
+/* =========================================================
+   Poznawcza w nowym układzie (tools/build_poznawcza.py):
+   numeracja z podręcznika, elementy przeniesione ze starych notatek
+   ========================================================= */
+main>h2[data-num]::before{content:attr(data-num)}
+.pz .lead{margin:0 0 1.2em}
+.pz .lead>ul:last-child,.pz .lead>p:last-child{margin-bottom:0}
+.pz .syl-box ul.syl{list-style:none;padding:0;margin:0}
+.pz .syl-box ul.syl li{margin:.3em 0;padding-left:1.3em;position:relative}
+.pz .syl-box ul.syl li::before{content:"✓";position:absolute;left:0;color:var(--tint);font-weight:700}
+.pz .syl-box ul.syl a{white-space:nowrap;font-size:.9em}
+.pz .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:10px;margin:.4em 0 1.2em}
+.pz .card{background:var(--paper-2);border-radius:10px;padding:10px 14px;font-size:.9375rem;line-height:1.5;border-top:3px solid var(--tint-soft)}
+.pz .card h4{margin:0 0 2px;font-size:1rem;font-weight:700;color:var(--ink)}
+.pz .card .yr{display:block;font-size:.8125rem;color:var(--tint);margin-bottom:4px}
+.pz .card p{margin:0}
+.pz .card p+p{margin-top:.4em}
+.pz .key{background:var(--tint-soft);border-radius:10px;padding:12px 16px;margin:.4em 0 1.1em}
+.pz .key>:last-child{margin-bottom:0}
+.pz .key .label,.pz .flag .label{display:block;font:var(--st-label);letter-spacing:.05em;text-transform:uppercase;color:var(--tint);margin-bottom:4px}
+.pz .flag{border-left:3px solid hsl(32,70%,48%);background:hsla(32,80%,50%,.09);border-radius:0 10px 10px 0;padding:10px 14px;margin:.4em 0 1.1em;font-size:.9375rem}
+.pz .flag .label{color:hsl(28,65%,38%)}
+.pz .flag>:last-child{margin-bottom:0}
+.pz .term{font-weight:700}
+.pz h4{font-size:1rem;font-weight:700;margin:1.3em 0 .35em}
+.pz .table-wrap{overflow-x:auto;margin:.4em 0 1.2em;border-top:.5px solid var(--line);border-bottom:.5px solid var(--line)}
+.pz td[style]{font-weight:inherit}
+.pz .fig{margin:.6em 0 1.2em;padding:12px;border-radius:12px;background:var(--paper-2)}
+.pz .fig svg{width:100%;height:auto;display:block;max-height:420px}
+.pz .fig figcaption{font-size:.875rem;color:var(--ink-soft);margin-top:6px;line-height:1.45}
+.pz .fig-row{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
+@media (min-width:700px){.pz .fig-row{grid-template-columns:1fr 1fr}}
+.pz .timeline{list-style:none;padding:0;margin:.4em 0 1.2em;position:relative}
+.pz .timeline::before{content:"";position:absolute;left:4.1rem;top:.5rem;bottom:.5rem;width:2px;background:var(--tint-soft)}
+.pz .timeline li{display:grid;grid-template-columns:3.4rem 1fr;gap:1.4rem;margin:0 0 .7em;position:relative}
+.pz .timeline li::before{content:"";position:absolute;left:3.82rem;top:.55rem;width:.62rem;height:.62rem;border-radius:50%;background:var(--paper);border:2px solid var(--tint)}
+.pz .timeline .y{font-weight:700;text-align:right;color:var(--tint);font-variant-numeric:tabular-nums}
+.pz details.sec.ramka>summary .kind{font:var(--st-label);letter-spacing:.05em;text-transform:uppercase;color:var(--tint);margin-right:.4em}
+.pz details.sec.ramka>.body{background:var(--paper-2);border-radius:10px;padding:12px 16px;margin-bottom:12px}
+.pz .sdt td.ok{background:hsla(150,40%,45%,.12)}
+.pz .sdt td.err{background:hsla(28,80%,50%,.12)}
+.pz .sdt td{white-space:normal}
+.pz blockquote{margin:.4em 0 1.1em;padding:.1em 0 .1em 1em;border-left:2px solid var(--tint-soft);font-style:italic;color:var(--ink-soft)}
+.pz .note-hl{font-size:.875rem;color:var(--ink-mute)}
+/* macierz: komórki mogą się zwężać; przy 4 kolumnach na wąskim ekranie mniejsze litery */
+.sch-matrix>div{min-width:0;overflow-wrap:anywhere;hyphens:auto}
+.sch-matrix+.sch-flow,.sch-matrix+.sch-layers,.sch-matrix+.sch-cols{margin-top:14px}
+@container (max-width:440px){
+  .sch-matrix{gap:4px}
+  .sch-matrix>div{padding:6px 4px}
+  .sch-matrix .ax{font-size:.75rem}
+  .sch-matrix .c b{font-size:.78rem}
+  .sch-matrix .sub{font-size:.7rem}
+}

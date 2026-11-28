@@ -4,288 +4,25 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>Wykład 4 · Psychologia poznawcza</title>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet"/>
-<style>
-:root{
-  --paper:#fffdf9;
-  --ink:#2b2118;
-  --ink-soft:#5c4f43;
-  --rule:#e9e0d3;
-  --parchment:#f7f1e7;
-  /* Psychologia poznawcza — pastel dusty blue, H209 S33 L56 */
-  --accent:hsl(209 33% 56%);
-  --accent-deep:hsl(209 36% 36%);
-  --accent-tint:hsl(209 40% 95%);
-  --accent-line:hsl(209 33% 80%);
-  --warn:#9a6a1f;
-  --warn-tint:#fbf3e3;
-  --display:"Playfair Display", Georgia, "Times New Roman", serif;
-  --body:"Source Serif 4", Georgia, "Times New Roman", serif;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-}
-*,*::before,*::after{box-sizing:inherit}
-html{scroll-behavior:smooth;scroll-padding-top:1.5rem}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.7}
-a{color:var(--accent-deep)}
-:focus-visible{outline:2px solid var(--accent-deep);outline-offset:3px;border-radius:3px}
-
-.page{display:grid;grid-template-columns:15rem minmax(0,46rem);gap:3.5rem;max-width:68rem;margin:0 auto;padding:3rem 1.5rem 6rem}
-@media (max-width:900px){.page{grid-template-columns:minmax(0,1fr);gap:1.5rem;padding-top:1.75rem}}
-
-/* ——— Spis treści ——— */
-.toc{position:sticky;top:1.5rem;align-self:start;font-size:.92rem;line-height:1.45;max-height:calc(100vh - 3rem);overflow-y:auto;padding-right:.4rem}
-.toc .grp{font-family:var(--display);font-size:.95rem;color:var(--accent-deep);margin:1.1rem 0 .35rem}
-.toc h2{font-family:var(--display);font-weight:500;font-size:1.05rem;margin:0 0 .75rem}
-.toc ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--accent-line)}
-.toc li a{display:block;padding:.3rem 0 .3rem .9rem;color:var(--ink-soft);text-decoration:none}
-.toc li a:hover{color:var(--accent-deep)}
-.toc li a b{font-weight:600;color:var(--accent-deep);margin-right:.35rem}
-.toc .tools{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.25rem}
-@media (max-width:900px){.toc{max-height:none;position:static;border:1px solid var(--rule);border-radius:10px;padding:1rem 1.1rem;background:var(--parchment)}}
-
-button{font:inherit;font-size:.85rem;color:var(--accent-deep);background:var(--paper);border:1px solid var(--accent-line);border-radius:999px;padding:.3rem .8rem;cursor:pointer}
-button:hover{background:var(--accent-tint)}
-
-/* ——— Nagłówek ——— */
-header.masthead{border-bottom:3px double var(--accent-line);padding-bottom:1.75rem;margin-bottom:2rem}
-.pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.1rem}
-.pill{display:inline-block;font-size:.82rem;padding:.2rem .75rem;border-radius:999px;background:var(--accent);color:#fff;letter-spacing:.01em}
-.pill.ghost{background:transparent;color:var(--accent-deep);border:1px solid var(--accent-line)}
-h1{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,5vw,3.1rem);line-height:1.08;margin:0 0 .6rem;letter-spacing:-.01em}
-.lede{font-size:1.12rem;color:var(--ink-soft);margin:0;max-width:38rem}
-.source-line{margin-top:1.1rem;font-size:.9rem;color:var(--ink-soft)}
-.source-line cite{font-style:italic;color:var(--ink)}
-
-/* ——— Sekcje ——— */
-section.chapter{margin:0 0 3rem}
-.chapter-head{display:flex;align-items:baseline;gap:.9rem;margin:0 0 1rem;padding-bottom:.4rem;border-bottom:1px solid var(--rule)}
-.chapter-head .num{font-family:var(--display);font-size:2.4rem;line-height:1;color:var(--accent)}
-.chapter-head h2{font-family:var(--display);font-weight:500;font-size:1.65rem;line-height:1.2;margin:0}
-.src{display:inline-block;font-size:.78rem;color:var(--accent-deep);background:var(--accent-tint);border-radius:4px;padding:.05rem .45rem;margin-left:.3rem;white-space:nowrap;vertical-align:.1em}
-.divider{display:flex;align-items:center;gap:.75rem;margin:1.75rem 0 1rem;color:var(--accent-deep);font-size:.85rem}
-.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--accent-line)}
-
-h3{font-family:var(--display);font-weight:500;font-size:1.25rem;margin:1.6rem 0 .5rem}
-h4{font-family:var(--body);font-weight:600;font-size:1rem;margin:1.2rem 0 .3rem}
-p{margin:0 0 .9rem}
-ul,ol{margin:0 0 1rem;padding-left:1.35rem}
-li{margin:.25rem 0}
-strong{font-weight:600}
-.term{font-weight:600;color:var(--accent-deep)}
-
-/* ——— Rozwijane bloki ——— */
-details.block{border:1px solid var(--rule);border-radius:10px;background:var(--paper);margin:.9rem 0}
-details.block>summary{cursor:pointer;list-style:none;padding:.8rem 1.1rem;font-family:var(--display);font-size:1.12rem;display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
-details.block>summary::-webkit-details-marker{display:none}
-details.block>summary::after{content:"+";font-family:var(--body);color:var(--accent);font-size:1.3rem;line-height:1}
-details.block[open]>summary::after{content:"–"}
-details.block[open]>summary{border-bottom:1px solid var(--rule)}
-details.block .inner{padding:.9rem 1.2rem .4rem}
-details.block.ramka{background:var(--parchment);border-color:#e3d6c3}
-details.block.ramka>summary .kind{font-family:var(--body);font-size:.8rem;color:var(--ink-soft);margin-right:.5rem}
-
-/* ——— Wyróżnienia ——— */
-.key{border-left:4px solid var(--accent);background:var(--accent-tint);padding:.85rem 1.1rem;border-radius:0 8px 8px 0;margin:1rem 0 1.2rem}
-.key p:last-child{margin-bottom:0}
-.key .label{display:block;font-size:.82rem;color:var(--accent-deep);margin-bottom:.2rem}
-.flag{border-left:4px solid var(--warn);background:var(--warn-tint);padding:.7rem 1rem;border-radius:0 8px 8px 0;margin:1rem 0;font-size:.95rem}
-.flag .label{display:block;font-size:.82rem;color:var(--warn);margin-bottom:.15rem}
-blockquote{margin:1rem 0;padding:.2rem 0 .2rem 1.1rem;border-left:2px solid var(--accent-line);font-style:italic;color:var(--ink-soft)}
-
-/* ——— Tabele ——— */
-.table-wrap{overflow-x:auto;margin:1rem 0 1.3rem}
-table{border-collapse:collapse;width:100%;font-size:.95rem;min-width:30rem}
-th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--rule);vertical-align:top}
-th{font-weight:600;background:var(--accent-tint);color:var(--accent-deep)}
-td:last-child{font-weight:600;white-space:nowrap}
-
-/* ——— Karty postaci ——— */
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(13.5rem,1fr));gap:.8rem;margin:1rem 0 1.5rem}
-.card{background:var(--paper);border:1px solid var(--rule);border-top:3px solid var(--accent);border-radius:8px;padding:.8rem .95rem;font-size:.93rem;line-height:1.5}
-.card h4{margin:0 0 .15rem;font-family:var(--display);font-weight:500;font-size:1.05rem}
-.card .yr{font-size:.8rem;color:var(--accent-deep);display:block;margin-bottom:.35rem}
-.card p{margin:0}
-
-/* ——— Oś czasu ——— */
-.timeline{list-style:none;padding:0;margin:1rem 0 1.5rem;position:relative}
-.timeline::before{content:"";position:absolute;left:4.1rem;top:.4rem;bottom:.4rem;width:2px;background:var(--accent-line)}
-.timeline li{display:grid;grid-template-columns:3.4rem 1fr;gap:1.4rem;margin:0 0 .75rem;position:relative}
-.timeline li::before{content:"";position:absolute;left:3.82rem;top:.62rem;width:.62rem;height:.62rem;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
-.timeline .y{font-family:var(--display);font-weight:500;text-align:right;color:var(--accent-deep)}
-
-/* ——— Wykresy ——— */
-.fig{margin:1.2rem 0;padding:1rem 1rem .6rem;border:1px solid var(--rule);border-radius:10px;background:var(--paper)}
-.fig svg{width:100%;height:auto;display:block}
-.fig figcaption{font-size:.86rem;color:var(--ink-soft);margin-top:.4rem;line-height:1.5}
-.fig-row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
-@media (max-width:640px){.fig-row{grid-template-columns:1fr}}
-
-/* ——— Pytania kontrolne ——— */
-details.q{border-bottom:1px solid var(--rule);padding:.25rem 0}
-details.q>summary{cursor:pointer;padding:.55rem 0;font-weight:600;list-style:none;display:grid;grid-template-columns:1.8rem 1fr;gap:.4rem}
-details.q>summary::-webkit-details-marker{display:none}
-details.q>summary .n{color:var(--accent);font-family:var(--display)}
-details.q .a{padding:0 0 .8rem 2.2rem;font-size:.97rem}
-
-.syl{list-style:none;padding:0;margin:.4rem 0 0}
-.syl li{display:grid;grid-template-columns:1.4rem 1fr;gap:.3rem;margin:.35rem 0}
-.syl li::before{content:"✓";color:var(--accent-deep);font-weight:600}
-.syl a{font-size:.88rem;white-space:nowrap}
-.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.6rem;margin:.6rem 0 1rem}
-.meta-grid div{border:1px solid var(--rule);border-radius:8px;padding:.55rem .75rem;font-size:.9rem;line-height:1.4}
-.meta-grid b{display:block;font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--accent-deep)}
-.part{margin:4.5rem 0 2.5rem;padding:2rem 0 1.5rem;border-top:3px double var(--accent-line);border-bottom:1px solid var(--rule)}
-.part .pills{margin-bottom:.8rem}
-.part-title{font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,4.5vw,2.6rem);line-height:1.1;margin:0 0 .5rem}
-.phases .y{font-size:1.4rem}
-.part-cw{background:var(--accent-tint);border-top:6px solid var(--accent);border-bottom:none;border-radius:0 0 12px 12px;padding:1.6rem 1.4rem 1.4rem;margin-top:6rem}
-.part-cw+.part{margin-top:2rem}
-table.wide{min-width:46rem;font-size:.88rem}
-table.wide td:first-child{font-weight:600;white-space:normal;color:var(--ink)}
-table.wide td{font-weight:400;white-space:normal}
-.toc .grp.cw{border-top:1px solid var(--accent-line);padding-top:.9rem;margin-top:1.4rem}
-footer{margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--rule);font-size:.85rem;color:var(--ink-soft)}
-
-
-/* ——— Zakładki i zwijane tematy ——— */
-.tabs{position:sticky;top:0;z-index:5;display:flex;gap:.4rem;padding:.7rem 0;margin:0 0 1.4rem;background:var(--paper);border-bottom:1px solid var(--rule)}
-.tabs [role=tab]{font-family:var(--display);font-size:1.05rem;padding:.45rem 1.2rem;border-radius:999px;border:1px solid var(--accent-line);color:var(--accent-deep);background:var(--paper)}
-.tabs [role=tab][aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}
-.tabs .count{font-family:var(--body);font-size:.78rem;opacity:.8;margin-left:.25rem}
-.panel-hint{font-size:.92rem;color:var(--ink-soft);margin:0 0 1rem}
-.unit{border:1px solid var(--rule);border-radius:14px;background:var(--paper);margin:0 0 1rem;scroll-margin-top:5rem}
-.unit>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:center;padding:1.2rem 1.3rem;border-radius:14px}
-.unit>summary::-webkit-details-marker{display:none}
-.unit>summary:hover{background:var(--accent-tint)}
-.unit[open]>summary{border-bottom:3px double var(--accent-line);border-radius:14px 14px 0 0}
-.unit .pills{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.55rem}
-.unit-title{display:block;font-family:var(--display);font-weight:700;font-size:clamp(1.45rem,3.6vw,1.95rem);line-height:1.15;margin-bottom:.3rem}
-.unit-lede{display:block;color:var(--ink-soft);font-size:.98rem}
-.unit-toggle{width:2.2rem;height:2.2rem;border-radius:50%;border:1px solid var(--accent-line);display:grid;place-items:center;color:var(--accent-deep);font-size:1.3rem;line-height:1}
-.unit-toggle::before{content:"+"}
-.unit[open] .unit-toggle::before{content:"–"}
-.unit-body{padding:1.6rem 1.3rem .4rem}
-.unit-cw{border-top:4px solid var(--accent)}
-@media (max-width:640px){.unit>summary{padding:1rem}.unit-body{padding:1.2rem .9rem .2rem}}
-.chapter,.block,.q{scroll-margin-top:5rem}
-.zal{margin-bottom:1.6rem}
-.toc .grp a{color:inherit;text-decoration:none}
-.toc .grp a:hover{color:var(--accent-deep)}
-mark{background:linear-gradient(transparent 50%,hsl(46 92% 74% / .75) 50%);color:inherit;padding:0 .08em}
-.note-hl{font-size:.88rem;color:var(--ink-soft)}
-.sdt td{white-space:normal}
-.sdt td.ok{background:hsl(150 30% 95%);color:hsl(150 32% 26%)}
-.sdt td.err{background:#fbf0e6;color:#8a4a1c}
-@media print{.tabs,.panel-hint{display:none}.panel[hidden]{display:block}.unit-toggle{display:none}}
-@media print{
-  .toc,.tools{display:none}
-  .page{display:block;padding:0}
-  details.block,details.q{break-inside:avoid}
-}
-
-/* =========================================================
-   Schematy w notatkach: <figure class="sch"> … <figcaption>
-   flow (łańcuch), tree (korzeń + gałęzie), cols (karty), matrix (2×2),
-   balance (szala), layers (warstwy/piramida), scale (kontinuum)
-   ========================================================= */
-.sch{margin:0 0 1.6em;padding:14px 14px 16px;border-radius:12px;background:var(--st-surface);overflow:hidden;container-type:inline-size}
-.sch figcaption{font:700 .75rem/1.3 "Atkinson Hyperlegible",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--tint);margin:0 0 12px}
-.sch ul,.sch ol{list-style:none;margin:0;padding:0}
-.sch li{margin:0}
-.sch-box,.sch-flow>li,.sch-cols>li,.sch-layers>li,.sch-root{
-  background:var(--card);border-radius:10px;padding:8px 11px;box-shadow:0 0 0 .5px var(--line),0 1px 2px rgba(43,33,24,.05);
-  font-size:.875rem;line-height:1.4;color:var(--ink)}
-.sch b{display:block;font-weight:700;color:var(--ink);margin-bottom:1px}
-.sch strong{font-weight:700;color:var(--ink)}
-.sch li>span,.sch .sub{display:block;color:var(--ink-soft);font-size:.8125rem}
-.sch .hi,.sch li.hi{background:var(--tint);color:#fff;box-shadow:none}
-.sch .hi b,.sch .hi span,.sch .hi strong{color:#fff}
-.sch .soft{background:var(--tint-soft);box-shadow:none}
-figure.sch p.sch-note{margin:12px 0 0;font-size:.875rem;line-height:1.5;color:var(--ink-soft);text-align:left}
-/* łańcuch: pionowo na telefonie, poziomo od 600px */
-.sch-flow{display:flex;flex-direction:column;gap:20px}
-.sch-flow>li{position:relative;flex:1 1 0;min-width:0}
-.sch-flow>li+li::before{content:"↓";position:absolute;left:50%;top:-19px;transform:translateX(-50%);color:var(--tint);font-weight:700;font-size:.9rem;line-height:1}
-@container (min-width:520px){
-  .sch-flow{flex-direction:row;gap:22px;align-items:stretch}
-  .sch-flow>li+li::before{content:"→";left:-17px;top:50%;transform:translateY(-50%)}
-  .sch-flow.v{flex-direction:column;gap:20px}
-  .sch-flow.v>li+li::before{content:"↓";left:50%;top:-19px;transform:translateX(-50%)}
-}
-.sch-flow.loop>li:last-child::after{content:"↺ wraca do początku";display:block;margin-top:4px;font-size:.75rem;color:var(--tint)}
-.sch-flow.loop>li.hi:last-child::after{color:#fff;opacity:.85}
-/* drzewo: korzeń + gałęzie */
-.sch-root{text-align:center;max-width:26em;margin:0 auto 18px;position:relative}
-.sch-root::after{content:"";position:absolute;left:50%;bottom:-14px;width:1.5px;height:10px;background:var(--tint)}
-.sch-cols{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,118px),1fr))}
-.sch-cols>li{border-top:3px solid var(--tint)}
-.sch-cols>li ul{margin-top:4px}
-.sch-cols>li ul li{font-size:.8125rem;color:var(--ink-soft);padding-left:.9em;position:relative}
-.sch-cols>li ul li::before{content:"·";position:absolute;left:.2em;color:var(--tint);font-weight:700}
-.sch-cols.c2{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
-/* macierz 2×2 z osiami */
-.sch-matrix{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;font-size:.8125rem;align-items:stretch}
-.sch-matrix>div{border-radius:8px;padding:8px;line-height:1.35}
-.sch-matrix .ax{color:var(--ink-soft);font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px}
-.sch-matrix .c{background:var(--card);box-shadow:0 0 0 .5px var(--line);text-align:center}
-.sch-matrix .c b{font-size:.875rem}
-.sch-matrix .c.hi{background:var(--tint);box-shadow:none}
-.sch-matrix .c.hi b,.sch-matrix .c.hi .sub{color:#fff}
-/* szala: dwie strony + wynik */
-.sch-balance{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:start}
-.sch-balance>.mid{align-self:center;font-size:1.6rem;color:var(--tint);text-align:center;line-height:1}
-.sch-balance>div:not(.mid){background:var(--card);border-radius:10px;padding:8px 10px;box-shadow:0 0 0 .5px var(--line);font-size:.8125rem}
-.sch-balance .neg{border-top:3px solid hsl(8,55%,55%)}
-.sch-balance .pos{border-top:3px solid hsl(150,35%,40%)}
-.sch-balance ul li{padding-left:.9em;position:relative;color:var(--ink-soft)}
-.sch-balance ul li::before{content:"·";position:absolute;left:.2em;font-weight:700}
-
-@container (max-width:340px){.sch-balance{grid-template-columns:1fr}.sch-balance>.mid{transform:rotate(90deg)}}
-/* warstwy / piramida: każda następna węższa */
-.sch-layers{display:flex;flex-direction:column;align-items:center;gap:6px}
-.sch-layers>li{width:100%;text-align:center}
-.sch-layers>li:nth-child(2){width:88%}.sch-layers>li:nth-child(3){width:76%}.sch-layers>li:nth-child(4){width:64%}.sch-layers>li:nth-child(5){width:52%}
-.sch-layers.flat>li{width:100%!important;text-align:left}
-/* kontinuum */
-.sch-scale{position:relative;padding-top:4px}
-.sch-scale .bar{height:10px;border-radius:5px;background:linear-gradient(90deg,hsl(8,55%,62%),hsl(45,70%,62%),hsl(150,35%,48%))}
-.sch-scale .ends{display:flex;justify-content:space-between;gap:12px;margin-top:6px;font-size:.8125rem;font-weight:700}
-.sch-scale .ends span:last-child{text-align:right}
-.sch-scale .sub{margin-top:4px}
-/* znacznik części w długiej notatce */
-.sch-part{margin:3em 0 -1.2em;padding:6px 0 0;border-top:2px solid var(--tint);font:700 .75rem/1.3 "Atkinson Hyperlegible",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--tint)}
-
-.sch{--st-surface:var(--parchment);--card:#fff;--tint:var(--accent-deep);--tint-soft:var(--accent-tint);--line:var(--rule);--ink-mute:var(--ink-soft)}
-.chapter .sch li,.chapter .sch .sch-cols>li ul li,.chapter .sch .sch-matrix,.chapter .sch li>span,.chapter .sch .sub{font-size:13px;line-height:1.4;margin:0}
-.chapter .sch b,.chapter .sch .sch-root{font-size:14px;line-height:1.35}
-.chapter .sch figcaption{font-size:12px}
-body .chapter .sch li,body .chapter .sch p.sch-note{font-size:13px!important}
-body .chapter figure.sch p.sch-note{font-size:14px!important}
-.chapter .sch .sch-cols>li ul{margin:4px 0 0;padding:0}
-.chapter figure.sch p.sch-note{font-size:14px;line-height:1.5;margin:12px 0 0}
-.sch figcaption{font-family:inherit}
-.sch b{font-family:inherit}
-</style>
-<meta content="noindex, nofollow" name="robots"/><link href="../assets/icon-180.png" rel="apple-touch-icon"/><link href="../assets/overlay.css?v=d21a47bf" rel="stylesheet"/>
+<meta content="noindex, nofollow" name="robots"/>
+<title>Wykład 4 · Rozumienie pamięci — zdolność czy proces? · Psychologia poznawcza</title>
+<link href="../assets/icon-180.png" rel="apple-touch-icon"/>
+<link href="../assets/study.css?v=1a0b5466" rel="stylesheet"/>
 <link rel="stylesheet" href="../assets/pro.css?v=ec8e35d0">
 <link rel="stylesheet" href="../assets/sesja.css?v=bb6035fa">
 <link rel="stylesheet" href="../assets/czytanie.css?v=e8186382">
-<link rel="stylesheet" href="../assets/sesja-legacy.css?v=5d086602"><style>:root{--st-h:209;--st-s:33%;--st-l:56%}</style><style>.page{grid-template-columns:minmax(0,1fr);max-width:50rem}</style></head>
+<style>:root{--st-h:209;--st-s:33%;--st-l:56%}</style>
+</head>
 <body>
-<div class="page">
-<main><header class="st-hero"><h1>Rozumienie pamięci — zdolność czy proces?</h1><p class="st-meta">Fazy pamięci, magazyny, rodzaje pamięci, pamięć operacyjna, zapamiętywanie, przechowanie, odtwarzanie, zapominanie.</p><p class="st-meta st-src">Maruszewski, rozdz. 4–5, s. 133–221</p></header><a class="sim-link" href="modele-wyklad-4.html"><span class="ic"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="6" cy="6" r="2.5"></circle><circle cx="18" cy="7" r="2.5"></circle><circle cx="12" cy="18" r="2.5"></circle><path d="M8.3 7l7.3.1M7.2 8.2l3.7 7.6M16.9 9.3l-3.7 6.6"></path></svg></span><span><b>Mapa modeli i teorii</b><span class="s">Wszystkie koncepcje z wykładu i powiązania między nimi</span></span></a><section aria-label="Pojęcia na start" class="st-prime"><p aria-level="2" class="st-prime-h" role="heading">Pojęcia na start</p><dl><div><dt>Pamięć jako proces</dt><dd>Ciąg faz: zapamiętywanie (kodowanie), przechowywanie i odtwarzanie informacji.</dd></div><div><dt>Pamięć epizodyczna i semantyczna</dt><dd>Epizodyczna dotyczy zdarzeń z własnego życia, semantyczna wiedzy ogólnej o świecie.</dd></div><div><dt>Pamięć deklaratywna i niedeklaratywna</dt><dd>Deklaratywną można opisać słowami („wiem, że”). Niedeklaratywna przejawia się w działaniu, np. w nawykach.</dd></div><div><dt>Efekt torowania</dt><dd>Wcześniejszy bodziec ułatwia lub utrudnia przetwarzanie późniejszego, bez udziału świadomości.</dd></div><div><dt>Efekt pierwszeństwa i świeżości</dt><dd>Lepiej pamiętamy początek listy (pamięć trwała) i jej koniec (pamięć krótkotrwała).</dd></div></dl></section>
-<div aria-labelledby="tab-wyk" class="panel" id="panel-wyk" role="tabpanel">
-<div class="unit-body" id="rozdzial-4">
-<section class="chapter" id="syl-4">
-<div class="chapter-head"><span class="num">§</span><h2>Wymagania z sylabusa</h2></div>
-<div class="key">
-<span class="label">Wykład 4: Rozumienie pamięci — zdolność czy proces?</span>
+<div class="page pz">
+<header class="hero">
+<h1>Rozumienie pamięci — zdolność czy proces?</h1>
+<p class="meta">Maruszewski, rozdz. 4–5, s. 133–221</p><p class="meta">Fazy pamięci, magazyny, rodzaje pamięci, pamięć operacyjna, zapamiętywanie, przechowanie, odtwarzanie, zapominanie.</p>
+<div class="links"><a class="btn" href="test.html#wyklad-4.html">Test z tego materiału</a><a class="btn" href="modele-wyklad-4.html">Mapa modeli i teorii</a></div>
+</header>
+<main><section aria-label="Pojęcia na start" class="st-prime"><p aria-level="2" class="st-prime-h" role="heading">Pojęcia na start</p><dl><div><dt>Pamięć jako proces</dt><dd>Ciąg faz: zapamiętywanie (kodowanie), przechowywanie i odtwarzanie informacji.</dd></div><div><dt>Pamięć epizodyczna i semantyczna</dt><dd>Epizodyczna dotyczy zdarzeń z własnego życia, semantyczna wiedzy ogólnej o świecie.</dd></div><div><dt>Pamięć deklaratywna i niedeklaratywna</dt><dd>Deklaratywną można opisać słowami („wiem, że”). Niedeklaratywna przejawia się w działaniu, np. w nawykach.</dd></div><div><dt>Efekt torowania</dt><dd>Wcześniejszy bodziec ułatwia lub utrudnia przetwarzanie późniejszego, bez udziału świadomości.</dd></div><div><dt>Efekt pierwszeństwa i świeżości</dt><dd>Lepiej pamiętamy początek listy (pamięć trwała) i jej koniec (pamięć krótkotrwała).</dd></div></dl></section>
+<div class="must syl-box">
+<p class="must-h">Wymagania z sylabusa</p>
 <ul class="syl">
 <li><span>Pamięć jako zdolność, magazyn, proces <a href="#r4-1">→ 4.1</a> <a href="#r4-3">→ 4.3.1</a></span></li>
 <li><span>Typologie pamięci <a href="#r4-3">→ 4.3</a> <a href="#r4-4">→ 4.3.2–4.3.4</a></span></li>
@@ -299,32 +36,46 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <li><span>Neurobiologiczne podłoże pamięci <a href="#r4-neuro">→ zestawienie</a></span></li>
 </ul>
 </div>
-<p class="note-hl">Wykład 4 obejmuje dwa rozdziały Maruszewskiego: 4 (Pamięć, s. 133–175) i 5 (Procesy pamięciowe, s. 177–221). Fragmenty zaznaczone tak to miejsca, które zakreśliłaś w swoim skanie.</p>
-</section>
-<section class="chapter" id="wstep-4">
-<div class="chapter-head"><span class="num">0</span><h2>Wstęp do rozdziału 4</h2></div>
+<p class="tldr"><span class="lbl">Jak czytać</span> rozdziały 4 i 5 Maruszewskiego ułożone od ogółu do szczegółu: <strong>czym jest pamięć</strong> i jej fazy (A), <strong>magazyny według czasu</strong> (B), <strong>systemy pamięci trwałej</strong> – epizodyczna, semantyczna, deklaratywna, niedeklaratywna (C), <strong>procesy</strong>: zapamiętywanie, przechowanie, odtwarzanie i zapominanie (D). Slajdy z wykładu (Sperling, echoiczna, Baddeley) są w części E.</p>
+<figure class="sch">
+<figcaption>Mapa rozdziału: trzy sposoby dzielenia pamięci</figcaption>
+<ul class="sch-cols"><li><b>Według czasu (4.3.1)</b><ul><li>sensoryczna</li><li>krótkotrwała / operacyjna</li><li>trwała</li></ul></li><li><b>Według treści (4.3.2)</b><ul><li>epizodyczna: zdarzenia</li><li>semantyczna: wiedza</li></ul></li><li><b>Według dostępu (4.3.3–4.3.4)</b><ul><li>deklaratywna – niedeklaratywna</li><li>jawna – ukryta</li></ul></li></ul>
+<p class="sch-note">Procesy (5.3): <strong>zapamiętywanie → przechowanie → odtwarzanie</strong>; zapominanie przez <strong>zanik, interferencję</strong> albo <strong>brak dostępu</strong>.</p>
+</figure>
+<p class="sch-part">A. Czym jest pamięć</p>
+<!-- 1 -->
+<h2 data-num="0" id="wstep-4">Wstęp do rozdziału 4</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> pamięć to nie stała cecha („mam krótką pamięć”), tylko <strong>ciąg faz</strong>: zapis, przechowywanie, odtwarzanie. Świadoma jest tylko <strong>krótkotrwała</strong>; do trwałej mamy dostęp przez nią. Trwała przechowuje <strong>fakty</strong> (semantyczna) i <strong>zdarzenia</strong> (epizodyczna); deklaratywna ujawnia się w słowach, niedeklaratywna – w działaniu.</p>
+<div class="lead">
 <ul>
 <li>Ludzie traktują pamięć jak trwałą właściwość („mam krótką pamięć”). Tymczasem pamięć składa się z wielu faz: zapis → przechowywanie → odtwarzanie. <span class="src">s. 133</span></li>
 <li>Spośród trzech rodzajów pamięci wyróżnianych według czasu przechowania tylko <strong>krótkotrwała</strong> jest świadoma. Ultrakrótka (sensoryczna) ujawnia się głównie w laboratorium, a do trwałej dostęp mamy <strong>przez krótkotrwałą</strong> — nigdy nie mamy dostępu do całej zawartości naraz.</li>
 <li>Pamięć trwała przechowuje <strong>fakty</strong> (pamięć semantyczna) i <strong>zdarzenia</strong> (pamięć epizodyczna). Pamięć <strong>deklaratywna</strong> ujawnia się dowolnie, niezależnie od kontekstu; <strong>niedeklaratywna</strong> (umiejętności) — w specyficznych sytuacjach, w działaniu, a nie w słowach. <span class="src">s. 134</span></li>
 </ul>
-</section>
-<!-- ============ 4.1 ============ -->
-<section class="chapter" id="r4-1">
-<div class="chapter-head"><span class="num">4.1</span><h2>Pamięć jako zdolność i pamięć jako proces</h2></div>
-<p>Pamięć jest złożonym systemem przypominającym serce czy wątrobę (Baddeley, 1993). Autor opisuje ją dwiema metaforami: metaforą encyklopedii i metaforą filmu. <span class="src">s. 135</span></p>
-<div class="cards">
+</div>
+<!-- 2 -->
+<h2 data-num="4.1" id="r4-1">Pamięć jako zdolność i pamięć jako proces</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> pamięć to złożony system (Baddeley) – i <strong>encyklopedia</strong> (wiedza z odsyłaczami), i <strong>film</strong> (sekwencja zdarzeń). Nie jest taśmą ani dyskiem: metafory mechanistyczne nie tłumaczą, czemu zapisujemy właśnie to i czemu tracimy dostęp („na końcu języka”). Są <strong>dwie tradycje</strong>: pamięć jako <strong>zdolność</strong> i pamięć jako <strong>proces</strong>. Przykład Clive’a Wearinga pokazuje, czym jest życie bez pamięci.</p>
+<figure class="sch">
+<figcaption>Dwie metafory pamięci</figcaption>
+<ul class="sch-cols c2"><li><b>Encyklopedia</b><ul><li>wiedza o świecie i o sobie</li><li>hasła z odsyłaczami, nie alfabetycznie</li></ul></li><li><b>Film</b><ul><li>zapis zdarzeń z naszym udziałem</li><li>sceny powiązane czasowo i przyczynowo</li></ul></li></ul>
+</figure>
+<details class="sec" open="">
+<summary>Podstawy</summary>
+<div class="body">
+<p>Pamięć jest złożonym systemem przypominającym serce czy wątrobę (Baddeley, 1993). Autor opisuje ją dwiema metaforami: metaforą encyklopedii i metaforą filmu. <span class="src">s. 135</span></p><div class="cards">
 <div class="card"><h4>Encyklopedia</h4><p>Skarbnica wiedzy o świecie i o nas, ale nie w porządku alfabetycznym. Hasła mają odsyłacze do innych haseł i są zapisane pojęciami, a te — symbolami niższego poziomu (słowa → litery bez znaczenia).</p></div>
 <div class="card"><h4>Film</h4><p>Zapis zdarzeń, w których uczestniczyliśmy: sekwencja konkretnych scen powiązanych czasowo i przyczynowo. Żeby zrozumieć sens, trzeba znać plany, marzenia i intencje bohaterów.</p></div>
-</div>
-<ul>
+</div><ul>
 <li>Pamięć nie jest taśmą magnetofonową ani zapisem przypominającym zapisy na twardym dysku (Woodworth i Schlosberg, 1963). Metafory mechanistyczne wyjaśniają zapisywanie i „adresy” (jak nazwy plików), ale nie to, dlaczego zapisujemy właśnie te informacje ani co blokuje dostęp — np. zjawisko <strong>„mam to na końcu języka”</strong> (Brown i McNeill, 1966). <span class="src">s. 136</span></li>
 <li>Człowiek jest <strong>użytkownikiem</strong> pamięci — posługuje się nią, by osiągać cele i unikać przykrych sytuacji (Baddeley, 1998). Glenberg (1997): główna funkcja pamięci wiąże się ze spostrzeganiem i działaniem; sama percepcja bezpośrednia nie wystarcza do interakcji ze środowiskiem.</li>
 <li><strong>Clive Wearing</strong> (opis Baddeleya): po zapaleniu mózgu (<em>encephalitis</em>) niemal całkowita utrata pamięci, „wieczna teraźniejszość”. Nie pamiętał niczego dłużej niż kilka minut; w dzienniku wciąż notował „15.15 — odzyskałem świadomość”, „15.20 — odzyskałem świadomość”; żonę witał jak po długiej rozłące, nawet po kilkunastu minutach. <span class="src">s. 136–137</span></li>
 </ul>
-<details class="block ramka" id="ramka-4-1">
+</div>
+</details>
+<details class="sec ramka">
 <summary><span><span class="kind">Ramka 4.1</span>Pismo jako forma pamięci zbiorowej</span></summary>
-<div class="inner">
+<div class="body">
 <ul>
 <li>Pismo klinowe znała niewielka grupa; piktograficzne rozumieli ludzie różnych języków; hieroglificzne używało abstrakcyjnych znaków; alfabetyczne zredukowało liczbę znaków i ułatwiło naukę czytania. <span class="src">s. 135</span></li>
 <li>Długo nie było co czytać: gliniane tabliczki były nietrwałe, a rękopisy przepisywane przez mnichów — drogie. Przełom przyniosła <strong>ruchoma czcionka Gutenberga</strong>; jedną z pierwszych książek po Biblii była encyklopedia („Księga wszelkiej mądrości”).</li>
@@ -332,16 +83,15 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </ul>
 </div>
 </details>
-<h3>Dwie tradycje rozumienia pamięci</h3>
+<details class="sec">
+<summary>Dwie tradycje rozumienia pamięci</summary>
+<div class="body">
 <div class="table-wrap"><table>
 <thead><tr><th>Pamięć jako zdolność</th><th>Pamięć jako proces</th></tr></thead>
 <tbody>
 <tr><td style="font-weight:400;white-space:normal">„Władza umysłowa” filozofii starożytnej. Sternberg (1996): <em>„zbiór środków, za pomocą których sięgamy do naszych przeszłych doświadczeń”</em>.</td><td style="font-weight:400;white-space:normal">Proces psychiczny w czasie, złożony z faz w stałej kolejności. Sternberg: <em>„dynamiczne mechanizmy związane z zachowywaniem i odtwarzaniem informacji”</em>.</td></tr>
 </tbody>
-</table></div>
-<p>Trzy podstawowe operacje: <strong>kodowanie</strong> (zamiana bodźców w ślady), <strong>przechowywanie</strong> (krótko — mało zmian; długo — liczne zmiany i nakładanie się nowych danych), <strong>odtwarzanie</strong>. Autor woli słowo „odtwarzanie” niż „wydobywanie”, bo informacje z pamięci są — przynajmniej częściowo — <strong>tworzone na nowo</strong> z fragmentów. Na odtwarzanie wpływa struktura zadania (odpowiedź cudzoziemcowi a test wielokrotnego wyboru na egzaminie). <span class="src">s. 137</span></p>
-<h4 id="tab-4-1">Tabela 4.1 — Pamięć jako zdolność a pamięć jako proces</h4>
-<div class="table-wrap"><table>
+</table></div><p>Trzy podstawowe operacje: <strong>kodowanie</strong> (zamiana bodźców w ślady), <strong>przechowywanie</strong> (krótko — mało zmian; długo — liczne zmiany i nakładanie się nowych danych), <strong>odtwarzanie</strong>. Autor woli słowo „odtwarzanie” niż „wydobywanie”, bo informacje z pamięci są — przynajmniej częściowo — <strong>tworzone na nowo</strong> z fragmentów. Na odtwarzanie wpływa struktura zadania (odpowiedź cudzoziemcowi a test wielokrotnego wyboru na egzaminie). <span class="src">s. 137</span></p><h4 id="tab-4-1">Tabela 4.1 — Pamięć jako zdolność a pamięć jako proces</h4><div class="table-wrap"><table>
 <thead><tr><th>Zdolność</th><th>Proces</th></tr></thead>
 <tbody>
 <tr><td style="font-weight:400;white-space:normal">właściwość jednostki, warunek pojawienia się procesu</td><td style="font-weight:400;white-space:normal">konsekwencje ujawniają się w zachowaniu</td></tr>
@@ -351,14 +101,20 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <tr><td style="font-weight:400;white-space:normal">specyficzne dziedziny (pamięć melodii, cyfr, dat)</td><td style="font-weight:400;white-space:normal">procesy charakterystyczne dla form pamięci (semantycznej, autobiograficznej)</td></tr>
 <tr><td style="font-weight:400;white-space:normal">można doskonalić całą pamięć</td><td style="font-weight:400;white-space:normal">można doskonalić poszczególne fazy — przede wszystkim kodowanie i odtwarzanie</td></tr>
 </tbody>
-</table></div>
-<p>Zdolność jest warunkiem procesów, ale procesy mogą ją modyfikować (trening elastycznego kodowania, „ścieżki dostępu”). Psychologowie poznawczy traktują pamięć głównie jako proces, praktycy — jako cechę (pojemność, czas, dokładność, preferowana modalność). <span class="src">s. 138</span></p>
-</section>
-<!-- ============ 4.2 ============ -->
-<section class="chapter" id="r4-2">
-<div class="chapter-head"><span class="num">4.2</span><h2>Fazy procesu pamięciowego</h2></div>
-<p>Klasyczny podział (zapamiętywanie, przechowanie, odtwarzanie) zakłada, że nowe informacje zapamiętujemy niezależnie od starych. <strong>Tulving (1976)</strong> traktuje pamięć jako wypadkową wielu procesów (spostrzegania, decyzji, programowania zachowania) i wyróżnia <strong>dziewięć faz</strong>. Autor modyfikuje ten model. <span class="src">s. 138–139</span></p>
-<figure class="fig">
+</table></div><p>Zdolność jest warunkiem procesów, ale procesy mogą ją modyfikować (trening elastycznego kodowania, „ścieżki dostępu”). Psychologowie poznawczy traktują pamięć głównie jako proces, praktycy — jako cechę (pojemność, czas, dokładność, preferowana modalność). <span class="src">s. 138</span></p>
+</div>
+</details>
+<!-- 3 -->
+<h2 data-num="4.2" id="r4-2">Fazy procesu pamięciowego</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> Tulving widzi pamięć jako wypadkową wielu procesów (9 faz); autor upraszcza model. Kluczowe: <strong>rekodowanie</strong> – nowe informacje stale zmieniają ślad (wartości → zmiany globalne), a <strong>wydobywanie</strong> to <strong>wybór</strong>: wynik spotkania śladu z pytaniem lub wskazówką. Na końcu zapada <strong>decyzja</strong>, czy ujawnić wspomnienie w zachowaniu.</p>
+<figure class="sch">
+<figcaption>Fazy procesu pamięciowego (wg Tulvinga, zmodyfikowane)</figcaption>
+<ol class="sch-flow"><li><b>Spostrzeganie</b></li><li><b>Kodowanie</b><span>ślad, często dyskretny</span></li><li><b>Przechowanie i rekodowanie</b><span>ślad się zmienia</span></li><li><b>Wydobywanie</b><span>ślad + pytanie / wskazówka</span></li><li class="hi"><b>Decyzja</b><span>czy i jak ujawnić</span></li></ol>
+</figure>
+<details class="sec">
+<summary>Podstawy</summary>
+<div class="body">
+<p>Klasyczny podział (zapamiętywanie, przechowanie, odtwarzanie) zakłada, że nowe informacje zapamiętujemy niezależnie od starych. <strong>Tulving (1976)</strong> traktuje pamięć jako wypadkową wielu procesów (spostrzegania, decyzji, programowania zachowania) i wyróżnia <strong>dziewięć faz</strong>. Autor modyfikuje ten model. <span class="src">s. 138–139</span></p><figure class="fig">
 <svg aria-label="Fazy procesu pamięciowego: zdarzenie, spostrzeganie, kodowanie, przechowanie śladu, rekodowanie pod wpływem kolejnych zdarzeń i eksploracji, przechowanie śladu rekodowanego, wydobywanie po pytaniu, decyzja, pamięć świadoma, decyzja o zachowaniu, zachowanie; mały cykl wraca przez rekodowanie, duży cykl wraca od zachowania do spostrzegania" role="img" viewbox="0 0 690 300">
 <defs><marker id="a41" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="hsl(209 36% 36%)"></path></marker></defs>
 <g fill="#2b2118" font-size="11" text-anchor="middle">
@@ -388,31 +144,42 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <text fill="#5c4f43" font-size="10.5" x="636" y="80">mały</text><text fill="#5c4f43" font-size="10.5" x="636" y="93">cykl</text>
 </svg>
 <figcaption>Ryc. 4.1 (schemat) — fazy procesu pamięciowego w zmodyfikowanej koncepcji Tulvinga. Linia ciągła: duży cykl; przerywana: mały cykl.</figcaption>
-</figure>
-<ul>
+</figure><ul>
 <li><strong>Spostrzeganie → kodowanie</strong>: spostrzeżenia są zawsze obrazowe, ślady mogą być w kodach dyskretnych (numer telefonu pamiętamy bez głosu informatora; przy częstym wybieraniu — jako sekwencję ruchów). <span class="src">s. 139</span></li>
 <li><strong>Rekodowanie</strong> — modyfikacja zawartości pamięci przez nowe informacje, w zasadzie nieprzerwana; nowe elementy są wbudowywane w systemy wiedzy (Fiske i Neuberg, 1990). Informacje związane z wartościami wywołują zmiany <strong>globalne</strong>, obojętne — <strong>lokalne</strong> (Abelson, 1988).</li>
 <li><strong>Wydobywanie</strong> według Tulvinga to efekt interakcji informacji ze śladu z informacją z pytania. Ślad jest bogatszy, niż trzeba, więc wydobywanie jest <strong>procesem wyboru</strong>. <span class="src">s. 140</span></li>
 <li><strong>Decyzja o ujawnieniu</strong> nie zawsze zapada (np. świadek zastraszony przez przestępców). Koriat i Goldsmith (1996) — <strong>strategiczna kontrola pamięci</strong>: konflikt między dokładnością a liczbą odtworzonych informacji — im dokładniej, tym mniej faktów.</li>
 <li>Fazy nie są liniowe, lecz <strong>cykliczne</strong>.</li>
-</ul>
-<div class="cards">
+</ul><div class="cards">
 <div class="card"><h4>Mały cykl</h4><p>Związany z wielokrotnym odbieraniem informacji powiązanych z dotychczasową wiedzą. Informacja zgodna z wiedzą nie musi być zapisywana ponownie. Częściowo zgodna — jej los może być bardzo różny: włączenie w struktury (asymilacja), zmiana struktur (akomodacja) albo odrzucenie (Łukaszewski, 1974). Zmienia się też ocena walencji — efekt czystej ekspozycji (Zajonc, 1980) zachodzi w sposób automatyczny. Informacje zdobyte przez własną eksplorację (z₂′…zₙ′) zapamiętujemy szybciej i trwalej. <span class="src">s. 140–141</span></p></div>
 <div class="card"><h4>Duży cykl</h4><p>Zachowanie ujawniające zawartość pamięci staje się przedmiotem spostrzegania i znów jest kodowane — to sytuacja powtarzania. Utrwala każdy materiał, także błędny: dobrzy nauczyciele unikają podchwytliwych pytań, bo błędne odpowiedzi też mogą się utrwalać. Może uruchamiać się automatycznie, wbrew woli — zjawiska intruzywne i ruminacje (np. w PTSD). <span class="src">s. 141–142</span></p></div>
-</div>
-<div class="key"><span class="label">Dwa „prawa” powtarzania</span>
+</div><div class="key"><span class="label">Dwa „prawa” powtarzania</span>
 <p>Prawo częstości: im więcej powtórzeń, tym lepsze przechowanie (Budohoska i Włodarski, 1970).</p>
-<p>Prawo Foucault: t = k·l² — czas opanowania jednego elementu (t) rośnie z kwadratem długości szeregu (l); k to stała. Obowiązuje głównie dla szeregów elementów, nie dla zorganizowanego materiału (wiersz, proza). <span class="src">s. 141</span></p></div>
-<ul>
+<p>Prawo Foucault: t = k·l² — czas opanowania jednego elementu (t) rośnie z kwadratem długości szeregu (l); k to stała. Obowiązuje głównie dla szeregów elementów, nie dla zorganizowanego materiału (wiersz, proza). <span class="src">s. 141</span></p></div><ul>
 <li>Własne zachowanie rejestrujemy gorzej niż zdarzenia zewnętrzne — receptory lepiej rejestrują zmiany zewnętrzne niż wewnątrz organizmu (Jones i Nisbett, 1971), więc część ujawnionych informacji nie musi ponownie wracać do pamięci.</li>
 <li>Wnioski Tulvinga: zawartość pamięci ewoluuje w sposób zorganizowany, także przez samodzielne poszukiwanie informacji; nie zawsze jest ujawniana w zachowaniu. <span class="src">s. 142</span></li>
 </ul>
-<div class="st-check"><button data-check="poznawcza/fiszki:a49393ef" data-title="Fazy procesu pamięciowego" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div></section>
-<!-- ============ 4.3 ============ -->
-<section class="chapter" id="r4-3">
-<div class="chapter-head"><span class="num">4.3.1</span><h2>Rodzaje pamięci według czasu przechowania</h2></div>
-<p><strong>Model magazynowy</strong> (Waugh i Norman, 1965; Atkinson i Shiffrin, 1968): trzy niezależne magazyny, każdy z innym kodowaniem, pojemnością, sposobem odtwarzania i wrażliwością na zakłócenia. <span class="src">s. 143</span></p>
-<figure class="fig">
+</div>
+</details>
+<p class="sch-part">B. Magazyny pamięci według czasu przechowania</p><div class="st-check"><button data-check="poznawcza/fiszki:a49393ef" data-title="Fazy procesu pamięciowego" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div>
+<!-- 4 -->
+<h2 data-num="4.3.1" id="r4-3">Rodzaje pamięci według czasu przechowania</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> <strong>model magazynowy</strong> (Waugh i Norman; Atkinson i Shiffrin): trzy magazyny różniące się pojemnością, czasem, kodowaniem i zapominaniem. <strong>Sensoryczna</strong>: dużo, ale ok. 0,5 s (Sperling, maskowanie). <strong>Krótkotrwała</strong>: 7 ± 2 kęsy, kilkanaście sekund, kodowanie głównie akustyczne. <strong>Trwała</strong>: praktycznie bez limitu, znaczenie, dostęp przez STM. Odrębność STM i LTM pokazują <strong>krzywa pozycyjna</strong> i przypadki neuropsychologiczne.</p>
+<figure class="sch">
+<figcaption>Trzy magazyny (tab. 4.2)</figcaption>
+<div class="sch-matrix" style="grid-template-columns:auto 1fr 1fr 1fr">
+<div></div><div class="ax">Sensoryczna</div><div class="ax">Krótkotrwała</div><div class="ax">Trwała</div>
+<div class="ax">Pojemność</div><div class="c"><b>ok. 18 elementów</b></div><div class="c hi"><b>7 ± 2 kęsy</b><span class="sub">80 bitów (Lehrl i Fischer)</span></div><div class="c"><b>praktycznie bez limitu</b></div>
+<div class="ax">Czas</div><div class="c hi"><b>ok. 0,5 s</b></div><div class="c"><b>15–18 s</b><span class="sub">bez powtórek (Petersonowie)</span></div><div class="c"><b>bardzo długi</b></div>
+<div class="ax">Kodowanie</div><div class="c"><b>modalne, surowe</b></div><div class="c"><b>akustyczne</b><span class="sub">też wzrokowe, presemantyczne</span></div><div class="c"><b>znaczenie</b><span class="sub">forma zdania znika (Sachs)</span></div>
+<div class="ax">Zapominanie</div><div class="c"><b>zanik, maskowanie</b></div><div class="c"><b>zanik, interferencja</b></div><div class="c"><b>brak dostępu</b></div>
+</div>
+<p class="sch-note">Krzywa pozycyjna: <strong>efekt pierwszeństwa</strong> = pamięć trwała, <strong>efekt świeżości</strong> = pamięć krótkotrwała.</p>
+</figure>
+<details class="sec">
+<summary>Podstawy</summary>
+<div class="body">
+<p><strong>Model magazynowy</strong> (Waugh i Norman, 1965; Atkinson i Shiffrin, 1968): trzy niezależne magazyny, każdy z innym kodowaniem, pojemnością, sposobem odtwarzania i wrażliwością na zakłócenia. <span class="src">s. 143</span></p><figure class="fig">
 <svg aria-label="Model magazynowy: informacja, pamięć sensoryczna, pamięć krótkotrwała w dwie strony z pamięcią trwałą, z pamięci krótkotrwałej zapominanie" role="img" viewbox="0 0 560 150">
 <defs><marker id="a42" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="hsl(209 36% 36%)"></path></marker></defs>
 <g fill="#2b2118" font-size="12" text-anchor="middle">
@@ -428,16 +195,17 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </g>
 </svg>
 <figcaption>Ryc. 4.2 (schemat) — uproszczony model magazynowy.</figcaption>
-</figure>
-<ul>
+</figure><ul>
 <li>W pamięci sensorycznej informacje żyją krótko (często poniżej sekundy) i przechodzą do krótkotrwałej. Ta ma ograniczoną pojemność, więc informacje albo są usuwane (zapominanie), albo przechodzą do trwałej. Przypominanie to przeniesienie z trwałej do krótkotrwałej — pamięci świadomej.</li>
 <li>Dlaczego nie wszystko trafia do pamięci trwałej? (a) Zapominanie jest procesem adaptacyjnym — ludzie, którzy nie umieją zapominać, są nieszczęśliwi (Łuria, 1970; ramka 4.2). (b) Szybkość przenoszenia do pamięci trwałej jest ograniczona, bo informacje muszą zostać włączone w struktury wiedzy. <span class="src">s. 143–144</span></li>
 <li>Pamięć trwała ma bardzo dużą pojemność, ale informacji jest bardzo wiele, więc wyszukiwanie trwa; dostęp odbywa się za pośrednictwem pamięci krótkotrwałej. Gdy przestajemy szukać słowa „na końcu języka”, ono może pojawić się spontanicznie. <span class="src">s. 145</span></li>
 <li>Ewolucja dała system z brakami, bo braki komplikują działanie systemu, ale zapewniają mu większą elastyczność.</li>
 </ul>
-<details class="block ramka" id="ramka-4-2">
+</div>
+</details>
+<details class="sec ramka">
 <summary><span><span class="kind">Ramka 4.2</span>Przypadek Szereszewskiego</span></summary>
-<div class="inner">
+<div class="body">
 <ul>
 <li>Dziennikarz badany przez <strong>Łurię</strong>: długie ciągi słów i liczb odtwarzał bezbłędnie po 15–16 latach, wzory matematyczne — bez ich rozumienia. <span class="src">s. 144</span></li>
 <li>Posługiwał się spontaniczną synestezją: cyfry widział jako ludzi (1 — dumny człowiek, 3 — człowiek ze skręconą stopą), „czerwony” jako człowieka w czerwonej koszuli.</li>
@@ -446,9 +214,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </ul>
 </div>
 </details>
-<details class="block" id="r4-sensoryczna" open="">
+<details class="sec">
 <summary>4.3.1.1 Pamięć ultrakrótka (sensoryczna)</summary>
-<div class="inner">
+<div class="body">
 <p>Odkryta w <strong>1960 r. przez Sperlinga</strong>; teoretycznie postulował ją Broadbent (1958). Przykład: gdy w kinie gaśnie światło, przez moment wciąż „widzisz” twarz osoby obok. Sperling badał pamięć ikoniczną, czyli wzrokową. <span class="src">s. 145</span></p>
 <details class="block ramka" id="ramka-4-3">
 <summary><span><span class="kind">Ramka 4.3</span>Pierwsze badania nad pamięcią ikoniczną</span></summary>
@@ -499,9 +267,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </ul>
 </div>
 </details>
-<details class="block" id="r4-krotkotrwala" open="">
+<details class="sec">
 <summary>4.3.1.2 Pamięć krótkotrwała</summary>
-<div class="inner">
+<div class="body">
 <h4>Pojemność</h4>
 <ul>
 <li><strong>Miller (1956)</strong>: 7 ± 2 kęsy (elementy). Zrezygnował z bitów, bo litera ze zbioru 32 niesie więcej informacji niż cyfra ze zbioru 10, a subiektywnie wymaga takiej samej pojemności pamięci. <span class="src">s. 150</span></li>
@@ -584,9 +352,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </details>
 </div>
 </details>
-<details class="block" id="r4-trwala" open="">
+<details class="sec">
 <summary>4.3.1.3 Pamięć trwała</summary>
-<div class="inner">
+<div class="body">
 <ul>
 <li><strong>William James (1890)</strong>: pamięć trwała to pamięć wtórna — odnosi się do przeszłości, a krótkotrwała to teraźniejszość w sensie psychologicznym. <span class="src">s. 156</span></li>
 <li>Rządzą nią inne reguły niż STM; jest bardziej zróżnicowana pod względem mechanizmów i sposobów przechowywania.</li>
@@ -624,9 +392,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </details>
 </div>
 </details>
-<details class="block" id="r4-odrebnosc" open="">
+<details class="sec">
 <summary>4.3.1.4 Dowody odrębności pamięci krótkotrwałej i trwałej</summary>
-<div class="inner">
+<div class="body">
 <p>Pytanie: czy istnieje jedna pamięć, czy niezależne magazyny? Dwie grupy dowodów: krzywe pozycyjne i badania neuropsychologiczne. <span class="src">s. 162</span></p>
 <figure class="fig">
 <svg aria-label="Krzywa pozycyjna: prawdopodobieństwo przypomnienia około 0,65 na początku listy, spada do około 0,15 w środku i rośnie do około 0,85 na końcu" role="img" viewbox="0 0 440 210">
@@ -667,21 +435,31 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </table></div>
 </div>
 </details>
-<div class="st-check"><button data-check="poznawcza/fiszki:0da753be,poznawcza/fiszki:5c241179" data-title="Rodzaje pamięci według czasu przechowania" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>2 pytania</span></span></button></div></section>
-<!-- ============ 4.3.2 ============ -->
-<section class="chapter" id="r4-4">
-<div class="chapter-head"><span class="num">4.3.2</span><h2>Pamięć epizodyczna i semantyczna</h2></div>
-<p>Z kim po raz pierwszy się całowaliśmy, a jak i gdzie zginął generał Sikorski — obie informacje są w pamięci trwałej, ale to różne rodzaje pamięci. Podział wprowadził Tulving (1972; 1983; 2002), wychodząc od rozróżnienia pamięci typu wspomnieniowego (osobista przeszłość, umiejscowiona w czasie i przestrzeni) i pamięci opartej na przypominaniu, o charakterze impersonalnym — wiedzy o świecie. <span class="src">s. 164–165</span></p>
-<div class="cards">
+<p class="sch-part">C. Systemy pamięci trwałej</p><div class="st-check"><button data-check="poznawcza/fiszki:0da753be,poznawcza/fiszki:d9d56e2a,poznawcza/fiszki:5c241179" data-title="Rodzaje pamięci według czasu przechowania" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>3 pytania</span></span></button></div>
+<!-- 5 -->
+<h2 data-num="4.3.2" id="r4-4">Pamięć epizodyczna i semantyczna</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> Tulving: <strong>epizodyczna</strong> przechowuje zdarzenia umiejscowione w czasie i przestrzeni, z bezpośredniego doświadczenia („zrobiłem pranie”); <strong>semantyczna</strong> to tezaurus umysłowy – wiedza o słowach, pojęciach i regułach, z różnych źródeł. Różnią się rodzajem informacji, operacjami i użyciem. W modelu z 1985 r. systemy są zagnieżdżone: proceduralna ⊃ semantyczna ⊃ epizodyczna.</p>
+<figure class="sch">
+<figcaption>Epizodyczna a semantyczna</figcaption>
+<div class="sch-matrix" style="grid-template-columns:auto 1fr 1fr">
+<div></div><div class="ax">Epizodyczna</div><div class="ax">Semantyczna</div>
+<div class="ax">Treść</div><div class="c"><b>zdarzenia, „kiedy i gdzie”</b></div><div class="c"><b>wiedza, pojęcia, reguły</b></div>
+<div class="ax">Źródło</div><div class="c hi"><b>bezpośrednie doznanie</b></div><div class="c"><b>pośrednie, przez język</b></div>
+<div class="ax">Porządek</div><div class="c"><b>oś czasu</b></div><div class="c"><b>relacje między pojęciami</b></div>
+</div>
+<ol class="sch-layers"><li><b>Pamięć proceduralna</b><span>podstawa: „jak”, bodziec–reakcja</span></li><li><b>Pamięć semantyczna</b><span>wiedza ogólna</span></li><li class="hi"><b>Pamięć epizodyczna</b><span>zdarzenia, z samoświadomością</span></li></ol>
+<p class="sch-note">Trzy systemy Tulvinga (1985), od podstawy: każdy kolejny nadbudowuje się na poprzednim; tylko proceduralna działa całkiem autonomicznie.</p>
+</figure>
+<details class="sec">
+<summary>Podstawy</summary>
+<div class="body">
+<p>Z kim po raz pierwszy się całowaliśmy, a jak i gdzie zginął generał Sikorski — obie informacje są w pamięci trwałej, ale to różne rodzaje pamięci. Podział wprowadził Tulving (1972; 1983; 2002), wychodząc od rozróżnienia pamięci typu wspomnieniowego (osobista przeszłość, umiejscowiona w czasie i przestrzeni) i pamięci opartej na przypominaniu, o charakterze impersonalnym — wiedzy o świecie. <span class="src">s. 164–165</span></p><div class="cards">
 <div class="card"><h4>Pamięć semantyczna</h4><p>„Niezbędna do posługiwania się językiem. Stanowi tezaurus umysłowy, zorganizowaną wiedzę jednostki o słowach i innych symbolach werbalnych, ich znaczeniach i desygnatach, o relacjach między nimi oraz o regułach, formułach i algorytmach manipulowania symbolami” (Tulving, 1972).</p></div>
 <div class="card"><h4>Pamięć epizodyczna</h4><p>System, w którym przechowywana jest informacja o epizodach albo zdarzeniach mających ścisłą lokalizację czasową i przestrzenną, oraz o relacjach między nimi („zrobiłem pranie”, „muszę jutro zrobić pranie”).</p></div>
-</div>
-<ul>
+</div><ul>
 <li>Trzy grupy kryteriów Tulvinga: informacje, operacje i sposoby wykorzystywania. Najważniejszy jest rodzaj informacji: epizodyczna zapisuje czyste doznania zmysłowe — zdarzenia, z którymi mieliśmy bezpośredni kontakt; semantyczna rejestruje dane pośrednie, z różnych źródeł, wyrażane najczęściej językiem (wypławek z lekcji biologii, którego nigdy nie widzieliśmy). <span class="src">s. 165</span></li>
 <li>Różne reguły porządkowania: epizodyczna — na osi czasu (choć niekoniecznie z datami); semantyczna — pojęciowo (nie wiemy, kiedy dowiedzieliśmy się, że pomarańcza jest owocem).</li>
-</ul>
-<h4 id="tab-4-3">Tabela 4.3 — Różnice między pamięcią epizodyczną a semantyczną (Tulving, 1983)</h4>
-<div class="table-wrap"><table class="wide">
+</ul><h4 id="tab-4-3">Tabela 4.3 — Różnice między pamięcią epizodyczną a semantyczną (Tulving, 1983)</h4><div class="table-wrap"><table class="wide">
 <thead><tr><th>Cecha</th><th>Epizodyczna</th><th>Semantyczna</th></tr></thead>
 <tbody>
 <tr><td colspan="3" style="background:var(--accent-tint);color:var(--accent-deep)">Informacje</td></tr>
@@ -715,21 +493,21 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <tr><td>Świadectwo w sądzie</td><td>dopuszczalne (świadkowie)</td><td>niedopuszczalne; tylko orzeczenie biegłego</td></tr>
 <tr><td>Podatność na amnezję</td><td>możliwa</td><td>niemożliwa</td></tr>
 </tbody>
-</table></div>
-<ul>
+</table></div><ul>
 <li>Ważną cechą różnicującą jest zależność od kontekstu — kontakty z daną osobą wspominamy inaczej w dobrym i złym nastroju; to, że Ho Chi Minh był przywódcą Wietnamu Północnego, nie zależy od nastroju. Z tym wiąże się zdolność wyprowadzania informacji: wspomnienie uruchamia sieć skojarzeń. <span class="src">s. 167</span></li>
 <li>Wydobycie z epizodycznej <strong>może zmienić cały system</strong> — „psychoterapia jest uzdrawianiem wspomnień” (Healy i Williams, 1999). Kryterium „wiem” vs „pamiętam” wykorzystują Gardiner i Java (1990; 1993).</li>
 <li><strong>Synergia</strong>: przy wydobyciu z epizodycznej łączymy ślad z informacjami z otoczenia — to, co przywołamy, zależy od sposobu zadania pytania i od tego, kto pyta. Semantyczna działa przez automatyczne <strong>rozwijanie</strong>.</li>
 <li><strong>Pacjent K.C.</strong> (Tulving, 2002): po wypadku motocyklowym stracił pamięć epizodyczną przy nienaruszonej semantycznej. Inteligencja, czytanie, szachy, wiedza o własnym życiu (data urodzenia, szkoły) — zachowane; uczył się nowych zdań, ale nie pamiętał, że uczył się ich w laboratorium, i za każdym razem był tam „pierwszy raz”. <span class="src">s. 168</span></li>
 <li><strong>HERA</strong> (<em>Hemispheric Encoding/Retrieval Asymmetry</em>; Tulving, 2002; Nyberg, Cabeza i Tulving, 1996): kora przedczołowa obu półkul pracuje asymetrycznie przy kodowaniu i wydobywaniu.</li>
-</ul>
-<div class="flag"><span class="label">Uwaga przy nauce — HERA</span>Maruszewski pisze: kodowanie epizodyczne — lewa kora przedczołowa, wydobywanie epizodyczne — prawa; dla semantycznej „odwrotnie” (kodowanie prawa, wydobywanie lewa). W oryginalnym modelu HERA (Tulving i in., 1994) lewa kora przedczołowa wiąże się z <strong>kodowaniem epizodycznym i wydobywaniem semantycznym</strong>, a prawa — z <strong>wydobywaniem epizodycznym</strong>; model nie twierdzi, że kodowanie semantyczne jest prawostronne. Zapamiętaj pewną część: <strong>kodowanie epizodyczne — lewa, wydobywanie epizodyczne — prawa</strong>.</div>
-<ul>
+</ul><div class="flag"><span class="label">Uwaga przy nauce — HERA</span>Maruszewski pisze: kodowanie epizodyczne — lewa kora przedczołowa, wydobywanie epizodyczne — prawa; dla semantycznej „odwrotnie” (kodowanie prawa, wydobywanie lewa). W oryginalnym modelu HERA (Tulving i in., 1994) lewa kora przedczołowa wiąże się z <strong>kodowaniem epizodycznym i wydobywaniem semantycznym</strong>, a prawa — z <strong>wydobywaniem epizodycznym</strong>; model nie twierdzi, że kodowanie semantyczne jest prawostronne. Zapamiętaj pewną część: <strong>kodowanie epizodyczne — lewa, wydobywanie epizodyczne — prawa</strong>.</div><ul>
 <li>Polemika: krytycy uważali, że epizodyczna i semantyczna to krańce kontinuum. Baddeley (1984): las widziany z samolotu jako szarozielony dywan i las oglądany od środka to ten sam las — <em>„pamięć semantyczna i epizodyczna akcentują różne aspekty tego samego systemu”</em>. Zasługą Tulvinga było zwrócenie uwagi na jednostkowy, autobiograficzny wymiar pamięci. <span class="src">s. 169</span></li>
 </ul>
-<h3>Trzy systemy pamięci według Tulvinga (1985)</h3>
-<p>Tulving dodał pamięć <strong>proceduralną</strong>. Trzy systemy tworzą hierarchię, ukształtowaną w ewolucji i rozwoju osobniczym; system to zbiór skorelowanych procesów (Tulving, 1985). Hierarchia nie oznacza, że system „niższy” jest gorszy — po latach przerwy za kierownicą liczą się nawyki, a nie wspomnienia jazdy. <span class="src">s. 169–170</span></p>
-<figure class="fig">
+</div>
+</details>
+<details class="sec">
+<summary>Trzy systemy pamięci według Tulvinga (1985)</summary>
+<div class="body">
+<p>Tulving dodał pamięć <strong>proceduralną</strong>. Trzy systemy tworzą hierarchię, ukształtowaną w ewolucji i rozwoju osobniczym; system to zbiór skorelowanych procesów (Tulving, 1985). Hierarchia nie oznacza, że system „niższy” jest gorszy — po latach przerwy za kierownicą liczą się nawyki, a nie wspomnienia jazdy. <span class="src">s. 169–170</span></p><figure class="fig">
 <svg aria-label="Trzy systemy pamięci jako odwrócony trapez: na górze najwęższa pamięć epizodyczna, w środku semantyczna, na dole najszersza proceduralna stanowiąca podstawę" role="img" viewbox="0 0 440 240">
 <polygon fill="hsl(209 33% 56%)" points="40,200 400,200 360,150 80,150"></polygon>
 <polygon fill="hsl(209 33% 72%)" points="80,145 360,145 320,95 120,95"></polygon>
@@ -742,12 +520,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <text fill="#5c4f43" font-size="10.5" text-anchor="middle" x="220" y="226">każdy wyższy system nadbudowuje się na niższym</text>
 </svg>
 <figcaption>Ryc. 4.11 (schemat) — związki między trzema systemami pamięci według Tulvinga.</figcaption>
-</figure>
-<ul>
+</figure><ul>
 <li>Tylko proceduralna działa całkowicie <strong>autonomicznie</strong> — reakcje automatyczne, nieświadome. Prosiaczek unika Stumilowego Lasu, nie wiedząc dlaczego (proceduralna); „nie chodzę do lasu, bo czyhają Hohonie” (semantyczna); „jestem słabą istotką, Hohonie chciały mnie nadepnąć” (epizodyczna, z samoświadomością). Analogicznie aleksytymik unikający bliskości. <span class="src">s. 170–171</span></li>
-</ul>
-<h4 id="tab-4-4">Tabela 4.4 — Właściwości pamięci proceduralnej, semantycznej i epizodycznej (Tulving, 1985)</h4>
-<div class="table-wrap"><table class="wide">
+</ul><h4 id="tab-4-4">Tabela 4.4 — Właściwości pamięci proceduralnej, semantycznej i epizodycznej (Tulving, 1985)</h4><div class="table-wrap"><table class="wide">
 <thead><tr><th>Cecha</th><th>Proceduralna</th><th>Semantyczna</th><th>Epizodyczna</th></tr></thead>
 <tbody>
 <tr><td>Nabywanie</td><td>bezpośrednie spostrzeganie, doświadczanie, dostrajanie do wymagań otoczenia</td><td>rozumienie faktów, restrukturalizacja wcześniejszego doświadczenia</td><td>dokładanie nowych doświadczeń (przyrost lub zubożenie doświadczenia osobistego)</td></tr>
@@ -755,12 +530,18 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <tr><td>Przejawianie wiedzy</td><td>sztywne reakcje S–R w sytuacjach tej samej klasy; dostęp całkowicie automatyczny</td><td>elastyczne, także w innych warunkach; dostęp szybki i automatyczny, czasem kontrolowany</td><td>elastyczne, oparte na refleksji; dostęp świadomy i dowolny, czasem z wysiłkiem</td></tr>
 <tr><td>Świadomość</td><td><strong>anoetyczna</strong> — brak uświadomienia</td><td><strong>noetyczna</strong> — wiedza o świecie zewnętrznym i wewnętrznym</td><td><strong>autonoetyczna</strong> — wiem, że wiem; tożsamość w czasie subiektywnym</td></tr>
 </tbody>
-</table></div>
-<p>Polemiki: (1) <strong>kolejność w rozwoju</strong> — według Tulvinga semantyczna poprzedza epizodyczną, krytycy (Lachman i Naus, 1984; Seamon, 1984) twierdzą odwrotnie; (2) <strong>zakres pamięci proceduralnej</strong> — operacje logiczne to uwewnętrznione operacje na przedmiotach (Piaget), więc umiejętności czysto poznawcze też są formą proceduralnej (Kurcz, 1987); (3) operacje semantyczne i epizodyczne mogą zmieniać proceduralną — <strong>wizualizacja</strong> w treningu sportowym. <span class="src">s. 172</span></p>
-<div class="st-check"><button data-check="poznawcza/fiszki:49410c0f" data-title="Pamięć epizodyczna i semantyczna" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div></section>
-<!-- ============ 4.3.3 / 4.3.4 ============ -->
-<section class="chapter" id="r4-5">
-<div class="chapter-head"><span class="num">4.3.3</span><h2>Pamięć deklaratywna i niedeklaratywna</h2></div>
+</table></div><p>Polemiki: (1) <strong>kolejność w rozwoju</strong> — według Tulvinga semantyczna poprzedza epizodyczną, krytycy (Lachman i Naus, 1984; Seamon, 1984) twierdzą odwrotnie; (2) <strong>zakres pamięci proceduralnej</strong> — operacje logiczne to uwewnętrznione operacje na przedmiotach (Piaget), więc umiejętności czysto poznawcze też są formą proceduralnej (Kurcz, 1987); (3) operacje semantyczne i epizodyczne mogą zmieniać proceduralną — <strong>wizualizacja</strong> w treningu sportowym. <span class="src">s. 172</span></p>
+</div>
+</details><div class="st-check"><button data-check="poznawcza/fiszki:49410c0f" data-title="Pamięć epizodyczna i semantyczna" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div>
+<!-- 6 -->
+<h2 data-num="4.3.3" id="r4-5">Pamięć deklaratywna i niedeklaratywna</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> Squire, za Ryle’em („wiedza, że” i „wiedza, jak”): <strong>deklaratywna</strong> – w słowach, niezależna od kontekstu, oparta na <strong>hipokampie</strong> i korze czołowej i skroniowej; <strong>niedeklaratywna</strong> – nawyki, ujawnia się w działaniu i w kontekście nabycia („pamiętają nogi”), oparta na <strong>korze motorycznej i móżdżku</strong>.</p>
+<figure class="sch">
+<figcaption>Podział pamięci trwałej według Squire’a</figcaption>
+<div class="sch-root"><b>Pamięć trwała</b></div>
+<ul class="sch-cols c2"><li><b>Deklaratywna („wiem, że”)</b><ul><li>semantyczna</li><li>epizodyczna</li><li>hipokamp, kora czołowa i skroniowa</li></ul></li><li><b>Niedeklaratywna („wiem, jak”)</b><ul><li>warunkowanie</li><li>torowanie (priming)</li><li>proceduralna</li><li>habituacja i sensytyzacja</li><li>kora motoryczna, móżdżek</li></ul></li></ul>
+</figure>
+<div class="lead">
 <p>Podział zaproponował Larry Squire (1986; 1993), nawiązując do Ryle’a (1949): wiedza deklaratywna („wiedza, że…”) i proceduralna („wiedza, jak…”). Squire użył szerszego terminu „niedeklaratywna” — logicznie wyczerpującego, ale obejmującego bardzo różnorodne zjawiska. Kryteria: sposób przechowywania i mechanizmy wydobycia. <span class="src">s. 172–173</span></p>
 <div class="table-wrap"><table>
 <thead><tr><th>Deklaratywna</th><th>Niedeklaratywna</th></tr></thead>
@@ -769,9 +550,13 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <tr><td style="font-weight:400;white-space:normal">Hipokamp oraz kora płatów czołowych i skroniowych</td><td style="font-weight:400;white-space:normal">Oprócz hipokampa kora motoryczna i móżdżek</td></tr>
 </tbody>
 </table></div>
-</section>
-<section class="chapter" id="r4-6">
-<div class="chapter-head"><span class="num">4.3.4</span><h2>Pamięć jawna i ukryta</h2></div>
+</div>
+<!-- 7 -->
+<h2 data-num="4.3.4" id="r4-6">Pamięć jawna i ukryta</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> kryterium: <strong>sposób wydobycia</strong>. <strong>Jawna</strong> – pytamy wprost („nad jaką rzeką leży Wrocław?”). <strong>Ukryta</strong> – badany nie wie, że korzysta z pamięci, np. <strong>torowanie</strong> przy dokańczaniu słów. Amnezja może dotyczyć tylko pamięci jawnej (policjant Warrington i McCarthy), a ukryta tłumaczy <strong>nieświadomy plagiat</strong>.</p>
+<details class="sec">
+<summary>Podstawy</summary>
+<div class="body">
 <ul>
 <li>Kryterium: <strong>mechanizm wydobycia</strong>. Już Ebbinghaus pokazał, że ślady mają różną siłę — metoda <strong>zaoszczędzenia</strong> przy ponownym uczeniu się ujawnia ślady poniżej progu świadomości. Schacter i Graf (1986) podkreślają, że ludzie ujawniają w zachowaniu informacje niedostępne świadomości. <span class="src">s. 173–174</span></li>
 <li><strong>Pamięć jawna</strong> — pytamy wprost: „Nad jaką rzeką leży Wrocław?”, „Przy jakiej ulicy była twoja szkoła?”, „Prawda czy fałsz: …”.</li>
@@ -779,15 +564,21 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <li>Policjant po zapaleniu mózgu (Warrington i McCarthy, 1988) nie rozpoznawał znanych osób na zdjęciach, ale z podpowiedzią (imię i inicjał) radził sobie jak zdrowi — zaburzona była pamięć jawna, nie ukryta. Amnezja może więc być raczej zaburzeniem odtwarzania niż przechowywania (Baddeley, 1993).</li>
 <li><strong>Nieświadomy plagiat</strong> (Schacter, 1996): George Harrison i „My Sweet Lord”, łudząco podobne do „He’s So Fine” — sąd uznał, że był „podświadomie” inspirowany. <span class="src">s. 174–175</span></li>
 </ul>
-<div class="st-check"><button data-check="poznawcza/fiszki:c4279a6e" data-title="Pamięć jawna i ukryta" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div></section>
-<div class="divider">Rozdział 5 · Procesy pamięciowe, s. 177–221</div>
-<!-- ============ 5.1 ============ -->
-<section class="chapter" id="r5-1">
-<div class="chapter-head"><span class="num">5.1</span><h2>Pamięć niedeklaratywna</h2></div>
+</div>
+</details><div class="st-check"><button data-check="poznawcza/fiszki:c4279a6e" data-title="Pamięć jawna i ukryta" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div>
+<!-- 8 -->
+<h2 data-num="5.1" id="r5-1">Pamięć niedeklaratywna</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> pamięć <strong>niedeklaratywna</strong> ma cztery formy (Squire): <strong>warunkowanie</strong> (klasyczne i instrumentalne; uczymy się następstwa czasowego), <strong>torowanie</strong> (wcześniejszy kontakt ułatwia przetwarzanie), <strong>pamięć proceduralna</strong> (umiejętności; ACT Andersona: od wiedzy deklaratywnej do proceduralnej) oraz <strong>habituacja i sensytyzacja</strong>.</p>
+<figure class="sch">
+<figcaption>Cztery formy pamięci niedeklaratywnej</figcaption>
+<ul class="sch-cols c2"><li><b>Warunkowanie</b><ul><li>klasyczne: bodziec – bodziec</li><li>instrumentalne: działanie – skutek</li></ul></li><li><b>Torowanie</b><ul><li>łatwiej po wcześniejszym kontakcie</li><li>działa nawet podprogowo</li></ul></li><li><b>Proceduralna</b><ul><li>umiejętności, nawyki</li><li>odporna na amnezję</li></ul></li><li><b>Habituacja i sensytyzacja</b><ul><li>słabnięcie albo nasilanie reakcji</li><li>pamięć nieasocjacyjna</li></ul></li></ul>
+</figure>
+<div class="lead">
 <p>Squire podzielił pamięć niedeklaratywną na cztery rodzaje: warunkowanie, torowanie (<em>priming</em>), pamięć proceduralną oraz habituację i sensytyzację (razem — pamięć nieasocjacyjna). Granice między nimi się zacierają. <span class="src">s. 179</span></p>
-<details class="block" open="">
+</div>
+<details class="sec">
 <summary>5.1.1 Warunkowanie</summary>
-<div class="inner">
+<div class="body">
 <ul>
 <li>Tradycyjnie badane jako uczenie się (behawioryzm). Dwa rodzaje: warunkowanie klasyczne (Pawłow: bodziec obojętny współwystępujący z bezwarunkowym zaczyna wywoływać reakcję; funkcja sygnalizacyjna) i instrumentalne (Thorndike: nowa reakcja utrwalona przez wzmocnienie jest narzędziem zaspokojenia potrzeby). <span class="src">s. 179–180</span></li>
 <li>Warunkowanie to forma pamięci: wytworzenie odruchu = zapis, utrzymywanie się odruchu = przechowanie, ujawnianie = odtwarzanie. Zjawiska specyficzne: <strong>generalizacja</strong> (początkowo ślad niespecyficzny — reakcja na podobne bodźce lub podobne reakcje) i <strong>różnicowanie</strong> (ślad wypracowany szczegółowo).</li>
@@ -810,9 +601,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </ul>
 </div>
 </details>
-<details class="block" id="r5-torowanie" open="">
+<details class="sec">
 <summary>5.1.2 Efekt torowania (<em>priming</em>)</summary>
-<div class="inner">
+<div class="body">
 <div class="key"><span class="label">Definicja</span><p>Efekt torowania polega na tym, że bodziec pojawiający się wcześniej modyfikuje poprawność i łatwość rozpoznawania albo — szerzej — przetwarzania bodźców pojawiających się później (Meyer i Schvaneveldt, 1971). Może zarówno ułatwiać, jak i utrudniać. Zmienia też dostępność i ocenę afektywną (Murphy i Zajonc, 1994). <span class="src">s. 184</span></p></div>
 <div class="table-wrap"><table>
 <thead><tr><th>Torowanie automatyczne</th><th>Torowanie strategiczne (oparte na oczekiwaniach)</th></tr></thead>
@@ -827,9 +618,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </ul>
 </div>
 </details>
-<details class="block" id="r5-proceduralna" open="">
+<details class="sec">
 <summary>5.1.3 Pamięć proceduralna</summary>
-<div class="inner">
+<div class="body">
 <ul>
 <li>Pamięć proceduralna to pamięć umiejętności opanowanych w ciągu życia; umiejętności, w przeciwieństwie do zdolności, są wynikiem uczenia się. Najczęściej sensomotoryczne: czytanie (precyzyjne ruchy oczu; ich zaburzenie bywa przyczyną dysleksji), jazda na rowerze. <span class="src">s. 185</span></li>
 <li>Charakterystyczna jest sztywność oraz uzależnienie od kontekstu: po latach nadal umiemy jeździć na rowerze, ale nie w basenie. Występuje bardzo niewielki transfer; przenoszą się raczej ogólne sposoby myślenia (Nęcka, 1995). <span class="src">s. 186</span></li>
@@ -838,9 +629,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </ul>
 </div>
 </details>
-<details class="block" open="">
+<details class="sec">
 <summary>5.1.4 Habituacja i sensytyzacja</summary>
-<div class="inner">
+<div class="body">
 <div class="cards">
 <div class="card"><h4>Habituacja</h4><p>Zmniejszenie ilości uwagi poświęcanej na analizę bodźców znanych, które już wcześniej się pojawiły — oszczędność zasobów.</p></div>
 <div class="card"><h4>Sensytyzacja (uwrażliwienie)</h4><p>Przeciwieństwo habituacji: więcej uwagi dla bodźców choć trochę różniących się od zarejestrowanych (Sternberg, 1996).</p></div>
@@ -850,14 +641,18 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <li>Habituacja różni się od adaptacji sensorycznej — mamy nad nią pewną kontrolę (muzyka w tle, której w każdej chwili można posłuchać). Habituację i sensytyzację wykorzystuje się w wyjaśnianiu pamięci operacyjnej (Cowan, 1991; 2001).</li>
 </ul>
 </div>
-</details>
-<div class="st-check"><button data-check="poznawcza/fiszki:43a4d34e,poznawcza/fiszki:2a31de9f" data-title="Pamięć niedeklaratywna" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>2 pytania</span></span></button></div></section>
-<!-- ============ 5.2 ============ -->
-<section class="chapter" id="r5-2">
-<div class="chapter-head"><span class="num">5.2</span><h2>Pamięć deklaratywna</h2></div>
-<details class="block" id="r5-semantyczna" open="">
+</details><div class="st-check"><button data-check="poznawcza/fiszki:43a4d34e,poznawcza/fiszki:2a31de9f" data-title="Pamięć niedeklaratywna" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>2 pytania</span></span></button></div>
+<!-- 9 -->
+<h2 data-num="5.2" id="r5-2">Pamięć deklaratywna</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> pamięć <strong>semantyczną</strong> opisują <strong>sieci semantyczne</strong> (Collins i Quillian): węzły-pojęcia połączone relacjami „jest” i „ma/robi”, ułożone <strong>hierarchicznie</strong> i <strong>ekonomicznie</strong> (cecha zapisana raz, najwyżej). Dowód: czas decyzji rośnie z odległością w sieci; torowanie pokazuje <strong>rozprzestrzenianie się pobudzenia</strong>. Pamięć <strong>epizodyczna</strong> reprezentuje zdarzenia.</p>
+<figure class="sch">
+<figcaption>Sieć Collinsa i Quilliana: im dalej, tym wolniej</figcaption>
+<ol class="sch-layers"><li><b>Zwierzę</b><span>je, oddycha · „Czy kanarek je?” 1460 ms</span></li><li><b>Ptak</b><span>lata, ma dziób · „Czy kanarek lata?” 1385 ms</span></li><li class="hi"><b>Kanarek</b><span>jest żółty, śpiewa · „Czy jest żółty?” 1310 ms</span></li></ol>
+<p class="sch-note">Każdy poziom w górę hierarchii to ok. <strong>75 ms</strong> dłużej.</p>
+</figure>
+<details class="sec">
 <summary>5.2.1 Pamięć semantyczna — sieci semantyczne</summary>
-<div class="inner">
+<div class="body">
 <p>Pamięć semantyczna wymaga znajomości języka. Opisują ją modele sieci semantycznych z tradycji asocjacjonistycznej — klasycznie Collins i Quillian (1969). Sieć tworzą <strong>węzły</strong> (pojęcia) i <strong>połączenia</strong>: relacje przynależności do klasy nadrzędnej („pies jest ssakiem”) i relacje predykatywne („pies szczeka”). <span class="src">s. 187</span></p>
 <figure class="fig">
 <svg aria-label="Sieć Collinsa i Quilliana: zwierzę (je, oddycha) dzieli się na ptak (lata, ma dziób) i ssak (karmi młode mlekiem, biega); ptak na kanarek (jest żółty, śpiewa), ssak na pies (szczeka, macha ogonem)" role="img" viewbox="-10 0 580 230">
@@ -899,9 +694,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </ul>
 </div>
 </details>
-<details class="block" id="r5-epizodyczna" open="">
+<details class="sec">
 <summary>5.2.2 Pamięć epizodyczna — reprezentacja zdarzeń</summary>
-<div class="inner">
+<div class="body">
 <p>Pamięć zdarzeń; jej wyodrębnioną częścią jest pamięć autobiograficzna (zdarzenia z własnej historii). Lądowanie na Księżycu to wspomnienie epizodyczne, ale nie autobiograficzne. Reprezentacje zdarzeń: <span class="src">s. 192</span></p>
 <ol>
 <li>są uporządkowane w czasie — zmiana kolejności zmienia zdarzenie (wpis oceny przed egzaminem to „korupcja”); ludzie często porządkują zdarzenia według kryteriów pojęciowych (Burt i in., 2000);</li>
@@ -917,24 +712,27 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <p>Epizody układają się w struktury wyższego rzędu („Janek wita Marysię” → „Randka” → „Chodzenie ze sobą” → „Relacje interpersonalne”), ale u różnych ludzi te same epizody trafiają do różnych struktur (u kogoś „Randka” należy do „Podbojów”). <span class="src">s. 194–195</span></p>
 </div>
 </details>
-<div class="st-check"><button data-check="poznawcza/fiszki:2431604b,poznawcza/fiszki:d5d658ab" data-title="Pamięć deklaratywna" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>2 pytania</span></span></button></div></section>
-<!-- ============ 5.3 ============ -->
-<section class="chapter" id="r5-3">
-<div class="chapter-head"><span class="num">5.3.1</span><h2>Mechanizmy zapamiętywania</h2></div>
+<p class="sch-part">D. Procesy pamięciowe i zapominanie</p><div class="st-check"><button data-check="poznawcza/fiszki:2431604b,poznawcza/fiszki:d5d658ab" data-title="Pamięć deklaratywna" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>2 pytania</span></span></button></div>
+<!-- 10 -->
+<h2 data-num="5.3.1" id="r5-3">Mechanizmy zapamiętywania</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> <strong>zapamiętywanie</strong> to zapis informacji (nie musi zmieniać zachowania), <strong>kodowanie</strong> – automatyczny proces, który można badać też fizjologicznie. W pamięci operacyjnej zapamiętywanie opisują <strong>Baddeley</strong> (pętla, notes, bufor, centralny system) i <strong>Cowan</strong> (STM jako aktywna część LTM). W pamięci trwałej pomagają <strong>organizacja, grupowanie</strong> i znaczenie; typowe rzeczy zapamiętujemy inaczej niż nietypowe.</p>
+<details class="sec">
+<summary>Podstawy</summary>
+<div class="body">
 <ul>
 <li>Zapamiętywanie często traktuje się jako synonim uczenia się, ale dla psychologów ma odmienne konotacje. Uczenie się to zmiana zachowania (Woodworth i Schlosberg, 1963); zapamiętywanie — zapis informacji, który nie musi zmieniać zachowania. Do zmian zachowania na pewno prowadzą informacje z pamięci niedeklaratywnej; zapisane w deklaratywnej mogą pozostawać w utajeniu. <span class="src">s. 195</span></li>
 <li>Kodowanie w sensorycznej jest specyficzne dla modalności; w krótkotrwałej — głównie akustyczne lub werbalne, czasem wzrokowo-przestrzenne i presemantyczne. Eksperyment Wickensa, Borna i Allena (1963) uchodzi za dowód kodowania semantycznego w STM, ale autor interpretuje go ostrożniej: kategorie typu „owoce” przekraczają możliwości STM, a kodowanie opiera się raczej na rozróżnieniu „takie same — różne” (Łukaszewski, 1976) — kategoriach <strong>presemantycznych</strong>. <span class="src">s. 195–196</span></li>
-</ul>
-<div class="key"><span class="label">Kodowanie a zapamiętywanie — trzy różnice</span>
+</ul><div class="key"><span class="label">Kodowanie a zapamiętywanie — trzy różnice</span>
 <p>(1) Kodowanie można analizować na poziomie fizjologicznym i neurochemicznym oraz psychologicznym — tworzenie układów pobudzeń neuronów (Hebb, 1969), synteza związków chemicznych (Ungar, 1980). Zapamiętywanie opisujemy tylko psychologicznie, bo chodzi o treść.</p>
 <p>(2) Kodowanie jest procesem automatycznym, a zapamiętywanie — pod dużą kontrolą jednostki. Bernbach (1975): gdy badanych nie informowano o długości szeregu, pojawiał się efekt kolejności; poinformowani zapamiętywali wszystkie części jednakowo dobrze.</p>
-<p>(3) Kodowanie zachodzi w ultrakrótkiej, krótkotrwałej i trwałej; o zapamiętywaniu mówimy w przypadku pamięci operacyjnej i trwałej — tych, które podlegają kontroli jednostki. <span class="src">s. 196–198</span></p></div>
-<ul>
+<p>(3) Kodowanie zachodzi w ultrakrótkiej, krótkotrwałej i trwałej; o zapamiętywaniu mówimy w przypadku pamięci operacyjnej i trwałej — tych, które podlegają kontroli jednostki. <span class="src">s. 196–198</span></p></div><ul>
 <li>Ungar (1980) wyizolował skotofobinę — substancję odpowiedzialną za uczenie się lęku przed ciemnością. Poza nią i substancją odpowiedzialną za habituację nie znaleziono innych substancji kodujących specyficzne treści. Vetulani (1998) jest sceptyczny; autor uważa takie poszukiwania za skazane na niepowodzenie (musiałyby istnieć osobne substancje dla każdego błędnego dowodu twierdzenia Pitagorasa).</li>
-</ul>
-<details class="block ramka" id="ramka-5-4">
+</ul><div class="flag"><span class="label">Uwaga przy nauce</span>Podręcznik łączy Nagrodę Nobla z 2000 r. z rolą dopaminy w chorobie Alzheimera. Arvid Carlsson dostał ją za odkrycie roli dopaminy jako przekaźnika — związanej przede wszystkim z <strong>chorobą Parkinsona</strong>. Przy pytaniu o Nobla i dopaminę wybierz Parkinsona.</div>
+</div>
+</details>
+<details class="sec ramka">
 <summary><span><span class="kind">Ramka 5.4</span>Nośniki pamięci</span></summary>
-<div class="inner">
+<div class="body">
 <ul>
 <li>Ungar: szczury uczyły się unikać ciemnej części klatki (dźwięk zapowiadał wyłączenie światła i wstrząs). Z wyciągów z ich mózgów wyodrębniono polipeptyd, którego wstrzyknięcie przyspieszało to uczenie się — także u innych gatunków. Nazwano go <strong>skotofobiną</strong> (gr. <em>skotos</em> — ciemny, <em>phobos</em> — strach). Po podaniu pojawiała się w mózgu po ok. 15 min, maksimum osiągała po 3–4 godz., znikała w ciągu 48 godz. <span class="src">s. 197</span></li>
 <li>Podobnie zsyntetyzowano substancję odpowiedzialną za habituację reakcji zaskoczenia.</li>
@@ -942,10 +740,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </ul>
 </div>
 </details>
-<div class="flag"><span class="label">Uwaga przy nauce</span>Podręcznik łączy Nagrodę Nobla z 2000 r. z rolą dopaminy w chorobie Alzheimera. Arvid Carlsson dostał ją za odkrycie roli dopaminy jako przekaźnika — związanej przede wszystkim z <strong>chorobą Parkinsona</strong>. Przy pytaniu o Nobla i dopaminę wybierz Parkinsona.</div>
-<details class="block" id="r5-operacyjna" open="">
+<details class="sec">
 <summary>5.3.1.1 Zapamiętywanie w pamięci operacyjnej — Baddeley i Cowan</summary>
-<div class="inner">
+<div class="body">
 <p>Alan Baddeley (Baddeley i Hitch, 1974; Baddeley, 1986): pamięć operacyjna, czyli robocza, to system, w którym wykonywane są bieżące operacje umysłowe — uczenie się, myślenie i rozumowanie. Edward Nęcka: „kuźnia myśli”. Skoro ma ograniczoną pojemność, zadania przekraczające jej możliwości powinny ją załamać — Baddeley sprawdził to techniką zadań podwójnych. <span class="src">s. 198</span></p>
 <details class="block ramka" id="ramka-5-5">
 <summary><span><span class="kind">Ramka 5.5</span>Badanie Baddeleya</span></summary>
@@ -1028,9 +825,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </details>
 </div>
 </details>
-<details class="block" id="r5-trwala-zapam" open="">
+<details class="sec">
 <summary>5.3.1.2 Zapamiętywanie w pamięci trwałej</summary>
-<div class="inner">
+<div class="body">
 <p>Pamięć trwała opiera się na analizie znaczenia, a pamięć operacyjna dostarcza jej „gotowych półproduktów”. Czynniki: materiał — organizacja, sensowność, objętość, szybkość, z jaką dociera, ładunek afektywny; sytuacja — presja czasu, napięcie; jednostka — zdolności i schematy poznawcze. <span class="src">s. 203–204</span></p>
 <div class="cards">
 <div class="card"><h4>Organizacja</h4><p>Hierarchia minerałów (ramka 4.11). Nauka szkolna daje schematy porządkujące (systematyka, układ okresowy); historia porządkuje się raczej czasem.</p></div>
@@ -1056,14 +853,20 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <li>Zapamiętywaniu sprzyja więc umiarkowany poziom niezgodności — budzi zainteresowanie i pozytywne emocje. Ludzie korzystają z stabilnych schematów i zmiennych reprezentacji epizodycznych (Sherman i Bessenoff, 1999). Reguły działania schematów społecznych są uniwersalne (Rumelhart, 2007).</li>
 </ul>
 </div>
-</details>
-<div class="st-check"><button data-check="poznawcza/fiszki:24dea611,poznawcza/fiszki:14b22d48,poznawcza/fiszki:86f1fb18" data-title="Mechanizmy zapamiętywania" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>3 pytania</span></span></button></div></section>
-<section class="chapter" id="r5-przechowanie">
-<div class="chapter-head"><span class="num">5.3.2</span><h2>Mechanizmy przechowania</h2></div>
+</details><div class="st-check"><button data-check="poznawcza/fiszki:24dea611,poznawcza/fiszki:14b22d48,poznawcza/fiszki:86f1fb18" data-title="Mechanizmy zapamiętywania" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>3 pytania</span></span></button></div>
+<!-- 11 -->
+<h2 data-num="5.3.2" id="r5-przechowanie">Mechanizmy przechowania</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> w przechowaniu ślad się <strong>zmienia</strong>. W STM: krążenie w obwodach Hebba, <strong>konsolidacja</strong> (zakłócona przed końcem – brak śladu) i <strong>rekonsolidacja</strong> przy przywołaniu. Powtórki <strong>podtrzymujące</strong> tylko przedłużają życie w STM; do LTM przenoszą <strong>elaboracyjne</strong> (Craik i Lockhart). W LTM treść się upraszcza i dopasowuje do schematów (<strong>Bartlett</strong>, „Wojna duchów”).</p>
+<figure class="sch">
+<figcaption>Dwa rodzaje powtórek</figcaption>
+<ul class="sch-cols c2"><li><b>Podtrzymujące</b><ul><li>mechaniczne powtarzanie</li><li>dłużej w STM, mało w LTM</li></ul></li><li class="hi"><b>Elaboracyjne</b><ul><li>praca nad znaczeniem</li><li>przenoszą do pamięci trwałej</li></ul></li></ul>
+</figure>
+<div class="lead">
 <p>Przechowanie tylko pozornie jest okresem, w którym nic się nie dzieje — informacje się wtedy zmieniają. <span class="src">s. 208–209</span></p>
-<details class="block" open="">
+</div>
+<details class="sec">
 <summary>Przechowanie w pamięci krótkotrwałej</summary>
-<div class="inner">
+<div class="body">
 <ul>
 <li>Analizowane z dwóch punktów widzenia. Neuropsychologicznie — Hebb (1969): podstawą śladu jest aktywność zamkniętych obwodów neuronów (za Lorente de Nó); dziś — długotrwałe wzmocnienie synaptyczne. Informacja krąży w obwodzie a → b → c → d → a i jest dostępna świadomości; impulsy słabną i obwód wygasa — znika ślad pamięci krótkotrwałej, chyba że zdąży powstać trwała zmiana strukturalna.</li>
 <li>Ślady ulegają konsolidacji; czynnik zakłócający przed jej zakończeniem uniemożliwia utrwalenie (elektrowstrząs albo puromycyna tuż po treningu). Po pewnym czasie ślad staje się odporny (Stevens, 1981). Nowsze odkrycie: rekonsolidacja — przywołany ślad znów staje się podatny na zakłócenie (Nader, Schafe i LeDoux, 2000). <span class="src">s. 209</span></li>
@@ -1082,9 +885,9 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </figure>
 </div>
 </details>
-<details class="block" open="">
+<details class="sec">
 <summary>Przechowanie w pamięci trwałej</summary>
-<div class="inner">
+<div class="body">
 <ul>
 <li>Inaczej przechowywane są informacje w pamięci deklaratywnej, inaczej w niedeklaratywnej — raz w strukturach znaczeniowych, raz w systemie nawyków. Przechowywanie widzimy tylko pośrednio, przez odtwarzanie. <span class="src">s. 210</span></li>
 <li>Nowe informacje podlegają asymilacji (dopasowaniu do schematów), a schematy — akomodacji (zmianie tak, by mogły włączyć nowe informacje). Oba procesy pozostają we względnej równowadze (Piaget, 1981): bez asymilacji system jest sztywny, przy przewadze akomodacji — jak chorągiewka na wietrze. System ma wbudowane stabilizatory.</li>
@@ -1135,18 +938,21 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </details>
 </div>
 </details>
-</section>
-<section class="chapter" id="r5-odtwarzanie">
-<div class="chapter-head"><span class="num">5.3.3</span><h2>Mechanizmy odtwarzania</h2></div>
-<p>Dotyczy tylko pamięci trwałej — informacje w krótkotrwałej i operacyjnej nie opuszczają pola świadomości. Dwa sposoby: przypominanie i rozpoznawanie. Przypominanie wymaga samodzielnego sformułowania odpowiedzi, rozpoznawanie — wyboru („Please, put … your cigarettes: (a) off (b) up (c) out (d) away”). <span class="src">s. 214–215</span></p>
-<div class="cards">
+<!-- 12 -->
+<h2 data-num="5.3.3" id="r5-odtwarzanie">Mechanizmy odtwarzania</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> odtwarzanie dotyczy pamięci trwałej i ma dwie formy: <strong>przypominanie</strong> (samodzielna odpowiedź: seryjne, swobodne, z podpowiedziami) i <strong>rozpoznawanie</strong> (wybór). Zwykle idą razem; gdy się rozchodzą, mamy <strong>nieświadomy plagiat</strong> (przypominanie bez rozpoznania), <strong>paramnezję</strong> i <strong>déjà vu</strong> (rozpoznanie bez przypominania). Skuteczność wskazówek opisuje <strong>zasada specyficzności kodowania</strong>.</p>
+<figure class="sch">
+<figcaption>Gdy przypominanie i rozpoznawanie się rozchodzą</figcaption>
+<ul class="sch-cols"><li><b>Nieświadomy plagiat</b><ul><li>przypominam, nie rozpoznaję</li><li>„mój pomysł”</li></ul></li><li><b>Paramnezja</b><ul><li>rozpoznaję, nie przypominam</li><li>„znam tę osobę, ale skąd?”</li></ul></li><li><b>Déjà vu</b><ul><li>rozpoznanie całej sytuacji</li><li>jeden element śladu zaktywizowany</li></ul></li></ul>
+</figure>
+<details class="sec">
+<summary>Podstawy</summary>
+<div class="body">
+<p>Dotyczy tylko pamięci trwałej — informacje w krótkotrwałej i operacyjnej nie opuszczają pola świadomości. Dwa sposoby: przypominanie i rozpoznawanie. Przypominanie wymaga samodzielnego sformułowania odpowiedzi, rozpoznawanie — wyboru („Please, put … your cigarettes: (a) off (b) up (c) out (d) away”). <span class="src">s. 214–215</span></p><div class="cards">
 <div class="card"><h4>Przypominanie seryjne</h4><p>Ważne jest zachowanie tej samej kolejności (stopnie wojskowe, dopływy Wisły).</p></div>
 <div class="card"><h4>Przypominanie swobodne</h4><p>Ważne jest samo odtworzenie zbioru, kolejność nie ma znaczenia.</p></div>
 <div class="card"><h4>Przypominanie z podpowiedziami</h4><p>Wskazówki pozwalają zlokalizować odpowiedź; aktywuje pamięć ukrytą (Schacter, 1996) i przypomina rozpoznawanie.</p></div>
-</div>
-<p>Gdy możliwych odpowiedzi jest bardzo wiele, przypominanie i rozpoznawanie wydają się nieodróżnialne. Zwykle występują łącznie (rozpoznaję kolegę i przypominam sobie, co razem robiliśmy). <span class="src">s. 215</span></p>
-<h4>Gdy rozpoznawanie i przypominanie się rozchodzą (za Hunterem, 1963)</h4>
-<div class="table-wrap"><table>
+</div><p>Gdy możliwych odpowiedzi jest bardzo wiele, przypominanie i rozpoznawanie wydają się nieodróżnialne. Zwykle występują łącznie (rozpoznaję kolegę i przypominam sobie, co razem robiliśmy). <span class="src">s. 215</span></p><h4>Gdy rozpoznawanie i przypominanie się rozchodzą (za Hunterem, 1963)</h4><div class="table-wrap"><table>
 <thead><tr><th>Zjawisko</th><th>Na czym polega</th></tr></thead>
 <tbody>
 <tr><td>Nieświadomy plagiat</td><td style="font-weight:400;white-space:normal">Przypominanie bez rozpoznania — uważam coś za własny pomysł, a to powtórzenie czegoś poznanego.</td></tr>
@@ -1154,10 +960,7 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <tr><td>Déjà vu</td><td style="font-weight:400;white-space:normal">Rozpoznanie bez przypominania obejmujące całą sytuację (obce miasto wydaje się znane). Berrios (1995) wyjaśnia je zasadą specyficzności kodowania: zaktywizowany zostaje jeden element śladu, a poczucie znajomości uogólnia się na resztę.</td></tr>
 <tr><td>Jamais vu</td><td style="font-weight:400;white-space:normal">„Nigdy niewidziane”, zjawisko alienacji — dobrze znana sytuacja wydaje się całkowicie nowa.</td></tr>
 </tbody>
-</table></div>
-<h4>Spór: jeden proces czy dwa?</h4>
-<p>Loftus i Loftus (1976) wyróżniają pamięć związaną z przypominaniem i pamięć związaną z rozpoznaniem. Przypominanie przebiega w dwóch fazach, z których jedną jest rozpoznanie. <span class="src">s. 216</span></p>
-<figure class="fig">
+</table></div><h4>Spór: jeden proces czy dwa?</h4><p>Loftus i Loftus (1976) wyróżniają pamięć związaną z przypominaniem i pamięć związaną z rozpoznaniem. Przypominanie przebiega w dwóch fazach, z których jedną jest rozpoznanie. <span class="src">s. 216</span></p><figure class="fig">
 <svg aria-label="Dwufazowa koncepcja przypominania: przeszukaj pamięć, wybierz słowo, czy rozpoznajesz je jako to z listy; jeśli nie, wróć do przeszukiwania; jeśli tak, odpowiedź" role="img" viewbox="0 0 420 250">
 <defs><marker id="a54" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="hsl(209 36% 36%)"></path></marker></defs>
 <g fill="#2b2118" font-size="12" text-anchor="middle">
@@ -1170,27 +973,21 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <g fill="#5c4f43" font-size="11"><text x="346" y="92">nie</text><text x="218" y="190">tak</text><text x="10" y="56">składniki</text><text x="10" y="70">przeszukiwania</text><text x="10" y="150">składniki</text><text x="10" y="164">rozpoznawania</text></g>
 </svg>
 <figcaption>Ryc. 5.15 (schemat, za: Loftus i Loftus, 1976) — dwufazowa koncepcja przypominania.</figcaption>
-</figure>
-<ul>
+</figure><ul>
 <li>Przy przypominaniu trzeba wykonać więcej operacji i dysponować pełniejszą informacją; przy rozpoznawaniu odpowiedzi są niejako dane z góry. Skoro rozpoznanie wymaga mniej informacji, jest łatwiejsze od przypominania (William James). Haber i Standing (1969): z 2500 zdjęć następnego dnia rozpoznawano 85–95%. Shepard (1967): ok. 90% od razu, prawie 100% po 2 godzinach, efekty utrzymywały się nawet po 120 dniach. <span class="src">s. 216–217</span></li>
 <li>Rozpoznawanie jest trudne, gdy poprawna odpowiedź jest bardzo podobna do dystraktorów.</li>
-</ul>
-<div class="table-wrap"><table>
+</ul><div class="table-wrap"><table>
 <thead><tr><th>Czynnik</th><th>Przypominanie</th><th>Rozpoznawanie</th></tr></thead>
 <tbody>
 <tr><td>Częstość słów</td><td style="font-weight:400;white-space:normal">słowa o wysokiej częstości łatwiej przypominane</td><td style="font-weight:400;white-space:normal">słowa o niskiej częstości łatwiej rozpoznawane</td></tr>
 <tr><td>Uczenie się zamierzone i mimowolne</td><td style="font-weight:400;white-space:normal">znacznie lepsze przy uczeniu się zamierzonym</td><td style="font-weight:400;white-space:normal">oba niemal tak samo skuteczne</td></tr>
 <tr><td>Strategie uczenia się</td><td colspan="2" style="font-weight:400;white-space:normal">Tversky (1973): wyniki są lepsze, gdy test ma zapowiedzianą formę — ludzie dobierają strategię do testu. Nagła zmiana formy egzaminu (test → ustny) może obniżyć wyniki.</td></tr>
 </tbody>
-</table></div>
-<p>Wniosek Loftusów: przypominanie i rozpoznanie są zdecydowanie odmiennymi procesami, bo wykazują odmienną wrażliwość na czynniki. <span class="src">s. 218</span></p>
-<ul>
+</table></div><p>Wniosek Loftusów: przypominanie i rozpoznanie są zdecydowanie odmiennymi procesami, bo wykazują odmienną wrażliwość na czynniki. <span class="src">s. 218</span></p><ul>
 <li>Krytyka: przewaga rozpoznawania nie ma charakteru bezwyjątkowego, co podważa dwufazową koncepcję. Watkins (1974): w pewnych sytuacjach rozpoznanie daje gorsze wyniki — przy parach zgłosek bezsensownych tworzących słowo (met–ro). Watkins i Tulving (1975): przy parach słów też przypominanie okazało się łatwiejsze od rozpoznawania.</li>
 <li><strong>Tulving (1976)</strong>: oba procesy są jednofazowe i mają bardzo podobne składniki; różnica sprowadza się do metod badania odtwarzania, a nie do różnic w procesach pamięciowych.</li>
-</ul>
-<div class="key"><span class="label">Koncepcja synergistycznego uświadamiania — Tulving (1983)</span>
-<p>Nawiązuje do idei śladu pamięciowego. Odtwarzanie polega na tym, że człowiek integruje informację ze śladu z informacją ze wskazówki, którą otrzymuje, inicjując odtwarzanie. Przypominanie i rozpoznawanie są niemal identyczne; różnią się wskazówkami — przy rozpoznawaniu są one kopiami informacji o niektórych aspektach bodźca. Zapamiętywanie i odtwarzanie nie muszą angażować sieci semantycznych. <span class="src">s. 218–219</span></p></div>
-<figure class="fig">
+</ul><div class="key"><span class="label">Koncepcja synergistycznego uświadamiania — Tulving (1983)</span>
+<p>Nawiązuje do idei śladu pamięciowego. Odtwarzanie polega na tym, że człowiek integruje informację ze śladu z informacją ze wskazówki, którą otrzymuje, inicjując odtwarzanie. Przypominanie i rozpoznawanie są niemal identyczne; różnią się wskazówkami — przy rozpoznawaniu są one kopiami informacji o niektórych aspektach bodźca. Zapamiętywanie i odtwarzanie nie muszą angażować sieci semantycznych. <span class="src">s. 218–219</span></p></div><figure class="fig">
 <svg aria-label="Proces odtwarzania według Tulvinga: zdarzenia obserwowalne (pierwotne zdarzenie, zdarzenie późniejsze, wskazówka, działanie pamięci) uruchamiają procesy (kodowanie, rekodowanie, uświadamianie, przekształcanie), które prowadzą do stanów (środowisko poznawcze, pierwotny ślad, ślad rekodowany, informacja uświadomiona, doznanie odtwarzania)" role="img" viewbox="0 0 560 230">
 <defs><marker id="a55" markerheight="6" markerwidth="6" orient="auto" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="hsl(209 36% 36%)"></path></marker></defs>
 <g fill="#5c4f43" font-size="11" text-anchor="middle"><text x="90" y="16">zdarzenia obserwowalne</text><text x="280" y="16">procesy</text><text x="460" y="16">stany</text></g>
@@ -1216,17 +1013,22 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 </g>
 </svg>
 <figcaption>Ryc. 5.16 (schemat) — proces odtwarzania według Tulvinga: odtwarzanie wynika z interakcji informacji ze śladu z informacją z pytania.</figcaption>
-</figure>
-<ul>
+</figure><ul>
 <li>Przykład: dziecko ostro skarcone — ślad łączy się ze środowiskiem poznawczym („jestem do niczego”); rekodują go późniejsze zdarzenia; pytanie terapeuty o dzieciństwo uruchamia uświadamianie i doznanie odtwarzania, w którym zostają tylko niektóre fragmenty. W pamięci semantycznej informacja przy zapamiętywaniu musi zostać zintegrowana ze środowiskiem poznawczym, czyli zasymilowana z dotychczasowym doświadczeniem. <span class="src">s. 219–220</span></li>
-</ul>
-<div class="key"><span class="label">Zasada specyficzności kodowania (Tulving i Thomson, 1973)</span><p>Odtwarzanie jest tym łatwiejsze, im bardziej sytuacja odtwarzania przypomina sytuację kodowania. Terapeuta prosi o wyobrażenie sobie miejsca i ubrania z dzieciństwa — to przywołuje więcej informacji, ale grozi „odtworzeniem” czegoś, co się nie wydarzyło. Na egzaminie pomagają notatki przyniesione z nauki, nawet nieotwierane — albo maskotka, która towarzyszyła uczeniu się. <span class="src">s. 220</span></p></div>
-<div class="st-check"><button data-check="poznawcza/fiszki:1113a02d" data-title="Mechanizmy odtwarzania" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div></section>
-<!-- ============ ZESTAWIENIA ============ -->
-<section class="chapter" id="r4-zapominanie">
-<div class="chapter-head"><span class="num"></span><h2>Teorie zapominania — zestawienie</h2></div>
-<p>Sylabus wymienia cztery teorie. Maruszewski omawia je w różnych miejscach obu rozdziałów — tu są zebrane razem.</p>
-<div class="table-wrap"><table>
+</ul><div class="key"><span class="label">Zasada specyficzności kodowania (Tulving i Thomson, 1973)</span><p>Odtwarzanie jest tym łatwiejsze, im bardziej sytuacja odtwarzania przypomina sytuację kodowania. Terapeuta prosi o wyobrażenie sobie miejsca i ubrania z dzieciństwa — to przywołuje więcej informacji, ale grozi „odtworzeniem” czegoś, co się nie wydarzyło. Na egzaminie pomagają notatki przyniesione z nauki, nawet nieotwierane — albo maskotka, która towarzyszyła uczeniu się. <span class="src">s. 220</span></p></div>
+</div>
+</details><div class="st-check"><button data-check="poznawcza/fiszki:1113a02d" data-title="Mechanizmy odtwarzania" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div>
+<!-- 13 -->
+<h2 data-num="•" id="r4-zapominanie">Teorie zapominania — zestawienie</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> cztery teorie zapominania z sylabusa w jednym miejscu: <strong>zanik śladu</strong> z czasem, <strong>interferencja retroaktywna</strong> (nowe zakłóca stare), <strong>interferencja proaktywna</strong> (stare zakłóca nowe; zmiana kategorii daje „uwolnienie”), <strong>utrata dostępu</strong> (ślad jest, brakuje wskazówki). Do tego <strong>wyparcie</strong> w ujęciu psychoanalitycznym.</p>
+<figure class="sch">
+<figcaption>Teorie zapominania</figcaption>
+<ul class="sch-cols c2"><li><b>Zanik</b><ul><li>ślad słabnie z czasem</li><li>znaki na autostradzie</li></ul></li><li><b>Interferencja</b><ul><li>retroaktywna: nowe → stare</li><li>proaktywna: stare → nowe</li></ul></li><li class="hi"><b>Utrata dostępu</b><ul><li>ślad jest, brak wskazówki</li><li>„na końcu języka”</li></ul></li><li><b>Wyparcie</b><ul><li>obrona przed przykrym</li><li>Wagenaar: raczej wolne kodowanie</li></ul></li></ul>
+</figure>
+<details class="sec">
+<summary>Podstawy</summary>
+<div class="body">
+<p>Sylabus wymienia cztery teorie. Maruszewski omawia je w różnych miejscach obu rozdziałów — tu są zebrane razem.</p><div class="table-wrap"><table>
 <thead><tr><th>Teoria</th><th>Na czym polega</th><th>Gdzie w lekturze</th></tr></thead>
 <tbody>
 <tr><td>Rozpad (zanikanie) śladu</td><td style="font-weight:400;white-space:normal">Ślad słabnie z upływem czasu (Waugh i Norman, 1965); w LTM połączenia między neuronami stopniowo słabną i znikają (Schacter, 2001); obwód Hebba wygasa.</td><td style="font-weight:400;white-space:normal">Baddeley i Scott (1971); znaki na autostradzie; <a href="#r4-krotkotrwala">4.3.1.2</a>, <a href="#r5-przechowanie">5.3.2</a></td></tr>
@@ -1235,11 +1037,15 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <tr><td>Utrata dostępu</td><td style="font-weight:400;white-space:normal">Informacja jest w LTM, ale brakuje wskazówki, by ją wydobyć: „mam to na końcu języka”, reminiscencja, paramnezja; skuteczność wskazówek opisuje zasada specyficzności kodowania.</td><td style="font-weight:400;white-space:normal">tabela 4.2 („brak dostępu”); <a href="#r5-odtwarzanie">5.3.3</a>; policjant Warrington i McCarthy</td></tr>
 <tr><td>Wyparcie</td><td style="font-weight:400;white-space:normal">Ujęcie psychoanalityczne: obrona przed zapamiętywaniem informacji nieprzyjemnych. Waldfogel: więcej wspomnień przyjemnych (50%) niż nieprzyjemnych (30%). Wagenaar pokazuje jednak, że nieprzyjemne są raczej wolno kodowane niż wypierane.</td><td style="font-weight:400;white-space:normal"><a href="#r5-trwala-zapam">5.3.1.2</a>; amnezja funkcjonalna i odroczone przypominanie (<a href="wyklad-3.html#r3-1">rozdz. 3</a>)</td></tr>
 </tbody>
-</table></div>
-<div class="key"><span class="label">Adaptacyjność zapominania</span><p>Zapominanie jest procesem <strong>adaptacyjnym</strong>: Szereszewski, który nie umiał zapominać, był nieszczęśliwy i nie rozumiał słów abstrakcyjnych. Habituacja oszczędza zasoby; ekonomiczny zapis i ograniczone tempo kodowania chronią przed chaosem; braki pamięci dają jej elastyczność. Także „zapomniane” schematy ulegają uproszczeniu i dopasowaniu do kultury (Bartlett), co ułatwia ich użycie.</p></div>
-<div class="st-check"><button data-check="poznawcza/fiszki:77e33b9b" data-title="Teorie zapominania — zestawienie" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div></section>
-<section class="chapter" id="r4-neuro">
-<div class="chapter-head"><span class="num"></span><h2>Neurobiologiczne podłoże pamięci — zestawienie</h2></div>
+</table></div><div class="key"><span class="label">Adaptacyjność zapominania</span><p>Zapominanie jest procesem <strong>adaptacyjnym</strong>: Szereszewski, który nie umiał zapominać, był nieszczęśliwy i nie rozumiał słów abstrakcyjnych. Habituacja oszczędza zasoby; ekonomiczny zapis i ograniczone tempo kodowania chronią przed chaosem; braki pamięci dają jej elastyczność. Także „zapomniane” schematy ulegają uproszczeniu i dopasowaniu do kultury (Bartlett), co ułatwia ich użycie.</p></div>
+</div>
+</details><div class="st-check"><button data-check="poznawcza/fiszki:77e33b9b" data-title="Teorie zapominania — zestawienie" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div>
+<!-- 14 -->
+<h2 data-num="•" id="r4-neuro">Neurobiologiczne podłoże pamięci — zestawienie</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> struktury mózgu w skrócie: <strong>hipokamp</strong> – utrwalanie informacji deklaratywnych; <strong>kora skroniowa i czołowa</strong> – pamięć deklaratywna; <strong>móżdżek i kora motoryczna</strong> – niedeklaratywna; <strong>kora przedczołowa</strong> – HERA (lewa koduje, prawa wydobywa); <strong>ciało migdałowate</strong> – lepsza pamięć emocjonalnego materiału.</p>
+<details class="sec">
+<summary>Podstawy</summary>
+<div class="body">
 <div class="cards">
 <div class="card"><h4>Hipokamp</h4><p>Kodowanie informacji deklaratywnych i ich utrwalanie w pamięci trwałej (Zola-Morgan i Squire; Squire, 1986). Por. ćwiczenia 1: przekazywanie z STM do LTM z opóźnieniem.</p></div>
 <div class="card"><h4>Kora czołowa i skroniowa</h4><p>Pamięć deklaratywna (Squire). Uszkodzenia skroniowe — zaburzona LTM przy zachowanej STM.</p></div>
@@ -1250,47 +1056,63 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <div class="card"><h4>Obwody i synapsy</h4><p>Zamknięte obwody neuronów (Hebb); LTP, receptory NMDA, synaptogeneza; konsolidacja i rekonsolidacja.</p></div>
 <div class="card"><h4>Neuroprzekaźniki i „nośniki”</h4><p>Aminy katecholowe (dopamina, noradrenalina, adrenalina); skotofobina Ungara — kontrowersyjna.</p></div>
 </div>
-</section>
-<section class="chapter" id="r4-poziomy">
-<div class="chapter-head"><span class="num">+</span><h2>Teoria poziomów przetwarzania</h2></div>
-<div class="flag"><span class="label">Spoza rozdziału — do potwierdzenia na wykładzie</span>Sylabus wymienia teorię poziomów przetwarzania jako alternatywę dla modelu magazynowego. Maruszewski tylko o niej wspomina (s. 164) i odsyła do innych prac. Poniżej krótka wiedza podręcznikowa.</div>
-<ul>
+</div>
+</details>
+<!-- 15 -->
+<h2 data-num="+" id="r4-poziomy">Teoria poziomów przetwarzania</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> Craik i Lockhart: zamiast magazynów – jeden system, a trwałość śladu zależy od <strong>głębokości przetwarzania</strong> przy kodowaniu. Im głębiej (znaczenie), tym lepiej pamiętamy. Krytyka: „głębokość” trudno zmierzyć niezależnie od wyniku.</p>
+<figure class="sch">
+<figcaption>Poziomy przetwarzania</figcaption>
+<ol class="sch-flow"><li><b>Strukturalny</b><span>„wielkimi literami?”</span></li><li><b>Fonologiczny</b><span>„rymuje się z…?”</span></li><li class="hi"><b>Semantyczny</b><span>„pasuje do zdania…?”</span></li></ol>
+<p class="sch-note">Od płytkiego do głębokiego: im głębiej, tym lepsze późniejsze przypominanie.</p>
+</figure>
+<details class="sec">
+<summary>Podstawy</summary>
+<div class="body">
+<div class="flag"><span class="label">Spoza rozdziału — do potwierdzenia na wykładzie</span>Sylabus wymienia teorię poziomów przetwarzania jako alternatywę dla modelu magazynowego. Maruszewski tylko o niej wspomina (s. 164) i odsyła do innych prac. Poniżej krótka wiedza podręcznikowa.</div><ul>
 <li><strong>Craik i Lockhart (1972)</strong>: zamiast oddzielnych magazynów jest jeden system, a trwałość śladu zależy od <strong>głębokości przetwarzania</strong> w czasie kodowania.</li>
 <li>Poziomy od płytkich do głębokich: <strong>strukturalny</strong> (wygląd, np. „czy słowo jest napisane wielkimi literami?”), <strong>fonologiczny</strong> („czy rymuje się z…?”), <strong>semantyczny</strong> („czy pasuje do zdania…?”). Im głębsze przetwarzanie, tym lepsze późniejsze przypominanie — także przy uczeniu mimowolnym (np. Craik i Tulving, 1975).</li>
 <li>Łączy się to z rozróżnieniem powtórek <strong>podtrzymujących</strong> i <strong>elaboracyjnych</strong> opisanym przez Maruszewskiego (<a href="#r5-przechowanie">5.3.2</a>): samo powtarzanie niewiele daje, liczy się praca nad znaczeniem.</li>
 <li>Krytyka: „głębokość” trudno zmierzyć niezależnie od wyniku pamięciowego (ryzyko błędnego koła); liczy się też zgodność warunków kodowania i testu (por. zasada specyficzności kodowania).</li>
 <li>W sylabusie ćwiczeń z pamięci jest „operacjonalizacja poziomów przetwarzania w eksperymencie Craika i Lockharta” — ten temat wróci przy literaturze z ćwiczeń.</li>
 </ul>
-</section>
-<!-- ============ KTO JEST KIM ============ -->
-<section class="chapter" id="wyk-4">
-<div class="chapter-head"><span class="num">W</span><h2>Ze slajdów wykładu: pamięć sensoryczna i krótkotrwała</h2></div>
+</div>
+</details>
+<p class="sch-part">E. Ze slajdów wykładu</p>
+<!-- 16 -->
+<h2 data-num="W" id="wyk-4">Ze slajdów wykładu: pamięć sensoryczna i krótkotrwała</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> wykład (blok 3a) skupia się na <strong>magazynie sensorycznym</strong> (ikoniczna: Sperling, ok. 500 ms, do 18 elementów; echoiczna: 2–4 s, ok. 5 jednostek), <strong>pamięci krótkotrwałej</strong> (porcjowanie, 7 ± 2, kodowanie) i <strong>modelu pamięci roboczej Baddeleya</strong>. Miller i Baddeley się nie wykluczają: liczy się i liczba porcji, i czas ich wymawiania.</p>
+<div class="lead">
 <p>Wykład dr Anny Kamzy, blok 3a: magazynowy model pamięci, pamięć ikoniczna i echoiczna, pamięć krótkotrwała, porcjowanie, model pamięci roboczej Baddeleya. <span class="src">slajdy 1–34</span></p>
 <figure class="sch"><figcaption>Model magazynowy (Atkinson i Shiffrin, 1968)</figcaption>
 <ol class="sch-flow"><li><b>Pamięć sensoryczna</b><span>ultrakrótka: od kilkudziesięciu do kilkuset ms</span></li><li><b>Pamięć krótkotrwała (STM)</b><span>bez powtórek zanika po 15–30 s</span></li><li class="hi"><b>Pamięć długotrwała (LTM)</b><span>przechowywanie bardzo długie</span></li></ol>
 <p class="sch-note">Między STM a LTM działają <strong>powtórki</strong>; z każdego magazynu może wyjść <strong>reakcja</strong>. <span class="src">sl. 3, 21</span></p></figure>
-<h3>Pamięć ikoniczna i eksperyment Sperlinga</h3>
+</div>
+<details class="sec">
+<summary>Pamięć ikoniczna i eksperyment Sperlinga</summary>
+<div class="body">
 <div class="table-wrap"><table>
 <thead><tr><th>Wariant (Sperling, 1960)</th><th>Procedura</th><th>Co pokazuje</th></tr></thead>
 <tbody>
 <tr><td>A. Odtwarzanie pełne</td><td style="font-weight:400">punkt fiksacji → plansza z literami (50 ms) → pusta plansza → wymienianie wszystkich liter</td><td style="font-weight:400">badani podają tylko kilka liter</td></tr>
 <tr><td>B. Odtwarzanie częściowe</td><td style="font-weight:400">po zniknięciu planszy <strong>sygnał dźwiękowy</strong> (po 0–1 s) wskazuje, który rząd podać</td><td style="font-weight:400">dostępnych jest więcej liter niż przy odtwarzaniu pełnym; im później sygnał, tym gorzej → ślad szybko zanika</td></tr>
 <tr><td>C. Maskowanie wsteczne</td><td style="font-weight:400">po planszy pojawia się <strong>maska</strong></td><td style="font-weight:400">nowy bodziec zastępuje ślad w pamięci ikonicznej</td></tr>
-</tbody></table></div>
-<p class="src">sl. 6–10</p>
-<ul>
+</tbody></table></div><p class="src">sl. 6–10</p><ul>
 <li>Charakterystyka pamięci ikonicznej: czas przechowywania <strong>maks. ok. 500 ms</strong>; pojemność <strong>do 18 elementów</strong>; kodowanie <strong>szybkie, automatyczne</strong>; zapominanie przez <strong>zatarcie</strong> (np. po zamknięciu oczu) i <strong>maskowanie</strong> (np. przeniesienie wzroku); gdy zaangażuje się uwaga – <strong>transfer do STM</strong>. <span class="src">sl. 11</span></li>
 <li>Zjawiska pochodne: <strong>trwałość wizualna</strong> i jej odmiana – <strong>powidok</strong>. <span class="src">sl. 12–15</span></li>
 <li>Funkcje: wstępne opracowanie bodźca; <strong>integrowanie bodźców w czasie</strong> (film: spójne kolejne bodźce tworzą całość – integracja zamiast maskowania); <strong>ciągłość doświadczenia przy ruchach sakkadowych</strong> (sakkada ok. 30 ms, fiksacja ok. 300 ms; czytanie, orientacja w przestrzeni). <span class="src">sl. 16–17</span></li>
 </ul>
-<h3>Pamięć echoiczna</h3>
+</div>
+</details>
+<details class="sec">
+<summary>Pamięć echoiczna</summary>
+<div class="body">
 <ul>
 <li>Modalność <strong>słuchowa</strong> (mowa, dźwięki); czas przechowywania <strong>2–4 s</strong>; pojemność <strong>mniejsza</strong> niż ikonicznej (ok. 5 jednostek); kodowanie szybkie i automatyczne (bez kontroli); zapominanie przez zatarcie i maskowanie innym dźwiękiem. <span class="src">sl. 18</span></li>
 <li><strong>Trwałość słuchowa</strong>: niezależnie od czasu trwania dźwięku (30 czy 100 ms) jego subiektywna długość to ok. 130 ms.</li>
 <li><strong>Efekt modalności</strong>: przy słuchowej prezentacji listy ostatnie 2–3 elementy odtwarzamy lepiej niż przy wzrokowej.</li>
 <li><strong>Efekt sufiksu werbalnego</strong>: gorsze odtwarzanie ostatnich elementów listy słuchowej, gdy na końcu pojawi się nieistotne słowo (Jagodzińska). <span class="src">sl. 19</span></li>
-</ul>
-<figure class="sch"><figcaption>Ikoniczna a echoiczna</figcaption>
+</ul><figure class="sch"><figcaption>Ikoniczna a echoiczna</figcaption>
 <div class="sch-matrix" style="grid-template-columns:auto 1fr 1fr">
 <div></div><div class="ax">Ikoniczna</div><div class="ax">Echoiczna</div>
 <div class="ax">Informacje</div><div class="c"><b>wzrokowe</b></div><div class="c"><b>słuchowe</b></div>
@@ -1298,27 +1120,38 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <div class="ax">Pojemność</div><div class="c hi"><b>do 18 elementów</b></div><div class="c"><b>ok. 5 jednostek</b></div>
 <div class="ax">Reguła</div><div class="c"><b>pojemność &gt; trwałość</b></div><div class="c"><b>pojemność &lt; trwałość</b></div>
 </div><p class="sch-note">Wspólne: przechowują <strong>surowe dane sensoryczne</strong>, pozwalają opracować bodziec, który już przestał działać, i mogą zostać przerwane nowym bodźcem (<strong>maskowanie</strong>). <span class="src">sl. 20</span></p></figure>
-<h3>Pamięć krótkotrwała</h3>
+</div>
+</details>
+<details class="sec">
+<summary>Pamięć krótkotrwała</summary>
+<div class="body">
 <ul>
 <li><strong>Porcjowanie</strong> (<em>chunking</em>; Miller, 1956): pojemność STM zależy od liczby <strong>porcji</strong>, a nie elementów. Porcja to zbiór elementów silnie powiązanych ze sobą i słabo z innymi; porcje opierają się na <strong>wiedzy z LTM</strong> (najpierw znamy litery, potem porcjujemy je w słowa). Pojemność: <strong>7 ± 2 porcje</strong>; czas przechowywania bez powtórek ok. <strong>18–30 s</strong>. <span class="src">sl. 22</span></li>
 <li><strong>Format kodowania</strong> z dowodami: <strong>akustyczny</strong> (efekt podobieństwa akustycznego), <strong>wzrokowo-przestrzenny</strong> (wyobrażenia, rotacje mentalne), <strong>semantyczny</strong> (mylenie świeżo zapamiętanych słów z synonimami; „filiżanka” = „naczynie do picia kawy”). <span class="src">sl. 23–24</span></li>
 <li>Zapamiętywanie przez <strong>wewnętrzne powtórki</strong>; zapominanie przez <strong>zanikanie</strong> śladu z czasem i <strong>interferencję</strong>; wydobywanie: przeszukiwanie <strong>seryjne i wyczerpujące</strong>. <span class="src">sl. 25</span></li>
 </ul>
-<h3>Pamięć robocza (Baddeley i Hitch)</h3>
-<p><strong>Pamięć robocza (operacyjna, WM)</strong> – nowsze ujęcie STM: nie tylko <strong>chwilowe przechowywanie</strong> (zapamiętaj numer telefonu), ale też <strong>bieżące przetwarzanie</strong> (zamień w pamięci dwie ostatnie cyfry) i <strong>integrowanie</strong> informacji bieżących z LTM. <span class="src">sl. 26</span></p>
-<figure class="sch"><figcaption>Model pamięci roboczej Baddeleya</figcaption>
+</div>
+</details>
+<details class="sec">
+<summary>Pamięć robocza (Baddeley i Hitch)</summary>
+<div class="body">
+<p><strong>Pamięć robocza (operacyjna, WM)</strong> – nowsze ujęcie STM: nie tylko <strong>chwilowe przechowywanie</strong> (zapamiętaj numer telefonu), ale też <strong>bieżące przetwarzanie</strong> (zamień w pamięci dwie ostatnie cyfry) i <strong>integrowanie</strong> informacji bieżących z LTM. <span class="src">sl. 26</span></p><figure class="sch"><figcaption>Model pamięci roboczej Baddeleya</figcaption>
 <div class="sch-root hi"><b>Centralny system wykonawczy</b><span>procesy uwagowe: kieruje podsystemami</span></div>
 <ul class="sch-cols"><li><b>Pętla fonologiczna</b><ul><li>pętla artykulacyjna (powtarzanie)</li><li>magazyn fonologiczny</li></ul></li><li><b>Bufor epizodyczny</b><ul><li>łączy informacje w epizody</li><li>kontakt z pamięcią epizodyczną</li></ul></li><li><b>Notes wzrokowo-przestrzenny</b><ul><li>wewnętrzny system piszący</li><li>podręczny magazyn wzrokowy</li></ul></li></ul>
-<p class="sch-note">Podsystemy współpracują z <strong>pamięcią długotrwałą</strong> (język, pamięć epizodyczna, znaczenia informacji wzrokowych). <span class="src">sl. 27, 31–32</span></p></figure>
-<ul>
+<p class="sch-note">Podsystemy współpracują z <strong>pamięcią długotrwałą</strong> (język, pamięć epizodyczna, znaczenia informacji wzrokowych). <span class="src">sl. 27, 31–32</span></p></figure><ul>
 <li>Neuropsychologia pętli fonologicznej: uszkodzenie <strong>pętli artykulacyjnej</strong> (okolica <strong>Broki</strong>) – zaburzenia artykulacji przy zachowanym rozumieniu i przechowywaniu; uszkodzenie <strong>magazynu fonologicznego</strong> (okolica <strong>Wernickego</strong>) – zaburzenia przechowywania informacji werbalnej przy zachowanym powtarzaniu. <span class="src">sl. 28</span></li>
 <li>Notes wzrokowo-przestrzenny: <strong>wewnętrzny system piszący</strong> łączy się z drogą grzbietową, <strong>magazyn wzrokowy</strong> z drogą brzuszną. <span class="src">sl. 32</span></li>
 <li><strong>Efekt długości słowa</strong> (Baddeley, 1975): pojemność werbalnej WM zależy od <strong>czasu wymawiania</strong> (ok. <strong>2 s</strong>), nie od liczby sylab; słowa wymawiane krócej mieszczą się w większej liczbie. <span class="src">sl. 29</span></li>
-</ul>
-<div class="key"><strong>Miller (7 ± 2 porcje) czy Baddeley (ok. 2 s)? Obaj mają rację.</strong> Pojemność zależy od <strong>liczby porcji</strong> i <strong>liczby sylab</strong> w porcjach: im większe porcje, tym mniej z nich zmieścimy w ok. 2 sekundach. <span class="src">sl. 30</span></div>
-<div class="st-check"><button data-check="poznawcza/fiszki:c4b709d7,poznawcza/fiszki:f5087435,poznawcza/fiszki:6cbcc1ec,poznawcza/fiszki:3391b625,poznawcza/fiszki:ee89d24b,poznawcza/fiszki:9d0552df,poznawcza/fiszki:1a48cd60,poznawcza/fiszki:2a31ced5,poznawcza/fiszki:55de470c,poznawcza/fiszki:219895a5,poznawcza/fiszki:4a253571" data-title="Ze slajdów wykładu: pamięć sensoryczna i krótkotrwała" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>11 pytań</span></span></button></div></section>
-<section class="chapter" id="kto-4">
-<div class="chapter-head"><span class="num"></span><h2>Kto jest kim — wykład 4</h2></div>
+</ul><div class="key"><strong>Miller (7 ± 2 porcje) czy Baddeley (ok. 2 s)? Obaj mają rację.</strong> Pojemność zależy od <strong>liczby porcji</strong> i <strong>liczby sylab</strong> w porcjach: im większe porcje, tym mniej z nich zmieścimy w ok. 2 sekundach. <span class="src">sl. 30</span></div>
+</div>
+</details>
+<p class="sch-part">F. Powtórka</p><div class="st-check"><button data-check="poznawcza/fiszki:c4b709d7,poznawcza/fiszki:f5087435,poznawcza/fiszki:6cbcc1ec,poznawcza/fiszki:3391b625,poznawcza/fiszki:ee89d24b,poznawcza/fiszki:9d0552df,poznawcza/fiszki:1a48cd60,poznawcza/fiszki:2a31ced5,poznawcza/fiszki:55de470c,poznawcza/fiszki:219895a5,poznawcza/fiszki:4a253571" data-title="Ze slajdów wykładu: pamięć sensoryczna i krótkotrwała" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>11 pytań</span></span></button></div>
+<!-- 17 -->
+<h2 data-num="•" id="kto-4">Kto jest kim — wykład 4</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> nazwiska z obu rozdziałów: kto, kiedy i z czym się kojarzy.</p>
+<details class="sec">
+<summary>Podstawy</summary>
+<div class="body">
 <div class="cards">
 <div class="card"><h4>Tulving</h4><span class="yr">1972–2002</span><p>Fazy procesu pamięciowego; epizodyczna i semantyczna; trzy systemy; K.C.; HERA; synergistyczne uświadamianie; specyficzność kodowania.</p></div>
 <div class="card"><h4>Waugh i Norman; Atkinson i Shiffrin</h4><span class="yr">1965; 1968</span><p>Model magazynowy pamięci.</p></div>
@@ -1356,75 +1189,19 @@ body .chapter figure.sch p.sch-note{font-size:14px!important}
 <div class="card"><h4>Watkins; Watkins i Tulving</h4><span class="yr">1974; 1975</span><p>Rozpoznanie bywa trudniejsze od przypominania.</p></div>
 <div class="card"><h4>Craik i Lockhart</h4><span class="yr">1972</span><p>Powtórki podtrzymujące i elaboracyjne; poziomy przetwarzania.</p></div>
 </div>
-<div class="st-check"><button data-check="poznawcza/fiszki:848a504b" data-title="Kto jest kim — wykład 4" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div></section>
-<section class="chapter" id="pytania-4">
-<div class="chapter-head"><span class="num">?</span><h2>Pytania kontrolne — rozdziały 4 i 5</h2></div>
-<p>Pytania z końca obu rozdziałów (s. 175 i 221) i dodatkowe z sylabusa.</p>
-<p class="fiszki-link">Pytania sprawdzające <a href="test.html#wyklad-4.html">Test z tego materiału</a></p>
-</section>
 </div>
-</div>
-<footer>
-  Wykłady: Maruszewski, T. (2017). <cite>Psychologia poznania. Umysł i świat</cite>. Gdańsk: GWP, rozdz. 1 (s. 13–41), 2 (s. 43–83), 3 (s. 85–131), 4 (s. 133–175) i 5 (s. 177–221).
-  Ćwiczenia: Sternberg, R. J. (2001). <cite>Psychologia poznawcza</cite>. Warszawa: WSiP, s. 23–31; Nęcka, E., Orzechowski, J., Szymura, B., Wichary, S. <cite>Psychologia poznawcza</cite>. Warszawa: PWN 2020, s. 33–39, 168–174, 222–246, 258–279 (+ starsze wydanie, s. 266–276).
-  Wykresy i schematy to uproszczone rysunki odtworzone na podstawie rycin podręczników — wartości przybliżone. Fragmenty spoza lektur są oznaczone.
+</details>
+<div class="st-check unit"><button data-check="poznawcza/fiszki:a49393ef,poznawcza/fiszki:0da753be,poznawcza/fiszki:49410c0f,poznawcza/fiszki:848a504b,poznawcza/fiszki:bd2757e0,poznawcza/fiszki:d9d56e2a,poznawcza/fiszki:c4279a6e,poznawcza/fiszki:43a4d34e,poznawcza/fiszki:2a31de9f,poznawcza/fiszki:2431604b,poznawcza/fiszki:d5d658ab,poznawcza/fiszki:24dea611,poznawcza/fiszki:14b22d48,poznawcza/fiszki:86f1fb18,poznawcza/fiszki:1113a02d,poznawcza/fiszki:77e33b9b,poznawcza/fiszki:5c241179,poznawcza/fiszki:c4b709d7,poznawcza/fiszki:f5087435,poznawcza/fiszki:6cbcc1ec,poznawcza/fiszki:3391b625,poznawcza/fiszki:ee89d24b,poznawcza/fiszki:9d0552df,poznawcza/fiszki:1a48cd60,poznawcza/fiszki:2a31ced5,poznawcza/fiszki:646bc3a9,poznawcza/fiszki:55de470c,poznawcza/fiszki:219895a5,poznawcza/fiszki:4a253571" data-title="Wykład 4" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź cały wykład</b><span>29 pytań</span></span></button></div><nav aria-label="Części przedmiotu" class="st-pager"><a class="prev" href="wyklad-3.html"><span>Poprzednia</span><b>Wykład 3</b><i>Natura i funkcje uwagi</i></a><a class="next" href="cwiczenia-1.html"><span>Następna</span><b>Ćwiczenia 1</b><i>Psychologia poznawcza w relacji do innych dziedzin</i></a></nav>
+<footer class="sources">
+<p>Wykłady: Maruszewski, T. (2017). <cite>Psychologia poznania. Umysł i świat</cite>. Gdańsk: GWP, rozdz. 1 (s. 13–41), 2 (s. 43–83), 3 (s. 85–131), 4 (s. 133–175) i 5 (s. 177–221).</p>
+<p>Ćwiczenia: Sternberg, R. J. (2001). <cite>Psychologia poznawcza</cite>. Warszawa: WSiP, s. 23–31; Nęcka, E., Orzechowski, J., Szymura, B., Wichary, S. <cite>Psychologia poznawcza</cite>. Warszawa: PWN 2020, s. 33–39, 168–174, 222–246, 258–279 (+ starsze wydanie, s. 266–276).</p>
+<p>Wykresy i schematy to uproszczone rysunki odtworzone na podstawie rycin podręczników — wartości przybliżone. Fragmenty spoza lektur są oznaczone.</p>
 </footer>
-<div class="st-check unit"><button data-check="poznawcza/fiszki:a49393ef,poznawcza/fiszki:0da753be,poznawcza/fiszki:49410c0f,poznawcza/fiszki:848a504b,poznawcza/fiszki:bd2757e0,poznawcza/fiszki:d9d56e2a,poznawcza/fiszki:c4279a6e,poznawcza/fiszki:43a4d34e,poznawcza/fiszki:2a31de9f,poznawcza/fiszki:2431604b,poznawcza/fiszki:d5d658ab,poznawcza/fiszki:24dea611,poznawcza/fiszki:14b22d48,poznawcza/fiszki:86f1fb18,poznawcza/fiszki:1113a02d,poznawcza/fiszki:77e33b9b,poznawcza/fiszki:5c241179,poznawcza/fiszki:c4b709d7,poznawcza/fiszki:f5087435,poznawcza/fiszki:6cbcc1ec,poznawcza/fiszki:3391b625,poznawcza/fiszki:ee89d24b,poznawcza/fiszki:9d0552df,poznawcza/fiszki:1a48cd60,poznawcza/fiszki:2a31ced5,poznawcza/fiszki:646bc3a9,poznawcza/fiszki:55de470c,poznawcza/fiszki:219895a5,poznawcza/fiszki:4a253571" data-title="Wykład 4" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź cały wykład</b><span>29 pytań</span></span></button></div><nav aria-label="Części przedmiotu" class="st-pager"><a class="prev" href="wyklad-3.html"><span>Poprzednia</span><b>Wykład 3</b><i>Natura i funkcje uwagi</i></a><a class="next" href="cwiczenia-1.html"><span>Następna</span><b>Ćwiczenia 1</b><i>Psychologia poznawcza w relacji do innych dziedzin</i></a></nav></main>
+</main>
 </div>
-<script>
-(function(){
-  var KEY_TAB='pp-tab', KEY_OPEN='pp-open';
-  function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-  function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
-  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
-  function setTab(name,focus){
-    tabs.forEach(function(t){
-      var on=t.dataset.tab===name;
-      t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;
-      document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
-      if(on&&focus)t.focus();
-    });
-    document.querySelectorAll('.toc-panel').forEach(function(p){p.hidden=p.dataset.for!==name});
-    store(KEY_TAB,name);
-  }
-  tabs.forEach(function(t,i){
-    t.addEventListener('click',function(){setTab(t.dataset.tab);window.scrollTo({top:0})});
-    t.addEventListener('keydown',function(e){
-      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];setTab(n.dataset.tab,true);e.preventDefault()}
-    });
-  });
-  function saveOpen(){
-    var ids=[].slice.call(document.querySelectorAll('details.unit[open]')).map(function(d){return d.id});
-    store(KEY_OPEN,ids.join(','));
-  }
-  document.querySelectorAll('details.unit').forEach(function(d){d.addEventListener('toggle',saveOpen)});
-  function reveal(el){
-    var panel=el.closest('.panel'); if(panel)setTab(panel.id==='panel-cw'?'cw':'wyk');
-    var p=el; while(p){ if(p.tagName==='DETAILS')p.open=true; p=p.parentElement; }
-    if(el.tagName==='DETAILS')el.open=true;
-    requestAnimationFrame(function(){el.scrollIntoView({block:'start'})});
-  }
-  document.addEventListener('click',function(e){
-    var a=e.target.closest('a[href^="#"]'); if(!a)return;
-    var t=document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))); if(!t)return;
-    e.preventDefault(); reveal(t);
-    try{history.replaceState(null,'','#'+t.id)}catch(err){}
-  });
-  document.querySelectorAll('[data-toggle]').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      var open=btn.dataset.toggle==='open';
-      var panel=document.querySelector('.panel:not([hidden])');
-      panel.querySelectorAll('details').forEach(function(d){d.open=open});
-      document.getElementById('zaliczenie').open=false;
-    });
-  });
-  var saved=load(KEY_OPEN);
-  if(saved)saved.split(',').forEach(function(id){var d=document.getElementById(id);if(d&&d.classList.contains('unit'))d.open=true});
-  var h=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));
-  if(h)reveal(h); else setTab(load(KEY_TAB)==='cw'?'cw':'wyk');
-})();
-</script>
-<script src="../assets/srs.js?v=304c63b2"></script><script src="../assets/flashcards.js?v=76b8deb4"></script><script src="cards.js?v=9732bf1f"></script><script src="../assets/check.js?v=23cf51fb"></script><script data-back="./" data-back-label="Poznawcza" data-home="../" data-title="Wykład 4" src="../assets/reader.js?v=68eed08c"></script><script src="../assets/sesja.js?v=90983177"></script>
+<script src="../assets/srs.js?v=304c63b2"></script><script src="../assets/flashcards.js?v=76b8deb4"></script><script src="cards.js?v=8d1b6575"></script><script src="../assets/check.js?v=23cf51fb"></script><script data-back="./" data-back-label="Poznawcza" data-home="../" data-title="Wykład 4" src="../assets/reader.js?v=68eed08c"></script>
+<script src="../assets/pro.js?v=a4b6b162"></script>
+<script src="../assets/sesja.js?v=90983177"></script>
 <script src="../assets/glossary-index.js?v=0da36d42"></script>
 <script src="../assets/pojecia.js?v=35bf4e0d"></script>
 <script src="../assets/czytanie.js?v=bd027525"></script>
