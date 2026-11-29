@@ -664,6 +664,17 @@
         "hand": true
       },
       {
+        "key": "wyklad-4",
+        "kind": "wyk",
+        "label": "Wykład 4",
+        "file": "wyklad-4.html",
+        "title": "Organizacja jako marka · postawy wobec pieniędzy",
+        "src": "Slajdy, dr hab. A. Grochowska · Keller (2014), r. 2–3 · Gąsiorowska (2014), r. 2–3",
+        "sub": "Marka jako sieć skojarzeń, model i piramida Kellera, pozycjonowanie, osobowość marki; postawy wobec pieniędzy, pieniądze a Ja, samoocena i lęk; ceny i prawo Webera.",
+        "sub_short": "Marka (Keller), pieniądze (Gąsiorowska)",
+        "hand": true
+      },
+      {
         "key": "cw-1",
         "kind": "cw",
         "label": "Ćwiczenia 1",
@@ -723,6 +734,12 @@
         "title": "Fiszki · Wykład 3",
         "sub": "Mechanizmy reklamy · 45",
         "href": "wyklad-3-fiszki.html"
+      },
+      {
+        "kind": "cards",
+        "title": "Fiszki · Wykład 4",
+        "sub": "Marka i pieniądze · 28",
+        "href": "wyklad-4-fiszki.html"
       },
       {
         "kind": "cards",
