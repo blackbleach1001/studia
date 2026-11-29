@@ -457,6 +457,15 @@
         "src": "Cierpiałkowska, Sęk (2016), r. 30 · Heszen-Celińska, Sęk (2020), r. 19",
         "sub_short": "Karta Ottawska, cele psychologiczne, poziomy prewencji, ryzyko, strategie, programy",
         "hand": true
+      },
+      {
+        "key": "projekt",
+        "kind": "info",
+        "label": "Projekt zaliczeniowy",
+        "file": "projekt.html",
+        "title": "Projekt: badanie świadomości społecznej",
+        "sub_short": "Wymagania, struktura, przykładowe tematy · do końca stycznia",
+        "hand": true
       }
     ],
     "practice": [
