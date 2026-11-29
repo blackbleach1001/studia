@@ -39,7 +39,11 @@
         "title": "Natura i funkcje uwagi",
         "src": "Maruszewski, rozdz. 3, s. 85–131",
         "sub": "Funkcje i mechanizmy uwagi, czujność, przeszukiwanie, filtry i zasoby, automatyzmy, refleksyjność, świadomość.",
-        "sub_short": "Maruszewski, rozdz. 3"
+        "sub_short": "Maruszewski, rozdz. 3",
+        "plan": [
+          3,
+          4
+        ]
       },
       {
         "key": "rozdzial-4",
@@ -51,7 +55,7 @@
         "sub": "Fazy pamięci, magazyny, rodzaje pamięci, pamięć operacyjna, zapamiętywanie, przechowanie, odtwarzanie, zapominanie.",
         "sub_short": "Maruszewski, rozdz. 4–5",
         "plan": [
-          4,
+          5,
           6
         ]
       },
