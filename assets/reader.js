@@ -255,6 +255,31 @@
     if (peak > 0) for (i = 0; i < n; i++) d[i] *= 0.9 / peak;
     return buf;
   }
+  /* iPhone/iPad: dźwięk z Web Audio jest wyciszany przełącznikiem wyciszenia
+     (kategoria „ambient”). Ustawiamy sesję audio na „playback” (Safari 16.4+),
+     a starszym wersjom podsuwamy cichy element <audio>, który robi to samo. */
+  var silentEl = null;
+  function silentWav() {
+    var n = 800, b = new Uint8Array(44 + n), v = new DataView(b.buffer);
+    function str(o, t) { for (var i = 0; i < t.length; i++) b[o + i] = t.charCodeAt(i); }
+    str(0, "RIFF"); v.setUint32(4, 36 + n, true); str(8, "WAVEfmt "); v.setUint32(16, 16, true);
+    v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true);
+    v.setUint16(32, 1, true); v.setUint16(34, 8, true); str(36, "data"); v.setUint32(40, n, true);
+    for (var i = 0; i < n; i++) b[44 + i] = 128;
+    return URL.createObjectURL(new Blob([b], { type: "audio/wav" }));
+  }
+  function unmuteIOS(on) {
+    try { if (navigator.audioSession) navigator.audioSession.type = on ? "playback" : "auto"; } catch (e) {}
+    if (navigator.audioSession) return;
+    if (on) {
+      if (!silentEl) { silentEl = document.createElement("audio"); silentEl.src = silentWav(); silentEl.loop = true; silentEl.setAttribute("playsinline", ""); silentEl.setAttribute("x-webkit-airplay", "deny"); }
+      var pr = silentEl.play(); if (pr && pr.catch) pr.catch(function () {});
+    } else if (silentEl) silentEl.pause();
+  }
+  // po powrocie do karty iOS może zostawić kontekst „interrupted” – wznawiamy przy następnym dotknięciu
+  document.addEventListener("touchend", function () {
+    if (nz.on && nz.ctx && nz.ctx.state !== "running") { var r = nz.ctx.resume(); if (r && r.catch) r.catch(function () {}); }
+  }, { passive: true });
   function noiseOn() {
     if (!nz.ctx) {
       var ctx = nz.ctx = new AC(), src = ctx.createBufferSource(), f = ctx.createBiquadFilter();
@@ -264,7 +289,8 @@
       src.connect(f); f.connect(nz.gain); nz.gain.connect(ctx.destination); src.start();
     }
     nz.tok++; nz.on = true;
-    nz.ctx.resume();
+    unmuteIOS(true);
+    var r = nz.ctx.resume(); if (r && r.catch) r.catch(function () {});
     var g = nz.gain.gain, t = nz.ctx.currentTime;
     g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(S.nvol, t + 0.6);
   }
@@ -273,7 +299,7 @@
     nz.on = false;
     var g = nz.gain.gain, t = nz.ctx.currentTime, tok = ++nz.tok;
     g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0, t + 0.4);
-    setTimeout(function () { if (tok === nz.tok && !nz.on) nz.ctx.suspend(); }, 450);
+    setTimeout(function () { if (tok === nz.tok && !nz.on) { nz.ctx.suspend(); unmuteIOS(false); } }, 450);
   }
   function noiseVol() {
     if (!nz.on) return;
