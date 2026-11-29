@@ -5,7 +5,7 @@
 (function () {
   "use strict";
   var KEY = "studia-reader-v2";
-  var S = { focus: false, rate: 1, player: false, nvol: 0.08 };
+  var S = { focus: false, rate: 1, player: false, nvol: 0.08, tvol: 1 };
   try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
   function save() {
     try {
@@ -321,8 +321,9 @@
         '<button class="ctl" type="button" data-a="next" aria-label="Następny akapit">' + ICON.next + '</button>' +
       '</div>' +
       '<label class="rate"><span>Prędkość</span><input type="range" min="0.6" max="1.8" step="0.05" data-a="rate" aria-label="Prędkość czytania"><output data-rate></output></label>' +
+      '<label class="rate"><span>Głośność</span><input type="range" min="0.1" max="1" step="0.05" data-a="tvol" aria-label="Głośność lektora"><output data-tvol></output></label>' +
       (hasNoise ? '<div class="noise"><button type="button" data-a="noise" aria-pressed="false">' + ICON.wave + '<span>Brązowy szum</span></button>' +
-        '<input type="range" min="0.02" max="0.3" step="0.01" data-a="nvol" aria-label="Głośność szumu"></div>' : "") +
+        '<input type="range" min="0.02" max="0.3" step="0.01" data-a="nvol" aria-label="Głośność szumu"><output data-nvol></output></div>' : "") +
     '</section>' : "") +
     '<nav class="dock-bar" aria-label="Narzędzia">' +
       (hasToc ? '<button type="button" data-a="toc" aria-haspopup="dialog">' + ICON.list + '<span>Spis treści</span></button>' : "") +
@@ -336,7 +337,8 @@
   var player = $(".player"), btnPlay = $('[data-a="play"]');
   var rateIn = $('[data-a="rate"]'), rateOut = $("[data-rate]");
   var nowEl = $("[data-now]"), subEl = $("[data-sub]");
-  var btnNoise = $('[data-a="noise"]'), nvolIn = $('[data-a="nvol"]');
+  var btnNoise = $('[data-a="noise"]'), nvolIn = $('[data-a="nvol"]'), nvolOut = $("[data-nvol]");
+  var tvolIn = $('[data-a="tvol"]'), tvolOut = $("[data-tvol]");
 
   function applyUI() {
     document.body.classList.toggle("focus", !!S.focus && !NOFOCUS);
@@ -346,11 +348,13 @@
       btnPlayer.setAttribute("aria-expanded", S.player ? "true" : "false");
       document.body.classList.toggle("tts-on", !!S.player);
       rateIn.value = S.rate;
+      tvolIn.value = S.tvol; tvolOut.textContent = Math.round(S.tvol * 100) + "%";
       rateOut.textContent = Number(S.rate).toFixed(2).replace(".", ",") + "×";
     }
     if (btnNoise) {
       btnNoise.setAttribute("aria-pressed", String(nz.on));
       nvolIn.value = S.nvol; nvolIn.disabled = !nz.on;
+      nvolOut.textContent = Math.round(S.nvol / 0.3 * 100) + "%";
       btnPlayer.classList.toggle("has-noise", nz.on);      // kropka przy „Lektor”, gdy szum gra przy zamkniętym panelu
     }
   }
@@ -376,7 +380,11 @@
     if (speaking) speakSentence();           // nowa prędkość od bieżącego zdania
   });
 
-  if (nvolIn) nvolIn.addEventListener("input", function () { S.nvol = parseFloat(nvolIn.value); save(); noiseVol(); });
+  if (nvolIn) nvolIn.addEventListener("input", function () { S.nvol = parseFloat(nvolIn.value); save(); noiseVol(); applyUI(); });
+  if (tvolIn) {
+    tvolIn.addEventListener("input", function () { S.tvol = parseFloat(tvolIn.value); save(); applyUI(); });
+    tvolIn.addEventListener("change", function () { if (speaking) speakSentence(); });   // nowa głośność od bieżącego zdania
+  }
 
   function firstVisibleBlock() {
     var list = blocks();
@@ -486,6 +494,7 @@
     utt.lang = "pl-PL";
     if (voice) utt.voice = voice;
     utt.rate = S.rate;
+    utt.volume = S.tvol;
     // podświetlanie słowa — tylko jeśli przeglądarka wysyła zdarzenia „boundary”
     var offset = s.a + (map.text.slice(s.a, s.b).length - map.text.slice(s.a, s.b).replace(/^\s+/, "").length);
     utt.onboundary = function (ev) {
