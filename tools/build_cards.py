@@ -49,7 +49,7 @@ DECKS = [
     {"dir": "edukacja", "file": "cwiczenia-3-fiszki.html", "units": ["cwiczenia-3.html"],
      "manual": {1: 's1', 2: 's1', 3: 's2', 4: 's2', 5: 's3', 6: 's4', 7: 's4', 8: 's4', 9: 's5', 10: 's5', 11: 's5', 12: 's6', 13: 's6', 14: 's6', 15: 's6', 16: 's7', 17: 's7', 18: 's8', 19: 's8', 20: 's8', 21: 's8', 22: 's9', 23: 's10', 24: 's10', 25: 's10', 26: 's11', 27: 's11', 28: 's12', 29: 's12', 30: 's12'}},
     {"dir": "poznawcza", "file": "fiszki.html",
-     "unit_by_src": [(r"rozdział 2", "wyklad-2.html"), (r"rozdział 3", "wyklad-3.html"), (r"rozdział [45]", "wyklad-4.html"),
+     "unit_by_src": [(r"rozdział 2", "wyklad-2.html"), (r"rozdział 3", "wyklad-3.html"), (r"rozdział [45]", "wyklad-4.html"), (r"rozdział 7", "wyklad-5.html"),
                      (r"ćwiczenia 3", "cwiczenia-3.html"), (r"ćwiczenia 2", "cwiczenia-2.html"), (r"ćwiczenia", "cwiczenia-1.html"), (r".*", "wyklad-1.html")]},
     {"dir": "metodologia", "file": "wyklad-3-fiszki.html", "units": ["wyklad-3.html"],
      "manual": {1: 's1', 2: 's1', 3: 's1', 4: 's4', 5: 's4', 6: 's4', 7: 's5', 8: 's5', 9: 's5', 10: 's6', 11: 's6', 12: 's7', 13: 's7', 14: 's7', 15: 's7', 16: 's7', 17: 's7', 18: 's8', 19: 's7', 20: 's9', 21: 's9', 22: 's9', 23: 's9', 24: 's8', 25: 's8', 26: 's8', 27: 's8', 28: 's8', 29: 's8', 30: 's11', 31: 's11', 32: 's12', 33: 's10', 34: 's10', 35: 's13', 36: 's13', 37: 's2', 38: 's2', 39: 's2', 40: 's2', 41: 's3', 42: 's3', 43: 's7', 44: 's10', 45: 's11'}},

@@ -60,6 +60,19 @@
         ]
       },
       {
+        "key": "rozdzial-5",
+        "kind": "wyk",
+        "label": "Wykład 5",
+        "file": "wyklad-5.html",
+        "title": "Wyobraźnia",
+        "src": "Maruszewski, rozdz. 7, s. 267–313",
+        "sub": "Wyobrażenia odtwórcze i twórcze, spór obrazowe–propozycjonalne, rotacje i skanning, kody reprezentacji, neuroobrazowanie, wyobrażenia w pamięci, twórczości, emocjach i terapii.",
+        "sub_short": "Maruszewski, rozdz. 7",
+        "plan": [
+          7
+        ]
+      },
+      {
         "key": "cw-1",
         "kind": "cw",
         "label": "Ćwiczenia 1",
@@ -108,7 +121,7 @@
       {
         "kind": "cards",
         "title": "Fiszki",
-        "sub": "Pytania kontrolne i slajdy · 141",
+        "sub": "Pytania kontrolne i slajdy · 158",
         "href": "fiszki.html"
       }
     ],
