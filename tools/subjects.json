@@ -49,7 +49,11 @@
         "title": "Rozumienie pamięci — zdolność czy proces?",
         "src": "Maruszewski, rozdz. 4–5, s. 133–221",
         "sub": "Fazy pamięci, magazyny, rodzaje pamięci, pamięć operacyjna, zapamiętywanie, przechowanie, odtwarzanie, zapominanie.",
-        "sub_short": "Maruszewski, rozdz. 4–5"
+        "sub_short": "Maruszewski, rozdz. 4–5",
+        "plan": [
+          4,
+          6
+        ]
       },
       {
         "key": "cw-1",
