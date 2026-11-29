@@ -460,3 +460,6 @@ main>h2[data-num]::before{content:attr(data-num)}
 /* piramida: najwęższa na górze (np. piramida marki Kellera) */
 .sch-layers.pyr>li:nth-child(1){width:44%}.sch-layers.pyr>li:nth-child(2){width:58%}.sch-layers.pyr>li:nth-child(3){width:72%}.sch-layers.pyr>li:nth-child(4){width:86%}.sch-layers.pyr>li:nth-child(5){width:100%}
 @container (max-width:440px){.sch-layers.pyr>li:nth-child(1){width:60%}.sch-layers.pyr>li:nth-child(2){width:70%}.sch-layers.pyr>li:nth-child(3){width:80%}.sch-layers.pyr>li:nth-child(4){width:90%}}
+/* wyróżniony kafelek w kolumnach: jasny tekst także na liście */
+.sch-cols>li.hi li{color:#fff}
+.sch-cols>li.hi li::before{color:rgba(255,255,255,.8)}
