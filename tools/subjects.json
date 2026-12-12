@@ -774,6 +774,15 @@
         "title": "Zakres egzaminu (dr hab. Grochowska)",
         "sub_short": "Lista zagadnień z odnośnikami do notatek",
         "hand": true
+      },
+      {
+        "key": "zadanie-problemowe",
+        "kind": "info",
+        "label": "Zadanie problemowe",
+        "file": "zadanie-problemowe.html",
+        "title": "Pomysły na projekt grupowy",
+        "sub_short": "Interwencje (stres, wypalenie, pracoholizm) i komunikat reklamowy z linkami do teorii",
+        "hand": true
       }
     ],
     "practice": [
