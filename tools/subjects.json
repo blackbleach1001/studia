@@ -191,8 +191,7 @@
         "plan": [
           4,
           5,
-          6,
-          7
+          6
         ]
       },
       {
@@ -205,7 +204,7 @@
         "sub_short": "Dobór losowy i nielosowy, trafność, estymacja, błąd standardowy, n = 30",
         "hand": true,
         "plan": [
-          8
+          7
         ]
       },
       {
@@ -217,7 +216,9 @@
         "src": "Józefacka t. 1, s. 167–195 · Bedyńska, s. 136–140",
         "sub_short": "H₀ i H₁, błędy I i II rodzaju, α, przedziały ufności, p, wartość krytyczna, df, chi-kwadrat",
         "hand": true,
-        "plan": []
+        "plan": [
+          8
+        ]
       },
       {
         "key": "wyklad-7",
