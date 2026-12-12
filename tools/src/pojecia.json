@@ -1131,5 +1131,27 @@
    "Mapy interwencji",
    "Systematyczne planowanie programu, w którym każdy element ma uzasadnienie teoretyczne i empiryczne."
   ]
+ ],
+ "metodologia/cwiczenia-4.html": [
+  [
+   "Grupy niezależne",
+   "Różne osoby podzielone według zmiennej nominalnej; pomiar międzyosobowy, np. trening vs grupa kontrolna."
+  ],
+  [
+   "Test Levene’a",
+   "Sprawdza jednorodność wariancji w grupach. p > 0,05 znaczy, że wariancje są jednorodne."
+  ],
+  [
+   "Test t Welcha",
+   "Wersja testu t dla prób niezależnych z poprawką na niejednorodne wariancje; ma ułamkowe stopnie swobody."
+  ],
+  [
+   "U Manna-Whitneya",
+   "Nieparametryczny odpowiednik testu t dla prób niezależnych; porównuje rangi, a nie średnie."
+  ],
+  [
+   "d Cohena",
+   "Siła efektu w testach t: 0,2 słaby, 0,5 umiarkowany, 0,8 silny. Raportowana bez minusa."
+  ]
  ]
 }

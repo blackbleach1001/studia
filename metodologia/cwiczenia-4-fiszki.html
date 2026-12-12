@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+
+<html lang="pl">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="noindex, nofollow" name="robots"/>
+<title>Pytania · Ćwiczenia 4 · Podstawy metodologii i statystyki</title>
+<link href="../assets/icon-180.png" rel="apple-touch-icon"/>
+<link href="../assets/study.css?v=6547639d" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/pro.css?v=ec8e35d0">
+<link rel="stylesheet" href="../assets/sesja.css?v=bb6035fa">
+<link rel="stylesheet" href="../assets/czytanie.css?v=e8186382">
+<style>:root{--st-h:150;--st-s:26%;--st-l:44%}</style>
+</head>
+<body>
+<div class="page">
+<header class="hero">
+<h1>Pytania · Ćwiczenia 4</h1>
+<p class="meta">Porównywanie grup niezależnych · 29 pytań</p>
+</header>
+<main id="deck"></main>
+</div>
+<script id="cards" type="application/json">
+[
+{
+"src": "Slajdy ćw. 4",
+"q": "Co mówi hipoteza zerowa, a co alternatywna? Jak decydujesz na podstawie p?",
+"a": "<p><strong>H₀<\/strong> mówi o <strong>braku<\/strong> związku lub różnicy, <strong>H₁<\/strong> (badawcza) o ich <strong>istnieniu<\/strong>. p &lt; 0,05 → odrzucamy H₀, przyjmujemy H₁. p &gt; 0,05 → H₀ zostaje, H₁ odrzucona.<\/p>",
+"k": [
+"H₀ = brak",
+"H₁ = istnieje",
+"p < 0,05 → H₁"
+],
+"id": "metodologia/cwiczenia-4-fiszki:7e9a2d9f",
+"unit": "cwiczenia-4.html",
+"sec": "s1"
+},
+{
+"src": "Slajdy ćw. 4",
+"q": "Jakie trzy założenia sprawdzasz przed testem t dla prób niezależnych i jakimi testami?",
+"a": "<p><strong>Normalność<\/strong>: Shapiro-Wilk (albo skośność i kurtoza). <strong>Równoliczność<\/strong>: test zgodności chi-kwadrat. <strong>Jednorodność wariancji<\/strong>: test Levene’a. We wszystkich trzech H₀ to „założenie spełnione”, więc p &gt; 0,05 jest dobrą wiadomością.<\/p>",
+"k": [
+"Shapiro-Wilk",
+"χ² zgodności",
+"Levene",
+"p > 0,05 = spełnione"
+],
+"id": "metodologia/cwiczenia-4-fiszki:e61998d8",
+"unit": "cwiczenia-4.html",
+"sec": "s1"
+},
+{
+"src": "Slajdy ćw. 4",
+"q": "Czym różnią się grupy niezależne od zależnych?",
+"a": "<p><strong>Niezależne<\/strong>: różne osoby podzielone zmienną nominalną, podział rozłączny i wyczerpujący, pomiar <strong>międzyosobowy<\/strong>. <strong>Zależne<\/strong>: powtarzany pomiar w jednej grupie albo dwie porównywalne zmienne u tych samych osób, pomiar <strong>wewnątrzosobowy<\/strong>.<\/p>",
+"k": [
+"różne osoby vs te same",
+"między- vs wewnątrzosobowy"
+],
+"id": "metodologia/cwiczenia-4-fiszki:00a76a92",
+"unit": "cwiczenia-4.html",
+"sec": "s2"
+},
+{
+"src": "Slajdy ćw. 4",
+"q": "Co jest nie tak z hipotezą „Osoby po 60. r.ż. charakteryzuje niższy poziom dobrostanu”?",
+"a": "<p>Brakuje drugiej grupy: <strong>niższy niż co?<\/strong> Hipoteza porównawcza musi nazwać obie grupy, np. „…niższy niż osoby w wieku 30–40 lat”.<\/p>",
+"k": [
+"niższy niż co?",
+"obie grupy"
+],
+"id": "metodologia/cwiczenia-4-fiszki:42efd59a",
+"unit": "cwiczenia-4.html",
+"sec": "s2"
+},
+{
+"src": "Slajdy ćw. 4",
+"q": "Jakie cztery pytania prowadzą do wyboru testu dla dwóch grup niezależnych?",
+"a": "<ol><li>Zmienna ilościowa? Nie → U Manna-Whitneya.<\/li><li>Grupy równoliczne? Nie → U.<\/li><li>Rozkład w obu grupach zbliżony do normalnego? Nie → U.<\/li><li>Wariancje jednorodne? Nie → t Welcha; tak → t Studenta.<\/li><\/ol>",
+"k": [
+"ilościowa",
+"równoliczne",
+"normalny",
+"jednorodne wariancje"
+],
+"id": "metodologia/cwiczenia-4-fiszki:fc698560",
+"unit": "cwiczenia-4.html",
+"sec": "s3"
+},
+{
+"src": "Slajdy ćw. 4",
+"q": "Kiedy stosujesz test t Welcha?",
+"a": "<p>Gdy zmienna jest ilościowa, grupy równoliczne i rozkłady zbliżone do normalnego, ale test Levene’a jest istotny (p &lt; 0,05), czyli <strong>wariancje są niejednorodne<\/strong>. Welch ma poprawkę i ułamkowe stopnie swobody.<\/p>",
+"k": [
+"Levene p < 0,05",
+"poprawka df"
+],
+"id": "metodologia/cwiczenia-4-fiszki:6391ecea",
+"unit": "cwiczenia-4.html",
+"sec": "s3"
+},
+{
+"src": "Slajdy ćw. 4",
+"q": "W jakich trzech sytuacjach ze slajdów wybrano U Manna-Whitneya?",
+"a": "<p>(1) <strong>zmienna porządkowa<\/strong> (np. zmęczenie 1–5, satysfakcja 1–5); (2) <strong>grupy nierównoliczne<\/strong> (χ² p &lt; 0,05, np. 70 vs 30 osób); (3) <strong>rozkład odbiega od normalnego<\/strong> w choć jednej grupie.<\/p>",
+"k": [
+"porządkowa",
+"nierównoliczne",
+"nienormalny"
+],
+"id": "metodologia/cwiczenia-4-fiszki:3aae8fe5",
+"unit": "cwiczenia-4.html",
+"sec": "s3"
+},
+{
+"src": "Slajdy ćw. 4",
+"q": "Jakie są założenia testu t Studenta dla prób niezależnych?",
+"a": "<p>Zmienna porównywana <strong>ilościowa<\/strong>; zmienna grupująca <strong>nominalna dwuwartościowa<\/strong>; <strong>równoliczność<\/strong> grup (χ²); <strong>normalność<\/strong> rozkładu w każdej grupie; <strong>jednorodność wariancji<\/strong> (jeśli nie – Welch).<\/p>",
+"k": [
+"ilościowa",
+"nominalna 2-wart.",
+"równoliczność",
+"normalność",
+"wariancje"
+],
+"id": "metodologia/cwiczenia-4-fiszki:ef0657b1",
+"unit": "cwiczenia-4.html",
+"sec": "s3"
+},
+{
+"src": "Slajdy ćw. 4",
+"q": "Jak sprawdzić normalność, gdy grupa ma ≤ 30 osób, a jak gdy > 30?",
+"a": "<p><strong>n ≤ 30<\/strong>: test Shapiro-Wilka, p &gt; 0,05 w obu grupach. <strong>n &gt; 30<\/strong>: skośność i kurtoza w obu grupach w przedziale <strong>od −2 do 2<\/strong>. Choć jedna wartość poza → U Manna-Whitneya.<\/p>",
+"k": [
+"S-W dla ≤ 30",
+"±2 dla > 30"
+],
+"id": "metodologia/cwiczenia-4-fiszki:0de47888",
+"unit": "cwiczenia-4.html",
+"sec": "s4"
+},
+{
+"src": "Slajdy ćw. 4",
+"q": "Jak w Jamovi sprawdzić równoliczność grup?",
+"a": "<p>Analizy → Częstości → <strong>N Wartości (Test zgodności χ²)<\/strong>, do pola Zmienna przenosisz zmienną grupującą. p &gt; 0,05 → grupy równoliczne → można iść w stronę t Studenta; p &lt; 0,05 → U Manna-Whitneya.<\/p>",
+"k": [
+"Częstości → N wartości",
+"χ² zgodności"
+],
+"id": "metodologia/cwiczenia-4-fiszki:3069c6ff",
+"unit": "cwiczenia-4.html",
+"sec": "s4"
+},
+{
+"src": "Slajdy ćw. 4",
+"q": "Co zaznaczasz w oknie „Test t dla prób niezależnych” w Jamovi?",
+"a": "<p>Zmienna ilościowa → <em>Zmienne zależne<\/em>, nominalna → <em>Zmienna grupująca<\/em>. Testy: t Studenta (Welch / Mann-Whitney U w razie potrzeby). Hipoteza: kierunkowa lub nie. Dodatkowe statystyki: <strong>Wielkość efektu<\/strong>, Statystyki opisowe. Weryfikacja założeń: <strong>Test homogeniczności<\/strong>.<\/p>",
+"k": [
+"zmienne zależne / grupująca",
+"wielkość efektu",
+"test homogeniczności"
+],
+"id": "metodologia/cwiczenia-4-fiszki:994324ad",
+"unit": "cwiczenia-4.html",
+"sec": "s4"
+},
+{
+"src": "Slajdy ćw. 4",
+"q": "Po co podaje się siłę efektu, skoro jest p?",
+"a": "<p>p mówi tylko, <em>czy<\/em> różnica jest istotna. Siła efektu mówi, <strong>jak duża<\/strong> jest realnie. Przy bardzo dużych próbach nawet słaby efekt bywa istotny statystycznie, choć praktycznie nic nie znaczy. Wielkość efektu nie zależy od wielkości próby.<\/p>",
+"k": [
+"czy vs jak bardzo",
+"duże próby",
+"implikacje praktyczne"
+],
+"id": "metodologia/cwiczenia-4-fiszki:abfc96e1",
+"unit": "cwiczenia-4.html",
+"sec": "s5"
+},
+{
+"src": "Slajdy ćw. 4",
+"q": "Jak interpretujesz d Cohena i jak je raportujesz?",
+"a": "<p>d ≥ 0,2 – słaby, ≥ 0,5 – umiarkowany, ≥ 0,8 – silny; może być większe niż 1. Raportujemy <strong>wartość bezwzględną<\/strong> (bez minusa).<\/p>",
+"k": [
+"0,2 / 0,5 / 0,8",
+"bez minusa"
+],
+"id": "metodologia/cwiczenia-4-fiszki:1a2f8168",
+"unit": "cwiczenia-4.html",
+"sec": "s5"
+},
+{
+"src": "Slajdy ćw. 4",
+"q": "Czym jest rrb i kiedy go podajesz?",
+"a": "<p><strong>Korelacja rangowo-dwuseryjna<\/strong> (rank-biserial correlation) – siła efektu testów nieparametrycznych, np. U Manna-Whitneya. Przyjmuje wartości od −1 do 1, raportujemy bez minusa.<\/p>",
+"k": [
+"siła efektu dla U",
+"−1 do 1",
+"bez minusa"
+],
+"id": "metodologia/cwiczenia-4-fiszki:256be0fb",
+"unit": "cwiczenia-4.html",
+"sec": "s5"
+},
+{
+"src": "Bedyńska i Cypryańska, rozdz. 6",
+"q": "Jak policzyć d Cohena z wyniku testu t dla równolicznych prób niezależnych?",
+"a": "<p><strong>d = 2t / √df<\/strong>. Np. t(38) = 2,139 → d = 2 × 2,139 / √38 ≈ 0,694, czyli efekt umiarkowany.<\/p>",
+"k": [
+"2t / √df",
+"0,694"
+],
+"id": "metodologia/cwiczenia-4-fiszki:80227988",
+"unit": "cwiczenia-4.html",
+"sec": "s5"
+},
+{
+"src": "Slajdy ćw. 4",
+"q": "Z jakich elementów składa się raport wyniku testu t Studenta?",
+"a": "<p>Grupy z liczebnościami (n), <strong>M i SD<\/strong> w każdej grupie, kierunek różnicy, <strong>t(df)<\/strong>, <strong>p<\/strong>, <strong>d Cohena<\/strong> z opisem siły i decyzja o hipotezie badawczej. Np. t(98) = −6,24; p &lt; 0,001; d Cohena = 1,25 (duża siła efektu). Hipotezę badawczą można przyjąć.<\/p>",
+"k": [
+"n, M, SD",
+"t(df), p, d",
+"decyzja"
+],
+"id": "metodologia/cwiczenia-4-fiszki:07f47e72",
+"unit": "cwiczenia-4.html",
+"sec": "s6"
+},
+{
+"src": "Slajdy ćw. 4",
+"q": "Jak zapisać wynik nieistotny?",
+"a": "<p>Podajesz statystyki i dopisujesz <strong>(n.i.)<\/strong>, a na końcu: „Nie ma podstaw do przyjęcia hipotezy badawczej”. Np. t(98) = 0,10; p = 0,917 (n.i.).<\/p>",
+"k": [
+"(n.i.)",
+"brak podstaw do przyjęcia"
+],
+"id": "metodologia/cwiczenia-4-fiszki:87aa3e34",
+"unit": "cwiczenia-4.html",
+"sec": "s6"
+},
+{
+"src": "Slajdy ćw. 4",
+"q": "Czym raport testu U Manna-Whitneya różni się od raportu testu t?",
+"a": "<p>Zamiast M i SD podajesz <strong>medianę (Me)<\/strong>, statystykę <strong>U<\/strong>, p i <strong>rrb<\/strong>. Np. U = 530,00; p &lt; 0,001; rrb = 0,50 (efekt umiarkowany). Brak df.<\/p>",
+"k": [
+"Me zamiast M",
+"U, p, rrb"
+],
+"id": "metodologia/cwiczenia-4-fiszki:59906104",
+"unit": "cwiczenia-4.html",
+"sec": "s6"
+},
+{
+"src": "Slajdy ćw. 4",
+"q": "Wynik t(56,54) = −3,51 – skąd ułamkowe stopnie swobody?",
+"a": "<p>To <strong>test Welcha<\/strong>: wariancje były niejednorodne, więc program stosuje poprawkę, która zmienia sposób liczenia t i df. W teście t Studenta df = N − 2 (np. 98 dla N = 100).<\/p>",
+"k": [
+"Welch",
+"poprawka df",
+"t Studenta: N − 2"
+],
+"id": "metodologia/cwiczenia-4-fiszki:bcd63889",
+"unit": "cwiczenia-4.html",
+"sec": "s6"
+},
+{
+"src": "Slajdy ćw. 4",
+"q": "Dlaczego w bazie mała.omv normalność sprawdzano testem Shapiro-Wilka, a w duża.omv skośnością i kurtozą?",
+"a": "<p>W małej bazie grupy liczą ok. 22–26 osób (<strong>n ≤ 30<\/strong>), więc stosujemy Shapiro-Wilka. W dużej grupy mają ponad 30 osób, więc wystarczy sprawdzić, czy skośność i kurtoza mieszczą się w przedziale ±2.<\/p>",
+"k": [
+"n ≤ 30 → S-W",
+"n > 30 → ±2"
+],
+"id": "metodologia/cwiczenia-4-fiszki:d39a85e9",
+"unit": "cwiczenia-4.html",
+"sec": "s7"
+},
+{
+"src": "Bedyńska i Cypryańska, rozdz. 6",
+"q": "Jakie są trzy rodzaje testu t i czym się różnią?",
+"a": "<p>Dla prób <strong>niezależnych<\/strong> (różne osoby w dwóch grupach, df = N − 2), dla prób <strong>zależnych<\/strong> (te same osoby, dwa pomiary, df = N − 1) i dla <strong>jednej próby<\/strong> (średnia porównywana z wartością z góry określoną, df = N − 1).<\/p>",
+"k": [
+"niezależne N − 2",
+"zależne N − 1",
+"jedna próba N − 1"
+],
+"id": "metodologia/cwiczenia-4-fiszki:2e732234",
+"unit": "cwiczenia-4.html",
+"sec": "s8"
+},
+{
+"src": "Bedyńska i Cypryańska, rozdz. 6",
+"q": "Co to znaczy, że test jest odporny, a kiedy jest obciążony?",
+"a": "<p>Test jest <strong>odporny<\/strong>, gdy wnioski są niewrażliwe na niespełnienie założeń. Test <strong>obciążony<\/strong> przy złamanych założeniach zwiększa ryzyko błędu I lub II rodzaju. Test t jest dość odporny, zwłaszcza przy próbach powyżej ok. 30 osób i równych grupach.<\/p>",
+"k": [
+"odporny",
+"obciążony",
+"błąd I/II rodzaju"
+],
+"id": "metodologia/cwiczenia-4-fiszki:c3c027fb",
+"unit": "cwiczenia-4.html",
+"sec": "s8"
+},
+{
+"src": "Bedyńska i Cypryańska, rozdz. 6",
+"q": "Kiedy według Drogowskazu warto mieć mniej zaufania do wyniku testu t?",
+"a": "<p>Gdy złamane są <strong>oba<\/strong> założenia – normalność i jednorodność wariancji – albo gdy próby są wyraźnie <strong>nierównoliczne<\/strong> i złamane jest przynajmniej jedno z nich.<\/p>",
+"k": [
+"oba założenia",
+"nierównoliczne + jedno"
+],
+"id": "metodologia/cwiczenia-4-fiszki:b82e0d30",
+"unit": "cwiczenia-4.html",
+"sec": "s8"
+},
+{
+"src": "Bedyńska i Cypryańska, rozdz. 6",
+"q": "Dlaczego nie zawsze używamy testów nieparametrycznych, skoro mają łagodniejsze założenia?",
+"a": "<p>Mają <strong>mniejszą moc<\/strong> – trudniej im odrzucić fałszywą H₀, czyli wykryć różnicę, która istnieje. Zasada: test parametryczny, gdy tylko można; nieparametryczny, gdy założenia są wyraźnie złamane.<\/p>",
+"k": [
+"mniejsza moc",
+"parametryczny, gdy można"
+],
+"id": "metodologia/cwiczenia-4-fiszki:acd8f31a",
+"unit": "cwiczenia-4.html",
+"sec": "s8"
+},
+{
+"src": "Bedyńska i Cypryańska, rozdz. 6",
+"q": "Jakie problemy wiążą się z pomiarem powtarzanym?",
+"a": "<p><strong>Efekt wprawy<\/strong> (uczenie się, automatyzacja), wpływ pierwszego pomiaru na drugi (np. osoba się domyśla celu). Zaleta: kontrola różnic indywidualnych. Kolejność pomiarów warto rotować.<\/p>",
+"k": [
+"efekt wprawy",
+"wpływ 1. pomiaru",
+"rotacja"
+],
+"id": "metodologia/cwiczenia-4-fiszki:0cc829ec",
+"unit": "cwiczenia-4.html",
+"sec": "s8"
+},
+{
+"src": "Bedyńska i Cypryańska, rozdz. 6",
+"q": "Od czego zależy wartość statystyki t?",
+"a": "<p>t jest tym większe (a szansa na istotny wynik tym większa), im <strong>większa różnica średnich<\/strong>, <strong>mniejsze odchylenie standardowe<\/strong> i <strong>większa próba<\/strong>.<\/p>",
+"k": [
+"różnica średnich ↑",
+"SD ↓",
+"N ↑"
+],
+"id": "metodologia/cwiczenia-4-fiszki:7773e8b3",
+"unit": "cwiczenia-4.html",
+"sec": "s9"
+},
+{
+"src": "Bedyńska i Cypryańska, rozdz. 6",
+"q": "Który wiersz tabeli testu t dla prób niezależnych odczytujesz?",
+"a": "<p>Decyduje test Levene’a: <strong>nieistotny<\/strong> (p &gt; 0,05) → wariancje jednorodne → wiersz „założono równość wariancji”. <strong>Istotny<\/strong> → wiersz z poprawką („nie założono równości wariancji”).<\/p>",
+"k": [
+"Levene n.i. → I wiersz",
+"Levene istotny → II wiersz"
+],
+"id": "metodologia/cwiczenia-4-fiszki:4c482dfe",
+"unit": "cwiczenia-4.html",
+"sec": "s9"
+},
+{
+"src": "Bedyńska i Cypryańska, rozdz. 6",
+"q": "Czego nie piszemy w raporcie empirycznym i jak zapisujemy p?",
+"a": "<p><strong>Nie wspominamy o hipotezie zerowej<\/strong>, odnosimy się do badawczej i podajemy statystyki. p poniżej 0,001 (także „0,000” w programie) → p &lt; 0,001; między 0,001 a 0,01 → p &lt; 0,01; do 0,05 → p &lt; 0,05.<\/p>",
+"k": [
+"bez H₀",
+"p < 0,001 zamiast 0,000"
+],
+"id": "metodologia/cwiczenia-4-fiszki:90090ea4",
+"unit": "cwiczenia-4.html",
+"sec": "s9"
+},
+{
+"src": "Bedyńska i Cypryańska, rozdz. 6",
+"q": "Jak test U Manna-Whitneya liczy wynik?",
+"a": "<p>Łączy wyniki obu grup i nadaje im <strong>rangi<\/strong> (najniższy = 1), potem sumuje rangi w każdej grupie i liczy U. Mniejsza z dwóch wartości U to statystyka testu. Przy nierównych grupach porównuje się <strong>średnie rangi<\/strong>, nie sumy.<\/p>",
+"k": [
+"rangowanie",
+"mniejsze U",
+"średnie rangi"
+],
+"id": "metodologia/cwiczenia-4-fiszki:acea9aa9",
+"unit": "cwiczenia-4.html",
+"sec": "s9"
+}
+]
+</script>
+<script src="../assets/srs.js?v=304c63b2"></script><script src="../assets/flashcards.js?v=76b8deb4"></script>
+<script data-back="./" data-back-label="Metodologia" data-home="../" data-nofocus="" data-title="Pytania" src="../assets/reader.js?v=ac31faef"></script>
+<script src="../assets/pro.js?v=a4b6b162"></script>
+<script src="../assets/sesja.js?v=90983177"></script>
+<script src="../assets/glossary-index.js?v=6c0c7faa"></script>
+<script src="../assets/pojecia.js?v=35bf4e0d"></script>
+<script src="../assets/czytanie.js?v=bd027525"></script>
+</body>
+</html>

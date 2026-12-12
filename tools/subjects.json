@@ -191,7 +191,8 @@
         "plan": [
           4,
           5,
-          6
+          6,
+          7
         ]
       },
       {
@@ -204,7 +205,7 @@
         "sub_short": "Dobór losowy i nielosowy, trafność, estymacja, błąd standardowy, n = 30",
         "hand": true,
         "plan": [
-          7
+          8
         ]
       },
       {
@@ -227,9 +228,7 @@
         "src": "Józefacka t. 1, s. 167–195 · t. 2, s. 141–209",
         "sub_short": "Moc testu, wielkość efektu, testy parametryczne i nieparametryczne, wybór testu, post hoc, Bonferroni",
         "hand": true,
-        "plan": [
-          8
-        ]
+        "plan": []
       },
       {
         "key": "cw-2",
@@ -249,6 +248,16 @@
         "title": "Korelacje i tabele krzyżowe",
         "src": "Józefacka t. 1, s. 241–245, 340–361 · slajdy",
         "sub_short": "r Pearsona i rho Spearmana, chi-kwadrat, moc testu, Jamovi",
+        "hand": true
+      },
+      {
+        "key": "cw-4",
+        "kind": "cw",
+        "label": "Ćwiczenia 4",
+        "file": "cwiczenia-4.html",
+        "title": "Porównywanie grup niezależnych",
+        "src": "Slajdy ćw. 4 · Bedyńska i Cypryańska, s. 160–192",
+        "sub_short": "t Studenta, t Welcha, U Manna-Whitneya, d Cohena i rrb, Jamovi",
         "hand": true
       },
       {
@@ -302,6 +311,12 @@
         "title": "Fiszki · Ćwiczenia 2",
         "sub": "Jamovi i normalność · 13",
         "href": "cwiczenia-2-fiszki.html"
+      },
+      {
+        "kind": "cards",
+        "title": "Fiszki · Ćwiczenia 4",
+        "sub": "Testy dla grup niezależnych · 29",
+        "href": "cwiczenia-4-fiszki.html"
       }
     ],
     "redirects": {
