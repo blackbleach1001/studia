@@ -704,6 +704,26 @@
         "hand": true
       },
       {
+        "key": "cw-3",
+        "kind": "cw",
+        "label": "Ćwiczenia 3",
+        "file": "cwiczenia-3.html",
+        "title": "Zachowania ekonomiczne",
+        "src": "Zaleśkiewicz (2011), rozdz. 1.1–1.3, 2.5, 3.4–3.5",
+        "sub_short": "Psychologia a ekonomia, heurystyki, ryzyko, teoria perspektywy, emocje",
+        "hand": true
+      },
+      {
+        "key": "cw-4",
+        "kind": "cw",
+        "label": "Ćwiczenia 4",
+        "file": "cwiczenia-4.html",
+        "title": "Psychologia a marketing",
+        "src": "Kotler i in. (2002), rozdz. 1 · Doliński (2003)",
+        "sub_short": "Marketing, skuteczność reklamy: grupa docelowa, dopasowanie, kultura",
+        "hand": true
+      },
+      {
         "key": "kolokwium-1-pytania",
         "kind": "cw",
         "label": "Kolokwium I",
@@ -729,6 +749,15 @@
         "file": "zaliczenie.html",
         "title": "Sylabus w skrócie",
         "sub_short": "Zaliczenie i literatura"
+      },
+      {
+        "key": "egzamin",
+        "kind": "info",
+        "label": "Co na egzamin",
+        "file": "egzamin.html",
+        "title": "Zakres egzaminu (dr hab. Grochowska)",
+        "sub_short": "Lista zagadnień z odnośnikami do notatek",
+        "hand": true
       }
     ],
     "practice": [
@@ -761,6 +790,18 @@
         "title": "Fiszki · Ćwiczenia 2",
         "sub": "Stres, wypalenie, dobrostan · 31",
         "href": "cwiczenia-2-fiszki.html"
+      },
+      {
+        "kind": "cards",
+        "title": "Fiszki · Ćwiczenia 3",
+        "sub": "Zachowania ekonomiczne · 20",
+        "href": "cwiczenia-3-fiszki.html"
+      },
+      {
+        "kind": "cards",
+        "title": "Fiszki · Ćwiczenia 4",
+        "sub": "Psychologia a marketing · 15",
+        "href": "cwiczenia-4-fiszki.html"
       }
     ],
     "redirects": {
