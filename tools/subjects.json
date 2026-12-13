@@ -260,6 +260,15 @@
         "hand": true
       },
       {
+        "key": "raportowanie",
+        "kind": "info",
+        "label": "Raportowanie",
+        "file": "raportowanie.html",
+        "title": "Raportowanie wyników: ściąga",
+        "sub_short": "Zasady zapisu, wzory dla każdego testu, decyzja o hipotezie, znajdź błędy",
+        "hand": true
+      },
+      {
         "key": "zaliczenie",
         "kind": "info",
         "label": "Informacje",
