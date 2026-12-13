@@ -250,6 +250,16 @@
         "hand": true
       },
       {
+        "key": "raportowanie",
+        "kind": "cw",
+        "label": "Raportowanie",
+        "file": "raportowanie.html",
+        "title": "Ściąga na kolokwium",
+        "sub_short": "Zasady zapisu, wzory dla każdego testu, decyzja o hipotezie, znajdź błędy",
+        "hand": true,
+        "src": "Uwagi do zadania obowiązkowego 1 · slajdy ćw. 2–4"
+      },
+      {
         "key": "cw-4",
         "kind": "cw",
         "label": "Ćwiczenia 4",
@@ -257,15 +267,6 @@
         "title": "Porównywanie grup niezależnych",
         "src": "Slajdy ćw. 4 · Bedyńska i Cypryańska, s. 160–192",
         "sub_short": "t Studenta, t Welcha, U Manna-Whitneya, d Cohena i rrb, Jamovi",
-        "hand": true
-      },
-      {
-        "key": "raportowanie",
-        "kind": "info",
-        "label": "Raportowanie",
-        "file": "raportowanie.html",
-        "title": "Raportowanie wyników: ściąga",
-        "sub_short": "Zasady zapisu, wzory dla każdego testu, decyzja o hipotezie, znajdź błędy",
         "hand": true
       },
       {
