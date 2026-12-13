@@ -7,7 +7,7 @@
 <meta content="noindex, nofollow" name="robots"/>
 <title>Ćwiczenia 4 · Podstawy metodologii i statystyki</title>
 <link href="../assets/icon-180.png" rel="apple-touch-icon"/>
-<link href="../assets/study.css?v=e6e239b4" rel="stylesheet"/>
+<link href="../assets/study.css?v=52dc3616" rel="stylesheet"/>
 <link href="../assets/pro.css?v=ec8e35d0" rel="stylesheet"/>
 <link href="../assets/sesja.css?v=bb6035fa" rel="stylesheet"/>
 <link href="../assets/czytanie.css?v=e8186382" rel="stylesheet"/>
@@ -173,61 +173,66 @@
 </div>
 </details><div class="st-check"><button data-check="metodologia/cwiczenia-4-fiszki:abfc96e1,metodologia/cwiczenia-4-fiszki:1a2f8168,metodologia/cwiczenia-4-fiszki:256be0fb,metodologia/cwiczenia-4-fiszki:80227988" data-title="Siła efektu: d Cohena i rrb" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>4 pytania</span></span></button></div>
 <!-- 6 -->
-<h2 id="s6">Raportowanie: baza duża.omv (N = 100)</h2>
+<h2 id="s6">Raportowanie: baza duża.omv (<em class="sym">N</em> = 100)</h2>
 <p class="tldr"><span class="lbl">W skrócie</span> schemat zdania: <strong>kto (n) → M i SD (albo Me) w każdej grupie → statystyka (df) → p → siła efektu (opis) → decyzja o hipotezie</strong>. Wynik nieistotny oznaczamy „(n.i.)” i piszemy „nie ma podstaw do przyjęcia hipotezy badawczej”.</p>
+<figure class="sch">
+<p class="sch-part">Skąd wziąć każdą liczbę (kolory jak na slajdach)</p>
+<ul class="rk-legend"><li><span class="rk rk-n"><em class="sym">n</em></span> kolumna N w statystykach opisowych dla grup</li><li><span class="rk rk-m"><em class="sym">M</em></span> <span class="rk rk-sd"><em class="sym">SD</em></span> Średnia i SD (przy teście U: <span class="rk rk-m"><em class="sym">Me</em></span> Mediana)</li><li><span class="rk rk-t"><em class="sym">t</em>(df) = …</span> kolumny Statystyka i df (przy U bez df)</li><li><span class="rk rk-p"><em class="sym">p</em></span> kolumna p; „&lt; ,001” zapisujesz jako <em class="sym">p</em> &lt; 0,001</li><li><span class="rk rk-es"><em class="sym">d</em> Cohena</span> / <span class="rk rk-es"><em class="sym">r</em><sub>rb</sub></span> kolumna Wielkość efektu, <strong>bez minusa</strong></li></ul>
+<p class="sch-note">Minus zostaje tylko przy <em class="sym">t</em>: pokazuje, która grupa była pierwsza. W Jamovi przy Welchu <em class="sym">d</em> = −0,71, a w raporcie <em class="sym">d</em> Cohena = 0,71.</p>
+</figure>
 <details class="sec" open="">
 <summary>Test t Studenta <span class="src">Slajdy ćw. 4</span></summary>
 <div class="body">
-<p class="must"><span class="must-h">Wzór raportu</span> W grupie kontrolnej (<em class="sym">n</em> = 52) średni poziom odporności psychicznej (<em class="sym">M</em> = 50,00; <em class="sym">SD</em> = 6,35) jest niższy niż w grupie, która odbyła trening uważności (<em class="sym">n</em> = 48; <em class="sym">M</em> = 57,93; <em class="sym">SD</em> = 6,34): <strong><em class="sym">t</em>(98) = −6,24; <em class="sym">p</em> &lt; 0,001; <em class="sym">d</em> Cohena = 1,25</strong> (duża siła efektu). Hipotezę badawczą można przyjąć.</p>
-<div class="tbl"><table>
-<tr><th>Pytanie</th><th>Dlaczego ten test</th><th>Wynik</th></tr>
-<tr><td>Trening vs kontrolna: odporność psychiczna</td><td>równoliczne, skośność i kurtoza w normie, wariancje jednorodne</td><td>t(98) = −6,24; p &lt; 0,001; d = 1,25 → różnica</td></tr>
-<tr><td>Hybrydowi mają wyższą koncentrację niż stacjonarni (kierunkowa)</td><td>j.w.</td><td>stacj. M = 47,62 vs hybr. M = 53,45; t(98) = −5,17; p &lt; 0,001; d = 1,04 → przyjęta</td></tr>
-<tr><td>Trening vs kontrolna: koncentracja</td><td>j.w.</td><td>M = 50,36 vs 50,23; t(98) = 0,10; p = 0,917 (n.i.)</td></tr>
-</table></div>
+<p class="rk-q"><strong>Czy trening uważności wiąże się z odpornością psychiczną?</strong><br/><span class="rk-why">grupy równoliczne, skośność i kurtoza w normie, Levene <em class="sym">p</em> &gt; 0,05 → t Studenta</span></p>
+<p class="must"><span class="must-h">Raport · wynik istotny</span> W grupie kontrolnej (<span class="rk rk-n"><em class="sym">n</em> = 52</span>) średni poziom odporności psychicznej (<span class="rk rk-m"><em class="sym">M</em> = 50,00</span>; <span class="rk rk-sd"><em class="sym">SD</em> = 6,35</span>) jest niższy niż w grupie, która odbyła trening uważności (<span class="rk rk-n"><em class="sym">n</em> = 48</span>; <span class="rk rk-m"><em class="sym">M</em> = 57,93</span>; <span class="rk rk-sd"><em class="sym">SD</em> = 6,34</span>): <span class="rk rk-t"><em class="sym">t</em>(98) = −6,24</span>; <span class="rk rk-p"><em class="sym">p</em> &lt; 0,001</span>; <span class="rk rk-es"><em class="sym">d</em> Cohena = 1,25</span> (duża siła efektu). Hipotezę badawczą można przyjąć.</p>
+<p class="rk-q"><strong>Czy studenci hybrydowi mają wyższą koncentrację niż stacjonarni?</strong><br/><span class="rk-why">jak wyżej → t Studenta, hipoteza Grupa 1 &lt; Grupa 2</span></p>
+<p class="must"><span class="must-h">Raport · hipoteza kierunkowa</span> U osób studiujących stacjonarnie (<span class="rk rk-n"><em class="sym">n</em> = 54</span>) poziom koncentracji (<span class="rk rk-m"><em class="sym">M</em> = 47,62</span>; <span class="rk rk-sd"><em class="sym">SD</em> = 5,90</span>) jest niższy niż w grupie, która studiuje hybrydowo (<span class="rk rk-n"><em class="sym">n</em> = 46</span>; <span class="rk rk-m"><em class="sym">M</em> = 53,45</span>; <span class="rk rk-sd"><em class="sym">SD</em> = 5,30</span>): <span class="rk rk-t"><em class="sym">t</em>(98) = −5,17</span>; <span class="rk rk-p"><em class="sym">p</em> &lt; 0,001</span>; <span class="rk rk-es"><em class="sym">d</em> Cohena = 1,04</span> (duża siła efektu). Hipotezę badawczą można przyjąć.</p>
+<p class="rk-q"><strong>Czy trening uważności wiąże się z koncentracją?</strong><br/><span class="rk-why">jak wyżej → t Studenta</span></p>
+<p class="must"><span class="must-h">Raport · wynik nieistotny</span> W grupie kontrolnej (<span class="rk rk-n"><em class="sym">n</em> = 52</span>) poziom koncentracji (<span class="rk rk-m"><em class="sym">M</em> = 50,36</span>; <span class="rk rk-sd"><em class="sym">SD</em> = 6,20</span>) nie różni się od poziomu tej zmiennej w grupie, która odbyła trening uważności (<span class="rk rk-n"><em class="sym">n</em> = 48</span>; <span class="rk rk-m"><em class="sym">M</em> = 50,23</span>; <span class="rk rk-sd"><em class="sym">SD</em> = 6,51</span>): <span class="rk rk-t"><em class="sym">t</em>(98) = 0,10</span>; <span class="rk rk-p"><em class="sym">p</em> = 0,917</span> (n.i.). Nie ma podstaw do przyjęcia hipotezy badawczej.</p>
 </div>
 </details>
-<details class="sec">
+<details class="sec" open="">
 <summary>Test t Welcha <span class="src">Slajdy ćw. 4</span></summary>
 <div class="body">
-<p>Założenia spełnione, ale Levene p &lt; 0,05 → wariancje niejednorodne → odczytujemy wiersz Welcha. Stopnie swobody są wtedy <strong>ułamkowe</strong>.</p>
-<div class="tbl"><table>
-<tr><th>Pytanie</th><th>Wynik</th></tr>
-<tr><td>Trening vs kontrolna: samoocena</td><td>kontrolna M = 46,42; SD = 3,72 vs trening M = 52,37; SD = 11,18; <strong>t(56,54) = −3,51; p &lt; 0,001; d = 0,71</strong> (średni efekt) → przyjęta</td></tr>
-<tr><td>Trening vs kontrolna: empatia</td><td>M = 51,99 vs 53,38; t(59,20) = −0,79; p = 0,432 (n.i.) → brak podstaw</td></tr>
-</table></div>
+<p>Założenia spełnione, ale Levene <em class="sym">p</em> &lt; 0,05 → wariancje niejednorodne → odczytujemy wiersz Welcha. Stopnie swobody są wtedy <strong>ułamkowe</strong>.</p>
+<p class="rk-q"><strong>Czy trening uważności wiąże się z samooceną?</strong><br/><span class="rk-why">Levene <em class="sym">p</em> &lt; 0,05 → wiersz Welcha, df ułamkowe</span></p>
+<p class="must"><span class="must-h">Raport · wynik istotny</span> W grupie kontrolnej (<span class="rk rk-n"><em class="sym">n</em> = 52</span>) poziom samooceny (<span class="rk rk-m"><em class="sym">M</em> = 46,42</span>; <span class="rk rk-sd"><em class="sym">SD</em> = 3,72</span>) jest niższy niż w grupie, która odbyła trening uważności (<span class="rk rk-n"><em class="sym">n</em> = 48</span>; <span class="rk rk-m"><em class="sym">M</em> = 52,37</span>; <span class="rk rk-sd"><em class="sym">SD</em> = 11,18</span>): <span class="rk rk-t"><em class="sym">t</em>(56,54) = −3,51</span>; <span class="rk rk-p"><em class="sym">p</em> &lt; 0,001</span>; <span class="rk rk-es"><em class="sym">d</em> Cohena = 0,71</span> (średnia siła efektu). Hipotezę badawczą można przyjąć.</p>
+<p class="rk-q"><strong>Czy trening uważności wiąże się z empatią?</strong><br/><span class="rk-why">Levene <em class="sym">p</em> &lt; 0,05 → Welch</span></p>
+<p class="must"><span class="must-h">Raport · wynik nieistotny</span> W grupie kontrolnej (<span class="rk rk-n"><em class="sym">n</em> = 52</span>) poziom empatii (<span class="rk rk-m"><em class="sym">M</em> = 51,99</span>; <span class="rk rk-sd"><em class="sym">SD</em> = 4,29</span>) jest taki sam jak w grupie, która odbyła trening uważności (<span class="rk rk-n"><em class="sym">n</em> = 48</span>; <span class="rk rk-m"><em class="sym">M</em> = 53,38</span>; <span class="rk rk-sd"><em class="sym">SD</em> = 11,18</span>): <span class="rk rk-t"><em class="sym">t</em>(59,20) = −0,79</span>; <span class="rk rk-p"><em class="sym">p</em> = 0,432</span> (n.i.). Nie ma podstaw do przyjęcia hipotezy badawczej.</p>
 </div>
 </details>
-<details class="sec">
+<details class="sec" open="">
 <summary>Test U Manna-Whitneya <span class="src">Slajdy ćw. 4</span></summary>
 <div class="body">
-<p>W raporcie podajemy <strong>medianę (Me)</strong> zamiast M i SD oraz U, p i rrb.</p>
-<div class="tbl"><table>
-<tr><th>Pytanie</th><th>Dlaczego U</th><th>Wynik</th></tr>
-<tr><td>Pracujący bardziej zaangażowani w studia (kierunkowa)</td><td>grupy nierówne (70 vs 30)</td><td>Me = 49,27 vs 58,70; <strong>U = 530,00; p &lt; 0,001; rrb = 0,50</strong> → przyjęta</td></tr>
-<tr><td>Pracujący vs niepracujący: odporność</td><td>grupy nierówne</td><td>Me = 54,16 vs 52,54; U = 956,50; p = 0,484 (n.i.)</td></tr>
-<tr><td>Stacjonarni vs hybrydowi: stres</td><td>skośność/kurtoza u stacjonarnych poza −2…2</td><td>Me = 36,38 vs 34,43; U = 1109,00; p = 0,359 (n.i.)</td></tr>
-<tr><td>Stacjonarni bardziej zmęczeni (kierunkowa)</td><td>zmienna porządkowa (1–5)</td><td>Me = 3,50 vs 2,50; U = 862,00; p = 0,004; rrb = 0,31 → przyjęta</td></tr>
-</table></div>
+<p>W raporcie podajemy <strong>medianę</strong> (<em class="sym">Me</em>) zamiast <em class="sym">M</em> i <em class="sym">SD</em>, a siłę efektu jako <em class="sym">r</em><sub>rb</sub>. <em class="sym">U</em> nie ma stopni swobody.</p>
+<p class="rk-q"><strong>Czy osoby pracujące są bardziej zaangażowane w studia niż niepracujące?</strong><br/><span class="rk-why">grupy nierównoliczne (70 i 30) → U Manna-Whitneya</span></p>
+<p class="must"><span class="must-h">Raport · wynik istotny</span> Wśród osób niepracujących (<span class="rk rk-n"><em class="sym">n</em> = 70</span>) zaangażowanie w studia (<span class="rk rk-m"><em class="sym">Me</em> = 49,27</span>) jest niższe niż wśród osób pracujących (<span class="rk rk-n"><em class="sym">n</em> = 30</span>; <span class="rk rk-m"><em class="sym">Me</em> = 58,70</span>): <span class="rk rk-t"><em class="sym">U</em> = 530,00</span>; <span class="rk rk-p"><em class="sym">p</em> &lt; 0,001</span>; <span class="rk rk-es"><em class="sym">r</em><sub>rb</sub> = 0,50</span> (efekt umiarkowany). Hipotezę badawczą można przyjąć.</p>
+<p class="rk-q"><strong>Czy pracujący i niepracujący różnią się odpornością psychiczną?</strong><br/><span class="rk-why">grupy nierównoliczne → U</span></p>
+<p class="must"><span class="must-h">Raport · wynik nieistotny</span> Osoby niepracujące (<span class="rk rk-n"><em class="sym">n</em> = 70</span>) nie różnią się pod względem odporności psychicznej (<span class="rk rk-m"><em class="sym">Me</em> = 54,16</span>) od osób pracujących (<span class="rk rk-n"><em class="sym">n</em> = 30</span>; <span class="rk rk-m"><em class="sym">Me</em> = 52,54</span>): <span class="rk rk-t"><em class="sym">U</em> = 956,50</span>; <span class="rk rk-p"><em class="sym">p</em> = 0,484</span> (n.i.). Nie ma podstaw do przyjęcia hipotezy badawczej.</p>
+<p class="rk-q"><strong>Czy studenci stacjonarni i hybrydowi różnią się poziomem stresu?</strong><br/><span class="rk-why">skośność lub kurtoza u stacjonarnych poza −2…2 → U</span></p>
+<p class="must"><span class="must-h">Raport · wynik nieistotny</span> Osoby studiujące stacjonarnie (<span class="rk rk-n"><em class="sym">n</em> = 54</span>) nie różnią się pod względem postrzeganego stresu (<span class="rk rk-m"><em class="sym">Me</em> = 36,38</span>) od osób studiujących hybrydowo (<span class="rk rk-n"><em class="sym">n</em> = 46</span>; <span class="rk rk-m"><em class="sym">Me</em> = 34,43</span>): <span class="rk rk-t"><em class="sym">U</em> = 1109,00</span>; <span class="rk rk-p"><em class="sym">p</em> = 0,359</span> (n.i.). Nie ma podstaw do przyjęcia hipotezy badawczej.</p>
+<p class="rk-q"><strong>Czy stacjonarni są bardziej zmęczeni po zajęciach niż hybrydowi?</strong><br/><span class="rk-why">zmienna porządkowa (1–5) → U</span></p>
+<p class="must"><span class="must-h">Raport · zmienna porządkowa</span> Osoby studiujące stacjonarnie (<span class="rk rk-n"><em class="sym">n</em> = 54</span>) odczuwają większe zmęczenie po zajęciach (<span class="rk rk-m"><em class="sym">Me</em> = 3,50</span>) od osób studiujących hybrydowo (<span class="rk rk-n"><em class="sym">n</em> = 46</span>; <span class="rk rk-m"><em class="sym">Me</em> = 2,50</span>): <span class="rk rk-t"><em class="sym">U</em> = 862,00</span>; <span class="rk rk-p"><em class="sym">p</em> = 0,004</span>; <span class="rk rk-es"><em class="sym">r</em><sub>rb</sub> = 0,31</span> (umiarkowana siła efektu). Hipotezę badawczą można przyjąć.</p>
 </div>
-</details><div class="st-check"><button data-check="metodologia/cwiczenia-4-fiszki:07f47e72,metodologia/cwiczenia-4-fiszki:87aa3e34,metodologia/cwiczenia-4-fiszki:59906104,metodologia/cwiczenia-4-fiszki:bcd63889" data-title="Raportowanie: baza duża.omv (N = 100)" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>4 pytania</span></span></button></div>
+</details><div class="st-check"><button data-check="metodologia/cwiczenia-4-fiszki:07f47e72,metodologia/cwiczenia-4-fiszki:87aa3e34,metodologia/cwiczenia-4-fiszki:59906104,metodologia/cwiczenia-4-fiszki:bcd63889" data-title="Raportowanie: baza duża.omv ( N = 100)" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>4 pytania</span></span></button></div>
 <!-- 7 -->
-<h2 id="s7">Raportowanie: baza mała.omv (N = 48)</h2>
+<h2 id="s7">Raportowanie: baza mała.omv (<em class="sym">N</em> = 48)</h2>
 <p class="tldr"><span class="lbl">W skrócie</span> w małej bazie grupy mają po ok. 25 osób, więc normalność sprawdzamy <strong>testem Shapiro-Wilka</strong> (n ≤ 30), a nie skośnością i kurtozą. Reszta procedury się nie zmienia.</p>
 <details class="sec" open="">
 <summary>Cztery przykłady <span class="src">Slajdy ćw. 4</span></summary>
 <div class="body">
-<div class="tbl"><table>
-<tr><th>Pytanie</th><th>Test i powód</th><th>Wynik</th></tr>
-<tr><td>Trening vs kontrolna: koncentracja</td><td>t Studenta (S-W p &gt; 0,05 w obu, Levene p &gt; 0,05)</td><td>M = 49,63 vs 51,03; t(46) = −0,76; p = 0,452 (n.i.)</td></tr>
-<tr><td>Po treningu wyższa samoocena (kierunkowa)</td><td>Welch (Levene p &lt; 0,05)</td><td>M = 46,75 vs 55,59; t = −3,90; p &lt; 0,001; d = 1,14 → przyjęta</td></tr>
-<tr><td>Stacjonarni vs hybrydowi: stres</td><td>U (S-W u stacjonarnych p &lt; 0,05)</td><td>Me = 35,10 vs 36,66; U = 276,00; p = 0,846 (n.i.)</td></tr>
-<tr><td>Po treningu wyższa satysfakcja ze studiów (kierunkowa)</td><td>U (zmienna porządkowa)</td><td>Me = 3,00 vs 4,00; U = 142,50; p = 0,001; rrb = 0,50 → przyjęta</td></tr>
-</table></div>
+<p class="rk-q"><strong>Trening vs kontrolna: koncentracja</strong><br/><span class="rk-why">Shapiro-Wilk <em class="sym">p</em> &gt; 0,05 w obu grupach, Levene <em class="sym">p</em> &gt; 0,05</span></p>
+<p class="must"><span class="must-h">t Studenta · wynik nieistotny</span> W grupie kontrolnej (<span class="rk rk-n"><em class="sym">n</em> = 25</span>) poziom koncentracji (<span class="rk rk-m"><em class="sym">M</em> = 49,63</span>; <span class="rk rk-sd"><em class="sym">SD</em> = 6,90</span>) nie różni się od poziomu tej zmiennej w grupie po treningu uważności (<span class="rk rk-n"><em class="sym">n</em> = 23</span>; <span class="rk rk-m"><em class="sym">M</em> = 51,03</span>; <span class="rk rk-sd"><em class="sym">SD</em> = 5,76</span>): <span class="rk rk-t"><em class="sym">t</em>(46) = −0,76</span>; <span class="rk rk-p"><em class="sym">p</em> = 0,452</span> (n.i.). Nie ma podstaw do przyjęcia hipotezy badawczej.</p>
+<p class="rk-q"><strong>Po treningu wyższa samoocena (kierunkowa)</strong><br/><span class="rk-why">Levene <em class="sym">p</em> &lt; 0,05</span></p>
+<p class="must"><span class="must-h">t Welcha · wynik istotny</span> W grupie kontrolnej (<span class="rk rk-n"><em class="sym">n</em> = 25</span>) poziom samooceny (<span class="rk rk-m"><em class="sym">M</em> = 46,75</span>; <span class="rk rk-sd"><em class="sym">SD</em> = 4,25</span>) jest niższy niż w grupie po treningu uważności (<span class="rk rk-n"><em class="sym">n</em> = 23</span>; <span class="rk rk-m"><em class="sym">M</em> = 55,59</span>; <span class="rk rk-sd"><em class="sym">SD</em> = 10,06</span>): <span class="rk rk-t"><em class="sym">t</em>(46) = −3,90</span>; <span class="rk rk-p"><em class="sym">p</em> &lt; 0,001</span>; <span class="rk rk-es"><em class="sym">d</em> Cohena = 1,14</span> (duża siła efektu). Hipotezę badawczą można przyjąć.</p>
+<p class="rk-q"><strong>Stacjonarni vs hybrydowi: stres</strong><br/><span class="rk-why">Shapiro-Wilk u stacjonarnych <em class="sym">p</em> &lt; 0,05</span></p>
+<p class="must"><span class="must-h">U Manna-Whitneya · wynik nieistotny</span> Studenci stacjonarni (<span class="rk rk-n"><em class="sym">n</em> = 26</span>) nie różnią się pod względem postrzeganego stresu (<span class="rk rk-m"><em class="sym">Me</em> = 35,10</span>) od studentów studiujących hybrydowo (<span class="rk rk-n"><em class="sym">n</em> = 22</span>; <span class="rk rk-m"><em class="sym">Me</em> = 36,66</span>): <span class="rk rk-t"><em class="sym">U</em> = 276,00</span>; <span class="rk rk-p"><em class="sym">p</em> = 0,846</span> (n.i.). Nie ma podstaw do przyjęcia hipotezy badawczej.</p>
+<p class="rk-q"><strong>Po treningu wyższa satysfakcja ze studiów (kierunkowa)</strong><br/><span class="rk-why">zmienna porządkowa</span></p>
+<p class="must"><span class="must-h">U Manna-Whitneya · wynik istotny</span> Osoby z grupy kontrolnej (<span class="rk rk-n"><em class="sym">n</em> = 25</span>) mają mniejszą satysfakcję ze studiów (<span class="rk rk-m"><em class="sym">Me</em> = 3,00</span>) niż osoby po treningu uważności (<span class="rk rk-n"><em class="sym">n</em> = 23</span>; <span class="rk rk-m"><em class="sym">Me</em> = 4,00</span>): <span class="rk rk-t"><em class="sym">U</em> = 142,50</span>; <span class="rk rk-p"><em class="sym">p</em> = 0,001</span>; <span class="rk rk-es"><em class="sym">r</em><sub>rb</sub> = 0,50</span> (umiarkowana siła efektu). Hipotezę badawczą można przyjąć.</p>
 <p class="sch-note">Na slajdzie wynik Welcha dla samooceny zapisano jako t(46). Jamovi w teście Welcha podaje zwykle ułamkowe df (jak t(56,54) w dużej bazie), więc przy własnej analizie przepisz df z wiersza Welcha.</p>
 </div>
 </details>
-<p class="sch-part">B. Z Drogowskazu: logika testów t (rozdz. 6)</p><div class="st-check"><button data-check="metodologia/cwiczenia-4-fiszki:d39a85e9" data-title="Raportowanie: baza mała.omv (N = 48)" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div>
+<p class="sch-part">B. Z Drogowskazu: logika testów t (rozdz. 6)</p><div class="st-check"><button data-check="metodologia/cwiczenia-4-fiszki:d39a85e9" data-title="Raportowanie: baza mała.omv ( N = 48)" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div>
 <!-- 8 -->
 <h2 id="s8">Trzy testy t i ich założenia</h2>
 <p class="tldr"><span class="lbl">W skrócie</span> testy t porównują <strong>dwie średnie</strong>: dwie grupy, dwa pomiary albo wynik i znane kryterium. Są <strong>parametryczne</strong>, więc wymagają skali ilościowej, rozkładu zbliżonego do normalnego, a przy próbach niezależnych także jednorodnych wariancji i podobnej liczebności grup. Są jednak dość <strong>odporne</strong> na łamanie pojedynczych założeń.</p>

@@ -466,3 +466,21 @@ main>h2[data-num]::before{content:attr(data-num)}
 
 /* symbole statystyczne (N, M, SD, p…): wyraźna kursywa szeryfowa, jak w raportach APA */
 em.sym{font-family:"Times New Roman",Times,Georgia,serif;font-style:italic;font-size:1.1em;line-height:1;letter-spacing:.01em}
+/* wzory raportów: kolorowe oznaczenie elementów (jak na slajdach z ćwiczeń) */
+.rk{padding:1px 4px;border-radius:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone;white-space:nowrap}
+.rk-n{background:hsl(140,55%,86%)}
+.rk-m{background:hsl(212,70%,87%)}
+.rk-sd{background:hsl(275,60%,90%)}
+.rk-t{background:hsl(45,90%,82%)}
+.rk-p{background:hsl(0,80%,89%)}
+.rk-es{background:hsl(185,55%,84%)}
+.must .rk{color:var(--ink)}
+p.rk-q{margin:1.2em 0 .35em;font-size:.9375rem;line-height:1.45}
+p.rk-q:first-child{margin-top:.2em}
+.rk-why{color:var(--ink-soft);font-size:.875rem}
+.must+p.rk-q{margin-top:.4em}
+ul.rk-legend{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ul.rk-legend li{font-size:.9375rem;line-height:1.5}
+ul.rk-legend .rk,ul.rk-legend .rk *{display:inline;font-size:inherit}
+ul.rk-legend .rk em.sym{font-size:1.1em}
+ul.rk-legend .rk sub{font-size:.72em;vertical-align:sub}
