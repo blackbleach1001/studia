@@ -39,6 +39,8 @@
   var main = document.getElementById("zk");
   var COL = { y: "Żółty", g: "Zielony", b: "Niebieski", p: "Różowy" };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var SYM_RE = /(^|[\s(;:,„"])(N|n|M|SD|Me|Mo|p|r|t|U|W|d|V|df|F|Z)(?=\s?(?:=|&lt;|&gt;|≤|≥)|\(|\s+Cohena|\s+Cramera)/g;
+  function symHtml(s) { return esc(s).replace(SYM_RE, '$1<em class="sym">$2</em>'); }
   var pages = [];
   try {
     for (var i = 0; i < localStorage.length; i++) {
@@ -73,7 +75,7 @@
         its.map(function (x) {
           return '<li class="rd-item" data-c="' + x.c + '"><a class="rd-go" href="' + esc(href) + "#hl=" + x.id + '">' +
             (x.h ? '<span class="zk-meta" style="display:block;margin:0 0 4px">' + esc(x.h) + "</span>" : "") +
-            '<span class="rd-x">' + esc(x.x) + "</span>" + (x.n ? '<span class="rd-n">' + esc(x.n) + "</span>" : "") + "</a></li>";
+            '<span class="rd-x">' + symHtml(x.x) + "</span>" + (x.n ? '<span class="rd-n">' + esc(x.n) + "</span>" : "") + "</a></li>";
         }).join("") + "</ol></section>";
     });
     main.innerHTML = html;
@@ -104,6 +106,6 @@
 </script>
 <script src="assets/pro.js?v=a4b6b162"></script>
 <script src="assets/sesja.js?v=90983177"></script>
-<script src="assets/czytanie.js?v=bd027525"></script>
+<script src="assets/czytanie.js?v=007bd1ac"></script>
 </body>
 </html>

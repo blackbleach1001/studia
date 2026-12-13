@@ -367,7 +367,7 @@
   function editNote(id) {
     var it = find(id); if (!it) return;
     noteId = id;
-    noteS.querySelector(".rd-quote").textContent = it.x;
+    noteS.querySelector(".rd-quote").innerHTML = symHtml(it.x);
     noteS.querySelector(".rd-quote").setAttribute("data-c", it.c);
     var ta = noteS.querySelector(".rd-ta"); ta.value = it.n || "";
     noteS.querySelector('[data-act="del-note"]').hidden = !it.n;
@@ -405,7 +405,7 @@
     ol.innerHTML = items.map(function (it) {
       var head = it.h && it.h !== lastH ? '<li class="rd-h">' + esc(it.h) + "</li>" : ""; lastH = it.h;
       return head + '<li class="rd-item" data-c="' + it.c + '"><button type="button" class="rd-go" data-id="' + it.id + '">' +
-        '<span class="rd-x">' + esc(it.x) + "</span>" +
+        '<span class="rd-x">' + symHtml(it.x) + "</span>" +
         (it.n ? '<span class="rd-n">' + ICON.note + esc(it.n) + "</span>" : "") +
         (it.lost ? '<span class="rd-lost">Nie znaleziono w obecnej wersji tekstu</span>' : "") +
         '</button><button type="button" class="rd-mini" data-note="' + it.id + '" aria-label="' + (it.n ? "Edytuj notatkę" : "Dodaj notatkę") + '">' + ICON.note + "</button></li>";
@@ -432,11 +432,15 @@
       Array.prototype.forEach.call(ms, function (x) { x.classList.remove("is-flash"); void x.offsetWidth; x.classList.add("is-flash"); });
     }, 60);
   }
+  // symbole statystyczne (N, M, SD, p, t(df)…) kursywą także w liście zakreśleń
+  var SYM_RE = /(^|[\s(;:,„"])(N|n|M|SD|Me|Mo|p|r|t|U|W|d|V|df|F|Z)(?=\s?(?:=|&lt;|&gt;|≤|≥)|\(|\s+Cohena|\s+Cramera)/g;
+  function symHtml(s) { return esc(s).replace(SYM_RE, '$1<em class="sym">$2</em>'); }
+  function symMd(s) { return String(s).replace(/(^|[\s(;:,„"])(N|n|M|SD|Me|Mo|p|r|t|U|W|d|V|df|F|Z)(?=\s?(?:=|<|>|≤|≥)|\(|\s+Cohena|\s+Cramera)/g, "$1*$2*"); }
   function markdown() {
     var out = ["# " + TITLE, "", "Źródło: " + location.href.split("#")[0], ""], lastH = null;
     DB.items.forEach(function (it) {
       if (it.h && it.h !== lastH) { out.push("## " + it.h, ""); lastH = it.h; }
-      out.push("> " + it.x.replace(/\s*\n\s*/g, " "));
+      out.push("> " + symMd(it.x.replace(/\s*\n\s*/g, " ")));
       if (it.n) out.push("", "**Notatka:** " + it.n);
       out.push("");
     });
