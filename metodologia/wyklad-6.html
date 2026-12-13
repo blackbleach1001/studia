@@ -57,7 +57,7 @@
 <div class="page">
 <header class="hero">
 <h1>Wnioskowanie statystyczne</h1>
-<p class="meta">Józefacka i in., t. 1, s. 167–195; Bedyńska i Cypryańska, s. 136–140 · wykład 28.11</p>
+<p class="meta">Józefacka i in., t. 1, s. 167–195; Bedyńska i Cypryańska, s. 136–140 · wykład 12.12 (prezentacja W7)</p>
 <div class="links"><a class="btn" href="test.html#wyklad-6.html">Test z tego materiału</a></div>
 </header>
 <main><section aria-label="Pojęcia na start" class="st-prime"><p aria-level="2" class="st-prime-h" role="heading">Pojęcia na start</p><dl><div><dt>Hipoteza zerowa (H₀)</dt><dd>Hipoteza o braku efektu, różnic lub związku. Test sprawdza, czy dane pozwalają ją odrzucić; jej nieodrzucenie nie dowodzi, że jest prawdziwa.</dd></div><div><dt>Hipoteza alternatywna (H₁)</dt><dd>Przeciwieństwo H₀, zwykle to, co badacz chce wykazać; kierunkowa (A &gt; B) albo niekierunkowa (A ≠ B).</dd></div><div><dt>Błąd I rodzaju (α)</dt><dd>Odrzucenie prawdziwej H₀, czyli fałszywy alarm.</dd></div><div><dt>Błąd II rodzaju (β)</dt><dd>Nieodrzucenie fałszywej H₀, czyli przeoczenie istniejącego efektu.</dd></div><div><dt>Poziom istotności α</dt><dd>Z góry przyjęte maksymalne ryzyko błędu I rodzaju, zwykle 0,05.</dd></div><div><dt>Wartość p</dt><dd>Prawdopodobieństwo takiego lub bardziej skrajnego wyniku, gdyby H₀ była prawdziwa. Gdy p &lt; α, odrzucamy H₀.</dd></div><div><dt>Przedział ufności</dt><dd>Zakres wiarygodnych wartości parametru; 95% takich przedziałów z powtórzonych badań zawiera prawdziwą wartość.</dd></div><div><dt>Stopnie swobody (df)</dt><dd>Liczba niezależnych informacji: liczba obserwacji minus liczba oszacowanych parametrów.</dd></div><div><dt>Chi-kwadrat</dt><dd>Nieparametryczny test dla danych jakościowych, porównujący rozkład z badania z teoretycznym lub dwa rozkłady empiryczne.</dd></div></dl></section>
@@ -271,7 +271,40 @@
 <li><strong>Założenia:</strong> pomiary są od siebie niezależne (jedna obserwacja = jedna komórka tabeli) oraz próba jest duża (w każdej kategorii co najmniej około 5 obserwacji).</li>
 </ul>
 </div>
-</details><div class="st-check"><button data-check="metodologia/wyklad-6-fiszki:b158c325,metodologia/wyklad-6-fiszki:c9846b56,metodologia/wyklad-6-fiszki:74e1cdc5,metodologia/wyklad-6-fiszki:aaf4ccee" data-title="Przykład pełnej procedury i chi-kwadrat" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>4 pytania</span></span></button></div>
+</details>
+<p class="sch-part">Z wykładu 12.12 (prezentacja W7, dr Brygoła)</p><div class="st-check"><button data-check="metodologia/wyklad-6-fiszki:b158c325,metodologia/wyklad-6-fiszki:c9846b56,metodologia/wyklad-6-fiszki:74e1cdc5,metodologia/wyklad-6-fiszki:aaf4ccee" data-title="Przykład pełnej procedury i chi-kwadrat" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>4 pytania</span></span></button></div>
+<!-- 7 -->
+<h2 id="s7">Hipotezy, błędy i p według wykładu</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> podejście <strong>NHST</strong> (testowanie istotności hipotezy zerowej) traktuje H₀ jako punkt wyjścia, który można <strong>utrzymać</strong> albo <strong>odrzucić</strong>. Odrzucenie prawdziwej H₀ to <strong>błąd I rodzaju</strong> (ryzyko α, zwykle 0,05), utrzymanie fałszywej to <strong>błąd II rodzaju</strong> (ryzyko β, próg 0,20; moc = 1 − β). Psychologia wnioskuje na podstawie <strong>prawdopodobieństwa, nigdy pewności</strong>.</p>
+<figure class="sch">
+<div class="sch-matrix" style="grid-template-columns:auto 1fr 1fr">
+<div class="ax"></div><div class="ax">Prawdziwa H₀ (oskarżony niewinny)</div><div class="ax">Prawdziwa H₁ (oskarżony winny)</div>
+<div class="ax">H₀ odrzucona (p &lt; 0,05)</div><div class="c"><b>Błąd I rodzaju</b><span class="sub">niesłuszne skazanie · ryzyko α</span></div><div class="c hi"><b>Trafna decyzja</b></div>
+<div class="ax">H₀ utrzymana (p &gt; 0,05)</div><div class="c hi"><b>Trafna decyzja</b></div><div class="c"><b>Błąd II rodzaju</b><span class="sub">niesłuszne uniewinnienie · ryzyko β</span></div>
+</div>
+<figcaption>Tabela decyzji z analogią sądową ze slajdów: H₀ to domniemanie niewinności.</figcaption>
+</figure>
+<details class="sec" open="">
+<summary>H₀ i H₁: przykłady <span class="src">slajdy W7 (12.12)</span></summary>
+<div class="body">
+<ul>
+<li><strong>H₀</strong> mówi o <strong>braku</strong> korelacji, różnicy lub innego efektu, np. „Poziom lęku nie koreluje z nasileniem zachowań agresywnych”, „Dzieci z domu dziecka nie różnią się od dzieci z rodzin zastępczych poczuciem bezpieczeństwa”, „Rodzaj treningu nie wpływa na zadowolenie z życia”.</li>
+<li><strong>H₁</strong> mówi o <strong>istnieniu</strong> efektu: „Im wyższy lęk, tym więcej agresji”, „Dzieci z domu dziecka mają mniejsze poczucie bezpieczeństwa”, „Trening wdzięczności daje większe zadowolenie niż trening asertywności”. Te trzy są <strong>kierunkowe</strong>. Bezkierunkowa mówi tylko, że efekt jest, np. „Lęk koreluje z agresją”.</li>
+<li><strong>Hipotezy przy testach założeń</strong> działają tak samo: H₀ „rozkład nie różni się od normalnego”, „wariancje są homogeniczne”, „proporcje grup są zgodne z planem”. H₁ są tu bezkierunkowe, a przyjmuje się je przy p &lt; 0,05. Wtedy wiemy, że założenie danej analizy (np. korelacji Pearsona) jest złamane.</li>
+</ul>
+</div>
+</details>
+<details class="sec" open="">
+<summary>Jak wykład definiuje p i co z p = 0,052 <span class="src">slajdy W7 (12.12)</span></summary>
+<div class="body">
+<ul>
+<li><strong>Definicja ze slajdu:</strong> istotność statystyczna (p) to prawdopodobieństwo, z jakim można przyjąć, że efekt w próbie jest wynikiem przypadku (błędu losowego), a więc nie jest rzeczywisty. Im wyższe p, tym bardziej prawdopodobne, że efekt nie jest rzeczywisty. Im niższe, tym bardziej prawdopodobne, że jest.</li>
+<li><strong>Progi:</strong> p &lt; 0,05 (*) to 5% szans, że efekt jest przypadkowy; p &lt; 0,01 (**) to 1%; p &lt; 0,001 (***) to 0,1%.</li>
+<li><strong>Tendencja (trend):</strong> co z p = 0,052 albo 0,061? Gdy 0,05 &lt; p &lt; 0,10, warto „dać efektowi szansę” w kolejnym badaniu z dokładniejszą procedurą: lepszą trafnością i rzetelnością pomiaru.</li>
+</ul>
+<p class="sch-note">W podręcznikach (np. <a href="#s4">sekcja 4</a>) p definiuje się ściślej: to prawdopodobieństwo uzyskania takiego lub bardziej skrajnego wyniku, <em>gdyby H₀ była prawdziwa</em>. Na egzaminie z wykładu bezpieczniej użyć definicji z wykładu, ale warto znać obie.</p>
+</div>
+</details>
 <div class="st-check unit"><button data-check="metodologia/wyklad-6-fiszki:f09e5d3c,metodologia/wyklad-6-fiszki:7e3b70ea,metodologia/wyklad-6-fiszki:c3e76525,metodologia/wyklad-6-fiszki:e8498734,metodologia/wyklad-6-fiszki:99208a32,metodologia/wyklad-6-fiszki:7f3dbf2d,metodologia/wyklad-6-fiszki:c16adabc,metodologia/wyklad-6-fiszki:80a1e533,metodologia/wyklad-6-fiszki:f4c63269,metodologia/wyklad-6-fiszki:7b76485c,metodologia/wyklad-6-fiszki:c1df07f5,metodologia/wyklad-6-fiszki:fff0d1de,metodologia/wyklad-6-fiszki:f320bf51,metodologia/wyklad-6-fiszki:31ad65d6,metodologia/wyklad-6-fiszki:35a8a16f,metodologia/wyklad-6-fiszki:20e4df22,metodologia/wyklad-6-fiszki:8efab5ba,metodologia/wyklad-6-fiszki:11e2d140,metodologia/wyklad-6-fiszki:ab1d1f02,metodologia/wyklad-6-fiszki:64e18ad0,metodologia/wyklad-6-fiszki:5a79b3b6,metodologia/wyklad-6-fiszki:9a837775,metodologia/wyklad-6-fiszki:d297c07a,metodologia/wyklad-6-fiszki:0e2ccc56,metodologia/wyklad-6-fiszki:eaa57a1a,metodologia/wyklad-6-fiszki:06bfc366,metodologia/wyklad-6-fiszki:0bc310f4,metodologia/wyklad-6-fiszki:03e89a4d,metodologia/wyklad-6-fiszki:b158c325,metodologia/wyklad-6-fiszki:c9846b56,metodologia/wyklad-6-fiszki:74e1cdc5,metodologia/wyklad-6-fiszki:aaf4ccee" data-title="Wykład 6" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź cały wykład</b><span>32 pytania</span></span></button></div><footer class="sources">
 <p>Józefacka, N. M., Kołek, M. F. i Arciszewska-Leszczuk, A. (2023). <em>Metodologia i statystyka. Tom 1</em> (s. 167–195). PWN.</p>
 <p>Bedyńska, S. i Cypryańska, M. (red.) (2013). <em>Statystyczny drogowskaz 1</em> (s. 136–140). Wydawnictwo Akademickie Sedno.</p>

@@ -149,7 +149,7 @@
         "file": "wyklad-1.html",
         "title": "Psychologia jako nauka empiryczna",
         "src": "Józefacka t. 1, s. 9–17",
-        "sub_short": "Józefacka t. 1, s. 9–17"
+        "sub_short": "wykład 03.10 · Józefacka t. 1, s. 9–17"
       },
       {
         "key": "wyklad-2",
@@ -158,7 +158,7 @@
         "file": "wyklad-2.html",
         "title": "Konceptualizacja, operacjonalizacja, pomiar",
         "src": "Józefacka t. 1, s. 64–72 · Babbie · slajdy",
-        "sub_short": "Józefacka · Babbie · slajdy"
+        "sub_short": "wykład 18.10 · Józefacka · Babbie · slajdy"
       },
       {
         "key": "cwiczenia-1",
@@ -176,7 +176,7 @@
         "file": "wyklad-3.html",
         "title": "Zmienne, statystyki opisowe i rozkład normalny",
         "src": "Slajdy W3 · Józefacka t. 1, s. 148–156, 197–233 · Bedyńska i Cypryańska, s. 83–111",
-        "sub_short": "Klasyfikacja zmiennych, skale pomiarowe, miary, reguła trzech sigm, testy normalności",
+        "sub_short": "wykład 24.10 · Klasyfikacja zmiennych, skale pomiarowe, miary, reguła trzech sigm, testy normalności",
         "hand": true
       },
       {
@@ -186,7 +186,7 @@
         "file": "wyklad-4.html",
         "title": "Modele badawcze: od pytania do testu",
         "src": "Józefacka t. 1, s. 37–63 · Bedyńska i Cypryańska, s. 149–157, 160–192, 198–221",
-        "sub_short": "Hipotezy, eksperyment vs korelacja, r-Pearsona, chi-kwadrat, testy t",
+        "sub_short": "wykłady 08.11, 21.11, 28.11 · Hipotezy, eksperyment vs korelacja, r-Pearsona, chi-kwadrat, testy t",
         "hand": true,
         "plan": [
           4,
@@ -200,8 +200,8 @@
         "label": "Wykład 5",
         "file": "wyklad-5.html",
         "title": "Próba i jej dobór",
-        "src": "Józefacka t. 1, s. 80–85, 132–148",
-        "sub_short": "Dobór losowy i nielosowy, trafność, estymacja, błąd standardowy, n = 30",
+        "src": "Józefacka t. 1, s. 80–85, 132–148 · slajdy W7",
+        "sub_short": "wykład 12.12 (cz. 1) · Dobór losowy i nielosowy, trafność, estymacja, błąd standardowy, n = 30; WEIRD, randomizacja I i II stopnia, definicje",
         "hand": true,
         "plan": [
           7
@@ -213,12 +213,10 @@
         "label": "Wykład 6",
         "file": "wyklad-6.html",
         "title": "Wnioskowanie statystyczne",
-        "src": "Józefacka t. 1, s. 167–195 · Bedyńska, s. 136–140",
-        "sub_short": "H₀ i H₁, błędy I i II rodzaju, α, przedziały ufności, p, wartość krytyczna, df, chi-kwadrat",
+        "src": "Józefacka t. 1, s. 167–195 · Bedyńska, s. 136–140 · slajdy W7",
+        "sub_short": "wykład 12.12 (cz. 2) · H₀ i H₁, błędy I i II rodzaju, α, przedziały ufności, p, wartość krytyczna, df, chi-kwadrat",
         "hand": true,
-        "plan": [
-          8
-        ]
+        "plan": []
       },
       {
         "key": "wyklad-7",
@@ -226,8 +224,8 @@
         "label": "Wykład 7",
         "file": "wyklad-7.html",
         "title": "Testy, moc, wielkość efektu",
-        "src": "Józefacka t. 1, s. 167–195 · t. 2, s. 141–209",
-        "sub_short": "Moc testu, wielkość efektu, testy parametryczne i nieparametryczne, wybór testu, post hoc, Bonferroni",
+        "src": "Józefacka t. 1, s. 167–195 · t. 2, s. 141–209 · slajdy W7",
+        "sub_short": "wykład 12.12 (cz. 3) · Moc testu, wielkość efektu, testy parametryczne i nieparametryczne, wybór testu, post hoc, Bonferroni",
         "hand": true,
         "plan": []
       },

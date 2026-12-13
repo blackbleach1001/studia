@@ -57,7 +57,7 @@
 <div class="page">
 <header class="hero">
 <h1>Próba i jej dobór</h1>
-<p class="meta">Józefacka, Kołek i Arciszewska-Leszczuk, t. 1, s. 80–85 (grupa badawcza, trafność) i s. 132–148 (populacja, próba, estymacja, prawo wielkich liczb) · wykład 21.11</p>
+<p class="meta">Józefacka, Kołek i Arciszewska-Leszczuk, t. 1, s. 80–85 (grupa badawcza, trafność) i s. 132–148 (populacja, próba, estymacja, prawo wielkich liczb) · wykład 12.12 (prezentacja W7)</p>
 <div class="links"><a class="btn" href="test.html#wyklad-5.html">Test z tego materiału</a></div>
 </header>
 <main><section aria-label="Pojęcia na start" class="st-prime"><p aria-level="2" class="st-prime-h" role="heading">Pojęcia na start</p><dl><div><dt>Populacja i próba</dt><dd>Populacja to cały interesujący nas zbiór (N), próba to jego część (n), na której badamy i z której wnioskujemy o populacji.</dd></div><div><dt>Dobór losowy</dt><dd>Każdy element populacji ma taką samą szansę trafić do próby; tylko on pozwala wnioskować statystycznie o populacji.</dd></div><div><dt>Reprezentatywność</dt><dd>Próba dobrze oddaje charakterystykę populacji; zależy od losowego doboru i liczebności.</dd></div><div><dt>Parametr i estymator</dt><dd>Parametr opisuje populację, estymator (statystyka z próby) go szacuje. Różnica to błąd pomiaru.</dd></div><div><dt>Trafność wewnętrzna i zewnętrzna</dt><dd>Wewnętrzna: wynik wynika z manipulacji, nie z czynnika zakłócającego. Zewnętrzna: wyniki można uogólnić na inne osoby, miejsca i czasy.</dd></div></dl></section>
@@ -270,7 +270,74 @@
 <li>Minimalną potrzebną liczebność można obliczyć (analiza mocy), co wymaga dobrej wiedzy lub badań pilotażowych.</li>
 </ul>
 </div>
-</details><div class="st-check"><button data-check="metodologia/wyklad-5-fiszki:997f90e8,metodologia/wyklad-5-fiszki:feef7e8e,metodologia/wyklad-5-fiszki:23502c29,metodologia/wyklad-5-fiszki:0fd8afbc,metodologia/wyklad-5-fiszki:0fc2cc0c" data-title="Prawo wielkich liczb i wielkość próby" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>5 pytań</span></span></button></div>
+</details>
+<p class="sch-part">Z wykładu 12.12 (prezentacja „Próba i jej dobór”, dr Brygoła)</p><div class="st-check"><button data-check="metodologia/wyklad-5-fiszki:997f90e8,metodologia/wyklad-5-fiszki:feef7e8e,metodologia/wyklad-5-fiszki:23502c29,metodologia/wyklad-5-fiszki:0fd8afbc,metodologia/wyklad-5-fiszki:0fc2cc0c" data-title="Prawo wielkich liczb i wielkość próby" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>5 pytań</span></span></button></div>
+<!-- 7 -->
+<h2 id="s7">Dobór próby według wykładu</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> <strong>próba</strong> to grupa wyjęta z populacji, żeby ją reprezentować. Populacja bywa <strong>skończona</strong> (np. ratownicy medyczni) albo <strong>nieskończona</strong> (wszystkie możliwe powtórzenia zadania, np. testu Stroopa). Wykład dzieli dobór na <strong>ochotniczy</strong>, <strong>celowy</strong> (przypadkowy albo kwotowy) i <strong>losowy</strong>. Pełne losowanie z populacji (<strong>randomizacja I stopnia</strong>) jest w psychologii prawie niemożliwe, więc zwykle losowo <strong>przydziela się</strong> osoby do grup (<strong>randomizacja II stopnia</strong>).</p>
+<figure class="sch">
+<ul class="sch-cols">
+<li><b>Ochotniczy</b><ul><li>zgłaszają się sami na ogłoszenie</li><li>ryzyko: kto czyta to ogłoszenie?</li><li>ochotnicy różnią się od reszty</li></ul></li>
+<li><b>Celowy</b><ul><li>przypadkowy: każdy spełniający kryteria</li><li>kwotowy: proporcje jak w populacji</li><li>kwoty sprawdza test χ² zgodności</li></ul></li>
+<li class="hi"><b>Losowy</b><ul><li>I stopnia: losowanie z całej populacji</li><li>II stopnia: losowy przydział do grup</li><li>w praktyce prawie zawsze II stopnia</li></ul></li>
+</ul>
+<figcaption>Trzy rodzaje doboru ze slajdów.</figcaption>
+</figure>
+<details class="sec" open="">
+<summary>Populacja i dobór ochotniczy <span class="src">slajdy W7 (12.12)</span></summary>
+<div class="body">
+<ul>
+<li><strong>Populacja skończona</strong> to zbiór, który da się policzyć, ale jest za duży, żeby zbadać wszystkich: ludzie, dzieci, Polacy, osoby z cukrzycą, ratownicy medyczni, himalaiści. <strong>Populacja nieskończona</strong> to np. wszystkie możliwe powtórzenia zadania w badaniu, jak kolejne próby w Teście Sortowania Kart z Wisconsin czy w teście Stroopa.</li>
+<li>Celem doboru jest to, żeby <strong>wnioskowanie</strong> z próby na populację było uprawnione.</li>
+<li><strong>Dobór ochotniczy:</strong> badani zgłaszają się sami w odpowiedzi na zaproszenie. Jest w psychologii bardzo częsty, ale grozi <strong>niereprezentatywnością</strong>, bo próba zależy od tego, gdzie wisiało ogłoszenie: w gazecie (kto czyta jakie gazety?), na tablicy ogłoszeń, w mediach społecznościowych, w panelach internetowych typu Ariadna czy Prolific (kto i po co z nich korzysta?). Dlatego warto zbierać dane demograficzne (płeć, wiek, wykształcenie) i je kontrolować.</li>
+<li><strong>Kim są ochotnicy.</strong> Rosenthal i Rosnow (1975, 1984) zebrali 17 cech odróżniających ochotników od osób, które się nie zgłaszają. Ochotnicy mieli m.in. wyższe wykształcenie, wyższy status społeczno-ekonomiczny, wyższą inteligencję, silniejszą potrzebę aprobaty społecznej i byli bardziej „zsocjalizowani”. Wykładowczyni zaznacza, że podstawy i aktualność tych ustaleń budzą wątpliwości (skąd wiadomo, jacy są nieochotnicy, skoro ich nie badano?), ale ochotnicy prawdopodobnie rzeczywiście się różnią.</li>
+<li><strong>WEIRD.</strong> Większość badań psychologicznych prowadzi się na ludziach z krajów zachodnich (<em>Western</em>), wykształconych (<em>Educated</em>), z krajów uprzemysłowionych (<em>Industrialized</em>), bogatych (<em>Rich</em>) i demokratycznych (<em>Democratic</em>). To tylko ok. 11–12% ludzi na świecie, czyli „dziwna” (ang. <em>weird</em>) grupa, a wnioski uogólnia się na wszystkich.</li>
+</ul>
+</div>
+</details>
+<details class="sec" open="">
+<summary>Dobór celowy i losowy <span class="src">slajdy W7 (12.12)</span></summary>
+<div class="body">
+<ul>
+<li><strong>Celowy przypadkowy:</strong> zapraszamy każdego, kogo spotkamy, byle spełniał podstawowe kryteria (np. dorosły, kobieta w ciąży, żołnierz). Ryzyko: ludzie zaczepieni w galerii handlowej czy na lotnisku nie są przekrojem populacji. Odmiana to <strong>metoda kuli śnieżnej</strong> (znajomi i znajomi znajomych na Facebooku), która grozi zamknięciem w <strong>bańce społecznej</strong>. Tu też warto kontrolować dane demograficzne.</li>
+<li><strong>Celowy kwotowy:</strong> znamy strukturę populacji (płeć, wiek, wykształcenie, miejsce zamieszkania) i dobieramy ludzi tak, żeby próba miała te same proporcje, np. 20% z wykształceniem podstawowym, 45% ze średnim, 35% z wyższym. Typowy w socjologii i sondażach wyborczych. Czy proporcje się udało uzyskać, sprawdza <strong>test zgodności χ²</strong>: p &lt; 0,05 oznacza, że próba <strong>nie</strong> ma zamierzonych proporcji.</li>
+<li><strong>Losowy, randomizacja I stopnia:</strong> losujemy osoby z całej populacji. Wymaga to pełnego <strong>operatu losowania</strong>, czyli listy wszystkich członków populacji z kontaktem do nich, co dziś jest trudne choćby z powodów prawnych. Nawet z taką listą nie zmusimy każdej wylosowanej osoby do udziału. Dawniej losowano np. z książki telefonicznej.</li>
+<li><strong>Losowy, randomizacja II stopnia:</strong> realistyczne rozwiązanie. Najpierw zbieramy próbę ochotniczo albo celowo, a potem <strong>losowo przydzielamy</strong> osoby do grup eksperymentalnych i kontrolnej (na slajdzie: kolejne zgłoszenia trafiają po kolei do grup 1–4). Dawniej używano do tego tablic liczb losowych.</li>
+</ul>
+</div>
+</details>
+<!-- 8 -->
+<h2 id="s8">Etapy projektowania badania</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> badanie zaczyna się od <strong>pomysłu</strong>, który trzeba sprowadzić do mierzalnych zmiennych, a do tego potrzebne są <strong>definicje</strong>: realna, nominalna i operacyjna. Równolegle wybiera się <strong>model badawczy</strong> i <strong>grupę badaną</strong>. Trzeci krok to <strong>wnioskowanie statystyczne</strong> (patrz <a href="wyklad-6.html#s7">wykład 6</a>).</p>
+<figure class="sch">
+<ol class="sch-flow">
+<li><b>1. Pomysł</b><span>co mnie interesuje i do jakich zmiennych to sprowadzę</span></li>
+<li><b>2. Model i grupa</b><span>korelacyjny, eksperymentalny, quasi-eksperymentalny, mieszany; kogo i jak dobiorę</span></li>
+<li class="hi"><b>3. Wnioskowanie</b><span>H₀ i H₁, istotność, wielkość efektu</span></li>
+</ol>
+</figure>
+<details class="sec" open="">
+<summary>Pomysł i trzy rodzaje definicji <span class="src">slajdy W7 (12.12)</span></summary>
+<div class="body">
+<p><strong>Od pomysłu do zmiennych.</strong> Pytanie „Czy modlitwa lub medytacja wpływa na życie człowieka?” jest za ogólne. Trzeba ustalić, czym są modlitwa i medytacja, co konkretnie w nich mierzymy (częstość, długość, regularność, formę…) i co rozumiemy przez „życie” (emocje pozytywne, poczucie szczęścia, nadzieję, lęk, poczucie przynależności…). Podobnie pytanie „Jak to się dzieje, że człowiek się zmienia?” wymaga określenia, jakie właściwości się zmieniają, co tę zmianę warunkuje i po jakim czasie ją sprawdzimy.</p>
+<div class="tbl"><table>
+<tr><th>Definicja</th><th>Co podaje</th><th>Decentracja</th><th>Wiek drzewa</th></tr>
+<tr><td><strong>realna</strong> („X jest to…”)</td><td>cechy odróżniające zjawisko od innych</td><td>umiejętność wyobrażenia sobie perspektywy innej osoby</td><td>czas od wykiełkowania nasiona do teraz</td></tr>
+<tr><td><strong>nominalna</strong> („X znaczy tyle co…”)</td><td>znaczenie, często synonim</td><td>empatia poznawcza</td><td>długość życia drzewa</td></tr>
+<tr><td><strong>operacyjna</strong> („X można zdefiniować poprzez pomiar…”)</td><td>sposób pomiaru</td><td>liczba różnych interpretacji sytuacji społecznej; ocena partnerów interakcji; trafny kwestionariusz</td><td>liczba słojów w pniu; data wykiełkowania zapisana przez leśnika</td></tr>
+</table></div>
+<p><strong>Wzajemna wymienialność wskaźników:</strong> gdy kilka różnych pomiarów (np. słoje i zapis leśnika) ujawnia w tym samym lub bardzo podobnym stopniu to samo pojęcie, można ich używać zamiennie.</p>
+</div>
+</details>
+<details class="sec">
+<summary>Wybór modelu i grupy <span class="src">slajdy W7 (12.12)</span></summary>
+<div class="body">
+<ul>
+<li><strong>Model badawczy</strong> (jaki układ zmiennych w pytaniach i hipotezach): korelacyjny lub regresyjny; eksperymentalny; quasi-eksperymentalny, czyli porównawczy bez manipulacji (badania poprzeczne albo podłużne); mieszany (np. poprzeczno-podłużny, z moderatorami lub mediatorami). Więcej: <a href="wyklad-4.html#s4">wykład 4</a>.</li>
+<li><strong>Grupa badana:</strong> kogo chcę badać, jak do tych osób dotrę, jaki dobór mogę zastosować i czy możliwy jest dobór losowy. Randomizacja I stopnia jest w psychologii bardzo rzadka, II stopnia (losowy przydział do grup) jest standardem w eksperymencie.</li>
+</ul>
+</div>
+</details>
 <div class="st-check unit"><button data-check="metodologia/wyklad-5-fiszki:57d6a605,metodologia/wyklad-5-fiszki:dd288731,metodologia/wyklad-5-fiszki:8505a6a7,metodologia/wyklad-5-fiszki:2e59ed2a,metodologia/wyklad-5-fiszki:8560081a,metodologia/wyklad-5-fiszki:169a5c66,metodologia/wyklad-5-fiszki:fd82232c,metodologia/wyklad-5-fiszki:b6e69678,metodologia/wyklad-5-fiszki:d1dc868d,metodologia/wyklad-5-fiszki:8d4b2529,metodologia/wyklad-5-fiszki:5283ad6b,metodologia/wyklad-5-fiszki:2309f1d2,metodologia/wyklad-5-fiszki:2a0d7771,metodologia/wyklad-5-fiszki:2d818789,metodologia/wyklad-5-fiszki:a421205a,metodologia/wyklad-5-fiszki:3a558700,metodologia/wyklad-5-fiszki:bf7315bd,metodologia/wyklad-5-fiszki:a7600d8c,metodologia/wyklad-5-fiszki:ce140dc3,metodologia/wyklad-5-fiszki:da030ba9,metodologia/wyklad-5-fiszki:34a1c32d,metodologia/wyklad-5-fiszki:afcb25be,metodologia/wyklad-5-fiszki:8342deb1,metodologia/wyklad-5-fiszki:b7bb1da0,metodologia/wyklad-5-fiszki:e8415ee7,metodologia/wyklad-5-fiszki:c19db415,metodologia/wyklad-5-fiszki:6c6c9e7f,metodologia/wyklad-5-fiszki:c8e0f5e9,metodologia/wyklad-5-fiszki:997f90e8,metodologia/wyklad-5-fiszki:feef7e8e,metodologia/wyklad-5-fiszki:23502c29,metodologia/wyklad-5-fiszki:0fd8afbc,metodologia/wyklad-5-fiszki:0fc2cc0c" data-title="Wykład 5" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź cały wykład</b><span>33 pytania</span></span></button></div><footer class="sources">
 <p>Józefacka, N. M., Kołek, M. F. i Arciszewska-Leszczuk, A. (2023). <em>Metodologia i statystyka. Tom 1. Przewodnik naukowego turysty</em> (s. 80–85, 132–148). Wydawnictwo Naukowe PWN.</p>
 </footer>

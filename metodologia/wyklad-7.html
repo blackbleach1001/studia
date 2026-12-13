@@ -57,7 +57,7 @@
 <div class="page">
 <header class="hero">
 <h1>Testy, moc, wielkość efektu</h1>
-<p class="meta">Józefacka i in., t. 1, s. 167–195 (moc) i t. 2, s. 141–209 (testy nieparametryczne); Bedyńska i Cypryańska · wykład 12.12</p>
+<p class="meta">Józefacka i in., t. 1, s. 167–195 (moc) i t. 2, s. 141–209 (testy nieparametryczne); Bedyńska i Cypryańska · wykład 12.12 (prezentacja W7)</p>
 <div class="links"><a class="btn" href="test.html#wyklad-7.html">Test z tego materiału</a></div>
 </header>
 <main><section aria-label="Pojęcia na start" class="st-prime"><p aria-level="2" class="st-prime-h" role="heading">Pojęcia na start</p><dl><div><dt>Moc testu</dt><dd>Prawdopodobieństwo wykrycia istniejącego efektu (1 − β).</dd></div><div><dt>Wielkość efektu</dt><dd>Miara tego, jak duży jest efekt (np. d Cohena); uzupełnia p, które zależy od liczebności próby.</dd></div><div><dt>d Cohena</dt><dd>Różnica średnich w jednostkach odchylenia standardowego; konwencja: 0,2 mały, 0,5 średni, 0,8 duży.</dd></div><div><dt>Test parametryczny</dt><dd>Test oparty na średniej i wariancji; wymaga danych ilościowych i założeń, ma większą moc.</dd></div><div><dt>Test nieparametryczny</dt><dd>Test oparty na rangach lub częstościach; mniej wymagań, mniejsza moc (np. U Manna-Whitneya).</dd></div><div><dt>Ranga</dt><dd>Numer pozycji wartości po uszeregowaniu od najmniejszej.</dd></div><div><dt>Test Levene’a</dt><dd>Sprawdza równość wariancji między grupami.</dd></div><div><dt>Porównania post hoc</dt><dd>Porównania par grup po istotnym teście ogólnym (np. test Dunna).</dd></div><div><dt>Poprawka Bonferroniego</dt><dd>Dzielenie α przez liczbę porównań, aby nie rosło ryzyko błędu I rodzaju.</dd></div></dl></section>
@@ -190,7 +190,42 @@
 <li>Efekt: wyniki, które „ledwo” przechodziły próg bez korekty (np. p = 0,014), po korekcie mogą stać się nieistotne.</li>
 </ul>
 </div>
-</details><div class="st-check"><button data-check="metodologia/wyklad-7-fiszki:0e5aa10d,metodologia/wyklad-7-fiszki:785bb5c0,metodologia/wyklad-7-fiszki:135ced9f" data-title="Porównania wielokrotne i post hoc" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>3 pytania</span></span></button></div>
+</details>
+<p class="sch-part">Z wykładu 12.12 (prezentacja W7, dr Brygoła)</p><div class="st-check"><button data-check="metodologia/wyklad-7-fiszki:0e5aa10d,metodologia/wyklad-7-fiszki:785bb5c0,metodologia/wyklad-7-fiszki:135ced9f" data-title="Porównania wielokrotne i post hoc" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>3 pytania</span></span></button></div>
+<!-- 6 -->
+<h2 id="s6">Istotność a wielkość efektu według wykładu</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> „istotny statystycznie” <strong>nie znaczy</strong> „ważny”. p to tylko szacowane ryzyko, że efekt jest przypadkowy, i zależy od <strong>liczebności próby</strong>: przy dużych próbach istotne bywa nawet r = 0,15. Dlatego współczesna psychologia przesuwa akcent na <strong>wielkość efektu</strong>: d Cohena dla różnic, r² dla korelacji, R² dla regresji, eta² dla ANOVA.</p>
+<figure class="sch">
+<div class="sch-matrix" style="grid-template-columns:auto 1fr 1fr">
+<div class="ax"></div><div class="ax">100 m</div><div class="ax">1000 m</div>
+<div class="ax">Różnica średnich</div><div class="c"><b>14 s − 12 s = 2 s</b></div><div class="c"><b>140 s − 138 s = 2 s</b></div>
+<div class="ax">Odchylenie standardowe</div><div class="c"><b>2,5 s</b></div><div class="c"><b>10 s</b></div>
+<div class="ax">d Cohena</div><div class="c hi"><b>0,8: efekt duży</b></div><div class="c"><b>0,2: efekt mały</b></div>
+</div>
+<figcaption>Te same 2 sekundy różnicy znaczą co innego, zależnie od zmienności wyników.</figcaption>
+</figure>
+<details class="sec" open="">
+<summary>d Cohena: liczenie i interpretacja <span class="src">slajdy W7 (12.12)</span></summary>
+<div class="body">
+<ul>
+<li><strong>Przykład z biegaczami.</strong> Dwie grupy treningowe dostały różne systemy motywacyjne. Po 3 miesiącach grupa G1 biegała średnio o 2 sekundy wolniej. Czy to dużo? To zależy od dystansu, a dokładniej od tego, ile znaczą 2 sekundy na tle ogólnej zmienności czasów, czyli od odchylenia standardowego.</li>
+<li><strong>Wzór:</strong> d Cohena = (średnia G1 − średnia G2) / odchylenie standardowe obu grup łącznie.</li>
+<li><strong>Interpretacja ze slajdu:</strong> poniżej 0,20 – brak efektu lub znikomy; 0,20–0,49 – mały; 0,50–0,79 – umiarkowany; od 0,80 – duży.</li>
+<li><strong>Co d znaczy w praktyce.</strong> Przy d = 0 średnie są równe, więc 50% wyników jednej grupy leży powyżej średniej drugiej, a losowa osoba z G1 ma 50% szans na wyższy wynik niż losowa osoba z G2. Im większe d, tym więcej osób z G1 przewyższa średnią G2 i tym większa szansa, że losowa osoba z G1 wypadnie lepiej (na slajdzie np. 87%).</li>
+<li><strong>Zakres:</strong> teoretycznie bez granic, w praktyce zwykle od −3 do 3. Raportujemy wartość dodatnią, bo znak zależy tylko od tego, którą grupę odejmujemy od której.</li>
+</ul>
+</div>
+</details>
+<details class="sec" open="">
+<summary>r², R² i eta² <span class="src">slajdy W7 (12.12)</span></summary>
+<div class="body">
+<ul>
+<li><strong>Korelacja:</strong> współczynnik determinacji r² mówi, jaki procent zmienności jednej zmiennej wyjaśnia druga. r = 0,27 daje r² = 0,07, czyli 7%. r = 0,54 daje r² = 0,29, czyli 29%.</li>
+<li><strong>Regresja:</strong> R² mówi, jaki procent zmienności zmiennej wyjaśnianej wyjaśniają <strong>wszystkie predyktory razem</strong>. Przykład ze slajdu: które z 14 właściwości osobowości autorskiej przewidują tożsamościowe podejmowanie zobowiązań? Istotne okazały się cztery: sens życia (β = 0,68), projektowanie siebie (β = 0,48), twórczy wybór metody do zadań (β = −0,22) i autonomia (β = −0,20). Razem wyjaśniają <strong>74%</strong> zmienności: R² = 0,74; F(4; 135) = 97,24; p &lt; 0,001.</li>
+<li><strong>Zakres r², R² i eta² (ANOVA):</strong> od 0 do 1, bo to procenty wyjaśnionej zmienności. Nie można wyjaśnić więcej niż wszystko ani mniej niż nic.</li>
+</ul>
+</div>
+</details>
 <div class="st-check unit"><button data-check="metodologia/wyklad-7-fiszki:67052c55,metodologia/wyklad-7-fiszki:5d5f763c,metodologia/wyklad-7-fiszki:3ac0c274,metodologia/wyklad-7-fiszki:a951d9c9,metodologia/wyklad-7-fiszki:8b9240ab,metodologia/wyklad-7-fiszki:b2773284,metodologia/wyklad-7-fiszki:75dde06f,metodologia/wyklad-7-fiszki:ecad6e66,metodologia/wyklad-7-fiszki:70d5c6f8,metodologia/wyklad-7-fiszki:c00b33c1,metodologia/wyklad-7-fiszki:4011302e,metodologia/wyklad-7-fiszki:d73b7369,metodologia/wyklad-7-fiszki:ef125729,metodologia/wyklad-7-fiszki:58439127,metodologia/wyklad-7-fiszki:450e9757,metodologia/wyklad-7-fiszki:2b5a2c0f,metodologia/wyklad-7-fiszki:f418659f,metodologia/wyklad-7-fiszki:911f7d8e,metodologia/wyklad-7-fiszki:5e405835,metodologia/wyklad-7-fiszki:33b18ec8,metodologia/wyklad-7-fiszki:7b2e4de7,metodologia/wyklad-7-fiszki:398bd164,metodologia/wyklad-7-fiszki:0e5aa10d,metodologia/wyklad-7-fiszki:785bb5c0,metodologia/wyklad-7-fiszki:135ced9f" data-title="Wykład 7" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź cały wykład</b><span>25 pytań</span></span></button></div><footer class="sources">
 <p>Józefacka, N. M., Kołek, M. F. i Arciszewska-Leszczuk, A. (2023). <em>Metodologia i statystyka. Tom 1</em> (s. 167–195). PWN.</p>
 <p>Bedyńska, S. i Cypryańska, M. (red.) (2013). <em>Statystyczny drogowskaz 1</em> (s. 136–140). Wydawnictwo Akademickie Sedno.</p>
