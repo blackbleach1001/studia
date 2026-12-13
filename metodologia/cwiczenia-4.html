@@ -7,7 +7,7 @@
 <meta content="noindex, nofollow" name="robots"/>
 <title>Ćwiczenia 4 · Podstawy metodologii i statystyki</title>
 <link href="../assets/icon-180.png" rel="apple-touch-icon"/>
-<link href="../assets/study.css?v=6547639d" rel="stylesheet"/>
+<link href="../assets/study.css?v=e6e239b4" rel="stylesheet"/>
 <link href="../assets/pro.css?v=ec8e35d0" rel="stylesheet"/>
 <link href="../assets/sesja.css?v=bb6035fa" rel="stylesheet"/>
 <link href="../assets/czytanie.css?v=e8186382" rel="stylesheet"/>
@@ -138,16 +138,16 @@
 <div class="tbl"><table>
 <tr><th>Odporność psychiczna</th><th>Wynik w Jamovi</th><th>Co znaczy</th></tr>
 <tr><td>F</td><td>0,02</td><td>prawie zero: rozrzut w grupach praktycznie taki sam</td></tr>
-<tr><td>df, df2</td><td>1 i 98</td><td>2 grupy − 1 = 1; <em>N</em> − 2 = 98</td></tr>
+<tr><td>df, df2</td><td>1 i 98</td><td>2 grupy − 1 = 1; <em class="sym">N</em> − 2 = 98</td></tr>
 <tr><td>p</td><td>0,896</td><td>&gt; 0,05 → brak podstaw do odrzucenia H₀</td></tr>
 </table></div>
-<p>Widać to też w statystykach opisowych: <em>SD</em> = 6,35 w grupie kontrolnej i <em>SD</em> = 6,34 w grupie po treningu, czyli niemal identycznie.</p>
+<p>Widać to też w statystykach opisowych: <em class="sym">SD</em> = 6,35 w grupie kontrolnej i <em class="sym">SD</em> = 6,34 w grupie po treningu, czyli niemal identycznie.</p>
 <ul>
 <li>p = 0,896 &gt; 0,05, więc <strong>wariancje są jednorodne</strong>, założenie spełnione.</li>
-<li>Zostajesz przy <strong>t Studenta</strong> i odczytujesz jego wiersz: <em>t</em>(98) = −6,24; <em>p</em> &lt; 0,001. Test Welcha nie jest potrzebny.</li>
+<li>Zostajesz przy <strong>t Studenta</strong> i odczytujesz jego wiersz: <em class="sym">t</em>(98) = −6,24; <em class="sym">p</em> &lt; 0,001. Test Welcha nie jest potrzebny.</li>
 <li>Nie myl dwóch p na jednym ekranie: p Levene’a (0,896) dotyczy <strong>założenia</strong>, a p testu t (&lt; 0,001) dotyczy <strong>hipotezy</strong> (czy grupy się różnią).</li>
 </ul>
-<p class="def"><strong>Dla porównania:</strong> przy samoocenie <em>SD</em> wynosi 3,72 w grupie kontrolnej i 11,18 w grupie po treningu. Rozrzut jest wyraźnie różny, Levene daje p &lt; 0,05 i dlatego na zajęciach odczytano wiersz <strong>Welcha</strong>: <em>t</em>(56,54) = −3,51.</p>
+<p class="def"><strong>Dla porównania:</strong> przy samoocenie <em class="sym">SD</em> wynosi 3,72 w grupie kontrolnej i 11,18 w grupie po treningu. Rozrzut jest wyraźnie różny, Levene daje p &lt; 0,05 i dlatego na zajęciach odczytano wiersz <strong>Welcha</strong>: <em class="sym">t</em>(56,54) = −3,51.</p>
 </div>
 </details><div class="st-check"><button data-check="metodologia/cwiczenia-4-fiszki:0de47888,metodologia/cwiczenia-4-fiszki:3069c6ff,metodologia/cwiczenia-4-fiszki:994324ad" data-title="Jamovi krok po kroku" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>3 pytania</span></span></button></div>
 <!-- 5 -->
@@ -178,7 +178,7 @@
 <details class="sec" open="">
 <summary>Test t Studenta <span class="src">Slajdy ćw. 4</span></summary>
 <div class="body">
-<p class="must"><span class="must-h">Wzór raportu</span> W grupie kontrolnej (<em>n</em> = 52) średni poziom odporności psychicznej (<em>M</em> = 50,00; <em>SD</em> = 6,35) jest niższy niż w grupie, która odbyła trening uważności (<em>n</em> = 48; <em>M</em> = 57,93; <em>SD</em> = 6,34): <strong><em>t</em>(98) = −6,24; <em>p</em> &lt; 0,001; <em>d</em> Cohena = 1,25</strong> (duża siła efektu). Hipotezę badawczą można przyjąć.</p>
+<p class="must"><span class="must-h">Wzór raportu</span> W grupie kontrolnej (<em class="sym">n</em> = 52) średni poziom odporności psychicznej (<em class="sym">M</em> = 50,00; <em class="sym">SD</em> = 6,35) jest niższy niż w grupie, która odbyła trening uważności (<em class="sym">n</em> = 48; <em class="sym">M</em> = 57,93; <em class="sym">SD</em> = 6,34): <strong><em class="sym">t</em>(98) = −6,24; <em class="sym">p</em> &lt; 0,001; <em class="sym">d</em> Cohena = 1,25</strong> (duża siła efektu). Hipotezę badawczą można przyjąć.</p>
 <div class="tbl"><table>
 <tr><th>Pytanie</th><th>Dlaczego ten test</th><th>Wynik</th></tr>
 <tr><td>Trening vs kontrolna: odporność psychiczna</td><td>równoliczne, skośność i kurtoza w normie, wariancje jednorodne</td><td>t(98) = −6,24; p &lt; 0,001; d = 1,25 → różnica</td></tr>
@@ -266,7 +266,7 @@
 <li>Zapis p: poniżej 0,001 → <em>p &lt; 0,001</em> (także gdy program pokazuje 0,000); między 0,001 a 0,01 → <em>p &lt; 0,01</em>; między 0,01 a 0,05 → <em>p &lt; 0,05</em>; powyżej → <em>p &gt; 0,05</em> albo „n.i.”.</li>
 <li>Tabela testu dla prób niezależnych ma <strong>dwa wiersze</strong>: „założono równość wariancji” i „nie założono”. Który czytać, mówi test Levene’a: <strong>nieistotny → wiersz I</strong>, <strong>istotny → wiersz II</strong>.</li>
 </ol>
-<p class="must"><span class="must-h">Przykład z książki</span> Analiza testem t-Studenta dla prób niezależnych wykazała, że średnia ocen własnej towarzyskości (<em>M</em> = 4,95; <em>SD</em> = 1,47) jest istotnie statystycznie wyższa niż średnia ocen towarzyskości przeciętnego studenta (<em>M</em> = 4,00; <em>SD</em> = 1,34), <em>t</em>(38) = 2,14; <em>p</em> &lt; 0,05; <em>d</em> Cohena = 0,694.</p>
+<p class="must"><span class="must-h">Przykład z książki</span> Analiza testem t-Studenta dla prób niezależnych wykazała, że średnia ocen własnej towarzyskości (<em class="sym">M</em> = 4,95; <em class="sym">SD</em> = 1,47) jest istotnie statystycznie wyższa niż średnia ocen towarzyskości przeciętnego studenta (<em class="sym">M</em> = 4,00; <em class="sym">SD</em> = 1,34), <em class="sym">t</em>(38) = 2,14; <em class="sym">p</em> &lt; 0,05; <em class="sym">d</em> Cohena = 0,694.</p>
 </div>
 </details>
 <details class="sec">

@@ -463,3 +463,6 @@ main>h2[data-num]::before{content:attr(data-num)}
 /* wyróżniony kafelek w kolumnach: jasny tekst także na liście */
 .sch-cols>li.hi li{color:#fff}
 .sch-cols>li.hi li::before{color:rgba(255,255,255,.8)}
+
+/* symbole statystyczne (N, M, SD, p…): wyraźna kursywa szeryfowa, jak w raportach APA */
+em.sym{font-family:"Times New Roman",Times,Georgia,serif;font-style:italic;font-size:1.1em;line-height:1;letter-spacing:.01em}

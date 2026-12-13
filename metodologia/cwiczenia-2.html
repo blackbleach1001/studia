@@ -7,7 +7,7 @@
 <meta content="noindex, nofollow" name="robots"/>
 <title>Ćwiczenia 2 · Podstawy metodologii i statystyki</title>
 <link href="../assets/icon-180.png" rel="apple-touch-icon"/>
-<link href="../assets/study.css?v=6547639d" rel="stylesheet"/>
+<link href="../assets/study.css?v=e6e239b4" rel="stylesheet"/>
 <link href="../assets/pro.css?v=ec8e35d0" rel="stylesheet"/>
 <link href="../assets/sesja.css?v=bb6035fa" rel="stylesheet"/>
 <link href="../assets/czytanie.css?v=e8186382" rel="stylesheet"/>
@@ -29,9 +29,9 @@
 <div class="body">
 <div class="tbl"><table>
 <tr><th>Miara</th><th>Symbol</th><th>Co to jest</th><th>Przykład</th></tr>
-<tr><td><strong>Średnia</strong></td><td><em>M</em>; populacja: µ</td><td>suma wartości / liczba wartości</td><td>2, 4, 6, 8, 10 → M = 6<br/>2, 98, 100, 102, 104 → M = 81,2</td></tr>
-<tr><td><strong>Mediana</strong></td><td><em>Me</em></td><td>wartość środkowa uporządkowanego zbioru; przy parzystej liczbie – średnia dwóch środkowych</td><td>2, 98, 100, 102, 104 → Me = 100<br/>2, 4, 6, 8 → Me = 5</td></tr>
-<tr><td><strong>Dominanta</strong> (modalna, moda)</td><td><em>Mo</em></td><td>wartość najczęstsza; może być więcej niż jedna</td><td>2, 4, 4, 6, 8, 10 → Mo = 4<br/>pies, pies, pies, kot… → Mo = pies</td></tr>
+<tr><td><strong>Średnia</strong></td><td><em class="sym">M</em>; populacja: µ</td><td>suma wartości / liczba wartości</td><td>2, 4, 6, 8, 10 → M = 6<br/>2, 98, 100, 102, 104 → M = 81,2</td></tr>
+<tr><td><strong>Mediana</strong></td><td><em class="sym">Me</em></td><td>wartość środkowa uporządkowanego zbioru; przy parzystej liczbie – średnia dwóch środkowych</td><td>2, 98, 100, 102, 104 → Me = 100<br/>2, 4, 6, 8 → Me = 5</td></tr>
+<tr><td><strong>Dominanta</strong> (modalna, moda)</td><td><em class="sym">Mo</em></td><td>wartość najczęstsza; może być więcej niż jedna</td><td>2, 4, 4, 6, 8, 10 → Mo = 4<br/>pies, pies, pies, kot… → Mo = pies</td></tr>
 </table></div>
 <p>Przykład z jedną skrajną wartością (2) pokazuje, że średnia spada z ok. 100 do 81,2, a mediana zostaje przy 100 – stąd <strong>średnia jest wrażliwa na wartości skrajne</strong>.</p>
 </div>
@@ -52,7 +52,7 @@
 <details class="sec" open="">
 <summary>Odchylenie standardowe i rozstęp <span class="src">Slajdy ćw. 2</span></summary>
 <div class="body">
-<p><strong>Odchylenie standardowe</strong> – <em>SD</em> lub <em>s</em>; w populacji σ (sigma). Im większe, tym wartości mocniej „rozrzucone”:</p>
+<p><strong>Odchylenie standardowe</strong> – <em class="sym">SD</em> lub <em>s</em>; w populacji σ (sigma). Im większe, tym wartości mocniej „rozrzucone”:</p>
 <ul>
 <li>26, 28, 30, 32, 34 → M = 30; SD = 2,83</li>
 <li>10, 20, 30, 40, 50 → M = 30; SD = 10</li>
@@ -90,8 +90,8 @@
 <details class="sec">
 <summary>Jak zapisać wynik <span class="src">Slajdy ćw. 2</span></summary>
 <div class="body">
-<p>Symbole: <em>N</em> – liczebność grupy, <em>n</em> – liczebność podgrupy, <em>M</em> – średnia, <em>SD</em> – odchylenie standardowe.</p>
-<p class="def">W badaniu wzięło udział 139 osób w wieku od 20 do 45 lat (<em>M</em> = 28,82; <em>SD</em> = 4,61). Wśród kobiet (<em>n</em> = 79) średnia wieku wyniosła 29,39 (<em>SD</em> = 4,81), a wśród mężczyzn (<em>n</em> = 60) – 28,07 (<em>SD</em> = 4,26).</p>
+<p>Symbole: <em class="sym">N</em> – liczebność grupy, <em class="sym">n</em> – liczebność podgrupy, <em class="sym">M</em> – średnia, <em class="sym">SD</em> – odchylenie standardowe.</p>
+<p class="def">W badaniu wzięło udział 139 osób w wieku od 20 do 45 lat (<em class="sym">M</em> = 28,82; <em class="sym">SD</em> = 4,61). Wśród kobiet (<em class="sym">n</em> = 79) średnia wieku wyniosła 29,39 (<em class="sym">SD</em> = 4,81), a wśród mężczyzn (<em class="sym">n</em> = 60) – 28,07 (<em class="sym">SD</em> = 4,26).</p>
 <ul>
 <li>Statystyki <strong>słownie w tekście</strong>, a <strong>symbolami w nawiasie</strong>.</li>
 <li>Symbole <strong>kursywą</strong>.</li>
@@ -143,16 +143,16 @@
 <li><strong>Sprawdź dane</strong>: czy zakres ma sens, czy są wartości niemożliwe, błędy, przypadki odstające. Najpierw wyłącz błędne obserwacje, dopiero potem oceniaj rozkład.</li>
 <li><strong>Histogram</strong>: silna asymetria, długi ogon albo dwa szczyty → rozkład wyraźnie odbiega od normalnego. Brak pewności → dalej.</li>
 <li><strong>Skośność</strong> (podejście liberalne): od −2 do 2 → zbliżony do normalnego; poza tym zakresem → wyraźna skośność.</li>
-<li><strong>Test Shapiro-Wilka</strong> (podejście restrykcyjne, w grupach <strong>poniżej 100 osób</strong>): w statystykach opisowych zaznacz Test Shapiro-Wilka, odczytaj <em>W</em> i <em>p</em>. <strong>p &gt; 0,05</strong> → zbliżony do normalnego; <strong>p &lt; 0,05</strong> → odbiega.</li>
+<li><strong>Test Shapiro-Wilka</strong> (podejście restrykcyjne, w grupach <strong>poniżej 100 osób</strong>): w statystykach opisowych zaznacz Test Shapiro-Wilka, odczytaj <em class="sym">W</em> i <em class="sym">p</em>. <strong>p &gt; 0,05</strong> → zbliżony do normalnego; <strong>p &lt; 0,05</strong> → odbiega.</li>
 </ol>
 </div>
 </details>
 <details class="sec">
 <summary>Raportowanie testu <span class="src">Slajdy ćw. 2</span></summary>
 <div class="body">
-<p class="def">W grupie mężczyzn rozkład zmiennej Wiek jest zbliżony do normalnego: <em>W</em>(77) = 0,98; <em>p</em> = 0,247 (n.i.), natomiast w grupie kobiet odbiega od normalnego: <em>W</em>(60) = 0,94; <em>p</em> = 0,008.</p>
+<p class="def">W grupie mężczyzn rozkład zmiennej Wiek jest zbliżony do normalnego: <em class="sym">W</em>(77) = 0,98; <em class="sym">p</em> = 0,247 (n.i.), natomiast w grupie kobiet odbiega od normalnego: <em class="sym">W</em>(60) = 0,94; <em class="sym">p</em> = 0,008.</p>
 <ul>
-<li><em>p</em> jako <strong>jedyną</strong> statystykę podaje się z dokładnością do <strong>3 miejsc</strong>.</li>
+<li><em class="sym">p</em> jako <strong>jedyną</strong> statystykę podaje się z dokładnością do <strong>3 miejsc</strong>.</li>
 <li>Gdy p &gt; 0,05, dopisuje się <strong>(n.i.)</strong> – nieistotne.</li>
 <li>Wyniki liczbowe testu po <strong>dwukropku</strong>.</li>
 <li>W nawiasie po symbolu testu – <strong>stopnie swobody</strong> (df).</li>
