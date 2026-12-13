@@ -112,6 +112,24 @@
 </ol>
 <p class="sch-note">Moc testu i wielkość próby liczy moduł <strong>Pamlj</strong> (Analizy → Power); opis i przykłady są w <a href="cwiczenia-3.html#s8">ćwiczeniach 3</a>. Przyjmujemy moc 0,80 i α = 0,05.</p>
 </div>
+</details>
+<details class="sec" open="">
+<summary>Dlaczego p &gt; 0,05 oznacza równoliczność <span class="src">Jamovi, duża.omv</span></summary>
+<div class="body">
+<p>Test zgodności χ² sprawdza, czy liczebności grup <strong>różnią się od równego podziału</strong>. Jego H₀ brzmi: „w obu grupach jest tyle samo osób” (proporcje 0,50 i 0,50). <strong>Wynik istotny</strong> (p &lt; 0,05) znaczyłby, że grupy są <strong>nierówne</strong>. My chcemy, żeby grupy były równe, więc tu „dobry” wynik to wynik <strong>nieistotny</strong>. Tak samo czyta się test Shapiro-Wilka i Levene’a.</p>
+<div class="tbl"><table>
+<tr><th>Udział w treningu</th><th>Liczebność obserwowana</th><th>Gdyby grupy były równe</th></tr>
+<tr><td>Grupa kontrolna</td><td>52 (0,52)</td><td>50</td></tr>
+<tr><td>Trening uważności</td><td>48 (0,48)</td><td>50</td></tr>
+</table></div>
+<p>Różnica 52 do 48 jest mała: χ² = (52 − 50)²/50 + (48 − 50)²/50 = 0,08 + 0,08 = <strong>0,16</strong>; df = 1; <strong>p = 0,689</strong>.</p>
+<ul>
+<li>p = 0,689 &gt; 0,05, więc <strong>nie ma podstaw do odrzucenia H₀</strong>. Liczebności nie różnią się istotnie od równego podziału.</li>
+<li>Wniosek: <strong>grupy są równoliczne</strong>, założenie spełnione, przechodzimy do sprawdzania normalności.</li>
+<li>Grupy nie muszą mieć identycznie po 50 osób. Liczy się tylko to, czy różnica jest <strong>istotna statystycznie</strong>.</li>
+</ul>
+<p class="def"><strong>Dla porównania:</strong> pracujący i niepracujący w tej samej bazie to 30 i 70 osób. Wtedy χ² = 20²/50 + 20²/50 = 16; p &lt; 0,001, czyli wynik istotny: grupy są <strong>nierównoliczne</strong>, dlatego na zajęciach użyto testu U Manna-Whitneya.</p>
+</div>
 </details><div class="st-check"><button data-check="metodologia/cwiczenia-4-fiszki:0de47888,metodologia/cwiczenia-4-fiszki:3069c6ff,metodologia/cwiczenia-4-fiszki:994324ad" data-title="Jamovi krok po kroku" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>3 pytania</span></span></button></div>
 <!-- 5 -->
 <h2 id="s5">Siła efektu: d Cohena i rrb</h2>
