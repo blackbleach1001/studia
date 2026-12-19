@@ -280,6 +280,16 @@
         "hand": true
       },
       {
+        "key": "cw-5",
+        "kind": "cw",
+        "label": "Ćwiczenia 5",
+        "file": "cwiczenia-5.html",
+        "title": "Porównywanie grup zależnych",
+        "src": "Slajdy ćw. 5 · Bedyńska i Cypryańska, s. 160–192",
+        "sub_short": "t dla jednej próby, test zgodności χ², t dla prób zależnych, Wilcoxon, filtry i rekodowanie",
+        "hand": true
+      },
+      {
         "key": "zaliczenie",
         "kind": "info",
         "label": "Informacje",

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html lang="pl">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="noindex, nofollow" name="robots"/>
+<title>Ćwiczenia 5 · Podstawy metodologii i statystyki</title>
+<link href="../assets/icon-180.png" rel="apple-touch-icon"/>
+<link href="../assets/study.css?v=52dc3616" rel="stylesheet"/>
+<link href="../assets/pro.css?v=ec8e35d0" rel="stylesheet"/>
+<link href="../assets/sesja.css?v=bb6035fa" rel="stylesheet"/>
+<link href="../assets/czytanie.css?v=e8186382" rel="stylesheet"/>
+<style>:root{--st-h:150;--st-s:26%;--st-l:44%}</style>
+</head>
+<body>
+<div class="page">
+<header class="hero">
+<h1>Porównywanie grup zależnych</h1>
+<p class="meta">Ćwiczenia 20.12 · slajdy z zajęć (Jamovi: „Zajęcia 5 – baza danych.omv”) · test t dla jednej próby, test zgodności χ², test t dla prób zależnych, test Wilcoxona, filtrowanie i rekodowanie · ostatnie ćwiczenia przed <strong>kolokwium 9.01</strong> · uzupełnienie: <a href="cwiczenia-4.html">ćwiczenia 4</a>, <a href="raportowanie.html">raportowanie</a></p>
+<div class="links"><a class="btn" href="test.html#cwiczenia-5.html">Test z tego materiału</a></div>
+</header>
+<main><section aria-label="Pojęcia na start" class="st-prime"><p aria-level="2" class="st-prime-h" role="heading">Pojęcia na start</p><dl><div><dt>Próby zależne</dt><dd>Te same osoby zmierzone dwa razy (pretest i posttest) albo dwie porównywalne zmienne u tych samych osób.</dd></div><div><dt>Test t dla jednej próby</dt><dd>Porównuje średnią badanej grupy ze znaną średnią populacji.</dd></div><div><dt>Test t dla prób zależnych</dt><dd>Parametryczny test różnicy średnich dwóch pomiarów w jednej grupie.</dd></div><div><dt>Test Wilcoxona</dt><dd>Nieparametryczny odpowiednik testu t dla prób zależnych; wynik W, siła efektu <em class="sym">r</em><sub>rb</sub>.</dd></div><div><dt>Test zgodności χ²</dt><dd>Sprawdza, czy liczebności grup odpowiadają zakładanym proporcjom.</dd></div></dl></section>
+<!-- 1 -->
+<h2 id="s1">Który test wybrać</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> jedna grupa i średnia z populacji → <strong>t dla jednej próby</strong>. Liczebności grup a zakładane proporcje → <strong>test zgodności χ²</strong>. Dwa pomiary lub dwie zmienne u tych samych osób → <strong>t dla prób zależnych</strong> (rozkłady normalne) albo <strong>Wilcoxon</strong> (zmienna porządkowa lub rozkład odbiega od normalnego).</p>
+<figure class="sch">
+<figcaption>Próby zależne: drzewo decyzji ze slajdu</figcaption>
+<ol class="sch-flow v">
+<li><b>1. Czy zmienna jest ilościowa?</b> porządkowa (np. Zmeczenie_przed/po na skali 1–5) → od razu <strong>test Wilcoxona</strong></li>
+<li><b>2. Czy rozkład w obu pomiarach jest zbliżony do normalnego?</b> <em class="sym">N</em> ≤ 30: Shapiro-Wilk, <em class="sym">p</em> &gt; 0,05 dla <strong>obu</strong> zmiennych; <em class="sym">N</em> &gt; 30: skośność i kurtoza obu zmiennych od −2 do 2</li>
+<li class="hi"><b>3. Decyzja</b> wszystko spełnione → <strong>t Studenta dla prób zależnych</strong>; choć jedna zmienna poza normą → <strong>test Wilcoxona</strong></li>
+</ol>
+<p class="sch-note">Przy próbach zależnych <strong>nie ma testu Levene’a</strong>: porównujemy te same osoby, więc nie sprawdza się jednorodności wariancji między grupami.</p>
+</figure>
+<details class="sec" open="">
+<summary>Wszystkie testy z ćwiczeń 4 i 5 w jednej tabeli</summary>
+<div class="body">
+<div class="tbl"><table>
+<tr><th>Sytuacja</th><th>Test</th><th>W raporcie</th></tr>
+<tr><td>średnia grupy a znana średnia populacji</td><td>t dla jednej próby</td><td><em class="sym">N</em>, <em class="sym">M</em>, <em class="sym">SD</em>; <em class="sym">t</em>(df); <em class="sym">p</em>; <em class="sym">d</em> Cohena</td></tr>
+<tr><td>liczebności grup a zakładane proporcje</td><td>test zgodności χ² (N wyników)</td><td>χ²(df, <em class="sym">N</em>); <em class="sym">p</em></td></tr>
+<tr><td>dwie grupy różnych osób, rozkład normalny</td><td>t Studenta / t Welcha (ćw. 4)</td><td><em class="sym">n</em>, <em class="sym">M</em>, <em class="sym">SD</em> w grupach; <em class="sym">t</em>(df); <em class="sym">p</em>; <em class="sym">d</em></td></tr>
+<tr><td>dwie grupy różnych osób, brak normalności</td><td>U Manna-Whitneya (ćw. 4)</td><td><em class="sym">Me</em>; <em class="sym">U</em>; <em class="sym">p</em>; <em class="sym">r</em><sub>rb</sub></td></tr>
+<tr><td>te same osoby, dwa pomiary, rozkład normalny</td><td><strong>t dla prób zależnych</strong></td><td><em class="sym">N</em>; <em class="sym">M</em>, <em class="sym">SD</em> obu pomiarów; <em class="sym">t</em>(df); <em class="sym">p</em>; <em class="sym">d</em></td></tr>
+<tr><td>te same osoby, zmienna porządkowa lub brak normalności</td><td><strong>Wilcoxon</strong></td><td><em class="sym">N</em>; <em class="sym">Me</em> obu pomiarów; <em class="sym">W</em>; <em class="sym">p</em>; <em class="sym">r</em><sub>rb</sub></td></tr>
+</table></div>
+<p>Stopnie swobody: w teście t dla jednej próby i dla prób zależnych <strong>df = <em class="sym">N</em> − 1</strong> (<em class="sym">N</em> = 86 → <em class="sym">t</em>(85); <em class="sym">N</em> = 27 → <em class="sym">t</em>(26)). W teście dla prób niezależnych df = <em class="sym">N</em> − 2.</p>
+</div>
+</details><div class="st-check"><button data-check="metodologia/cwiczenia-5-fiszki:e661f7bc,metodologia/cwiczenia-5-fiszki:0da822ac,metodologia/cwiczenia-5-fiszki:bfea097a" data-title="Który test wybrać" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>3 pytania</span></span></button></div>
+<!-- 2 -->
+<h2 id="s2">Test t dla jednej próby</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> porównuje <strong>średnią badanej grupy ze średnią populacji</strong>, którą trzeba znać z wcześniejszych badań lub literatury. Założenie: rozkład zbliżony do normalnego (<em class="sym">N</em> ≤ 30 Shapiro-Wilk, <em class="sym">N</em> &gt; 30 skośność i kurtoza od −2 do 2).</p>
+<details class="sec" open="">
+<summary>Jamovi krok po kroku <span class="src">Slajdy ćw. 5</span></summary>
+<div class="body">
+<ol>
+<li><strong>Analizy → Testy t → Test t dla jednej próby.</strong></li>
+<li>Do okna <strong>Zmienne zależne</strong> przenieś zmienną ilościową (np. Samoocena).</li>
+<li>Testy: <strong>t Studenta</strong>.</li>
+<li>Hipoteza: w polu <strong>Porównywana wartość</strong> wpisz średnią z populacji (na slajdzie 50) i wybierz kierunek: ≠, &gt; albo &lt; porównywanej wartości.</li>
+<li>Dodatkowe statystyki: <strong>Wielkość efektu</strong>, <strong>Statystyki opisowe</strong>. Przy <em class="sym">N</em> ≤ 30 zaznacz też <strong>Test normalności</strong>.</li>
+</ol>
+<p>W wynikach: <em class="sym">p</em> &lt; 0,05 → badana grupa różni się od populacji. Pod tabelą Jamovi wypisuje hipotezę, np. „H₁ μ &gt; 50”.</p>
+</div>
+</details>
+<details class="sec" open="">
+<summary>Raport <span class="src">Slajdy ćw. 5</span></summary>
+<div class="body">
+<p class="rk-q"><strong>Czy studenci psychologii mają wyższą samoocenę niż populacja (<em class="sym">M</em> = 50)?</strong><br/><span class="rk-why"><em class="sym">N</em> = 86, skośność i kurtoza w normie → t dla jednej próby, hipoteza „&gt; porównywanej wartości”</span></p>
+<p class="must"><span class="must-h">Raport · wynik istotny</span> Badana grupa (<span class="rk rk-n"><em class="sym">N</em> = 86</span>) ma wyższy poziom samooceny (<span class="rk rk-m"><em class="sym">M</em> = 54,97</span>; <span class="rk rk-sd"><em class="sym">SD</em> = 8,26</span>) niż populacja: <span class="rk rk-t"><em class="sym">t</em>(85) = 5,58</span>; <span class="rk rk-p"><em class="sym">p</em> &lt; 0,001</span>; <span class="rk rk-es"><em class="sym">d</em> Cohena = 0,60</span> (efekt umiarkowany). Hipotezę badawczą można przyjąć.</p>
+</div>
+</details><div class="st-check"><button data-check="metodologia/cwiczenia-5-fiszki:b8aacd2d,metodologia/cwiczenia-5-fiszki:bdc0be7f,metodologia/cwiczenia-5-fiszki:42ab70c2" data-title="Test t dla jednej próby" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>3 pytania</span></span></button></div>
+<!-- 3 -->
+<h2 id="s3">Zamierzone proporcje grup: test zgodności χ²</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> sprawdza, czy liczebności grup w próbie odpowiadają <strong>zakładanym proporcjom</strong> (np. 1 : 1 : 1 albo 50% / 30% / 20%). Tu, odwrotnie niż zwykle, „dobry” wynik to <strong><em class="sym">p</em> &gt; 0,05</strong>: brak różnicy między liczebnością obserwowaną a oczekiwaną.</p>
+<details class="sec" open="">
+<summary>Jamovi krok po kroku <span class="src">Slajdy ćw. 5</span></summary>
+<div class="body">
+<ol>
+<li><strong>Analizy → Częstości → N Wartości Test zgodności χ²</strong> (okno „Test proporcji (N wyników)”).</li>
+<li>Do pola <strong>Zmienna</strong> przenieś zmienną nominalną.</li>
+<li>Zaznacz <strong>Liczebność oczekiwana</strong>.</li>
+<li>Rozwiń <strong>Proporcje oczekiwane</strong> i wpisz w kolumnie Stosunek proporcję każdej grupy (same liczby, np. procenty sumujące się do 100). Przy równoliczności zostaw 1 : 1 : 1.</li>
+</ol>
+<ul>
+<li><em class="sym">p</em> &gt; 0,05 → liczebność grup <strong>odpowiada</strong> zamierzonej proporcji.</li>
+<li><em class="sym">p</em> &lt; 0,05 → liczebność grup <strong>nie odpowiada</strong> zamierzonej proporcji. Grupy, w których liczebność obserwowana jest większa od oczekiwanej, są za duże; te z mniejszą są za małe.</li>
+</ul>
+</div>
+</details>
+<details class="sec" open="">
+<summary>Trzy przykłady ze slajdów</summary>
+<div class="body">
+<div class="tbl"><table>
+<tr><th>Zmienna i proporcje</th><th>Obserwowane / oczekiwane</th><th>Wynik</th><th>Decyzja</th></tr>
+<tr><td>Tryb studiów, 1 : 1 : 1</td><td>31 / 28,67 · 27 / 28,67 · 28 / 28,67</td><td>χ²(2) = 0,30; <em class="sym">p</em> = 0,860</td><td><em class="sym">p</em> &gt; 0,05 → grupy równoliczne</td></tr>
+<tr><td>Źródło wsparcia: rodzina 15%, przyjaciele 35%, specjalista 50%</td><td>13 / 14,33 · 32 / 23,89 · 41 / 47,78</td><td>χ²(2) = 3,84; <em class="sym">p</em> = 0,147</td><td><em class="sym">p</em> &gt; 0,05 → proporcja spełniona</td></tr>
+<tr><td>Tryb studiów: stacjonarny 50%, hybrydowy 30%, zdalny 20%</td><td>31 / 43,00 · 27 / 25,80 · 28 / 17,20</td><td>χ²(2) = 10,19; <em class="sym">p</em> = 0,006</td><td><em class="sym">p</em> &lt; 0,05 → proporcja niespełniona: <strong>stacjonarnych za mało</strong>, <strong>zdalnych za dużo</strong></td></tr>
+</table></div>
+<p class="sch-note">Na slajdach strzałki przy wynikach mają <strong>odwrócone znaki</strong>: przy <em class="sym">p</em> = 0,860 i 0,147 napisano „<em class="sym">p</em> &lt; 0,05, grupy spełniają”, a przy <em class="sym">p</em> = 0,006 „<em class="sym">p</em> &gt; 0,05, grupy nie spełniają”. Wnioski są dobre, znaki nie. Obowiązuje reguła z poprzedniego slajdu: <em class="sym">p</em> &gt; 0,05 = proporcja spełniona.</p>
+<p>Slajdy nie podają zdania raportu. Według zasad zapisu χ² (<a href="raportowanie.html">raportowanie</a>) można napisać np.: „Liczebność grup nie odpowiada zakładanym proporcjom: χ²(2, <em class="sym">N</em> = 86) = 10,19; <em class="sym">p</em> = 0,006. Studentów stacjonarnych jest mniej, a zdalnych więcej niż zakładano.”</p>
+<p>Ten sam test w ćw. 4 sprawdzał równoliczność grup przed testem t: <a href="cwiczenia-4.html#s4">dlaczego tam <em class="sym">p</em> &gt; 0,05 oznacza równoliczność</a>.</p>
+</div>
+</details><div class="st-check"><button data-check="metodologia/cwiczenia-5-fiszki:594f3e44,metodologia/cwiczenia-5-fiszki:ee04cef3" data-title="Zamierzone proporcje grup: test zgodności χ²" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>2 pytania</span></span></button></div>
+<!-- 4 -->
+<h2 id="s4">Próby zależne: co porównujemy</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> dwa typy porównań: <strong>powtarzany pomiar</strong> tych samych osób (pretest przed interwencją, posttest po niej) oraz <strong>dwie różne zmienne</strong> u tych samych osób. Porównywane zmienne muszą należeć do <strong>tej samej kategorii</strong> i być mierzone na <strong>tej samej skali</strong>.</p>
+<figure class="sch">
+<ul class="sch-cols c2">
+<li class="hi"><b>Powtarzany pomiar</b><ul><li>pretest → interwencja → posttest</li><li>H: Poziom dobrostanu zwiększa się po tygodniowym okresie praktykowania medytacji.</li><li>wymaga przebadania <strong>tych samych osób</strong> przed i po</li><li>badania podłużne</li></ul></li>
+<li><b>Dwie zmienne u tych samych osób</b><ul><li>H: Poziom zmiennej X jest w badanej grupie wyższy niż poziom zmiennej Y.</li><li>np. studenci psychologii wyżej cenią wartość kierowania sobą niż tradycję</li><li>np. motywacja wewnętrzna a zewnętrzna</li></ul></li>
+</ul>
+<p class="sch-note"><strong>Błędna hipoteza</strong> ze slajdu: „Poziom sumienności jest wśród pracowników biurowych wyższy niż poziom zadowolenia z pracy”. Sumienność i zadowolenie to zmienne z różnych kategorii, mierzone na innych skalach, więc ich poziomów nie da się porównać.</p>
+</figure>
+<details class="sec">
+<summary>Zmienne w bazie „Zajęcia 5”</summary>
+<div class="body">
+<ul>
+<li><strong>Nominalne:</strong> Tryb_studiow_3 (1 stacjonarny, 2 hybrydowy, 3 zdalny); Preferowane_zrodlo_wsparcia (1 rodzina, 2 przyjaciele, 3 specjalista); Plan_po_studiach (1 dalsza nauka, 2 praca poza zawodem, 3 praca w zawodzie).</li>
+<li><strong>Porządkowe:</strong> Zmeczenie_przed i Zmeczenie_po (1 bardzo niskie … 5 bardzo wysokie).</li>
+<li><strong>Ilościowe:</strong> Zaangazowanie_w_studia, Samoocena, cztery rodzaje motywacji (wewnętrzna, identyfikacyjna, introjekcyjna, zewnętrzna).</li>
+<li><strong>Powtarzany pomiar po interwencji</strong> (tygodniowa medytacja): Dobrostan, Koncentracja i Stres, każda w wersji _przed i _po.</li>
+</ul>
+</div>
+</details><div class="st-check"><button data-check="metodologia/cwiczenia-5-fiszki:218c0a91,metodologia/cwiczenia-5-fiszki:ac8473b4" data-title="Próby zależne: co porównujemy" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>2 pytania</span></span></button></div>
+<!-- 5 -->
+<h2 id="s5">Test t dla prób zależnych</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> test <strong>parametryczny</strong>: porównuje średnie dwóch pomiarów w jednej grupie. Oba pomiary muszą dotyczyć <strong>tych samych osób</strong>, a rozkład w <strong>obu</strong> pomiarach musi być zbliżony do normalnego. W raporcie: <em class="sym">N</em>, <em class="sym">M</em> i <em class="sym">SD</em> obu pomiarów, <em class="sym">t</em>(df), <em class="sym">p</em>, <em class="sym">d</em> Cohena bez minusa.</p>
+<details class="sec" open="">
+<summary>Jamovi krok po kroku <span class="src">Slajdy ćw. 5</span></summary>
+<div class="body">
+<ol>
+<li>Najpierw sprawdź normalność obu pomiarów: <strong>Analizy → Eksploracja → Statystyki opisowe</strong> (skośność, kurtoza) albo przy <em class="sym">N</em> ≤ 30 Shapiro-Wilk.</li>
+<li><strong>Analizy → Testy t → Test t dla prób zależnych.</strong></li>
+<li>Do okna <strong>Pary zmiennych</strong> przenieś obie zmienne (np. Dobrostan_przed i Dobrostan_po).</li>
+<li>Testy: <strong>t Studenta</strong> (albo <strong>Test rang Wilcoxona</strong>, gdy założenia nie są spełnione).</li>
+<li>Hipoteza: Pomiar 1 ≠ Pomiar 2 (bezkierunkowa), Pomiar 1 &gt; Pomiar 2 albo Pomiar 1 &lt; Pomiar 2.</li>
+<li>Dodatkowe statystyki: <strong>Wielkość efektu</strong>, <strong>Statystyki opisowe</strong>.</li>
+</ol>
+<p>Kierunek: „dobrostan wyższy po medytacji” to <strong>Pomiar 1 &lt; Pomiar 2</strong> (przed &lt; po). „Stres niższy po medytacji” to <strong>Pomiar 1 &gt; Pomiar 2</strong>. Minus przy <em class="sym">t</em> wynika z kolejności pomiarów; <em class="sym">d</em> Cohena raportujemy bez minusa.</p>
+</div>
+</details>
+<details class="sec" open="">
+<summary>Raporty: medytacja (<em class="sym">N</em> = 86) <span class="src">Slajdy ćw. 5</span></summary>
+<div class="body">
+<p class="rk-q"><strong>Czy dobrostan jest wyższy po tygodniowej praktyce medytacji niż przed nią?</strong><br/><span class="rk-why">skośność i kurtoza obu pomiarów od −2 do 2 → t dla prób zależnych, Pomiar 1 &lt; Pomiar 2</span></p>
+<p class="must"><span class="must-h">Raport · wynik istotny</span> W badanej grupie (<span class="rk rk-n"><em class="sym">N</em> = 86</span>) poziom dobrostanu przy pierwszym pomiarze (<span class="rk rk-m"><em class="sym">M</em> = 48,13</span>; <span class="rk rk-sd"><em class="sym">SD</em> = 8,19</span>) jest niższy niż poziom tej zmiennej przy drugim pomiarze (<span class="rk rk-m"><em class="sym">M</em> = 52,66</span>; <span class="rk rk-sd"><em class="sym">SD</em> = 8,82</span>): <span class="rk rk-t"><em class="sym">t</em>(85) = −7,41</span>; <span class="rk rk-p"><em class="sym">p</em> &lt; 0,001</span>; <span class="rk rk-es"><em class="sym">d</em> Cohena = 0,80</span>. Hipotezę badawczą można przyjąć.</p>
+<p class="sch-note">W zdaniu na slajdzie jest <em class="sym">SD</em> = 8,22 dla drugiego pomiaru, a w tabeli Jamovi 8,82; tu podano wartość z tabeli. Slajd opisuje <em class="sym">d</em> = 0,80 jako „efekt umiarkowany”, ale według progów z zajęć (od 0,8 silny) to już efekt <strong>silny</strong>. Na kolokwium opisuj według progów.</p>
+<p class="rk-q"><strong>Czy koncentracja zmienia się po medytacji?</strong><br/><span class="rk-why">rozkłady w normie → t dla prób zależnych, hipoteza bezkierunkowa</span></p>
+<p class="must"><span class="must-h">Raport · wynik nieistotny</span> W badanej grupie (<span class="rk rk-n"><em class="sym">N</em> = 86</span>) poziom koncentracji nie zmienił się pomiędzy pierwszym (<span class="rk rk-m"><em class="sym">M</em> = 52,64</span>; <span class="rk rk-sd"><em class="sym">SD</em> = 6,32</span>) a drugim pomiarem (<span class="rk rk-m"><em class="sym">M</em> = 52,28</span>; <span class="rk rk-sd"><em class="sym">SD</em> = 8,13</span>): <span class="rk rk-t"><em class="sym">t</em>(85) = 0,61</span>; <span class="rk rk-p"><em class="sym">p</em> = 0,544</span> (n.i.). Nie ma podstaw do przyjęcia hipotezy badawczej.</p>
+</div>
+</details>
+<details class="sec" open="">
+<summary>Raporty: dwie zmienne u tych samych osób (<em class="sym">N</em> = 27) <span class="src">Slajdy ćw. 5</span></summary>
+<div class="body">
+<p class="rk-q"><strong>Czy motywacja wewnętrzna różni się od identyfikacyjnej?</strong><br/><span class="rk-why"><em class="sym">N</em> ≤ 30 → Shapiro-Wilk, <em class="sym">p</em> &gt; 0,05 dla obu zmiennych → t dla prób zależnych</span></p>
+<p class="must"><span class="must-h">Raport · wynik nieistotny</span> W badanej grupie (<span class="rk rk-n"><em class="sym">N</em> = 27</span>) poziom motywacji wewnętrznej (<span class="rk rk-m"><em class="sym">M</em> = 62,73</span>; <span class="rk rk-sd"><em class="sym">SD</em> = 5,70</span>) nie różni się od poziomu motywacji identyfikacyjnej (<span class="rk rk-m"><em class="sym">M</em> = 62,89</span>; <span class="rk rk-sd"><em class="sym">SD</em> = 6,30</span>): <span class="rk rk-t"><em class="sym">t</em>(26) = −0,35</span>; <span class="rk rk-p"><em class="sym">p</em> = 0,727</span> (n.i.). Nie ma podstaw do przyjęcia hipotezy badawczej.</p>
+<p class="rk-q"><strong>Czy motywacja wewnętrzna jest wyższa od zewnętrznej?</strong><br/><span class="rk-why">Shapiro-Wilk <em class="sym">p</em> &gt; 0,05 dla obu → t dla prób zależnych, hipoteza kierunkowa</span></p>
+<p class="must"><span class="must-h">Raport · wynik istotny</span> W badanej grupie (<span class="rk rk-n"><em class="sym">N</em> = 27</span>) poziom motywacji wewnętrznej (<span class="rk rk-m"><em class="sym">M</em> = 62,73</span>; <span class="rk rk-sd"><em class="sym">SD</em> = 5,70</span>) jest wyższy od poziomu motywacji zewnętrznej (<span class="rk rk-m"><em class="sym">M</em> = 56,08</span>; <span class="rk rk-sd"><em class="sym">SD</em> = 6,94</span>): <span class="rk rk-t"><em class="sym">t</em>(26) = 11,37</span>; <span class="rk rk-p"><em class="sym">p</em> &lt; 0,001</span>; <span class="rk rk-es"><em class="sym">d</em> Cohena = 2,19</span> (duża siła efektu). Hipotezę badawczą można przyjąć.</p>
+</div>
+</details><div class="st-check"><button data-check="metodologia/cwiczenia-5-fiszki:7bf3ee32,metodologia/cwiczenia-5-fiszki:37d9f9d5,metodologia/cwiczenia-5-fiszki:c976f970" data-title="Test t dla prób zależnych" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>3 pytania</span></span></button></div>
+<!-- 6 -->
+<h2 id="s6">Test Wilcoxona</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> <strong>nieparametryczny</strong> odpowiednik testu t dla prób zależnych. Stosujemy go, gdy zmienna jest <strong>porządkowa</strong> albo rozkład choć jednego pomiaru odbiega od normalnego. W raporcie: <em class="sym">N</em>, <strong>mediany</strong> obu pomiarów, <em class="sym">W</em>, <em class="sym">p</em>, <em class="sym">r</em><sub>rb</sub> bez minusa.</p>
+<details class="sec" open="">
+<summary>W Jamovi</summary>
+<div class="body">
+<p>To samo okno co test t: <strong>Analizy → Testy t → Test t dla prób zależnych</strong>, ale w sekcji Testy zaznaczasz <strong>Test rang Wilcoxona</strong> zamiast t Studenta. W tabeli pojawia się wiersz „W Wilcoxona”, a w kolumnie Wielkość efektu „Współczynnik korelacji rangowo-dwuseryjnej” (<em class="sym">r</em><sub>rb</sub>). Mediany odczytujesz ze Statystyk opisowych.</p>
+</div>
+</details>
+<details class="sec" open="">
+<summary>Raporty: medytacja (<em class="sym">N</em> = 86) <span class="src">Slajdy ćw. 5</span></summary>
+<div class="body">
+<p class="rk-q"><strong>Czy stres jest niższy po medytacji niż przed nią?</strong><br/><span class="rk-why">skośność i kurtoza w postteście poza przedziałem od −2 do 2 → Wilcoxon, Pomiar 1 &gt; Pomiar 2</span></p>
+<p class="must"><span class="must-h">Raport · wynik istotny</span> W badanej grupie (<span class="rk rk-n"><em class="sym">N</em> = 86</span>) poziom stresu przed praktyką medytacji (<span class="rk rk-m"><em class="sym">Me</em> = 40,89</span>) był wyższy niż przy drugim pomiarze (<span class="rk rk-m"><em class="sym">Me</em> = 31,06</span>): <span class="rk rk-t"><em class="sym">W</em> = 3640,00</span>; <span class="rk rk-p"><em class="sym">p</em> &lt; 0,001</span>; <span class="rk rk-es"><em class="sym">r</em><sub>rb</sub> = 0,95</span> (duża siła efektu). Hipotezę badawczą można przyjąć.</p>
+<p class="sch-note">W zdaniu na slajdzie mediana po medytacji to 31,08, a w tabeli Jamovi 31,06; tu podano wartość z tabeli.</p>
+<p class="rk-q"><strong>Czy zmęczenie zmienia się po medytacji?</strong><br/><span class="rk-why">zmienna porządkowa (skala 1–5) → od razu Wilcoxon, hipoteza bezkierunkowa</span></p>
+<p class="must"><span class="must-h">Raport · wynik nieistotny</span> W badanej grupie (<span class="rk rk-n"><em class="sym">N</em> = 86</span>) zmęczenie przy pierwszym pomiarze (<span class="rk rk-m"><em class="sym">Me</em> = 3,00</span>) było takie samo jak przy drugim pomiarze (<span class="rk rk-m"><em class="sym">Me</em> = 3,00</span>): <span class="rk rk-t"><em class="sym">W</em> = 188,50</span>; <span class="rk rk-p"><em class="sym">p</em> = 0,715</span> (n.i.). Nie ma podstaw do przyjęcia hipotezy badawczej.</p>
+</div>
+</details>
+<details class="sec" open="">
+<summary>Raporty: rodzaje motywacji (<em class="sym">N</em> = 27) <span class="src">Slajdy ćw. 5</span></summary>
+<div class="body">
+<p class="rk-q"><strong>Czy motywacja introjekcyjna różni się od zewnętrznej?</strong><br/><span class="rk-why">Shapiro-Wilk dla motywacji introjekcyjnej <em class="sym">p</em> &lt; 0,05 → Wilcoxon, hipoteza bezkierunkowa</span></p>
+<p class="must"><span class="must-h">Raport · wynik nieistotny</span> W badanej grupie (<span class="rk rk-n"><em class="sym">N</em> = 27</span>) poziom motywacji zewnętrznej (<span class="rk rk-m"><em class="sym">Me</em> = 53,97</span>) nie różni się od poziomu motywacji introjekcyjnej (<span class="rk rk-m"><em class="sym">Me</em> = 57,32</span>): <span class="rk rk-t"><em class="sym">W</em> = 116,00</span>; <span class="rk rk-p"><em class="sym">p</em> = 0,134</span> (n.i.). Nie ma podstaw do przyjęcia hipotezy badawczej.</p>
+<p class="rk-q"><strong>Czy motywacja introjekcyjna różni się od wewnętrznej?</strong><br/><span class="rk-why">rozkład motywacji introjekcyjnej odbiega od normalnego → Wilcoxon</span></p>
+<p class="must"><span class="must-h">Raport · wynik istotny</span> W badanej grupie (<span class="rk rk-n"><em class="sym">N</em> = 27</span>) poziom motywacji wewnętrznej (<span class="rk rk-m"><em class="sym">Me</em> = 62,59</span>) jest wyższy od poziomu motywacji introjekcyjnej (<span class="rk rk-m"><em class="sym">Me</em> = 57,32</span>): <span class="rk rk-t"><em class="sym">W</em> = 64,00</span>; <span class="rk rk-p"><em class="sym">p</em> &lt; 0,001</span>; <span class="rk rk-es"><em class="sym">r</em><sub>rb</sub> = 0,66</span> (umiarkowana siła efektu według slajdu). Hipotezę badawczą można przyjąć.</p>
+<p class="sch-note">Na slajdzie mediany są <strong>zamienione</strong>: „wewnętrznej (<em class="sym">Me</em> = 57,23) jest wyższy od introjekcyjnej (<em class="sym">Me</em> = 62,59)”, co jest sprzeczne samo w sobie. W tabeli Jamovi mediana motywacji wewnętrznej to 62,59, a introjekcyjnej 57,32 (tak jak na slajdzie z poprzednim porównaniem). Dwa ostatnie raporty mają na slajdach nagłówek „test t Studenta”, ale to wyniki testu Wilcoxona.</p>
+</div>
+</details><div class="st-check"><button data-check="metodologia/cwiczenia-5-fiszki:a59694c6,metodologia/cwiczenia-5-fiszki:2541a30c,metodologia/cwiczenia-5-fiszki:6acc4224" data-title="Test Wilcoxona" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>3 pytania</span></span></button></div>
+<!-- 7 -->
+<h2 id="s7">Filtrowanie i rekodowanie danych</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> <strong>filtr</strong> wyłącza z analizy wybrane obserwacje albo poziomy zmiennej nominalnej, np. żeby z trzech grup porównać tylko dwie. <strong>Rekodowanie</strong> zmienia skalę zmiennej, np. dzieli wiek na dwie grupy według mediany, żeby porównać je testem dla prób niezależnych.</p>
+<details class="sec" open="">
+<summary>Filtrowanie: porównanie dwóch z trzech grup <span class="src">Slajdy ćw. 5</span></summary>
+<div class="body">
+<ol>
+<li><strong>Dane → Filtry.</strong></li>
+<li>W polu <strong>fx =</strong> wpisz warunek, np. <code>Tryb_studiow != 2</code> (<code>!=</code> znaczy „nie równa się”; 2 to wyłączany poziom, tu hybrydowy).</li>
+<li>Naciśnij <strong>Enter</strong>. Odfiltrowane wiersze są wyszarzone i nie wchodzą do analiz.</li>
+</ol>
+<p class="rk-q"><strong>Przykład ze slajdu: czy studenci stacjonarni i zdalni różnią się zaangażowaniem w studia?</strong><br/><span class="rk-why">po filtrze zostają dwie grupy różnych osób → t dla prób niezależnych; Levene <em class="sym">p</em> = 0,812 → wariancje jednorodne → t Studenta</span></p>
+<p class="must"><span class="must-h">Raport · według wzoru z ćw. 4</span> Studenci zdalni (<span class="rk rk-n"><em class="sym">n</em> = 28</span>; <span class="rk rk-m"><em class="sym">M</em> = 51,05</span>; <span class="rk rk-sd"><em class="sym">SD</em> = 6,35</span>) są bardziej zaangażowani w studia niż stacjonarni (<span class="rk rk-n"><em class="sym">n</em> = 31</span>; <span class="rk rk-m"><em class="sym">M</em> = 47,35</span>; <span class="rk rk-sd"><em class="sym">SD</em> = 7,09</span>): <span class="rk rk-t"><em class="sym">t</em>(57) = −2,10</span>; <span class="rk rk-p"><em class="sym">p</em> = 0,040</span>; <span class="rk rk-es"><em class="sym">d</em> Cohena = 0,55</span> (efekt umiarkowany).</p>
+<p class="sch-note">Slajd pokazuje tylko wydruk Jamovi; zdanie złożono z liczb z wydruku według wzoru raportu z ćw. 4. Hipoteza była bezkierunkowa (Grupa 1 ≠ Grupa 2).</p>
+</div>
+</details>
+<details class="sec" open="">
+<summary>Zmiana skali i dychotomizacja <span class="src">Slajdy ćw. 5</span></summary>
+<div class="body">
+<p>Tę samą cechę (wiek) można zapisać na trzech poziomach pomiaru:</p>
+<ul>
+<li><strong>ilościowy</strong> (ciągły): liczba lat, np. 4, 19, 37, 50, 78;</li>
+<li><strong>porządkowy</strong> (rangowy): 0–18 / 18–30 / 30–45 / 45–65 / powyżej 65;</li>
+<li><strong>nominalny</strong> (kategorialny): pełnoletni / niepełnoletni. Np. 4-latek: 4 → 0–18 → niepełnoletni; 48-latka: 48 → 45–65 → pełnoletnia.</li>
+</ul>
+<p><strong>Dychotomizacja</strong> to podział zmiennej wielowartościowej na dwie grupy: według <strong>mediany</strong> (młodsi to wartości poniżej mediany <strong>włącznie z nią</strong>, starsi powyżej) albo według <strong>przyjętych kryteriów</strong> (np. wczesna dorosłość 18–40, średnia dorosłość 41–65).</p>
+<ol>
+<li>Sprawdź medianę wieku w statystykach opisowych (na slajdzie 29 lat, ale zawsze trzeba ją sprawdzić).</li>
+<li>Zaznacz kolumnę Wiek → <strong>Dane → Przekształcenie</strong>.</li>
+<li>Nazwij nową zmienną, np. <code>Grupa_wiekowa</code>.</li>
+<li>Przy „za pomocą przekształcenia” wybierz <strong>Utwórz nowe przekształcenie</strong>, potem <strong>Dodaj warunek rekodowania</strong>.</li>
+<li>Wpisz: <code>jeżeli $source &lt;= 29 użyj "Młodsza"</code>, <code>w przeciwnym razie użyj "Starsza"</code> (nazwy grup w cudzysłowie) i naciśnij Enter.</li>
+<li>Ustaw <strong>Poziom pomiaru</strong> nowej zmiennej na <strong>Nominalna</strong>.</li>
+</ol>
+<p class="rk-q"><strong>Przykład ze slajdu: czy młodsi i starsi studenci różnią się obciążeniem studiami?</strong><br/><span class="rk-why">dwie grupy po 43 osoby, zmienna porządkowa → U Manna-Whitneya</span></p>
+<p class="must"><span class="must-h">Raport · według wzoru z ćw. 4</span> Starsi studenci (<span class="rk rk-m"><em class="sym">Me</em> = 4,00</span>) odczuwają większe obciążenie studiami niż młodsi (<span class="rk rk-m"><em class="sym">Me</em> = 3,00</span>): <span class="rk rk-t"><em class="sym">U</em> = 507,00</span>; <span class="rk rk-p"><em class="sym">p</em> &lt; 0,001</span>; <span class="rk rk-es"><em class="sym">r</em><sub>rb</sub> = 0,45</span>.</p>
+<p class="sch-note">Tu też slajd pokazuje tylko wydruk (grupy po <em class="sym">n</em> = 43); zdanie złożono według wzoru z ćw. 4. Slajd nie podaje opisu słownego dla <em class="sym">r</em><sub>rb</sub> = 0,45.</p>
+</div>
+</details><div class="st-check"><button data-check="metodologia/cwiczenia-5-fiszki:56af7a22,metodologia/cwiczenia-5-fiszki:a533bba1,metodologia/cwiczenia-5-fiszki:45a8fe77" data-title="Filtrowanie i rekodowanie danych" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>3 pytania</span></span></button></div>
+<!-- 8 -->
+<h2 id="s8">Przed kolokwium: sprawdź się</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> kolokwium 9.01 jest w programie statystycznym: dobór testu, analiza w Jamovi i raport. Najpierw spróbuj odpowiedzieć sama, potem rozwiń.</p>
+<details class="sec"><summary>Średnia samooceny w grupie <em class="sym">N</em> = 25 a średnia populacji 50. Jaki test i co sprawdzasz najpierw?</summary><div class="body"><p>Test t dla jednej próby. Przy <em class="sym">N</em> ≤ 30 najpierw Shapiro-Wilk (Test normalności w tym samym oknie); <em class="sym">p</em> &gt; 0,05 → można liczyć test t. W polu Porównywana wartość wpisujesz 50.</p></div></details>
+<details class="sec"><summary>Lęk przed i po treningu relaksacji, <em class="sym">N</em> = 60, w postteście kurtoza 2,8. Jaki test?</summary><div class="body"><p>Test Wilcoxona: próby zależne, a przy <em class="sym">N</em> &gt; 30 kurtoza poza przedziałem od −2 do 2. Raportujesz mediany, <em class="sym">W</em>, <em class="sym">p</em> i <em class="sym">r</em><sub>rb</sub>.</p></div></details>
+<details class="sec"><summary>Satysfakcja na skali 1–5 przed i po zmianie grafiku. Jaki test?</summary><div class="body"><p>Od razu test Wilcoxona, bo zmienna jest porządkowa. Normalności nie trzeba sprawdzać.</p></div></details>
+<details class="sec"><summary>Test zgodności χ² dał <em class="sym">p</em> = 0,30. Czy grupy mają zakładane proporcje?</summary><div class="body"><p>Tak. <em class="sym">p</em> &gt; 0,05 znaczy, że liczebności obserwowane nie różnią się istotnie od oczekiwanych.</p></div></details>
+<details class="sec"><summary>Jamovi pokazuje <em class="sym">t</em>(85) = −7,41 i <em class="sym">d</em> Cohena = −0,80. Co wpisujesz do raportu?</summary><div class="body"><p><em class="sym">t</em>(85) = −7,41 (minus zostaje, wynika z kolejności pomiarów) i <em class="sym">d</em> Cohena = 0,80 (bez minusa). Według progów z zajęć to efekt silny.</p></div></details>
+<details class="sec"><summary>Chcesz porównać tylko studentów stacjonarnych i zdalnych, a zmienna ma trzy poziomy. Co robisz?</summary><div class="body"><p>Dane → Filtry, warunek <code>Tryb_studiow != 2</code> (wyłącza hybrydowych), potem test dla prób niezależnych: t Studenta, t Welcha albo U Manna-Whitneya, zależnie od założeń.</p></div></details>
+<details class="sec"><summary>Dlaczego hipoteza „sumienność jest wyższa niż zadowolenie z pracy” jest błędna?</summary><div class="body"><p>Porównywane zmienne w próbach zależnych muszą należeć do tej samej kategorii i być mierzone na tej samej skali. Sumienność i zadowolenie z pracy tego warunku nie spełniają.</p></div></details>
+<div class="st-check unit"><button data-check="metodologia/cwiczenia-5-fiszki:e661f7bc,metodologia/cwiczenia-5-fiszki:0da822ac,metodologia/cwiczenia-5-fiszki:bfea097a,metodologia/cwiczenia-5-fiszki:b8aacd2d,metodologia/cwiczenia-5-fiszki:bdc0be7f,metodologia/cwiczenia-5-fiszki:42ab70c2,metodologia/cwiczenia-5-fiszki:594f3e44,metodologia/cwiczenia-5-fiszki:ee04cef3,metodologia/cwiczenia-5-fiszki:218c0a91,metodologia/cwiczenia-5-fiszki:ac8473b4,metodologia/cwiczenia-5-fiszki:7bf3ee32,metodologia/cwiczenia-5-fiszki:37d9f9d5,metodologia/cwiczenia-5-fiszki:c976f970,metodologia/cwiczenia-5-fiszki:a59694c6,metodologia/cwiczenia-5-fiszki:2541a30c,metodologia/cwiczenia-5-fiszki:6acc4224,metodologia/cwiczenia-5-fiszki:56af7a22,metodologia/cwiczenia-5-fiszki:a533bba1,metodologia/cwiczenia-5-fiszki:45a8fe77" data-title="Ćwiczenia 5" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź całe ćwiczenia</b><span>19 pytań</span></span></button></div><footer class="sources">
+<p>Slajdy: <em>Podstawy metodologii i statystyki. Ćwiczenia 5: Porównywanie grup zależnych</em> (Jamovi, „Zajęcia 5 – baza danych.omv”).</p>
+<p>Lektura według sylabusa jak na ćwiczenia 4: Bedyńska, S. i Cypryańska, M. (red.). (2013). <em>Statystyczny drogowskaz 1</em> (rozdz. 6, s. 160–192). Opis liczenia statystyki W Wilcoxona jest na stronie <a href="cwiczenia-4.html#s9">ćwiczeń 4</a>.</p>
+</footer>
+</main>
+</div>
+<script src="../assets/srs.js?v=304c63b2"></script><script src="../assets/flashcards.js?v=76b8deb4"></script><script src="cards.js?v=f8074e2c"></script><script src="../assets/check.js?v=23cf51fb"></script><script data-back="./" data-back-label="Metodologia" data-home="../" data-title="Ćwiczenia 5" src="../assets/reader.js?v=ac31faef"></script>
+<script src="../assets/pro.js?v=a4b6b162"></script>
+<script src="../assets/sesja.js?v=90983177"></script>
+<script src="../assets/glossary-index.js?v=6c0c7faa"></script>
+<script src="../assets/pojecia.js?v=35bf4e0d"></script>
+<script src="../assets/czytanie.js?v=007bd1ac"></script>
+</body>
+</html>

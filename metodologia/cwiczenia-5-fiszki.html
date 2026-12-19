@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html lang="pl">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="noindex, nofollow" name="robots"/>
+<title>Pytania · Ćwiczenia 5 · Podstawy metodologii i statystyki</title>
+<link href="../assets/icon-180.png" rel="apple-touch-icon"/>
+<link href="../assets/study.css?v=52dc3616" rel="stylesheet"/>
+<link href="../assets/pro.css?v=ec8e35d0" rel="stylesheet"/>
+<link href="../assets/sesja.css?v=bb6035fa" rel="stylesheet"/>
+<link href="../assets/czytanie.css?v=e8186382" rel="stylesheet"/>
+<style>:root{--st-h:150;--st-s:26%;--st-l:44%}</style>
+</head>
+<body>
+<div class="page">
+<header class="hero">
+<h1>Pytania · Ćwiczenia 5</h1>
+<p class="meta">Porównywanie grup zależnych · 19 pytań</p>
+</header>
+<main id="deck"></main>
+</div>
+<script id="cards" type="application/json">
+[
+{
+"src": "Slajdy ćw. 5",
+"q": "Kiedy przy próbach zależnych od razu wybierasz test Wilcoxona, bez sprawdzania normalności?",
+"a": "<p>Gdy zmienna jest <strong>porządkowa<\/strong> (np. zmęczenie na skali 1–5). Test t wymaga zmiennej ilościowej.<\/p>",
+"k": [
+"zmienna porządkowa",
+"→ Wilcoxon"
+],
+"id": "metodologia/cwiczenia-5-fiszki:e661f7bc",
+"unit": "cwiczenia-5.html",
+"sec": "s1"
+},
+{
+"src": "Slajdy ćw. 5",
+"q": "Jak sprawdzasz normalność przed testem t dla prób zależnych?",
+"a": "<p><strong>N ≤ 30:<\/strong> Shapiro-Wilk, p &gt; 0,05 dla <strong>obu<\/strong> pomiarów. <strong>N &gt; 30:<\/strong> skośność i kurtoza obu pomiarów od −2 do 2. Choć jedna wartość poza normą → Wilcoxon.<\/p>",
+"k": [
+"N ≤ 30: Shapiro-Wilk",
+"N > 30: skośność, kurtoza ±2",
+"oba pomiary"
+],
+"id": "metodologia/cwiczenia-5-fiszki:0da822ac",
+"unit": "cwiczenia-5.html",
+"sec": "s1"
+},
+{
+"src": "Slajdy ćw. 5",
+"q": "Ile wynoszą stopnie swobody w teście t dla jednej próby i dla prób zależnych?",
+"a": "<p><strong>df = N − 1<\/strong>, np. N = 86 → t(85), N = 27 → t(26). W teście dla prób niezależnych df = N − 2.<\/p>",
+"k": [
+"df = N − 1"
+],
+"id": "metodologia/cwiczenia-5-fiszki:bfea097a",
+"unit": "cwiczenia-5.html",
+"sec": "s1"
+},
+{
+"src": "Slajdy ćw. 5",
+"q": "Do czego służy test t dla jednej próby i czego wymaga?",
+"a": "<p>Porównuje <strong>średnią badanej grupy ze średnią populacji<\/strong>. Trzeba znać średnią populacji (z wcześniejszych badań, literatury). Założenie: rozkład zbliżony do normalnego.<\/p>",
+"k": [
+"średnia grupy vs populacji",
+"znana średnia populacji",
+"normalność"
+],
+"id": "metodologia/cwiczenia-5-fiszki:b8aacd2d",
+"unit": "cwiczenia-5.html",
+"sec": "s2"
+},
+{
+"src": "Slajdy ćw. 5",
+"q": "Gdzie w Jamovi wpisujesz średnią populacji w teście t dla jednej próby?",
+"a": "<p>Analizy → Testy t → Test t dla jednej próby → Hipoteza → pole <strong>Porównywana wartość<\/strong>; tam też wybierasz kierunek (≠, &gt;, &lt;).<\/p>",
+"k": [
+"Porównywana wartość",
+"kierunek hipotezy"
+],
+"id": "metodologia/cwiczenia-5-fiszki:bdc0be7f",
+"unit": "cwiczenia-5.html",
+"sec": "s2"
+},
+{
+"src": "Slajdy ćw. 5",
+"q": "Zapisz raport: samoocena N = 86, M = 54,97, SD = 8,26 vs populacja 50; t = 5,58, df = 85, p < 0,001, d = 0,60.",
+"a": "<p>Badana grupa (N = 86) ma wyższy poziom samooceny (M = 54,97; SD = 8,26) niż populacja: t(85) = 5,58; p &lt; 0,001; d Cohena = 0,60 (efekt umiarkowany). Hipotezę badawczą można przyjąć.<\/p>",
+"k": [
+"N, M, SD",
+"t(85); p",
+"d (opis)",
+"decyzja"
+],
+"id": "metodologia/cwiczenia-5-fiszki:42ab70c2",
+"unit": "cwiczenia-5.html",
+"sec": "s2"
+},
+{
+"src": "Slajdy ćw. 5",
+"q": "Co sprawdza test zgodności χ² (N wyników) i jak czytasz p?",
+"a": "<p>Czy liczebności grup odpowiadają <strong>zakładanym proporcjom<\/strong>. <strong>p &gt; 0,05<\/strong> → odpowiadają; <strong>p &lt; 0,05<\/strong> → nie odpowiadają (grupy z obserwowaną &gt; oczekiwanej są za duże).<\/p>",
+"k": [
+"proporcje grup",
+"p > 0,05 = zgodne"
+],
+"id": "metodologia/cwiczenia-5-fiszki:594f3e44",
+"unit": "cwiczenia-5.html",
+"sec": "s3"
+},
+{
+"src": "Slajdy ćw. 5",
+"q": "Tryb studiów, zakładane 50/30/20%: obserwowane 31/27/28, oczekiwane 43/25,8/17,2; χ² = 10,19; p = 0,006. Wniosek?",
+"a": "<p>p &lt; 0,05 → liczebność grup <strong>nie odpowiada<\/strong> zakładanym proporcjom: studentów stacjonarnych jest za mało, zdalnych za dużo.<\/p>",
+"k": [
+"p < 0,05 → niezgodne",
+"stacjonarni za mało",
+"zdalni za dużo"
+],
+"id": "metodologia/cwiczenia-5-fiszki:ee04cef3",
+"unit": "cwiczenia-5.html",
+"sec": "s3"
+},
+{
+"src": "Slajdy ćw. 5",
+"q": "Jakie dwa rodzaje porównań obejmują próby zależne?",
+"a": "<p>(1) <strong>Powtarzany pomiar<\/strong> tych samych osób: pretest przed interwencją, posttest po niej. (2) <strong>Dwie zmienne<\/strong> u tych samych osób, np. motywacja wewnętrzna a zewnętrzna.<\/p>",
+"k": [
+"pretest–posttest",
+"dwie zmienne u tych samych osób"
+],
+"id": "metodologia/cwiczenia-5-fiszki:218c0a91",
+"unit": "cwiczenia-5.html",
+"sec": "s4"
+},
+{
+"src": "Slajdy ćw. 5",
+"q": "Dlaczego hipoteza „sumienność jest wyższa niż zadowolenie z pracy” jest błędna?",
+"a": "<p>Porównywane zmienne muszą należeć do <strong>tej samej kategorii<\/strong> i być mierzone na <strong>tej samej skali<\/strong>. Sumienność i zadowolenie z pracy tego nie spełniają.<\/p>",
+"k": [
+"ta sama kategoria",
+"ta sama skala"
+],
+"id": "metodologia/cwiczenia-5-fiszki:ac8473b4",
+"unit": "cwiczenia-5.html",
+"sec": "s4"
+},
+{
+"src": "Slajdy ćw. 5",
+"q": "Jak ustawić hipotezę w Jamovi dla „dobrostan jest wyższy po medytacji niż przed nią”?",
+"a": "<p>Pary zmiennych: Dobrostan_przed, Dobrostan_po; hipoteza <strong>Pomiar 1 &lt; Pomiar 2<\/strong> (przed &lt; po).<\/p>",
+"k": [
+"Pomiar 1 < Pomiar 2"
+],
+"id": "metodologia/cwiczenia-5-fiszki:7bf3ee32",
+"unit": "cwiczenia-5.html",
+"sec": "s5"
+},
+{
+"src": "Slajdy ćw. 5",
+"q": "Zapisz raport: dobrostan przed M = 48,13, SD = 8,19; po M = 52,66, SD = 8,82; N = 86; t = −7,41; p < 0,001; d = −0,80.",
+"a": "<p>W badanej grupie (N = 86) poziom dobrostanu przy pierwszym pomiarze (M = 48,13; SD = 8,19) jest niższy niż przy drugim pomiarze (M = 52,66; SD = 8,82): t(85) = −7,41; p &lt; 0,001; d Cohena = 0,80. Hipotezę badawczą można przyjąć.<\/p>",
+"k": [
+"t z minusem",
+"d bez minusa",
+"decyzja"
+],
+"id": "metodologia/cwiczenia-5-fiszki:37d9f9d5",
+"unit": "cwiczenia-5.html",
+"sec": "s5"
+},
+{
+"src": "Slajdy ćw. 5",
+"q": "Jak zapisujesz wynik nieistotny testu t dla prób zależnych?",
+"a": "<p>Np.: „poziom koncentracji nie zmienił się pomiędzy pierwszym (M = 52,64; SD = 6,32) a drugim pomiarem (M = 52,28; SD = 8,13): t(85) = 0,61; p = 0,544 (n.i.). Nie ma podstaw do przyjęcia hipotezy badawczej.” Bez siły efektu.<\/p>",
+"k": [
+"(n.i.)",
+"bez siły efektu",
+"nie ma podstaw"
+],
+"id": "metodologia/cwiczenia-5-fiszki:c976f970",
+"unit": "cwiczenia-5.html",
+"sec": "s5"
+},
+{
+"src": "Slajdy ćw. 5",
+"q": "Kiedy stosujesz test Wilcoxona i co raportujesz?",
+"a": "<p>Próby zależne, gdy zmienna jest porządkowa albo rozkład choć jednego pomiaru odbiega od normalnego. Raportujesz <strong>N, mediany<\/strong> obu pomiarów, <strong>W<\/strong>, <strong>p<\/strong> i <strong>r<sub>rb<\/sub><\/strong> bez minusa.<\/p>",
+"k": [
+"porządkowa / brak normalności",
+"Me, W, p, rrb"
+],
+"id": "metodologia/cwiczenia-5-fiszki:a59694c6",
+"unit": "cwiczenia-5.html",
+"sec": "s6"
+},
+{
+"src": "Slajdy ćw. 5",
+"q": "Gdzie w Jamovi jest test Wilcoxona?",
+"a": "<p>W tym samym oknie co test t: Analizy → Testy t → <strong>Test t dla prób zależnych<\/strong> → Testy: <strong>Test rang Wilcoxona<\/strong>. Siła efektu: współczynnik korelacji rangowo-dwuseryjnej.<\/p>",
+"k": [
+"Test t dla prób zależnych",
+"Test rang Wilcoxona"
+],
+"id": "metodologia/cwiczenia-5-fiszki:2541a30c",
+"unit": "cwiczenia-5.html",
+"sec": "s6"
+},
+{
+"src": "Slajdy ćw. 5",
+"q": "Zapisz raport: stres przed Me = 40,89, po Me = 31,06; N = 86; W = 3640; p < 0,001; rrb = 0,95.",
+"a": "<p>W badanej grupie (N = 86) poziom stresu przed praktyką medytacji (Me = 40,89) był wyższy niż przy drugim pomiarze (Me = 31,06): W = 3640,00; p &lt; 0,001; r<sub>rb<\/sub> = 0,95 (duża siła efektu). Hipotezę badawczą można przyjąć.<\/p>",
+"k": [
+"Me",
+"W; p",
+"rrb"
+],
+"id": "metodologia/cwiczenia-5-fiszki:6acc4224",
+"unit": "cwiczenia-5.html",
+"sec": "s6"
+},
+{
+"src": "Slajdy ćw. 5",
+"q": "Jak w Jamovi wyłączyć z analizy studentów hybrydowych (Tryb_studiow = 2)?",
+"a": "<p>Dane → Filtry → w polu fx wpisz <strong>Tryb_studiow != 2<\/strong> (!= znaczy „nie równa się”) i naciśnij Enter.<\/p>",
+"k": [
+"Dane → Filtry",
+"!= 2"
+],
+"id": "metodologia/cwiczenia-5-fiszki:56af7a22",
+"unit": "cwiczenia-5.html",
+"sec": "s7"
+},
+{
+"src": "Slajdy ćw. 5",
+"q": "Jak podzielić wiek na dwie grupy według mediany?",
+"a": "<p>Sprawdź medianę (np. 29). Dane → Przekształcenie → nowa zmienna (Grupa_wiekowa) → warunek: jeżeli $source &lt;= 29 użyj \"Młodsza\", w przeciwnym razie \"Starsza\". Mediana trafia do młodszych. Poziom pomiaru: nominalna.<\/p>",
+"k": [
+"mediana do młodszych",
+"Dane → Przekształcenie",
+"nominalna"
+],
+"id": "metodologia/cwiczenia-5-fiszki:a533bba1",
+"unit": "cwiczenia-5.html",
+"sec": "s7"
+},
+{
+"src": "Slajdy ćw. 5",
+"q": "Na jakich trzech poziomach pomiaru można zapisać wiek?",
+"a": "<p><strong>Ilościowy<\/strong>: liczba lat. <strong>Porządkowy<\/strong>: przedziały (0–18, 18–30…). <strong>Nominalny<\/strong>: pełnoletni / niepełnoletni.<\/p>",
+"k": [
+"ilościowy",
+"porządkowy",
+"nominalny"
+],
+"id": "metodologia/cwiczenia-5-fiszki:45a8fe77",
+"unit": "cwiczenia-5.html",
+"sec": "s7"
+}
+]
+</script>
+<script src="../assets/srs.js?v=304c63b2"></script><script src="../assets/flashcards.js?v=76b8deb4"></script>
+<script data-back="./" data-back-label="Metodologia" data-home="../" data-nofocus="" data-title="Pytania" src="../assets/reader.js?v=ac31faef"></script>
+<script src="../assets/pro.js?v=a4b6b162"></script>
+<script src="../assets/sesja.js?v=90983177"></script>
+<script src="../assets/glossary-index.js?v=6c0c7faa"></script>
+<script src="../assets/pojecia.js?v=35bf4e0d"></script>
+<script src="../assets/czytanie.js?v=007bd1ac"></script>
+</body>
+</html>
