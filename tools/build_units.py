@@ -94,6 +94,8 @@ def build_poznawcza(subj):
     foot = src.select_one("main > footer")
     foot_html = "<p>" + foot.decode_contents().strip().replace("\n  ", "</p>\n<p>") + "</p>" if foot else ""
     for u in units:
+        if u.get("hand"):
+            continue          # strona pisana ręcznie (np. uwaga-sciaga.html)
         if u["kind"] != "info":                 # wykłady i ćwiczenia: nowy układ
             (ROOT / subj["dir"] / u["file"]).write_text(bp.page(subj, u, units, src, extra, foot_html), encoding="utf-8")
             continue

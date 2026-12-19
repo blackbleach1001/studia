@@ -103,6 +103,16 @@
         "sub_short": "Temat 3 z sylabusa"
       },
       {
+        "key": "uwaga-sciaga",
+        "kind": "cw",
+        "label": "Uwaga · ściąga",
+        "file": "uwaga-sciaga.html",
+        "title": "Przed wyjściówką z uwagi",
+        "src": "Nęcka i in. s. 168–174, 222–246 · Maruszewski, rozdz. 3",
+        "sub_short": "Definicje, 5 aspektów, karty eksperymentów, hamowanie, liczby, sprawdzian",
+        "hand": true
+      },
+      {
         "key": "zaliczenie",
         "kind": "info",
         "label": "Informacje",
