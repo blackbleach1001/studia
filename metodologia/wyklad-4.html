@@ -408,6 +408,90 @@
 <p>Phi i V Cramera liczy się w SPSS w TABELACH KRZYŻOWYCH → STATYSTYKI.</p>
 </div>
 </details><div class="st-check"><button data-check="metodologia/wyklad-4-fiszki:8125aa8b,metodologia/wyklad-4-fiszki:c18a6570,metodologia/wyklad-4-fiszki:1895f570" data-title="Pułapki korelacji i inne współczynniki" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>3 pytania</span></span></button></div>
+<!-- rg -->
+<h2 id="rg">Analiza regresji: jak ją czytać i kiedy jej użyć</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> regresja odpowiada na pytanie <strong>„jak dobrze i w którą stronę X pozwala przewidzieć Y?”</strong>. W odróżnieniu od korelacji ma <strong>kierunek ról</strong>: predyktor (X) i zmienna kryterialna (Y). Z wydruku czyta się cztery rzeczy: <strong>p</strong> (czy predykcja nie jest przypadkowa), <strong>β</strong> (siła i kierunek), <strong>B ze stałą</strong> (konkretna przewidywana wartość) i <strong>R²</strong> (jaką część zmienności Y model wyjaśnia).</p>
+<figure class="sch">
+<figcaption>Korelacja a regresja: te same dane, inne pytanie</figcaption>
+<ul class="sch-cols c2"><li><b>Korelacja</b><ul><li>pytanie: czy X i Y <strong>współwystępują</strong>?</li><li>zmienne <strong>równorzędne</strong>: r(X,Y) = r(Y,X)</li><li>wynik: jedna liczba r (−1 do 1)</li><li>„im więcej X, tym więcej Y”</li></ul></li><li class="hi"><b>Regresja</b><ul><li>pytanie: na ile X pozwala <strong>przewidzieć</strong> Y?</li><li>role <strong>przypisane</strong>: X predyktor, Y kryterium</li><li>wynik: równanie Y′ = a + B·X</li><li>„X jest predyktorem Y”, „pozwala przewidywać”</li></ul></li></ul>
+<p class="sch-note">Przy jednym predyktorze β równa się r, a R² równa się r². Regresja nie jest więc „mocniejszym” dowodem niż korelacja; dodaje tylko równanie do przewidywania i pozwala wprowadzić kilka predyktorów naraz.</p>
+</figure>
+<details class="sec">
+<summary>Definicja, krok po kroku <span class="src">uzupełnienie do slajdów W4 · wiedza standardowa</span></summary>
+<div class="body">
+<p><strong>Analiza regresji</strong> wyznacza prostą, która najlepiej przewiduje wartości zmiennej kryterialnej (Y) na podstawie predyktora (X). „Najlepiej” znaczy: metodą najmniejszych kwadratów, czyli tak, że suma kwadratów odległości punktów od prostej jest najmniejsza (sekcja „Badania korelacyjne na wykresie”).</p>
+<p>Rozbijając definicję na części:</p>
+<ul>
+<li><strong>„Przewiduje”</strong>: wynik regresji to <em>wartość przewidywana</em> Y′ (Y z primem), a nie rzeczywisty wynik osoby. Rzeczywisty wynik = przewidywany + <strong>reszta</strong>.</li>
+<li><strong>„Zmienna kryterialna”</strong> (objaśniana, wyjaśniana, zależna): ta, którą przewidujemy; zawsze po lewej stronie równania. W regresji liniowej musi być <strong>ilościowa</strong>.</li>
+<li><strong>„Predyktor”</strong> (zmienna objaśniająca, wyjaśniająca): ta, z której przewidujemy; po prawej stronie. Ilościowa albo dwuwartościowa zakodowana 0/1 (np. płeć).</li>
+<li><strong>„Prosta”</strong>: regresja liniowa zakłada związek liniowy. Związek krzywoliniowy (jak Yerkes-Dodson, sekcja 9) prosta opisze źle, nawet przy silnej zależności.</li>
+</ul>
+<p class="note"><strong>Czego definicja nie mówi:</strong> nie ma w niej słowa „przyczyna”. Rola predyktora wynika z decyzji badacza i teorii, a nie z obliczeń. Na danych korelacyjnych regresja pokazuje <strong>predykcję</strong>; o wpływie mówi dopiero eksperyment (sekcja 5).</p>
+</div>
+</details>
+<details class="sec">
+<summary>Liczby z wydruku: która odpowiada na jakie pytanie <span class="src">uzupełnienie · wiedza standardowa</span></summary>
+<div class="body">
+<div class="tbl"><table>
+<tr><th>Symbol</th><th>Nazwa</th><th>Odpowiada na pytanie</th></tr>
+<tr><td>a</td><td>stała (wyraz wolny)</td><td>ile wynosi przewidywane Y, gdy X = 0?</td></tr>
+<tr><td>B (b)</td><td>współczynnik niestandaryzowany</td><td>o ile <em>jednostek</em> Y zmienia się przewidywanie, gdy X rośnie o 1 jednostkę?</td></tr>
+<tr><td>β (beta)</td><td>współczynnik standaryzowany</td><td>o ile <em>odchyleń standardowych</em> zmienia się Y′, gdy X rośnie o 1 SD? Znak = kierunek, |β| = siła</td></tr>
+<tr><td>p</td><td>istotność predyktora</td><td>czy predykcję można uogólnić na populację, czy może być przypadkowa?</td></tr>
+<tr><td>R²</td><td>współczynnik determinacji</td><td>jaki procent zmienności Y wyjaśnia model?</td></tr>
+<tr><td>F (i jego p)</td><td>test całego modelu</td><td>czy model jako całość przewiduje Y lepiej niż sama średnia?</td></tr>
+<tr><td>± SEE</td><td>błąd standardowy oszacowania</td><td>o ile typowo rzeczywiste wyniki odbiegają od przewidywanych?</td></tr>
+</table></div>
+<p><strong>Przykład liczbowy</strong> (równanie z quizu 3): Y′ = 11,83 − 0,74·X ± 5,27, gdzie Y to osamotnienie, X gotowość do przebaczenia.</p>
+<ul>
+<li>Osoba z X = 0: Y′ = 11,83.</li>
+<li>Osoba z X = 10: Y′ = 11,83 − 0,74·10 = <strong>4,43</strong>. Każdy punkt przebaczenia więcej to przewidywanie niższe o 0,74 punktu osamotnienia.</li>
+<li>± 5,27: rzeczywisty wynik osoby z X = 10 zwykle mieści się kilka punktów od 4,43 w górę lub w dół; przewidywanie nie jest dokładne, bo punkty nie leżą na prostej.</li>
+</ul>
+<p class="note"><strong>Dlaczego są dwa współczynniki.</strong> B zależy od jednostek (gdyby X mierzyć w innej skali, B by się zmieniło) i służy do liczenia konkretnych wartości. β jest niezależne od jednostek, dlatego tylko β pozwala porównać, który z kilku predyktorów jest silniejszy. To rozróżnienie jak między kowariancją a r (sekcja 8).</p>
+</div>
+</details>
+<details class="sec">
+<summary>Kilka predyktorów naraz: regresja wielokrotna <span class="src">uzupełnienie · wiedza standardowa</span></summary>
+<div class="body">
+<p>Model może mieć wiele predyktorów i jedną zmienną kryterialną (jak w przykładzie lęku w czasie turbulencji z sekcji 6: humor, relaksacja, przekierowanie uwagi → lęk).</p>
+<ul>
+<li>Każdy predyktor ma <strong>własne β i własne p</strong>. Predyktorem nazywa się tylko zmienną z p &lt; 0,05; zmienne z p ≥ 0,05 nie są istotnymi predyktorami, niezależnie od tego, jak „blisko” progu leżą.</li>
+<li>β w regresji wielokrotnej to wkład predyktora <strong>przy kontroli pozostałych</strong>: co dodaje do przewidywania ponad to, co już wnoszą inne zmienne. Dlatego zmienna istotnie skorelowana z Y może w modelu wielokrotnym okazać się nieistotna, jeśli jej informację „przejął” inny predyktor.</li>
+<li><strong>R²</strong> dotyczy całego modelu, a nie pojedynczych zmiennych.</li>
+</ul>
+<p>Na takiej logice opiera się analiza mediacji (sekcja 13): β ścieżki X → Y spada z 0,35 do 0,13, gdy do modelu wchodzi mediator, bo mediator przejmuje część wspólnej informacji.</p>
+</div>
+</details>
+<details class="sec">
+<summary>Kiedy wybrać regresję, a kiedy coś innego <span class="src">uzupełnienie · wiedza standardowa</span></summary>
+<div class="body">
+<div class="tbl"><table>
+<tr><th>Hipoteza lub pytanie</th><th>Analiza</th><th>Dlaczego</th></tr>
+<tr><td>„X jest predyktorem Y”, „X pozwala przewidywać Y”, „jakie są predyktory Y?”</td><td>regresja</td><td>pytanie o przewidywanie, role zmiennych ustalone</td></tr>
+<tr><td>„X koreluje z Y”, „im więcej X, tym więcej Y” (bez wskazania ról)</td><td>korelacja r / rho</td><td>pytanie o współwystępowanie; regresja też jest poprawna, jeśli badacz traktuje jedną zmienną jako kryterium</td></tr>
+<tr><td>„Grupa A różni się od B pod względem Y”</td><td>test t / U Manna-Whitneya</td><td>X to podział na grupy, pytanie o różnicę średnich</td></tr>
+<tr><td>Y nominalna (np. głosuje na A czy B)</td><td>χ² (dla nominalnego X)</td><td>regresja liniowa wymaga ilościowego Y</td></tr>
+<tr><td>„Związek X z Y zależy od M”</td><td>regresja z interakcją X × M (moderacja)</td><td>pytanie o zmianę siły związku</td></tr>
+<tr><td>„X wiąże się z Y przez M”</td><td>seria regresji + test Sobela (mediacja)</td><td>pytanie o ścieżkę pośrednią</td></tr>
+</table></div>
+<p><strong>Warunki, które dobrze sprawdzić przed regresją:</strong> związek jest liniowy (wykres rozrzutu), brak pojedynczych obserwacji odstających, które „ciągną” prostą (kwartet Anscombe’a, sekcja 9), reszty mają rozkład zbliżony do normalnego, a predyktory nie są ze sobą bardzo silnie skorelowane.</p>
+</div>
+</details>
+<details class="sec">
+<summary>Pułapki w pytaniach o regresję <span class="src">na podstawie quizu 3</span></summary>
+<div class="body">
+<ul>
+<li><strong>Odwrócenie ról.</strong> „Y = a + B·X” zawsze czyta się jako „X przewiduje Y”. Odpowiedź, w której Y „wpływa” na X, opisuje inne równanie.</li>
+<li><strong>Znak współczynnika.</strong> Minus przy B lub β = związek ujemny: wyższe X, niższe przewidywane Y. Wielkość stałej a nie mówi nic o kierunku.</li>
+<li><strong>p ≠ siła.</strong> p mówi, czy wynik nie jest przypadkowy; siłę mówi β. Bardzo małe p przy dużej próbie może towarzyszyć słabemu β.</li>
+<li><strong>β ≠ prawdopodobieństwo.</strong> β to współczynnik nachylenia w jednostkach SD, a nie szansa ani ryzyko.</li>
+<li><strong>Dwa różne „błędy standardowe”.</strong> Błąd standardowy <em>średniej</em> (<a href="wyklad-3.html">wykład 3</a>, sekcja 12) mówi, jak dokładnie średnia z próby szacuje średnią w populacji. Błąd standardowy <em>oszacowania</em> mówi, jak daleko rzeczywiste wyniki leżą od linii regresji.</li>
+<li><strong>„Wpływa” na danych korelacyjnych.</strong> Odpowiedzi z językiem przyczynowym bywają uznawane w testach jako skrót myślowy, ale ściśle biorąc regresja na danych nieeksperymentalnych pokazuje predykcję.</li>
+</ul>
+</div>
+</details><div class="st-check"><button data-check="metodologia/wyklad-4-fiszki:c16a40f5,metodologia/wyklad-4-fiszki:9b0913bc,metodologia/wyklad-4-fiszki:c7731daa,metodologia/wyklad-4-fiszki:fbf91bb3,metodologia/wyklad-4-fiszki:c1644285" data-title="Analiza regresji: jak ją czytać i kiedy jej użyć" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>5 pytań</span></span></button></div>
 <!-- 10 -->
 <h2 id="s10">Chi-kwadrat dla tabel krzyżowych</h2>
 <p class="tldr"><span class="lbl">W skrócie</span> test <strong>chi-kwadrat niezależności</strong> sprawdza, czy dwie zmienne <strong>kategorialne</strong> są ze sobą związane, porównując liczebności <strong>obserwowane</strong> z <strong>oczekiwanymi</strong>. To, na czym polega związek, pokazują <strong>reszty standaryzowane</strong>.</p>
@@ -484,7 +568,75 @@
 </table></div>
 </div>
 </details>
-<p class="sch-part">Wykład 28.11: mediacja, moderacja i badania jakościowe</p>
+<!-- wybor -->
+<h2 id="wybor">Od hipotezy do analizy: jak rozpoznać, czego wymaga pytanie</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> wybór analizy wynika z czterech pytań zadanych po kolei: <strong>czego dotyczy hipoteza</strong> (różnica, związek, predykcja, moderacja, mediacja), <strong>na jakiej skali są zmienne</strong>, <strong>czy wyniki pochodzą od tych samych osób</strong> i <strong>czy spełnione są założenia</strong>. Pytania testowe zwykle ukrywają odpowiedź w jednym słowie hipotezy.</p>
+<figure class="sch">
+<figcaption>Cztery decyzje przed wyborem testu</figcaption>
+<ol class="sch-flow"><li><b>1. Typ hipotezy</b><span>różnica · związek · predykcja · moderacja · mediacja</span></li><li><b>2. Skala zmiennych</b><span>nominalna · porządkowa · ilościowa (dla Y i dla X)</span></li><li><b>3. Plan</b><span>ile grup lub pomiarów; te same osoby czy różne</span></li><li class="hi"><b>4. Założenia</b><span>normalność, równość wariancji, liczebność → parametryczny lub nieparametryczny</span></li></ol>
+</figure>
+<details class="sec">
+<summary>Krok 1: sygnały językowe w hipotezie <span class="src">uzupełnienie · na podstawie slajdów W4 i quizów</span></summary>
+<div class="body">
+<div class="tbl"><table>
+<tr><th>Sformułowanie</th><th>Typ</th><th>Typowa analiza</th></tr>
+<tr><td>„wyższy u A niż u B”, „różni się”, „częściej niż”, „różnicuje”</td><td>różnica</td><td>t / U (2 grupy), ANOVA / Kruskal-Wallis (więcej grup)</td></tr>
+<tr><td>„im więcej X, tym więcej / mniej Y”, „koreluje dodatnio / ujemnie”</td><td>związek</td><td>r-Pearsona / rho Spearmana</td></tr>
+<tr><td>„X jest predyktorem Y”, „pozwala przewidywać”</td><td>predykcja</td><td>regresja</td></tr>
+<tr><td>„X wpływa na Y” + badacz przydziela warunki</td><td>wpływ (eksperyment)</td><td>porównanie grup: t / ANOVA</td></tr>
+<tr><td>„związek X z Y jest silniejszy u…”, „sprzyja…, gdy…, a nie sprzyja, gdy…”</td><td>moderacja</td><td>interakcja X × M</td></tr>
+<tr><td>„X wiąże się z Y <em>poprzez</em> / <em>za pośrednictwem</em> M”</td><td>mediacja</td><td>regresje + test Sobela</td></tr>
+<tr><td>„czy wybór A/B zależy od kategorii C/D”</td><td>związek nominalny</td><td>χ²</td></tr>
+</table></div>
+<p class="note"><strong>Uwaga na słowo „wpływ”.</strong> Samo słowo w hipotezie nie czyni badania eksperymentem. Decyduje to, czy badacz <strong>manipuluje</strong> zmienną niezależną (np. przydziela dietę), czy tylko ją <strong>mierzy</strong> (np. pyta o długość emigracji). W drugim przypadku wniosek dotyczy związku lub różnicy, a nie wpływu.</p>
+</div>
+</details>
+<details class="sec">
+<summary>Krok 2: skala zmiennych wyznacza rodzinę analiz <span class="src">uzupełnienie · BC s. 218–220 i ściąga wyżej</span></summary>
+<div class="body">
+<div class="tbl"><table>
+<tr><th>Zmienna X (niezależna / predyktor)</th><th>Zmienna Y (zależna / kryterium)</th><th>Analiza</th></tr>
+<tr><td>nominalna: 2 grupy</td><td>ilościowa</td><td>t-Studenta (niezależne lub zależne); nieparametrycznie U lub Wilcoxon</td></tr>
+<tr><td>nominalna: 3+ grupy</td><td>ilościowa</td><td>ANOVA; nieparametrycznie Kruskal-Wallis lub Friedman (<a href="wyklad-7.html">wykład 7</a>)</td></tr>
+<tr><td>ilościowa</td><td>ilościowa</td><td>r-Pearsona (związek) lub regresja (predykcja)</td></tr>
+<tr><td>porządkowa</td><td>porządkowa lub ilościowa</td><td>rho Spearmana, tau-b Kendalla</td></tr>
+<tr><td>nominalna</td><td>nominalna</td><td>χ²; siła: phi (2×2), V Cramera</td></tr>
+<tr><td>brak X: porównanie z wartością</td><td>ilościowa</td><td>t dla jednej próby</td></tr>
+</table></div>
+<p><strong>Najczęstsza pułapka:</strong> kierunek związku („dodatnio”, „ujemnie”, „im…, tym…”) ma sens tylko wtedy, gdy <strong>obie</strong> zmienne mają porządek. Hipoteza „rodzaj muzyki koreluje dodatnio z…” jest wewnętrznie sprzeczna, bo rodzaj muzyki jest nominalny.</p>
+</div>
+</details>
+<details class="sec">
+<summary>Krok 3: te same osoby czy różne <span class="src">uzupełnienie · ćwiczenia 4–5</span></summary>
+<div class="body">
+<p><strong>Próby zależne</strong>: każdy wynik w jednym warunku ma swoją „parę” w drugim, bo pochodzą od <strong>tej samej osoby</strong> (pomiar przed–po, ocena dwóch rzeczy przez tę samą osobę) albo od dobranych par (np. małżonkowie). <strong>Próby niezależne</strong>: w każdej grupie są inne osoby.</p>
+<p>Pytanie kontrolne: <strong>kto dostarcza wyniki</strong>, a nie kogo one dotyczą. Rodzice oceniający kontrolę nad córką i nad synem dają dwa wyniki od jednej osoby, więc to próby zależne, mimo że w treści pojawia się płeć. Chłopcy i dziewczęta oceniający siebie to dwie grupy różnych osób, czyli próby niezależne.</p>
+<p>Gdy pytanie dotyczy <strong>zmiany w czasie</strong> („zmienia się”, „rośnie w trakcie”), potrzebny jest <strong>pomiar powtarzany</strong>. Jednorazowe oceny nie pozwalają takiej zmiany sprawdzić.</p>
+</div>
+</details>
+<details class="sec">
+<summary>Krok 4: parametryczny czy nieparametryczny <span class="src">ćwiczenia 4 · wykład 7, sekcja 4</span></summary>
+<div class="body">
+<p>Test parametryczny (t, ANOVA, r-Pearsona) wymaga zmiennej zależnej <strong>ilościowej</strong> i rozkładu zbliżonego do normalnego (Shapiro-Wilk); przy grupach niezależnych także <strong>równych wariancji</strong> (Levene). Gdy założenia zawodzą, skala jest porządkowa albo są silne wartości odstające, wybiera się odpowiednik nieparametryczny na <strong>rangach</strong> (U, Wilcoxon, rho). Rangowanie usuwa odległości między wynikami, więc test jest odporny na outliery, ale ma mniejszą moc.</p>
+<p class="note"><strong>Logika zamiast listy:</strong> parametryczny porównuje <em>średnie</em> i korzysta z odległości między wynikami, dlatego potrzebuje skali ilościowej i rozkładu, w którym średnia dobrze opisuje środek. Nieparametryczny porównuje <em>kolejność</em> (rangi), więc wystarcza mu skala porządkowa.</p>
+</div>
+</details>
+<details class="sec">
+<summary>Przećwiczone na przykładach <span class="src">przykłady własne w stylu pytań testowych</span></summary>
+<div class="body">
+<div class="tbl"><table>
+<tr><th>Hipoteza</th><th>Rozumowanie</th><th>Analiza</th></tr>
+<tr><td>Studenci III roku mają niższy stres egzaminacyjny niż studenci I roku.</td><td>różnica; X nominalna (2 grupy), Y ilościowa; różne osoby</td><td>t dla prób niezależnych (lub U)</td></tr>
+<tr><td>Stres przed egzaminem jest wyższy niż po egzaminie.</td><td>różnica; te same osoby mierzone dwa razy</td><td>t dla prób zależnych (lub Wilcoxon)</td></tr>
+<tr><td>Liczba godzin snu pozwala przewidywać koncentrację.</td><td>predykcja; obie ilościowe; role ustalone</td><td>regresja</td></tr>
+<tr><td>Palący częściej niż niepalący głosują na partię A.</td><td>związek dwóch zmiennych nominalnych</td><td>χ² (tabela 2×2), siła: phi</td></tr>
+<tr><td>Związek humoru z redukcją stresu jest silniejszy przy stresie zawodowym niż zdrowotnym.</td><td>trzecia zmienna zmienia siłę związku</td><td>moderacja (interakcja)</td></tr>
+<tr><td>Sumienność wiąże się z zadowoleniem z życia poprzez zaangażowanie.</td><td>trzecia zmienna pośredniczy</td><td>mediacja (test Sobela)</td></tr>
+<tr><td>Średni wynik studentów w teście wiedzy różni się od 50 punktów.</td><td>jedna grupa porównana z wartością</td><td>t dla jednej próby</td></tr>
+</table></div>
+</div>
+</details>
+<p class="sch-part">Wykład 28.11: mediacja, moderacja i badania jakościowe</p><div class="st-check"><button data-check="metodologia/wyklad-4-fiszki:b6826d2a,metodologia/wyklad-4-fiszki:7dbe174d,metodologia/wyklad-4-fiszki:1f99aff6" data-title="Od hipotezy do analizy: jak rozpoznać, czego wymaga pytanie" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>3 pytania</span></span></button></div>
 <h2 id="s13">Mediacja, moderacja i pytania jakościowe</h2>
 <p class="tldr"><span class="lbl">W skrócie</span> na wykładzie 28.11 rozwinięto ostatnie rodzaje pytań i hipotez. <strong>Mediator</strong> to zmienna pośrednicząca: X wpływa na Y <strong>przez</strong> Z; mediację sprawdza się <strong>testem Sobela</strong> (opartym na regresji) – gdy jest istotny (p &lt; 0,05), mediacja występuje. <strong>Moderator</strong> zmienia siłę lub kierunek związku X z Y (liczy się <strong>interakcja</strong>). Pytania <strong>jakościowe</strong> (fenomenologiczne, hermeneutyczne) dotyczą tego, jak ludzie <strong>doświadczają</strong> i <strong>interpretują</strong> sytuacje.</p>
 <figure class="sch">
@@ -514,6 +666,31 @@
 <p class="note">Na tym punkcie skończył się wykład 28.11 (slajd 26 z 34). Wykład 12.12 przeszedł już do tematu próby (<a href="wyklad-5.html">wykład 5</a>); punktu 9 nie ma w notatkach.</p>
 </div>
 </details>
+<!-- pary -->
+<h2 id="pary">Pary pojęć, które łatwo pomylić</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> pytania sprawdzające rozumienie często stawiają obok siebie dwa podobne pojęcia i zamieniają je w odpowiedziach. Dla każdej pary: czym się różnią i jedno pytanie, które je rozdziela.</p>
+<details class="sec">
+<summary>Zestawienie par <span class="src">uzupełnienie · treści wykładów 1–4 i quizów</span></summary>
+<div class="body">
+<div class="tbl"><table>
+<tr><th>Para</th><th>Różnica</th><th>Pytanie rozdzielające</th></tr>
+<tr><td>zmienna manipulacyjna / klasyfikacyjna</td><td>manipulacyjną badacz przydziela (dieta, warunek); klasyfikacyjną tylko mierzy (płeć, długość emigracji)</td><td>czy badacz może zdecydować, jaką wartość dostanie osoba?</td></tr>
+<tr><td>związek / różnica</td><td>związek: dwie zmienne zmieniają się razem; różnica: grupy mają różne średnie lub rozkłady</td><td>czy X to podział na grupy, czy ciągła wielkość?</td></tr>
+<tr><td>korelacja / regresja</td><td>korelacja: współwystępowanie, zmienne równorzędne; regresja: przewidywanie Y z X</td><td>czy hipoteza przypisuje role „predyktor – kryterium”?</td></tr>
+<tr><td>predykcja / przyczynowość</td><td>predykcja: X pozwala przewidzieć Y; przyczynowość wymaga manipulacji i kontroli</td><td>czy była manipulacja i losowy przydział?</td></tr>
+<tr><td>istotność (p) / siła (r, β, d)</td><td>p: czy wynik nie jest przypadkowy; siła: jak duży jest efekt</td><td>czy pytanie dotyczy uogólnienia, czy wielkości?</td></tr>
+<tr><td>B / β</td><td>B w jednostkach zmiennych, do liczenia Y′; β w jednostkach SD, do porównywania predyktorów</td><td>czy trzeba policzyć konkretną wartość, czy porównać siłę?</td></tr>
+<tr><td>błąd standardowy średniej / oszacowania</td><td>SE średniej: dokładność średniej z próby; SEE: rozrzut punktów wokół linii regresji</td><td>czy chodzi o średnią, czy o linię regresji?</td></tr>
+<tr><td>próby zależne / niezależne</td><td>zależne: wyniki od tych samych osób (lub par); niezależne: różne osoby</td><td>kto dostarcza wyniki w obu warunkach?</td></tr>
+<tr><td>moderator / mediator</td><td>moderator zmienia siłę lub kierunek związku X–Y; mediator przenosi wpływ X na Y (X → M → Y)</td><td>czy trzecia zmienna jest „warunkiem”, czy „ogniwem”?</td></tr>
+<tr><td>moderator / zwykła różnica</td><td>moderacja wymaga trzech zmiennych; porównanie dwóch grup na jednej zmiennej to tylko różnica</td><td>czy jest związek, którego siła się zmienia?</td></tr>
+<tr><td>standaryzacja / normalizacja</td><td>standaryzacja: te same warunki badania; normalizacja: odniesienie wyniku do norm</td><td>czy chodzi o przebieg badania, czy o interpretację wyniku?</td></tr>
+<tr><td>rzetelność / trafność</td><td>rzetelność: dokładność i powtarzalność pomiaru; trafność: czy mierzy to, co miał</td><td>czy test może być spójny, a mierzyć coś innego? (tak)</td></tr>
+<tr><td>IQR / M ± 1 SD</td><td>IQR obejmuje zawsze 50% środkowych wyników; M ± 1 SD około 68%, ale tylko w rozkładzie normalnym</td><td>czy miara opiera się na kwartylach, czy na średniej?</td></tr>
+<tr><td>lewoskośny / prawoskośny</td><td>nazwa wskazuje ogon: lewoskośny ma ogon po lewej i większość wyników wysoko (M &lt; Me &lt; Mo)</td><td>po której stronie są nieliczne skrajne wyniki?</td></tr>
+</table></div>
+</div>
+</details><div class="st-check"><button data-check="metodologia/wyklad-4-fiszki:6e2d48e1,metodologia/wyklad-4-fiszki:fd053ae9" data-title="Pary pojęć, które łatwo pomylić" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>2 pytania</span></span></button></div>
 <!-- 14 -->
 <h2 id="s14">Quiz 3: pytania z omówieniem</h2>
 <p class="tldr"><span class="lbl">W skrócie</span> piętnaście pytań z quizu po wykładach o modelach badawczych, z poprawną odpowiedzią (✓) i uzasadnieniem. Szerzej omówione są pytania, w których odpowiedzi błędne brzmią najbardziej przekonująco: <strong>korelacja a skala nominalna</strong>, <strong>czytanie równania regresji i β</strong>, <strong>kanon jednej różnicy</strong>, <strong>próby zależne</strong>, <strong>moderator i mediator</strong>, <strong>związek dwóch zmiennych nominalnych</strong>.</p>
@@ -769,13 +946,13 @@
 <p class="note"><strong>Dlaczego pozostałe pytania da się sprawdzić.</strong> <strong>Wolność a kreatywność</strong>: dla każdego sposobu są obie oceny 1–7, więc można je skorelować. <strong>Kreatywność vs relaks</strong>: te same osoby oceniły te same sposoby na obu wymiarach, więc to porównanie prób zależnych. <strong>Najbardziej vs najmniej preferowane</strong>: ranking daje informację, który sposób jest na 1., a który na 5. miejscu, więc można porównać ich oceny relaksu (również próby zależne). Słowo „w trakcie” w opcjach 1 i 2 opisuje tylko, czego dotyczą oceny; nie wymaga śledzenia zmiany. Wymaga jej dopiero słowo <strong>„zmienia się”</strong>.</p>
 </div>
 </details>
-<div class="st-check unit"><button data-check="metodologia/wyklad-4-fiszki:1ac6b571,metodologia/wyklad-4-fiszki:39086fe7,metodologia/wyklad-4-fiszki:a66e1515,metodologia/wyklad-4-fiszki:4f15c0cc,metodologia/wyklad-4-fiszki:c1bbd6f5,metodologia/wyklad-4-fiszki:6dca530c,metodologia/wyklad-4-fiszki:a0e819bb,metodologia/wyklad-4-fiszki:4ca5f506,metodologia/wyklad-4-fiszki:3adcf693,metodologia/wyklad-4-fiszki:d823b10c,metodologia/wyklad-4-fiszki:3efdd472,metodologia/wyklad-4-fiszki:74715ac8,metodologia/wyklad-4-fiszki:7b06cf0e,metodologia/wyklad-4-fiszki:bb579139,metodologia/wyklad-4-fiszki:147e3a38,metodologia/wyklad-4-fiszki:dd8c6d8d,metodologia/wyklad-4-fiszki:fe54d1de,metodologia/wyklad-4-fiszki:0e037fcb,metodologia/wyklad-4-fiszki:7f3f39f3,metodologia/wyklad-4-fiszki:490173d4,metodologia/wyklad-4-fiszki:8125aa8b,metodologia/wyklad-4-fiszki:c18a6570,metodologia/wyklad-4-fiszki:1895f570,metodologia/wyklad-4-fiszki:146d6058,metodologia/wyklad-4-fiszki:6460a044,metodologia/wyklad-4-fiszki:4ae53c4e,metodologia/wyklad-4-fiszki:47e91351,metodologia/wyklad-4-fiszki:6b00f618,metodologia/wyklad-4-fiszki:a4a8ecf0,metodologia/wyklad-4-fiszki:cdd48b7d,metodologia/wyklad-4-fiszki:bb48064a,metodologia/wyklad-4-fiszki:46029441,metodologia/wyklad-4-fiszki:1e672b6f,metodologia/wyklad-4-fiszki:0073e37c,metodologia/wyklad-4-fiszki:376294cf,metodologia/wyklad-4-fiszki:2ca21ddf,metodologia/wyklad-4-fiszki:3d5036e7,metodologia/wyklad-4-fiszki:a427712b,metodologia/wyklad-4-fiszki:0bc30c16,metodologia/wyklad-4-fiszki:1818220b,metodologia/wyklad-4-fiszki:ad48b0f4,metodologia/wyklad-4-fiszki:008d7ccf,metodologia/wyklad-4-fiszki:4e384687,metodologia/wyklad-4-fiszki:339e386d,metodologia/wyklad-4-fiszki:204ce8ce" data-title="Wykład 4" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź cały wykład</b><span>45 pytań</span></span></button></div><footer class="sources">
+<div class="st-check unit"><button data-check="metodologia/wyklad-4-fiszki:1ac6b571,metodologia/wyklad-4-fiszki:39086fe7,metodologia/wyklad-4-fiszki:a66e1515,metodologia/wyklad-4-fiszki:4f15c0cc,metodologia/wyklad-4-fiszki:c1bbd6f5,metodologia/wyklad-4-fiszki:6dca530c,metodologia/wyklad-4-fiszki:a0e819bb,metodologia/wyklad-4-fiszki:4ca5f506,metodologia/wyklad-4-fiszki:3adcf693,metodologia/wyklad-4-fiszki:d823b10c,metodologia/wyklad-4-fiszki:3efdd472,metodologia/wyklad-4-fiszki:74715ac8,metodologia/wyklad-4-fiszki:7b06cf0e,metodologia/wyklad-4-fiszki:bb579139,metodologia/wyklad-4-fiszki:147e3a38,metodologia/wyklad-4-fiszki:dd8c6d8d,metodologia/wyklad-4-fiszki:fe54d1de,metodologia/wyklad-4-fiszki:0e037fcb,metodologia/wyklad-4-fiszki:7f3f39f3,metodologia/wyklad-4-fiszki:490173d4,metodologia/wyklad-4-fiszki:8125aa8b,metodologia/wyklad-4-fiszki:c18a6570,metodologia/wyklad-4-fiszki:1895f570,metodologia/wyklad-4-fiszki:146d6058,metodologia/wyklad-4-fiszki:6460a044,metodologia/wyklad-4-fiszki:4ae53c4e,metodologia/wyklad-4-fiszki:47e91351,metodologia/wyklad-4-fiszki:6b00f618,metodologia/wyklad-4-fiszki:a4a8ecf0,metodologia/wyklad-4-fiszki:cdd48b7d,metodologia/wyklad-4-fiszki:bb48064a,metodologia/wyklad-4-fiszki:46029441,metodologia/wyklad-4-fiszki:1e672b6f,metodologia/wyklad-4-fiszki:0073e37c,metodologia/wyklad-4-fiszki:376294cf,metodologia/wyklad-4-fiszki:2ca21ddf,metodologia/wyklad-4-fiszki:3d5036e7,metodologia/wyklad-4-fiszki:a427712b,metodologia/wyklad-4-fiszki:0bc30c16,metodologia/wyklad-4-fiszki:1818220b,metodologia/wyklad-4-fiszki:ad48b0f4,metodologia/wyklad-4-fiszki:008d7ccf,metodologia/wyklad-4-fiszki:4e384687,metodologia/wyklad-4-fiszki:339e386d,metodologia/wyklad-4-fiszki:204ce8ce,metodologia/wyklad-4-fiszki:c16a40f5,metodologia/wyklad-4-fiszki:9b0913bc,metodologia/wyklad-4-fiszki:c7731daa,metodologia/wyklad-4-fiszki:fbf91bb3,metodologia/wyklad-4-fiszki:c1644285,metodologia/wyklad-4-fiszki:b6826d2a,metodologia/wyklad-4-fiszki:7dbe174d,metodologia/wyklad-4-fiszki:1f99aff6,metodologia/wyklad-4-fiszki:6e2d48e1,metodologia/wyklad-4-fiszki:fd053ae9" data-title="Wykład 4" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź cały wykład</b><span>55 pytań</span></span></button></div><footer class="sources">
 <p>Józefacka, N. M., Kołek, M. F. i Arciszewska-Leszczuk, A. (2023). <em>Metodologia i statystyka. Tom 1. Przewodnik naukowego turysty</em> (s. 37–63). Wydawnictwo Naukowe PWN.</p>
 <p>Wnioskowanie statystyczne na danych jakościowych (s. 149–157); Testy t-Studenta i ich nieparametryczne odpowiedniki (s. 160–192); Ścibor-Rylski, M. Miary związku między zmiennymi – współczynniki korelacji (s. 198–221). W: S. Bedyńska i M. Cypryańska (red.) (2013), <em>Statystyczny drogowskaz 1</em>. Sedno.</p>
 </footer>
 </main>
 </div>
-<script src="../assets/srs.js?v=304c63b2"></script><script src="../assets/flashcards.js?v=76b8deb4"></script><script src="cards.js?v=0e01c86d"></script><script src="../assets/check.js?v=23cf51fb"></script><script data-back="./" data-back-label="Metodologia" data-home="../" data-title="Wykład 4" src="../assets/reader.js?v=ac31faef"></script>
+<script src="../assets/srs.js?v=304c63b2"></script><script src="../assets/flashcards.js?v=76b8deb4"></script><script src="cards.js?v=e80be735"></script><script src="../assets/check.js?v=23cf51fb"></script><script data-back="./" data-back-label="Metodologia" data-home="../" data-title="Wykład 4" src="../assets/reader.js?v=ac31faef"></script>
 <script src="../assets/pro.js?v=a4b6b162"></script>
 <script src="../assets/sesja.js?v=90983177"></script>
 <script src="../assets/glossary-index.js?v=40861600"></script>
