@@ -650,6 +650,16 @@
         "title": "Projekt: rozmowa, transkrypt i raport",
         "sub_short": "Kryteria, wzór raportu, transkrypcja · raport do 10.01",
         "hand": true
+      },
+      {
+        "key": "przygotowanie",
+        "kind": "info",
+        "label": "Przygotowanie",
+        "file": "przygotowanie.html",
+        "title": "Przygotowanie projektu: plan CBT i szkic rozmowy",
+        "src": "Slajdy zajęć 2–4 · wzór kontraktu · Stemplewska-Żakowicz · Leahy",
+        "sub_short": "Teoria Leahy'ego, hipotezy, wskaźniki, pytania, przebieg i kontrakt",
+        "hand": true
       }
     ],
     "test_lengths": [
