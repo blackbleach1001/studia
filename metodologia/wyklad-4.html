@@ -514,6 +514,261 @@
 <p class="note">Na tym punkcie skończył się wykład 28.11 (slajd 26 z 34). Wykład 12.12 przeszedł już do tematu próby (<a href="wyklad-5.html">wykład 5</a>); punktu 9 nie ma w notatkach.</p>
 </div>
 </details>
+<!-- 14 -->
+<h2 id="s14">Quiz 3: pytania z omówieniem</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> piętnaście pytań z quizu po wykładach o modelach badawczych, z poprawną odpowiedzią (✓) i uzasadnieniem. Szerzej omówione są pytania, w których odpowiedzi błędne brzmią najbardziej przekonująco: <strong>korelacja a skala nominalna</strong>, <strong>czytanie równania regresji i β</strong>, <strong>kanon jednej różnicy</strong>, <strong>próby zależne</strong>, <strong>moderator i mediator</strong>, <strong>związek dwóch zmiennych nominalnych</strong>.</p>
+<details class="sec">
+<summary>3.1 Hipoteza korelacyjna ze zmienną nominalną <span class="src">Quiz 3, pyt. 1</span></summary>
+<div class="body">
+<p><strong>Która hipoteza nie może zostać zweryfikowana jako hipoteza o związku korelacyjnym?</strong></p>
+<ul>
+<li>Liczba przeczytanych książek w ciągu roku koreluje ujemnie z poziomem doświadczanej nudy.</li>
+<li>Nasilenie stresu koreluje ujemnie z częstotliwością aktywności fizycznej na świeżym powietrzu.</li>
+<li><strong>✓ Rodzaj preferowanej muzyki koreluje dodatnio z poziomem umiejętności gry na skrzypcach.</strong></li>
+<li>Średnia ocen ze studiów koreluje dodatnio z poczuciem dumy.</li>
+<li>żadna z powyższych odpowiedzi</li>
+</ul>
+<p><strong>„Dodatnio” wymaga porządku po obu stronach.</strong> Korelacja dodatnia znaczy: im <em>więcej</em> X, tym <em>więcej</em> Y. „Rodzaj muzyki” (jazz, rock, klasyczna…) to zmienna <strong>nominalna</strong>: nie ma w niej „więcej” ani „mniej”. Kategorie można ponumerować dowolnie, a po zmianie numeracji „kierunek” związku by się odwrócił. Taka hipoteza nie ma więc sensu jako korelacyjna.</p>
+<p class="note"><strong>Co można zrobić zamiast tego.</strong> Pytanie „czy rodzaj muzyki wiąże się z umiejętnościami gry” da się zbadać, ale jako <strong>różnicę między grupami</strong> (porównanie średniego poziomu umiejętności w grupach preferujących różne gatunki). Związek bez kierunku między dwiema zmiennymi nominalnymi bada <strong>χ²</strong> (sekcja 10). Pozostałe trzy hipotezy łączą zmienne ilościowe (liczba książek, nasilenie, częstotliwość, średnia ocen, poziom), więc kierunek „dodatnio/ujemnie” ma sens i można policzyć r-Pearsona.</p>
+</div>
+</details>
+<details class="sec">
+<summary>3.2 „Im bardziej Puchatek zaglądał…” <span class="src">Quiz 3, pyt. 2</span></summary>
+<div class="body">
+<p><strong>W „Chatce Puchatka” pada zdanie: „Im bardziej Puchatek zaglądał do środka, tym bardziej Prosiaczka tam nie było”. Na poziomie metodologiczno-statystycznym można je potraktować jako:</strong></p>
+<ul>
+<li>dosłowne wyrażenie korelacji dodatniej między głębokością zaglądania do środka a nieobecnością Prosiaczka</li>
+<li>dosłowne wyrażenie predykcji ujemnej między głębokością środka a brakiem Prosiaczka</li>
+<li><strong>✓ metaforyczne wyrażenie korelacji dodatniej między częstością wspomnień o Prosiaczku a tęsknotą za nim</strong></li>
+<li>metaforyczne wyrażenie predykcji ujemnej między skupieniem na sobie a częstością zapominania o Prosiaczku</li>
+<li>żadna z powyższych odpowiedzi</li>
+</ul>
+<p><strong>Krok 1: czy zdanie da się czytać dosłownie?</strong> Korelacja wymaga dwóch zmiennych, które przyjmują różne wartości. „Nieobecność Prosiaczka” takiej skali nie ma: Prosiaczka albo nie ma, albo jest; nie może go „nie być bardziej”. Dosłowne odczytanie odpada, a z nim opcje 1 i 2.</p>
+<p><strong>Krok 2: co zdanie wyraża w przenośni?</strong> Im częściej Puchatek zagląda (wraca myślą do przyjaciela), tym silniej odczuwa jego brak. Obie wielkości rosną razem: częstość wspomnień i tęsknota. Konstrukcja „im bardziej…, tym bardziej…” to formuła <strong>korelacji dodatniej</strong>.</p>
+<p class="note"><strong>Dlaczego nie opcja 4.</strong> „Skupienie na sobie” i „zapominanie” nie mają oparcia w zdaniu, a konstrukcja „im bardziej…, tym bardziej…” wskazuje związek <strong>dodatni</strong>, nie ujemny. Słowo „nie było” w zdaniu kusi, żeby szukać kierunku ujemnego, ale znak związku wyznacza to, czy obie strony rosną razem, a nie obecność przeczenia.</p>
+</div>
+</details>
+<details class="sec">
+<summary>3.3 Czytanie równania regresji <span class="src">Quiz 3, pyt. 3</span></summary>
+<div class="body">
+<p><strong>Wyznaczono równanie regresji Y = 11,83 – 0,74X ± 5,27, gdzie Y to poczucie osamotnienia, a X to gotowość do przebaczenia. Można wnioskować, że:</strong></p>
+<ul>
+<li>wzrost gotowości do przebaczenia nasila poczucie osamotnienia</li>
+<li><strong>✓ wzrost gotowości do przebaczenia osłabia poczucie osamotnienia</strong></li>
+<li>wzrost poczucia osamotnienia nasila gotowość do przebaczenia</li>
+<li>wzrost poczucia osamotnienia osłabia gotowość do przebaczenia</li>
+<li>żadna z powyższych odpowiedzi</li>
+</ul>
+<p><strong>Każdy element równania ma swoją rolę:</strong></p>
+<div class="tbl"><table>
+<tr><th>Element</th><th>Co oznacza</th></tr>
+<tr><td>Y (osamotnienie)</td><td>zmienna <strong>wyjaśniana</strong> (przewidywana), po lewej stronie</td></tr>
+<tr><td>X (przebaczenie)</td><td><strong>predyktor</strong>, po prawej stronie</td></tr>
+<tr><td>11,83</td><td>stała: przewidywane Y, gdy X = 0</td></tr>
+<tr><td>– 0,74</td><td>współczynnik: wzrost X o 1 punkt → przewidywane Y <strong>niższe</strong> o 0,74</td></tr>
+<tr><td>± 5,27</td><td>błąd standardowy oszacowania: typowy rozrzut wyników wokół linii (pyt. 3.10)</td></tr>
+</table></div>
+<p>Znak minus oznacza związek <strong>ujemny</strong>: wyższa gotowość do przebaczenia idzie w parze z niższym osamotnieniem. Opcja 1 ma zły kierunek. Opcje 3 i 4 <strong>odwracają role zmiennych</strong>: przewidują przebaczenie z osamotnienia, a równanie przewiduje osamotnienie z przebaczenia. Ze sformułowania „Y = … X” zawsze czyta się: X → Y.</p>
+<p class="note"><strong>Uwaga do słowa „osłabia”.</strong> Quiz używa języka wpływu, ale sama regresja na danych nieeksperymentalnych pokazuje <strong>predykcję</strong>, a nie dowód przyczynowości. Ostrożniejszy zapis: „wyższa gotowość do przebaczenia pozwala przewidywać niższe poczucie osamotnienia”.</p>
+</div>
+</details>
+<details class="sec">
+<summary>3.4 Odległość od lasu a kontakt z naturą <span class="src">Quiz 3, pyt. 4</span></summary>
+<div class="body">
+<p><strong>Hipoteza: im dalej od lasu osoby mieszkają, tym słabsze mają poczucie kontaktu z naturą. Można ją zweryfikować:</strong></p>
+<ul>
+<li>w schemacie korelacyjnym, traktując miejsce zamieszkania jako zmienną nominalną</li>
+<li><strong>✓ w schemacie regresyjnym, traktując poczucie kontaktu z naturą jako zmienną zależną</strong></li>
+<li>w schemacie eksperymentalnym, traktując odległość od lasu jako zmienną manipulacyjną</li>
+<li>w schemacie porównawczym poprzecznym, traktując dostęp do natury jako zmienną wyjaśnianą</li>
+<li>żadna z powyższych odpowiedzi</li>
+</ul>
+<p>„Im dalej…, tym słabsze…” to hipoteza o związku dwóch zmiennych ilościowych z kierunkiem od odległości do poczucia kontaktu, więc odległość jest predyktorem, a poczucie kontaktu zmienną zależną. Miejsce zamieszkania jako nominalne zgubiłoby odległość; miejsca zamieszkania nie da się przydzielić; a „dostęp do natury” to raczej predyktor, nie zmienna wyjaśniana.</p>
+</div>
+</details>
+<details class="sec">
+<summary>3.5 Co mówi standaryzowany współczynnik regresji <span class="src">Quiz 3, pyt. 5</span></summary>
+<div class="body">
+<p><strong>Standaryzowany współczynnik regresji (β) pozwala określić:</strong></p>
+<ul>
+<li>stopień ryzyka, że efekt predykcji jest przypadkowy i nie występuje w rzeczywistości</li>
+<li>prawdopodobieństwo wpływu zmiennej zależnej na zmienną niezależną</li>
+<li>wartość zmiennej objaśnianej przy wybranej wartości predyktora</li>
+<li><strong>✓ siłę i kierunek związku liniowego między zmienną wyjaśniającą a zmienną wyjaśnianą</strong></li>
+<li>żadna z powyższych odpowiedzi</li>
+</ul>
+<p><strong>β to współczynnik w jednostkach odchylenia standardowego.</strong> Mówi: o ile SD zmieni się przewidywane Y, gdy X wzrośnie o 1 SD. Znak daje <strong>kierunek</strong>, wartość bezwzględna <strong>siłę</strong>. Po standaryzacji predyktory mierzone w różnych jednostkach można porównać ze sobą (jak w przykładzie mediacji: β = 0,51, 0,45, 0,35; sekcja 13). Przy jednym predyktorze β równa się r-Pearsona.</p>
+<p class="note"><strong>Trzy liczby z wydruku regresji, które łatwo pomylić.</strong> <strong>p</strong> (istotność) mówi o ryzyku, że efekt jest przypadkowy: to opcja 1, ale dotyczy p, a nie β. <strong>B</strong> (współczynnik niestandaryzowany, razem ze stałą) pozwala policzyć przewidywane Y dla konkretnego X, np. Y = 11,83 – 0,74 · 10: to opcja 3. <strong>β</strong> to siła i kierunek. Opcja 2 jest błędna podwójnie: odwraca kierunek (zmienna zależna nie wpływa na niezależną), a β nie jest prawdopodobieństwem.</p>
+</div>
+</details>
+<details class="sec">
+<summary>3.6 Co nie jest efektem statystycznym <span class="src">Quiz 3, pyt. 6</span></summary>
+<div class="body">
+<p><strong>Efektem statystycznym nie jest:</strong></p>
+<ul>
+<li><strong>✓ średnia poziomu nadziei na ukończenie studiów wśród studentów I roku psychologii</strong></li>
+<li>różnica w poziomie stresu egzaminacyjnego między studentami I i III roku</li>
+<li>korelacja ujemna między negatywnym nastawieniem do matematyki a czasem nauki statystyki</li>
+<li>wpływ koloru ścian sal wykładowych na skupienie uwagi</li>
+<li>żadna z powyższych odpowiedzi</li>
+</ul>
+<p>Efekt to zawsze relacja: <strong>różnica, związek albo wpływ</strong> (sekcja „Efekty statystyczne”, oraz <a href="wyklad-7.html">wykład 7</a>). Pojedyncza średnia w jednej grupie tylko opisuje próbę; nie z czym jej porównać.</p>
+</div>
+</details>
+<details class="sec">
+<summary>3.7 Które predyktory są istotne <span class="src">Quiz 3, pyt. 7</span></summary>
+<div class="body">
+<p><strong>W regresji predyktorów depresji poporodowej uzyskano: wsparcie partnera p = 0,009; idealizacja macierzyństwa p = 0,091; dostępność poradników p = 0,109; pozytywny obraz własnej matki p = 0,319. Można wnioskować, że:</strong></p>
+<ul>
+<li><strong>✓ predyktorem depresji poporodowej jest wsparcie ze strony partnera</strong></li>
+<li>predyktorami są wsparcie partnera i idealizacja macierzyństwa</li>
+<li>predyktorem jest pozytywność obrazu własnej matki</li>
+<li>predyktorami są pozytywność obrazu matki i dostępność poradników</li>
+<li>żadna z powyższych odpowiedzi</li>
+</ul>
+<p><strong>Jedyne kryterium to p &lt; 0,05.</strong> Spełnia je tylko wsparcie partnera (0,009). Wartość 0,091 jest „blisko”, ale <strong>nieistotna</strong>: nie zalicza się jej do predyktorów i nie zaokrągla do istotności. Bywa opisywana jako „tendencja statystyczna”, ale to nie jest wynik istotny i nie pozwala wnioskować o predykcji.</p>
+<p class="note"><strong>Częsta pułapka: duże p jako „silny” predyktor.</strong> p = 0,319 to <strong>najsłabszy</strong> dowód, a nie najmocniejszy. Im <strong>mniejsze</strong> p, tym trudniej wyjaśnić wynik przypadkiem. Opcje 3 i 4 wskazują właśnie dwie zmienne o największych p.</p>
+</div>
+</details>
+<details class="sec">
+<summary>3.8 Czego wymaga eksperyment z przekąskami <span class="src">Quiz 3, pyt. 8</span></summary>
+<div class="body">
+<p><strong>Badanie sprawdza wpływ rodzaju przekąsek na stole (rzodkiewki, winogrona, orzechy) na irytację po nierozwiązaniu nierozwiązywalnej zagadki. Ten eksperyment wymaga:</strong></p>
+<ul>
+<li>losowego zróżnicowania trudności zagadki logicznej</li>
+<li>grupy kontrolnej z rozwiązywalną zagadką logiczną</li>
+<li><strong>✓ losowego przydziału osób do rodzaju przekąsek na stole</strong></li>
+<li>grupy kontrolnej z wszystkimi rodzajami przekąsek na stole</li>
+<li>żadna z powyższych odpowiedzi</li>
+</ul>
+<p>Zmienną manipulacyjną są przekąski, więc to do nich losuje się osoby; dzięki temu grupy nie różnią się z góry np. skłonnością do irytacji. Zagadka ma być <strong>stała</strong> dla wszystkich (zawsze nierozwiązywalna); zmienianie jej dodałoby drugą zmienną. Trzy rodzaje przekąsek to trzy porównywane warunki, więc osobna grupa kontrolna nie jest konieczna.</p>
+</div>
+</details>
+<details class="sec">
+<summary>3.9 Kanon jednej różnicy <span class="src">Quiz 3, pyt. 9</span></summary>
+<div class="body">
+<p><strong>Kanon jednej różnicy wymaga:</strong></p>
+<ul>
+<li>uwzględnienia w badaniu tylko jednej zmiennej zależnej</li>
+<li>analizowania w badaniu różnicy tylko między dwiema grupami</li>
+<li>poddawania manipulacji tylko osób, które różnią się poziomem zmiennej zależnej przed manipulacją</li>
+<li><strong>✓ kontrolowania innych możliwych zmiennych niezależnych niż zmienna manipulacyjna</strong></li>
+<li>żadna z powyższych odpowiedzi</li>
+</ul>
+<p><strong>Logika kanonu (J. S. Mill):</strong> jeśli dwie sytuacje różnią się <strong>tylko jedną</strong> okolicznością i tylko w jednej z nich pojawia się zjawisko, to ta okoliczność jest jego przyczyną. W eksperymencie oznacza to: grupy mają się różnić <strong>wyłącznie</strong> poziomem zmiennej manipulacyjnej. Wszystko inne, co mogłoby wpływać na zmienną zależną (pora dnia, instrukcja, eksperymentator, cechy osób), trzeba <strong>kontrolować</strong>: utrzymać stałe, zrównoważyć albo rozłożyć losowo. Inaczej różnicy w wynikach nie da się przypisać manipulacji. W przykładzie z pytania 3.8 tą „jedną różnicą” są przekąski, a zagadka, sala i reszta warunków muszą być identyczne.</p>
+<p class="note"><strong>Dlaczego pozostałe odpowiedzi odpadają.</strong> „Jedna różnica” dotyczy <strong>przyczyny</strong> (zmiennej niezależnej), a nie liczby pomiarów czy grup. <strong>Jedna zmienna zależna</strong>: można mierzyć kilka skutków, np. irytację i czas pracy nad zagadką, nie łamiąc kanonu. <strong>Tylko dwie grupy</strong>: zmienna manipulacyjna może mieć trzy poziomy (jak trzy rodzaje przekąsek) i nadal jest to jedna różnica, bo grupy różnią się tylko tą jedną zmienną. <strong>Osoby różniące się zmienną zależną przed manipulacją</strong>: odwrotnie, przed manipulacją grupy powinny być <strong>porównywalne</strong>, właśnie po to losuje się przydział; wyjściowa różnica byłaby kolejną, niekontrolowaną różnicą.</p>
+</div>
+</details>
+<details class="sec">
+<summary>3.10 Skąd się bierze błąd standardowy oszacowania <span class="src">Quiz 3, pyt. 10</span></summary>
+<div class="body">
+<p><strong>W analizie regresji błąd standardowy oszacowania wynika z tego, że:</strong></p>
+<ul>
+<li><strong>✓ rozrzut obserwacji nigdy nie tworzy linii idealnie prostej</strong></li>
+<li>kierunek związku liniowego jest przeciwny do przewidywanego</li>
+<li>predyktory mają niejednorodne wariancje w grupie</li>
+<li>zmienna wyjaśniana i zmienna wyjaśniająca mają jednakową wartość stałej</li>
+<li>żadna z powyższych odpowiedzi</li>
+</ul>
+<p><strong>Linia regresji to przewidywanie, a punkty to rzeczywiste osoby.</strong> Na wykresie rozrzutu (sekcja „Badania korelacyjne na wykresie”) punkty leżą wokół linii, a nie na niej. Odległość punktu od linii w pionie to <strong>reszta</strong>: o ile rzeczywisty wynik osoby różni się od przewidzianego. Błąd standardowy oszacowania to typowa wielkość tych reszt, czyli to „± 5,27” z pytania 3.3. Byłby równy zeru tylko przy korelacji idealnej (r = ±1), gdy wszystkie punkty leżą na prostej, a tego w danych psychologicznych praktycznie nie ma: na Y wpływa więcej czynników niż jeden predyktor, a pomiar ma błąd.</p>
+<p class="note"><strong>Dlaczego pozostałe odpowiedzi odpadają.</strong> <strong>Kierunek przeciwny do przewidywanego</strong> dotyczy hipotezy, a nie dopasowania linii; błąd istnieje także, gdy kierunek się zgadza. <strong>Niejednorodne wariancje</strong> to założenie testu t (test Levene’a), nie źródło błędu oszacowania. <strong>„Jednakowa wartość stałej”</strong>: stała w równaniu jest jedna, dla całego równania; zmienne nie mają „swoich” stałych.</p>
+</div>
+</details>
+<details class="sec">
+<summary>3.11 Kiedy próby są zależne <span class="src">Quiz 3, pyt. 11</span></summary>
+<div class="body">
+<p><strong>Analiza różnic dla prób zależnych nie dotyczy porównania:</strong></p>
+<ul>
+<li>zadowolenia z małżeństwa u tych samych osób po roku, 5 i 15 latach od ślubu</li>
+<li>częstości korzystania z różnych portali randkowych u osób w wieku 20–30 lat</li>
+<li>kontroli sprawowanej nad córkami i nad synami przez rodziców z pokolenia baby boomers</li>
+<li><strong>✓ chłopców i dziewcząt w wieku szkolnym pod względem poczucia bycia ważną osobą dla rodziców</strong></li>
+<li>żadna z powyższych odpowiedzi</li>
+</ul>
+<p><strong>Pytanie kontrolne: czy każdy wynik w jednym warunku ma „parę” w drugim?</strong> Próby są zależne, gdy porównywane wyniki pochodzą od <strong>tych samych osób</strong> (albo od osób połączonych w pary). Chłopcy i dziewczęta to <strong>dwie różne grupy osób</strong>; żaden chłopiec nie jest „parą” konkretnej dziewczynki, więc to próby niezależne (t dla prób niezależnych).</p>
+<p class="note"><strong>Dlaczego pozostałe porównania są zależne.</strong> <strong>Małżeństwo po 1, 5 i 15 latach</strong>: te same osoby mierzone trzy razy (pomiar powtarzany). <strong>Różne portale randkowe</strong>: każda osoba podaje częstość korzystania z kilku portali, więc porównuje się oceny tych samych osób. <strong>Córki i synowie</strong>: tu pułapka, bo pojawia się płeć, jak w poprawnej odpowiedzi. Ale wyniki podają <strong>ci sami rodzice</strong> o kontroli nad córką i nad synem, więc każda para wyników pochodzi od jednej osoby. O zależności decyduje, <strong>kto dostarcza wyniki</strong>, a nie to, kogo dotyczą.</p>
+</div>
+</details>
+<details class="sec">
+<summary>3.12 Gdzie nie ma moderatora <span class="src">Quiz 3, pyt. 12</span></summary>
+<div class="body">
+<p><strong>W którym układzie zależności nie występuje moderator?</strong></p>
+<ul>
+<li>samoocena osób korzystających z Instagrama jest bardziej zależna od opinii otoczenia niż samoocena osób niekorzystających</li>
+<li><strong>✓ osoby o statusie tożsamości rozproszonej częściej doświadczają poczucia zagubienia niż osoby o statusie tożsamości osiągniętej</strong></li>
+<li>poczucie humoru sprzyja łagodzeniu stresu, którego źródłem jest praca, a nie sprzyja, gdy źródłem stresu jest choroba</li>
+<li>im mniejsze zaufanie do własnych kompetencji, tym silniejszy wpływ nakazów autorytetu na poczucie słuszności działań</li>
+<li>żadna z powyższych odpowiedzi</li>
+</ul>
+<p><strong>Moderator potrzebuje trzech zmiennych i związku, który się zmienia.</strong> Schemat: związek X → Y jest silniejszy, słabszy albo inny w zależności od M. W poprawnej odpowiedzi są tylko <strong>dwie</strong> zmienne: status tożsamości (X) i poczucie zagubienia (Y). To zwykła hipoteza o <strong>różnicy między grupami</strong>; nie ma tu związku, który coś by modyfikowało.</p>
+<div class="tbl"><table>
+<tr><th>Układ</th><th>X → Y</th><th>Moderator</th></tr>
+<tr><td>Instagram</td><td>opinia otoczenia → samoocena</td><td>korzystanie z Instagrama</td></tr>
+<tr><td>Humor</td><td>poczucie humoru → łagodzenie stresu</td><td>źródło stresu (praca / choroba)</td></tr>
+<tr><td>Autorytet</td><td>nakazy autorytetu → poczucie słuszności</td><td>zaufanie do własnych kompetencji</td></tr>
+<tr><td>Tożsamość</td><td>status tożsamości → zagubienie</td><td>brak</td></tr>
+</table></div>
+<p class="note"><strong>Sygnały językowe moderacji:</strong> „bardziej zależna od… u osób, które…”, „sprzyja…, gdy…, a nie sprzyja, gdy…”, „im…, tym <em>silniejszy wpływ</em>…”. Moderator nie zmienia samego Y, tylko <strong>siłę lub kierunek wpływu</strong> X na Y. Porównanie „X częściej niż Y” bez słowa o drugim związku to różnica, nie moderacja.</p>
+</div>
+</details>
+<details class="sec">
+<summary>3.13 Związek dwóch zmiennych nominalnych <span class="src">Quiz 3, pyt. 13</span></summary>
+<div class="body">
+<p><strong>Sprawdzano związek między głosowaniem (partia A albo B) a paleniem papierosów (pali albo nie pali). Związek występuje, jeśli:</strong></p>
+<ul>
+<li>wśród głosujących na A jest taki sam procent palących, co wśród głosujących na B</li>
+<li>proporcja palących do niepalących jest taka sama wśród głosujących na A i na B</li>
+<li>wśród głosujących na A i na B jest istotnie więcej palących niż niepalących</li>
+<li><strong>✓ palący częściej głosują na A niż na B, a niepalący częściej na B niż na A</strong></li>
+<li>żadna z powyższych odpowiedzi</li>
+</ul>
+<p><strong>Związek = rozkład jednej zmiennej zależy od kategorii drugiej.</strong> W poprawnej odpowiedzi to, na kogo ktoś głosuje, zależy od tego, czy pali: palący wybierają częściej A, niepalący częściej B. Znajomość jednej zmiennej poprawia przewidywanie drugiej. Tak wygląda związek w tabeli krzyżowej 2×2, sprawdzany testem χ², a jego siłę mierzy phi (sekcja 10).</p>
+<div class="tbl"><table>
+<tr><th></th><th>Partia A</th><th>Partia B</th></tr>
+<tr><td>Palący</td><td><strong>70%</strong></td><td>30%</td></tr>
+<tr><td>Niepalący</td><td>30%</td><td><strong>70%</strong></td></tr>
+</table></div>
+<p class="note"><strong>Dlaczego pozostałe odpowiedzi odpadają.</strong> Opcje 1 i 2 opisują <strong>brak związku</strong> (niezależność): jeśli procent palących jest taki sam w obu elektoratach, palenie nic nie mówi o głosowaniu. To dokładnie hipoteza zerowa testu χ². Opcja 3 mówi tylko, że palących jest w ogóle więcej niż niepalących, i to w obu grupach tak samo. To cecha <strong>rozkładu brzegowego</strong> jednej zmiennej, a nie relacja między dwiema zmiennymi. Związek pojawiłby się dopiero, gdyby przewaga palących była w jednej grupie wyraźnie większa niż w drugiej. Tabela wyżej jest przykładem liczbowym, nie danymi z quizu.</p>
+</div>
+</details>
+<details class="sec">
+<summary>3.14 Mediator a moderator: co musi, a co nie musi <span class="src">Quiz 3, pyt. 14</span></summary>
+<div class="body">
+<p><strong>Prawdą jest, że:</strong></p>
+<ul>
+<li>w układzie mediacyjnym mediator musi być zmienną ilościową i nie musi się wiązać ze zmienną zależną</li>
+<li>w układzie mediacyjnym mediator nie musi być zmienną ilościową i musi się wiązać z główną zmienną niezależną</li>
+<li>w układzie moderacyjnym moderator musi być zmienną ilościową i musi się wiązać ze zmienną zależną</li>
+<li><strong>✓ w układzie moderacyjnym moderator nie musi być zmienną ilościową i nie musi się wiązać z główną zmienną niezależną</strong></li>
+<li>żadna z powyższych odpowiedzi</li>
+</ul>
+<p>Każda opcja łączy dwa twierdzenia przez „i”, więc jest prawdziwa tylko wtedy, gdy <strong>oba</strong> są prawdziwe. Najprościej rozpisać, co wymaga każdy układ:</p>
+<div class="tbl"><table>
+<tr><th></th><th>Mediator</th><th>Moderator</th></tr>
+<tr><td>Rola</td><td>ogniwo pośrednie: X → M → Y</td><td>warunek: zmienia siłę/kierunek X → Y</td></tr>
+<tr><td>Związek z X</td><td><strong>musi</strong> być (ścieżka X → M)</td><td><strong>nie musi</strong>; najlepiej, gdy jest od X niezależny</td></tr>
+<tr><td>Związek z Y</td><td><strong>musi</strong> być (ścieżka M → Y)</td><td>nie musi; liczy się interakcja X × M</td></tr>
+<tr><td>Skala</td><td>ilościowa (w regresji X → M jest zmienną wyjaśnianą)</td><td>dowolna, także nominalna (np. korzysta / nie korzysta z Instagrama)</td></tr>
+</table></div>
+<p><strong>Opcja 1</strong> odpada, bo mediator musi się wiązać z Y: jeśli M nie wpływa na Y, nie może przenosić wpływu X na Y. <strong>Opcja 2</strong> ma prawdziwą drugą część (związek z X), ale fałszywą pierwszą: w klasycznej analizie mediacji, opartej na regresji i teście Sobela (przykład sumienność → zaangażowanie → zadowolenie wyżej), mediator jest zmienną wyjaśnianą w regresji X → M, więc musi być ilościowy. <strong>Opcja 3</strong> odpada, bo moderator może być jakościowy: w pytaniu 3.12 moderatorami są korzystanie z Instagrama i źródło stresu, obie zmienne nominalne.</p>
+<p class="note"><strong>Skrót pamięciowy.</strong> Mediator jest <strong>w środku łańcucha</strong>, więc musi być połączony z oboma końcami. Moderator stoi <strong>z boku</strong> i zmienia samo połączenie X → Y, więc nie musi być połączony z żadnym końcem. Jeśli moderator wiąże się z X, trudniej oddzielić jego efekt od efektu X.</p>
+</div>
+</details>
+<details class="sec">
+<summary>3.15 Czego nie da się sprawdzić na tych danych <span class="src">Quiz 3, pyt. 15</span></summary>
+<div class="body">
+<p><strong>Osoby wypisały 5 najczęstszych sposobów spędzania wolnego czasu, uszeregowały je od najbardziej do najmniej preferowanego, a potem oceniły każdy na skali 1–7 pod względem poczucia wolności, kreatywności i relaksu. Na tych danych nie można sprawdzić:</strong></p>
+<ul>
+<li>czy i jak poczucie wolności koreluje z poczuciem kreatywności w trakcie spędzania wolnego czasu</li>
+<li>czy i jak w trakcie spędzania wolnego czasu poczucie kreatywności różni się od poczucia relaksu</li>
+<li><strong>✓ czy i jak zmienia się poczucie wolności w trakcie stosowania najbardziej preferowanego sposobu spędzania czasu</strong></li>
+<li>czy i jak najbardziej preferowane sposoby różnią się od najmniej preferowanych pod względem poczucia relaksu</li>
+<li>żadna z powyższych odpowiedzi</li>
+</ul>
+<p><strong>„Zmienia się w trakcie” wymaga kilku pomiarów w czasie.</strong> Żeby zobaczyć zmianę poczucia wolności podczas aktywności, trzeba je zmierzyć np. na początku, w połowie i na końcu (pomiar powtarzany). Tu każda osoba oceniła każdy sposób <strong>raz</strong>, ogólnie i z pamięci. Z jednej oceny nie widać, czy poczucie wolności rośnie, spada, czy się nie zmienia.</p>
+<p class="note"><strong>Dlaczego pozostałe pytania da się sprawdzić.</strong> <strong>Wolność a kreatywność</strong>: dla każdego sposobu są obie oceny 1–7, więc można je skorelować. <strong>Kreatywność vs relaks</strong>: te same osoby oceniły te same sposoby na obu wymiarach, więc to porównanie prób zależnych. <strong>Najbardziej vs najmniej preferowane</strong>: ranking daje informację, który sposób jest na 1., a który na 5. miejscu, więc można porównać ich oceny relaksu (również próby zależne). Słowo „w trakcie” w opcjach 1 i 2 opisuje tylko, czego dotyczą oceny; nie wymaga śledzenia zmiany. Wymaga jej dopiero słowo <strong>„zmienia się”</strong>.</p>
+</div>
+</details>
 <div class="st-check unit"><button data-check="metodologia/wyklad-4-fiszki:1ac6b571,metodologia/wyklad-4-fiszki:39086fe7,metodologia/wyklad-4-fiszki:a66e1515,metodologia/wyklad-4-fiszki:4f15c0cc,metodologia/wyklad-4-fiszki:c1bbd6f5,metodologia/wyklad-4-fiszki:6dca530c,metodologia/wyklad-4-fiszki:a0e819bb,metodologia/wyklad-4-fiszki:4ca5f506,metodologia/wyklad-4-fiszki:3adcf693,metodologia/wyklad-4-fiszki:d823b10c,metodologia/wyklad-4-fiszki:3efdd472,metodologia/wyklad-4-fiszki:74715ac8,metodologia/wyklad-4-fiszki:7b06cf0e,metodologia/wyklad-4-fiszki:bb579139,metodologia/wyklad-4-fiszki:147e3a38,metodologia/wyklad-4-fiszki:dd8c6d8d,metodologia/wyklad-4-fiszki:fe54d1de,metodologia/wyklad-4-fiszki:0e037fcb,metodologia/wyklad-4-fiszki:7f3f39f3,metodologia/wyklad-4-fiszki:490173d4,metodologia/wyklad-4-fiszki:8125aa8b,metodologia/wyklad-4-fiszki:c18a6570,metodologia/wyklad-4-fiszki:1895f570,metodologia/wyklad-4-fiszki:146d6058,metodologia/wyklad-4-fiszki:6460a044,metodologia/wyklad-4-fiszki:4ae53c4e,metodologia/wyklad-4-fiszki:47e91351,metodologia/wyklad-4-fiszki:6b00f618,metodologia/wyklad-4-fiszki:a4a8ecf0,metodologia/wyklad-4-fiszki:cdd48b7d,metodologia/wyklad-4-fiszki:bb48064a,metodologia/wyklad-4-fiszki:46029441,metodologia/wyklad-4-fiszki:1e672b6f,metodologia/wyklad-4-fiszki:0073e37c,metodologia/wyklad-4-fiszki:376294cf,metodologia/wyklad-4-fiszki:2ca21ddf,metodologia/wyklad-4-fiszki:3d5036e7,metodologia/wyklad-4-fiszki:a427712b,metodologia/wyklad-4-fiszki:0bc30c16,metodologia/wyklad-4-fiszki:1818220b,metodologia/wyklad-4-fiszki:ad48b0f4,metodologia/wyklad-4-fiszki:008d7ccf,metodologia/wyklad-4-fiszki:4e384687,metodologia/wyklad-4-fiszki:339e386d,metodologia/wyklad-4-fiszki:204ce8ce" data-title="Wykład 4" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź cały wykład</b><span>45 pytań</span></span></button></div><footer class="sources">
 <p>Józefacka, N. M., Kołek, M. F. i Arciszewska-Leszczuk, A. (2023). <em>Metodologia i statystyka. Tom 1. Przewodnik naukowego turysty</em> (s. 37–63). Wydawnictwo Naukowe PWN.</p>
 <p>Wnioskowanie statystyczne na danych jakościowych (s. 149–157); Testy t-Studenta i ich nieparametryczne odpowiedniki (s. 160–192); Ścibor-Rylski, M. Miary związku między zmiennymi – współczynniki korelacji (s. 198–221). W: S. Bedyńska i M. Cypryańska (red.) (2013), <em>Statystyczny drogowskaz 1</em>. Sedno.</p>
