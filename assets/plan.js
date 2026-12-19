@@ -127,7 +127,8 @@
     var body = "";
     if (x.lit && x.lit.length) body += '<p class="pl-k">Literatura' + (x.litAll ? " (wspólna dla wszystkich ćwiczeń)" : "") + '</p><ul class="pl-lit">' + x.lit.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul>";
     if (x.note) body += '<p class="pl-warn">' + WARN + "<span>" + esc(x.note) + "</span></p>";
-    if (x.href) body += '<a class="pl-link" href="' + esc(x.href) + '">Notatki: ' + esc(kindName(x)) + " →</a>";
+    if (x.href) body += '<a class="pl-link" href="' + esc(x.href) + '">Notatki: ' + esc(x.title0 || kindName(x)) + " →</a>";
+    (x.more || []).forEach(function (m) { body += '<a class="pl-link" href="' + esc(m.href) + '">Notatki: ' + esc(m.title) + " →</a>"; });
     return '<li class="pl-ses' + (past(x) ? " is-past" : "") + '" style="' + vars(x.subj) + '">' +
       '<details' + (opts.open ? " open" : "") + '><summary>' +
         '<span class="pl-time">' + (opts.date ? '<b>' + esc(short(x.date)) + "</b>" : "") + (x.start ? esc(x.start) + "<i>" + esc(x.end) + "</i>" : "<i>godz. —</i>") + "</span>" +

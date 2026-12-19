@@ -73,6 +73,19 @@
         ]
       },
       {
+        "key": "rozdzial-6",
+        "kind": "wyk",
+        "label": "Wykład 6",
+        "file": "wyklad-6.html",
+        "title": "Pojęcia",
+        "src": "Maruszewski, rozdz. 8, s. 315–356",
+        "sub": "Pojęcia i kategorie, funkcje pojęć, teoria podobieństwa Tversky’ego, pogląd klasyczny, probabilistyczny i egzemplarzowy, pojęcia jako teorie naiwne, pojęcia procesów.",
+        "sub_short": "Maruszewski, rozdz. 8",
+        "plan": [
+          7
+        ]
+      },
+      {
         "key": "cw-1",
         "kind": "cw",
         "label": "Ćwiczenia 1",

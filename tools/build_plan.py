@@ -97,9 +97,13 @@ def unit_href(s):
     # jawne przypisanie do spotkania z planu ("plan": [nr, ...]) ma pierwszeństwo przed etykietą
     units = SUBJ[s["subj"]]["units"]
     kind = "wyk" if s["kind"] == "W" else "cw"
-    for u in units:
-        if "plan" in u and int(n or 0) in u["plan"] and u.get("kind") == kind:
-            return f'{s["subj"]}/{u["file"]}'
+    hit = [u for u in units if "plan" in u and int(n or 0) in u["plan"] and u.get("kind") == kind]
+    if hit:
+        # kilka notatek do jednego spotkania (np. dwa rozdziały na jednym wykładzie)
+        if len(hit) > 1:
+            s["more"] = [{"href": f'{s["subj"]}/{u["file"]}', "title": u["title"]} for u in hit[1:]]
+            s["title0"] = hit[0]["title"]
+        return f'{s["subj"]}/{hit[0]["file"]}'
     for u in units:
         if u["label"] in labels and "plan" not in u:
             return f'{s["subj"]}/{u["file"]}'
