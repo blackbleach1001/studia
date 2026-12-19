@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+
+<html lang="pl">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="noindex, nofollow" name="robots"/>
+<title>Wykład 8 · Etyka badań, model ex post facto, rzetelność · Podstawy metodologii i statystyki</title>
+<link href="../assets/icon-180.png" rel="apple-touch-icon"/>
+<link href="../assets/study.css?v=52dc3616" rel="stylesheet"/>
+<link href="../assets/pro.css?v=ec8e35d0" rel="stylesheet"/>
+<link href="../assets/sesja.css?v=bb6035fa" rel="stylesheet"/>
+<link href="../assets/czytanie.css?v=e8186382" rel="stylesheet"/>
+<style>:root{--st-h:150;--st-s:26%;--st-l:44%}</style>
+</head>
+<body>
+<div class="page">
+<header class="hero">
+<h1>Etyka badań, model ex post facto, rzetelność</h1>
+<p class="meta">Shaughnessy, Zechmeister i Zechmeister, rozdz. 2 (s. 59–100) · Brzeziński, rozdz. 14–15 (s. 431–475) · wykład 19.12 (temat 8 wg postępu i lektury do tematu 9)</p>
+<div class="links"><a class="btn" href="test.html#wyklad-8.html">Test z tego materiału</a></div>
+</header>
+<main><section aria-label="Pojęcia na start" class="st-prime"><p aria-level="2" class="st-prime-h" role="heading">Pojęcia na start</p><dl><div><dt>Świadoma zgoda</dt><dd>Dobrowolna zgoda na udział w badaniu, wyrażona po zrozumieniu jego natury i ryzyka; można ją wycofać w każdej chwili.</dd></div><div><dt>Maskowanie</dt><dd>Celowe ukrywanie lub fałszowanie informacji o badaniu; dopuszczalne tylko, gdy uzasadnia je wartość badania i brak innych metod.</dd></div><div><dt>Bilans zagrożeń i korzyści</dt><dd>Subiektywna ocena ryzyka dla uczestników i korzyści dla nich i społeczeństwa, rozstrzygana przez osoby niezaangażowane w badanie.</dd></div><div><dt>Model ex post facto</dt><dd>Badanie, w którym zmienne niezależne identyfikuje się po fakcie, bez manipulacji i randomizacji.</dd></div><div><dt>Rzetelność</dt><dd>Dokładność pomiaru: udział wariancji prawdziwej w wariancji wyników otrzymanych; z niej liczy się błąd standardowy pomiaru.</dd></div></dl></section>
+<p class="sch-note">W sylabusie przy tym wykładzie: Brzeziński i Oleś (2021), <em>O psychologii i psychologach</em>, s. 433–475. Udostępniony plik to jednak Brzeziński, <em>Metodologia badań psychologicznych</em>, rozdz. 14 (model ex post facto) i 15 (rzetelność i błąd standardowy). Strona opiera się na udostępnionych plikach.</p>
+<figure class="sch">
+<figcaption>Mapa wykładu</figcaption>
+<ul class="sch-cols"><li><b>A. Etyka badań (Shaughnessy)</b><ul><li>zanim badanie ruszy: kodeks APA, komisje, bilans zagrożeń i korzyści</li><li>w trakcie: świadoma zgoda, prywatność, maskowanie</li><li>po badaniu: wywiad poeksperymentalny, publikacja, plagiat, autorstwo</li><li>zwierzęta i 5 etapów decyzji etycznej</li></ul></li><li><b>B. Model ex post facto (Brzeziński 14)</b><ul><li>gdy eksperyment jest niemożliwy lub nieetyczny</li><li>odmiana eksploracyjna i konfirmacyjna</li><li>wywiad, sędziowie kompetentni, skale szacunkowe</li></ul></li><li><b>C. Rzetelność testu (Brzeziński 15)</b><ul><li>model Gulliksena: wynik = prawdziwy + błąd</li><li>błąd standardowy i przedział ufności</li><li>sześć metod szacowania rzetelności</li></ul></li></ul>
+</figure>
+<p class="sch-part">A. Etyka badań psychologicznych</p>
+<!-- 1 -->
+<h2 id="s1">Obowiązki naukowca i nadzór nad badaniami</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> naukowiec ma obowiązek szukać wiedzy, badać kompetentnie, rzetelnie opisywać wyniki i liczyć się ze społecznymi skutkami badań. Zasady zbiera <strong>Kodeks etyczny APA</strong> (w Polsce Kodeks etyczno-zawodowy psychologa PTP). Projekt ocenia się <strong>przed</strong> badaniem, z udziałem osób niezaangażowanych: w USA komisje <strong>IRB</strong> (ludzie) i <strong>IACUC</strong> (zwierzęta).</p>
+<details class="sec" open="">
+<summary>Siedem obowiązków naukowca i kodeks APA <span class="src">Shaughnessy, s. 59–61</span></summary>
+<div class="body">
+<p>Naukowiec ma etyczny obowiązek (Diener i Crandall, 1978):</p>
+<ul>
+<li>poszukiwania wiedzy;</li>
+<li>prowadzenia badań <strong>kompetentnie</strong>;</li>
+<li>dokładnego opisywania rezultatów;</li>
+<li>uczciwego dysponowania środkami;</li>
+<li>publicznego przyznania zasług osobom, które pomogły pomysłami, czasem i wysiłkiem;</li>
+<li>brania pod uwagę <strong>społecznych konsekwencji</strong> badań;</li>
+<li>zabierania głosu w sprawach społecznych związanych z wiedzą naukową.</li>
+</ul>
+<p>Zasady APA dotyczące badań to paragrafy <strong>6.06–6.26</strong>. Mają charakter ogólny, trzeba je konkretyzować i czasem są ze sobą sprzeczne (badanie leków może nieść ryzyko szkód fizycznych). Pomaga <strong>konsultacja</strong> z bardziej doświadczonymi badaczami i ocena planu przez osoby niezaangażowane. Zaniedbanie etyki podważa proces poznania naukowego, opóźnia rozwój wiedzy, niszczy zaufanie społeczne i grozi karami prawnymi lub finansowymi.</p>
+</div>
+</details>
+<details class="sec" open="">
+<summary>Standardy 6.06–6.09 i komisje <span class="src">Shaughnessy, s. 61–62</span></summary>
+<div class="body">
+<div class="tbl"><table>
+<thead><tr><th>Standard</th><th>Treść</th></tr></thead>
+<tbody>
+<tr><td><strong>6.06 Planowanie</strong></td><td>badanie zgodne z normami naukowymi i etycznymi; plan minimalizujący ryzyko wyników wprowadzających w błąd; wątpliwości rozstrzyga konsultacja; ochrona praw i zdrowia uczestników i zwierząt</td></tr>
+<tr><td><strong>6.07 Odpowiedzialność</strong></td><td>kompetencja i dbałość o godność uczestników; odpowiedzialność także za badania nadzorowane; asystenci robią tylko to, do czego są przeszkoleni; konsultacja z rzeczoznawcami od badanej populacji</td></tr>
+<tr><td><strong>6.08 Zgodność z prawem</strong></td><td>badanie zgodne z prawem i standardami profesjonalnymi</td></tr>
+<tr><td><strong>6.09 Aprobata instytucjonalna</strong></td><td>informacja o projekcie i zgoda instytucji, w której odbywa się badanie</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>IRB</strong> (Institutional Review Boards): oceniają ochronę praw i dobra uczestników. Co najmniej <strong>5 osób</strong> z różnych dziedzin, naukowcy i nienaukowcy, przynajmniej jedna osoba spoza instytucji. Mogą projekt przyjąć, odrzucić lub nakazać zmiany.</li>
+<li><strong>IACUC</strong> (komitety ds. opieki i wykorzystywania zwierząt): co najmniej naukowiec, weterynarz i osoba spoza instytucji; oceniają procedury, pomieszczenia i szkolenie personelu.</li>
+<li>Złamanie przepisów grozi zakazem prowadzenia badań przez instytucję, utratą dotacji lub grzywną.</li>
+</ul>
+</div>
+</details><div class="st-check"><button data-check="metodologia/wyklad-8-fiszki:704e6970,metodologia/wyklad-8-fiszki:c66c835f" data-title="Obowiązki naukowca i nadzór nad badaniami" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>2 pytania</span></span></button></div>
+<!-- 2 -->
+<h2 id="s2">Bilans zagrożeń i korzyści</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> decyzja „czy warto przeprowadzić badanie?” to <strong>subiektywna</strong> ocena kosztów i zysków dla uczestników i społeczeństwa, a nie równanie. Zagrożenia: <strong>fizyczne, psychiczne (stres), społeczne</strong> (ujawnienie informacji). <strong>Zagrożenie minimalne</strong> to ryzyko nie większe niż w codziennym życiu lub rutynowych testach.</p>
+<figure class="sch">
+<div class="sch-balance"><div class="neg"><b>Zagrożenia</b><ul><li>obrażenia fizyczne</li><li>krzywda psychiczna, stres (np. symulowany dym w poczekalni)</li><li>krzywda społeczna: ujawnienie danych o inteligencji, osobowości, poglądach, seksualności</li></ul></div><div aria-hidden="true" class="mid">⚖</div><div class="pos"><b>Korzyści</b><ul><li>dla uczestnika (np. skuteczne leczenie)</li><li>dla społeczeństwa: zrozumienie agresji, zaburzeń jedzenia, samobójstw</li><li>szansa na ważne, interpretowalne wyniki (jakość badania)</li></ul></div></div>
+<p class="sch-note">Bilans ocenia najpierw główny badacz, ale decyzja należy do kompetentnych osób <strong>niezaangażowanych</strong> w badanie (komisja etyczna, IRB).</p>
+</figure>
+<details class="sec" open="">
+<summary>Od czego zależy bilans <span class="src">Shaughnessy, s. 64–65</span></summary>
+<div class="body">
+<ul>
+<li>Najważniejsze: <strong>natura zagrożeń</strong>, znaczenie przewidywanych zysków, naukowa i społeczna wartość badania (Fisher i Fryberg, 1994). Gdy korzyści są jasne i bezpośrednie, dopuszczalne jest większe ryzyko.</li>
+<li><strong>Jakość badania też jest kwestią etyczną.</strong> Rosenthal: badanie o wyższej jakości naukowej lepiej broni się etycznie; badanie, które przez kiepską jakość nie może przynieść niczego dobrego, marnuje czas i wysiłek uczestników.</li>
+<li>Przed badaniem ryzykownym trzeba sprawdzić, czy nie ma <strong>mniej ryzykownych procedur</strong> i czy odpowiedzi nie dało już wcześniejsze badanie (przegląd literatury).</li>
+<li>Zrezygnowanie z badania też ma koszt: społeczeństwo traci wiedzę i szansę na poprawę ludzkiej kondycji.</li>
+</ul>
+</div>
+</details>
+<details class="sec" open="">
+<summary>Określanie i minimalizowanie zagrożeń <span class="src">Shaughnessy, s. 65–67</span></summary>
+<div class="body">
+<ul>
+<li><strong>Życie samo jest ryzykowne</strong> (droga do pracy, winda), więc ryzyko ocenia się na tle codzienności.</li>
+<li>Ryzyko zależy od <strong>uczestników</strong>: wbieganie po schodach jest groźne dla osób starszych, a dla młodych nie; osoby depresyjne mogą reagować na zadania niepożądanie.</li>
+<li>Częściej niż szkoda fizyczna grozi <strong>krzywda psychiczna lub społeczna</strong>. Nawet sam udział w badaniu bywa źródłem niepokoju: student uczący się listy sylab sądził, że psycholog bada jego stan umysłu.</li>
+<li><strong>Zagrożenie minimalne</strong>: prawdopodobieństwo i znaczenie szkody nie większe niż w codziennym życiu lub rutynowych testach (np. testy papier-ołówek z limitem czasu dla studentów). Gdy ryzyko jest większe niż minimalne, rośnie obowiązek troski o uczestników.</li>
+<li><strong>Minimalizowanie</strong>: poinformować, że zadania nie mierzą inteligencji; badania przesiewowe przed podaniem substancji; zastąpić eksperyment obserwacją, kwestionariuszem albo <strong>naturalnymi okolicznościami</strong> (Anderson, 1976: wywiady z właścicielami firm po powodzi; zachowania zadaniowe a stres układały się w odwrócone U).</li>
+<li><strong>Anonimowość</strong> (bez podpisu, losowe numery zamiast nazwisk), a gdy niemożliwa – <strong>dyskrecja</strong>: system kodowy, lista kluczy pod kluczem. Zwiększa też szczerość odpowiedzi.</li>
+</ul>
+<p><strong>Do przemyślenia (s. 68):</strong> wyłanianie studentów w nastroju depresyjnym; testy osiągnięć w domu starców; „wtargnięcie” rozzłoszczonego studenta na zajęcia (badanie świadków); 60 g alkoholu przed grą komputerową. Które przekraczają zagrożenie minimalne i jak je zmniejszyć?</p>
+</div>
+</details><div class="st-check"><button data-check="metodologia/wyklad-8-fiszki:1d12849d,metodologia/wyklad-8-fiszki:84c245df,metodologia/wyklad-8-fiszki:fb017f9a,metodologia/wyklad-8-fiszki:d631c3bd,metodologia/wyklad-8-fiszki:434e4561" data-title="Bilans zagrożeń i korzyści" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>5 pytań</span></span></button></div>
+<!-- 3 -->
+<h2 id="s3">Świadoma zgoda i prywatność</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> uczestnik zgadza się po otrzymaniu <strong>pełnych informacji</strong> o wszystkim, co może wpłynąć na jego decyzję, zgoda jest <strong>dobrowolna</strong> i można ją <strong>wycofać w każdej chwili</strong> bez konsekwencji. Za osoby niezdolne do zgody decydują opiekunowie (plus zgoda samej osoby na miarę możliwości). Prywatność to prawo do decydowania, jakie informacje o sobie ujawnić.</p>
+<details class="sec" open="">
+<summary>Standardy 6.10–6.14 <span class="src">Shaughnessy, s. 69–70</span></summary>
+<div class="body">
+<div class="tbl"><table>
+<thead><tr><th>Standard</th><th>Treść</th></tr></thead>
+<tbody>
+<tr><td><strong>6.10 Odpowiedzialność badacza</strong></td><td>umowa z uczestnikami określająca naturę badania i obowiązki stron (poza anonimowymi sondażami, obserwacją naturalną itp.)</td></tr>
+<tr><td><strong>6.11 Świadoma zgoda</strong></td><td>(a) zrozumiały język, zgoda udokumentowana; (b) informacja o naturze badania, dobrowolności, skutkach rezygnacji, ryzyku, dyskomforcie, granicach anonimowości, odpowiedzi na pytania; (c) szczególna ochrona studentów przed skutkami odmowy; (d) gdy udział daje punkty – <strong>alternatywa</strong> o podobnym nakładzie pracy; (e) osoby prawnie niezdolne: wyjaśnić cel, uzyskać ich zgodę i zgodę opiekuna</td></tr>
+<tr><td><strong>6.12 Zwolnienie ze zgody</strong></td><td>np. anonimowe kwestionariusze, obserwacja naturalna, analiza archiwów – po konsultacji z komisją i innymi badaczami</td></tr>
+<tr><td><strong>6.13 Nagrania</strong></td><td>zgoda na nagrywanie, chyba że to obserwacja miejsc publicznych i nagranie nie pozwala na identyfikację ani nie krzywdzi</td></tr>
+<tr><td><strong>6.14 Zachęty</strong></td><td>bez nadmiernych lub nieodpowiednich kwot i innych zachęt, które wywierałyby presję</td></tr>
+</tbody>
+</table></div>
+</div>
+</details>
+<details class="sec" open="">
+<summary>Trudne przypadki zgody <span class="src">Shaughnessy, s. 68–72</span></summary>
+<div class="body">
+<ul>
+<li><strong>Obowiązki uczestnika</strong>: także badany powinien zachowywać się właściwie (czytać instrukcje, nie kłamać). Taylor i Shepperd (1996): uczestnicy wymienili się informacjami pod nieobecność badacza i nie przyznali się do tego, co podważyło badanie.</li>
+<li><strong>Zgoda rodziców a trafność</strong>: dzieci, których rodzice nie zgodzili się na badanie, miały niższe osiągnięcia i były mniej popularne (Frame i Strauss, 1987), więc wyników nie można uogólnić na wszystkie dzieci.</li>
+<li><strong>Doktorantka i klinika planowania rodziny</strong>: pytanie rodziców o zgodę ujawniłoby, że nastolatki korzystają z kliniki. Rozwiązanie wypracowano z komitetem APA, ale <strong>ostateczna odpowiedzialność</strong> spoczywa na badaczu.</li>
+<li><strong>Presja</strong>: 5 dolarów za godzinę to rozsądna zachęta dla studenta, ale nie dla osoby w skrajnej biedzie (Kelman, 1972). Więźniowie mogą bać się, że odmowa zaszkodzi im przy skróceniu kary; rodzice – że nauczyciele gorzej potraktują dziecko.</li>
+<li>Pełne ujawnienie informacji bywa niemożliwe, bo zniweczyłoby manipulację (badania konformizmu). Tu zaczyna się problem maskowania.</li>
+<li>Formularz zgody (ramka 2.1): wiek 18+, dobrowolność, badacz i instytucja, cel, opis zadania i czasu, niedogodności, możliwość wycofania bez konsekwencji, sposób zapewnienia dyskrecji, korzyści lub wynagrodzenie, obietnica opisu wyników.</li>
+</ul>
+</div>
+</details>
+<details class="sec" open="">
+<summary>Prywatność: trzy wymiary Dienera i Crandalla <span class="src">Shaughnessy, s. 73–76</span></summary>
+<div class="body">
+<div class="tbl"><table>
+<thead><tr><th>Wymiar</th><th>Pytanie</th><th>Przykład</th></tr></thead>
+<tbody>
+<tr><td><strong>Poufność informacji</strong></td><td>jak drażliwe są dane?</td><td>życie seksualne, religia, przestępstwa vs typ zwycięzcy mistrzostw świata</td></tr>
+<tr><td><strong>Kontekst sytuacyjny</strong></td><td>czy sytuacja jest publiczna?</td><td>mecz to sytuacja publiczna; prowadzenie samochodu, publiczny prysznic, piknik – trudno rozstrzygnąć</td></tr>
+<tr><td><strong>Rozpowszechnienie</strong></td><td>w jakiej formie dane trafią do innych?</td><td>średnie i proporcje grupowe nie ujawniają jednostek</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>Najtrudniej, gdy jeden wymiar budzi wyraźny problem, a dwa pozostałe nie, albo gdy we wszystkich trzech problemy są drobne (zachowanie widzów w teatrze: miejsce publiczne, ale informacje mogą być poufne).</li>
+<li>Przy ukrytej obserwacji można po fakcie poprosić osoby o zgodę na wykorzystanie danych.</li>
+<li><strong>Badania nad AIDS</strong>: rejestry zachorowań mogą zostać ujawnione decyzją sądu, więc pełna dyskrecja bywa niemożliwa; potrzebna konsultacja, także z przedstawicielami grupy objętej ryzykiem.</li>
+<li><strong>Do przemyślenia (s. 75)</strong>: współpracownik liczy alkohol na spotkaniu koła studenckiego; badacz dołącza do drużyny bejsbolowej, by obserwować graczy; obserwatorzy ukryci w kabinach toalet; student z lornetką w kabinie projekcyjnej obserwuje ściąganie na egzaminie. Czy potrzebna jest zgoda?</li>
+</ul>
+</div>
+</details><div class="st-check"><button data-check="metodologia/wyklad-8-fiszki:7b730772,metodologia/wyklad-8-fiszki:ed7fea5f,metodologia/wyklad-8-fiszki:3f012ffc,metodologia/wyklad-8-fiszki:187d22a9,metodologia/wyklad-8-fiszki:badb0d48,metodologia/wyklad-8-fiszki:99701a38" data-title="Świadoma zgoda i prywatność" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>6 pytań</span></span></button></div>
+<!-- 4 -->
+<h2 id="s4">Maskowanie i wywiad poeksperymentalny</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> <strong>maskowanie</strong> (wprowadzanie w błąd) to ukrywanie lub fałszowanie informacji o badaniu; narusza zasadę świadomej zgody, ale w niektórych badaniach jest niezbędne. Dopuszczalne tylko, gdy uzasadnia je wartość badania i nie ma innej metody. <strong>Nigdy</strong> nie wolno w ten sposób skłaniać do udziału ani ukrywać ryzyka. Po badaniu obowiązkowe jest <strong>odkłamanie</strong> (debriefing).</p>
+<details class="sec" open="">
+<summary>Standard 6.15 i kryteria Kelmana <span class="src">Shaughnessy, s. 76–79</span></summary>
+<div class="body">
+<ul>
+<li><strong>6.15 (a)</strong> nie stosować maskowania, jeśli nie uzasadniają go wartości naukowe, edukacyjne lub praktyczne albo jeśli są równie skuteczne inne metody; <strong>(b)</strong> nie ukrywać informacji, które mogłyby wpłynąć na chęć udziału (ryzyko fizyczne, dyskomfort, przykre emocje); <strong>(c)</strong> ujawnić prawdę jak najwcześniej, najlepiej na koniec udziału, nie później niż po zakończeniu badania.</li>
+<li>Przykłady uzasadnionego maskowania: <strong>Rosenhan (1973)</strong> – badacze udawali pacjentów, by zbadać diagnozy psychiatryczne; <strong>Rosenthal (1966)</strong> – uczestnicy myśleli, że są pomocnikami badacza, a byli badanymi w eksperymencie nad oczekiwaniami eksperymentatora.</li>
+<li><strong>Kelman</strong>: przed maskowaniem rozważyć (1) znaczenie badania dla nauki, (2) dostępność innych metod, (3) szkodliwość maskowania (stopień oszukania i możliwa krzywda).</li>
+<li>Koszt dla samej metody: częste maskowanie sprawia, że badani przestają wierzyć instrukcjom (Epley i Huff, 1998: osoby poinformowane o maskowaniu były bardziej podejrzliwe). Świadkowie zastrzelenia studenta na kampusie nie interweniowali, bo myśleli, że to eksperyment psychologiczny.</li>
+<li><strong>Niezdradzanie hipotezy to nie oszustwo.</strong> Zwykle nie mówi się badanym, jakie hipotezy się sprawdza (np. grupa kontrolna mogłaby zacząć rywalizować z eksperymentalną); po badaniu wyjaśnia się cele.</li>
+</ul>
+</div>
+</details>
+<details class="sec">
+<summary>Spór o maskowanie: Baumrind i Milgram <span class="src">Shaughnessy, s. 80–81</span></summary>
+<div class="body">
+<div class="tbl"><table>
+<thead><tr><th>Baumrind (1985): przeciw</th><th>Milgram (1977): za</th></tr></thead>
+<tbody>
+<tr><td>maskowanie jest „nieetyczne, nieroztropne i nieuzasadnione naukowo”; podważa wiarę badanych we własne sądy i zaufanie do badaczy; stawia psychologów obok kłamców i szkodzi społecznemu zaufaniu do nauki</td><td>to „iluzja techniczna”, jak efekty dźwiękowe w radiu; w niektórych rolach odstępstwa od zasad są normalne (adwokat nie ujawnia winy klienta, lekarz bada ciało pacjenta); w interesie nauki psycholog może być w szczególnych sytuacjach zwolniony z zasady prawdomówności</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>Fisher i Fryberg (1994): spór dotyczy trzech zasad – <strong>korzyści</strong> (badanie ma przynosić dobro jednostkom i społeczeństwu), <strong>szacunku dla jednostki</strong> (traktowanie podmiotowe) i <strong>dyskrecji zawodowej</strong> (odpowiedzialność za dobrostan osób, które nam zaufały).</li>
+<li>Dane: przeciętnie badani nie reagują negatywnie na maskowanie (Christensen, 1988; Epley i Huff, 1998). Kimmel (1998): absolutny zakaz zatrzymałby wiele ważnych badań.</li>
+</ul>
+</div>
+</details>
+<details class="sec" open="">
+<summary>Obowiązki po badaniu: 6.16–6.19 i debriefing <span class="src">Shaughnessy, s. 81–84</span></summary>
+<div class="body">
+<ul>
+<li><strong>6.16</strong> informowanie o udostępnianiu i dalszym używaniu danych pozwalających na identyfikację; <strong>6.17</strong> minimalna ingerencja w życie badanych i ich środowisko; <strong>6.18</strong> okazja do poznania natury, wyników i wniosków badania oraz sprostowania błędnych przekonań; <strong>6.19</strong> dotrzymywanie zobowiązań wobec uczestników.</li>
+<li><strong>Cele wywiadu poeksperymentalnego</strong>: zredukować krzywdzące skutki i błędne przekonania, wyjaśnić powód maskowania, objaśnić badanie (problem, metoda, wyniki) i <strong>zostawić uczestnika z pozytywnymi odczuciami</strong>. Ma też wartość edukacyjną: studenci, którzy pisali raport o udziale w badaniu, oceniali je lepiej (Richardson i in., 1992).</li>
+<li><strong>Korzyść dla badacza</strong>: wiadomo, jak badani odebrali procedurę (np. czy w badaniu pamięci mimowolnej domyślali się testu), wychodzą na jaw niejasne instrukcje, pojawiają się pomysły na kolejne badania.</li>
+<li><strong>Jak prowadzić</strong>: nieformalnie, od pytań otwartych („Jak myślisz, czego dotyczyło to badanie?”) do bardziej szczegółowych, niesugerujących odpowiedzi. Badani chcą być pomocni i mogą ukrywać, że się czegoś domyślili, by „nie popsuć” badania (Orne, 1962).</li>
+</ul>
+</div>
+</details><div class="st-check"><button data-check="metodologia/wyklad-8-fiszki:9d9b6d88,metodologia/wyklad-8-fiszki:d7ff9588,metodologia/wyklad-8-fiszki:8a9e2a50,metodologia/wyklad-8-fiszki:fc9fe4f9,metodologia/wyklad-8-fiszki:9d827b3b,metodologia/wyklad-8-fiszki:29f09f80,metodologia/wyklad-8-fiszki:e7220768" data-title="Maskowanie i wywiad poeksperymentalny" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>7 pytań</span></span></button></div>
+<!-- 5 -->
+<h2 id="s5">Badania z udziałem zwierząt</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> zwierzęta (głównie gryzonie) służą badaniom, których nie można prowadzić na ludziach. Standard <strong>6.20</strong>: traktować je humanitarnie, zgodnie z prawem, pod nadzorem przeszkolonych osób; ból, stres i śmierć tylko wtedy, gdy nie ma innej procedury i uzasadnia to wartość badania; operacje w narkozie; uśmiercanie szybkie i bezbolesne.</p>
+<details class="sec">
+<summary>Argumenty i spór o status moralny <span class="src">Shaughnessy, s. 84–88</span></summary>
+<div class="body">
+<ul>
+<li>Zwierzęta wybiera się jako model ludzkich reakcji (szynszyle w badaniach słuchu, bo ich słuch przypomina ludzki). Badania nad stresem u zwierząt pomogły zrozumieć psychosomatyczne czynniki cukrzycy; prace Sperry’ego na kotach i małpach (podzielony mózg) pozwoliły leczyć padaczkę.</li>
+<li>Regulacje: inspekcje weterynaryjne, komitety IACUC oceniają ból, uśmiercanie, warunki i szkolenie oraz to, czy projekt nie może obyć się bez zwierząt.</li>
+<li>Fowler (APA): zarzut, że badania na zwierzętach nie mają zastosowań, można postawić każdym badaniom podstawowym. Feeney: restrykcje, koszty i ataki ekstremistów zniechęcają młodych badaczy.</li>
+<li><strong>Singer</strong>: powszechnie przyjmuje się dwie zasady – wszyscy ludzie mają równy status moralny, a status ludzi jest wyższy niż zwierząt; stąd przekonanie, że zdrowie ludzi stawia się wyżej niż cierpienie zwierząt.</li>
+</ul>
+</div>
+</details><div class="st-check"><button data-check="metodologia/wyklad-8-fiszki:010cfd24" data-title="Badania z udziałem zwierząt" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div>
+<!-- 6 -->
+<h2 id="s6">Publikacja wyników i decyzje etyczne</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> nie fabrykować i nie fałszować danych, prostować błędy, nie popełniać <strong>plagiatu</strong>, przyznawać autorstwo według <strong>wkładu merytorycznego</strong> (nie stanowiska), nie publikować starych danych jako nowych, udostępniać dane do weryfikacji. Decyzję etyczną podejmuje się w <strong>5 krokach</strong>.</p>
+<details class="sec" open="">
+<summary>Standardy 6.21–6.26 <span class="src">Shaughnessy, s. 88–90</span></summary>
+<div class="body">
+<div class="tbl"><table>
+<thead><tr><th>Standard</th><th>Treść</th></tr></thead>
+<tbody>
+<tr><td><strong>6.21 Prezentacja wyników</strong></td><td>nie fabrykować ani nie fałszować danych; odkryty istotny błąd prostować (errata, odwołanie)</td></tr>
+<tr><td><strong>6.22 Plagiat</strong></td><td>nie przedstawiać znaczącej części czyjejś pracy jako własnej</td></tr>
+<tr><td><strong>6.23 Autorstwo</strong></td><td>tylko za pracę wykonaną lub istotny wkład; kolejność odzwierciedla wkład, nie status (kierowanie instytutem nie daje autorstwa); mniejszy wkład – w przypisie; student pierwszym autorem, gdy artykuł opiera się głównie na jego pracy magisterskiej lub doktorskiej</td></tr>
+<tr><td><strong>6.24 Powielanie danych</strong></td><td>nie przedstawiać opublikowanych danych jako nowych (ponowna publikacja z adnotacją)</td></tr>
+<tr><td><strong>6.25 Udostępnianie danych</strong></td><td>udostępniać dane badaczom weryfikującym wyniki, z ochroną tożsamości uczestników</td></tr>
+<tr><td><strong>6.26 Recenzje</strong></td><td>recenzent zachowuje dyskrecję i szanuje prawa autorów</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>Czasopisma APA odrzucają ok. <strong>90%</strong> tekstów, najczęściej za błędy metodologiczne, statystyczne lub brak nowego wkładu.</li>
+<li>Kolejność autorów odzwierciedla <strong>ważność merytorycznego wkładu</strong>, a nie ilość czasu i energii.</li>
+</ul>
+</div>
+</details>
+<details class="sec" open="">
+<summary>Plagiat i cytowanie z drugiej ręki <span class="src">Shaughnessy, s. 90–91</span></summary>
+<div class="body">
+<ul>
+<li><strong>Plagiat</strong>: prezentowanie cudzych idei lub pracy bez jednoznacznego podania źródła. Bywa skutkiem niedopatrzenia (pomysł, który „przyszedł do głowy” po lekturze), ale <strong>niewiedza nie usprawiedliwia</strong>.</li>
+<li>„Znaczna część” cudzej pracy to nie kwestia ilości: może nią być nawet jedno słowo lub zwrot wyrażający kluczową myśl.</li>
+<li>Cytat dosłowny – w <strong>cudzysłowie</strong> ze źródłem.</li>
+<li><strong>Cytowanie z drugiej ręki</strong>: jeśli oryginał (np. Levine, 1990) nie był czytany, trzeba podać źródło, z którego się korzystało („cytuję za:”). Podanie samego Levine’a jest nieetyczne, bo czytelnik dostaje interpretację interpretacji.</li>
+</ul>
+</div>
+</details>
+<figure class="sch">
+<figcaption>Etapy podejmowania decyzji etycznych (Shaughnessy, s. 92–93)</figcaption>
+<ol class="sch-flow"><li><b>1. Zbierz fakty</b><span>procedura, uczestnicy, okoliczności</span></li><li><b>2. Wskaż kwestie etyczne</b><span>kodeks APA, zasady organizacji, prawo</span></li><li><b>3. Określ konsekwencje</b><span>dla uczestników, badaczy, instytucji, nauki i społeczeństwa</span></li><li><b>4. Rozważ alternatywy</b><span>inne metody i skutki każdej, także zaniechania</span></li><li class="hi"><b>5. Podejmij decyzję</b><span>oceniaj proces decyzji, nie własne zadowolenie</span></li></ol>
+</figure>
+<details class="sec">
+<summary>Projekty do dyskusji z końca rozdziału <span class="src">Shaughnessy, s. 95–97</span></summary>
+<div class="body">
+<ul>
+<li><strong>Projekt 1 (IRB)</strong>: 36 uczniów w wieku 16–18 lat w grupach po 4 dyskutuje pytania o alkohol; w grupie 0, 1 lub 2 pozorantów przekonuje, że picie i jazda po alkoholu to prywatna decyzja; dyskusje nagrywane bez wiedzy badanych, wyjaśnienie po badaniu. Kwestie: niepełnoletni, maskowanie, ukryte nagrywanie, wpływ na postawy wobec jazdy po alkoholu.</li>
+<li><strong>Projekt 2 (IACUC)</strong>: rezusy; grupa kontrolna – pozorowana operacja, grupa eksperymentalna – przecięcie części ciała migdałowatego, potem testy jedzenia, zachowań społecznych i reakcji emocjonalnych; zwierzęta z grupy eksperymentalnej uśmiercane do badania histologicznego.</li>
+<li>Autorzy celowo nie podają odpowiedzi: rozstrzygnięcie ma wynikać z dyskusji osób o różnym doświadczeniu.</li>
+</ul>
+</div>
+</details>
+<p class="sch-part">B. Model ex post facto (EPF)</p><div class="st-check"><button data-check="metodologia/wyklad-8-fiszki:1d09a232,metodologia/wyklad-8-fiszki:eddaf598,metodologia/wyklad-8-fiszki:37384af2" data-title="Publikacja wyników i decyzje etyczne" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>3 pytania</span></span></button></div>
+<!-- 7 -->
+<h2 id="s7">Model ex post facto</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> w modelu <strong>E</strong> badacz manipuluje zmienną niezależną i patrzy na zmiany zależnej. W <strong>EPF</strong> kolejność jest odwrócona: zmienna zależna Y już ma określone wartości, a badacz <strong>po fakcie</strong> szuka zmiennych niezależnych, które już zadziałały (czasem dawno). Stosuje się go, gdy eksperyment jest niemożliwy lub nieetyczny. To „najuboższy” model, ale daje użyteczną wiedzę (Bandura i Walters; Adorno i in.).</p>
+<figure class="sch">
+<div class="sch-matrix" style="grid-template-columns:auto 1fr 1fr">
+<div class="ax"></div><div class="ax">EPF-E (eksploracyjna)</div><div class="ax">EPF-K (konfirmacyjna)</div>
+<div class="ax">Pytanie</div><div class="c">jakie zmienne niezależne są istotne dla Y?</div><div class="c">czy zmienna X<sub>j</sub> z hipotezy wpływa na Y?</div>
+<div class="ax">Kroki wstępne</div><div class="c">grupy wg Y, populacja, wywiady, kodowanie</div><div class="c">te same + hipoteza rozpisana na kryteria</div>
+<div class="ax">Analiza</div><div class="c">związek &gt; próg? → pozorny? → zbiór zmiennych istotnych → ich hierarchia</div><div class="c">kryterium różnicuje? → pozorny? → <b>stopień potwierdzenia</b></div>
+</div>
+<figcaption>Dwie odmiany modelu EPF (Brzeziński, rys. 14.2 i 14.3).</figcaption>
+</figure>
+<details class="sec" open="">
+<summary>Kroki odmiany eksploracyjnej <span class="src">Brzeziński, s. 432–438</span></summary>
+<div class="body">
+<ol>
+<li><strong>Operacjonalizacja Y i dobór grup.</strong> Na kontinuum Y wyróżnia się co najmniej dwa podzbiory wartości: zwykle <strong>grupy skrajne</strong> (łatwiej wychwycić słabsze wpływy, ale środek kontinuum zostaje niewykorzystany) albo kilka grup rozłożonych równomiernie wzdłuż całego kontinuum (korzystniejsze). Dychotomizacja Y (np. w punkcie mediany) <strong>traci informację</strong> o stopniu zróżnicowania wpływów.</li>
+<li><strong>Populacja.</strong> Badacz ustala zakres uogólniania i kontroluje zmienne opisujące populację (<strong>metryczkowe</strong>) przez ustalenie stałego podzakresu ich wartości. Wniosek trzeba wtedy opatrzyć klauzulą „tylko dla osób, dla których X przyjmuje wartości z podzakresu…”.</li>
+<li><strong>Wywiady i kodowanie.</strong> Zmienne niezależne można zidentyfikować tylko przez wywiady (najlepiej ustrukturowane) z badanymi i osobami z ich otoczenia. Dane jakościowe przekłada się na liczby za pomocą skal szacunkowych; robią to co najmniej <strong>dwie</strong> przeszkolone osoby – sędziowie kompetentni.</li>
+<li><strong>Pytanie 1: czy siła związku przekracza próg?</strong> Wskaźnik siły związku (<strong>lambda Goodmana-Kruskala</strong>; przy tabeli 2×2 <strong>Q Kendalla</strong>, istotność testem χ² przy df = 1). Próg ustala badacz: tym wyższy, im większe społeczne koszty pomyłki. To pierwsze sito selekcyjne.</li>
+<li><strong>Pytanie 2: czy zależność jest rzeczywista, a nie pozorna?</strong> Wprowadza się trzecią zmienną Z. Zależność X–Y jest <strong>pozorna</strong>, gdy Z wiąże się z X i poprzedza X, Z wiąże się z Y i poprzedza Y, a związek X–Y <strong>znika</strong> w podgrupach wyróżnionych według Z (reguły S. Nowaka). Analiza ex post zbliża się do eksperymentu, wprowadzając kontrolę <strong>w toku analizy</strong>, nie przy zbieraniu danych.</li>
+<li><strong>Pytanie 3:</strong> do obrazu przestrzeni zmiennych istotnych O(P<sub>Y</sub>) wchodzą zmienne powyżej progu i niebędące w zależności pozornej.</li>
+<li><strong>Pytanie 4:</strong> porządkuje się je według wysokości lambda lub Q – to struktura O(S<sub>Y</sub>).</li>
+</ol>
+<p><strong>Dlaczego lambda, a nie wskaźniki z χ²</strong> (C Pearsona, V Cramera, T Czuprowa)? Lambda opiera się na zasadzie <strong>optymalnej predykcji</strong>: λ = 0,86 znaczy, że znając X popełniamy o 86% mniej błędów w przewidywaniu Y niż bez tej wiedzy.</p>
+</div>
+</details>
+<details class="sec">
+<summary>Odmiana konfirmacyjna i przykłady badań <span class="src">Brzeziński, s. 438–442</span></summary>
+<div class="body">
+<ul>
+<li><strong>Bandura i Walters (1968)</strong>, agresja u dorastających chłopców: kontrola zmiennych przez stały podzakres – tylko chłopcy o przeciętnej lub wyższej inteligencji, z pełnych rodzin, z rodzicami o stałym zatrudnieniu, z okolic bez biedy i wysokiej przestępczości. Wnioski dotyczą więc tylko takiej populacji.</li>
+<li><strong>Szustrowa (1972)</strong>: hipoteza, że egocentryczne zachowanie wiąże się z wrogością i odrzuceniem albo nadmierną czułością i opiekuńczością rodziców; uszczegółowiona listą informacji do zebrania (częstość okazywania uczuć, akceptacja, porównanie z rodzeństwem, wspólne zabawy).</li>
+<li><strong>Decyzja w EPF-K</strong>: im więcej kryteriów przejdzie obie fazy analizy, tym silniejsze potwierdzenie; gdy część – potwierdzenie częściowe; gdy tylko kilka mało ważnych – trudno mówić o potwierdzeniu. <strong>Silne potwierdzenie daje tylko dobrze kontrolowany eksperyment.</strong></li>
+<li><strong>Osobowość autorytarna (Adorno i in.)</strong>: celowy (nie losowy) dobór dwóch grup skrajnych na skalach antysemityzmu (AS) i etnocentryzmu (E); wywiady kliniczne oceniane w ok. 100 kategoriach. Różnicowały m.in. idealizowanie rodziców, moralne potępianie innych, autogloryfikacja, nacisk na konwencjonalną moralność; nie różnicowały liczba rodzeństwa, kolejność urodzenia, śmierć lub rozwód rodziców.</li>
+</ul>
+</div>
+</details>
+<details class="sec" open="">
+<summary>Wywiad, sędziowie i skale szacunkowe <span class="src">Brzeziński, s. 442–449</span></summary>
+<div class="body">
+<p>Wywiad nie jest tak rzetelny jak wystandaryzowany test (mechanizmy obronne, aprobata społeczna, kompetencje prowadzącego), ale w EPF nie ma innego źródła. Dlatego zaleca się wywiad <strong>standaryzowany</strong>, bliższy kwestionariuszowi niż swobodnej rozmowie: zmniejsza wariancję między prowadzącymi i daje porównywalne odpowiedzi (Bandura i Walters: 43 i 40 pytań).</p>
+<div class="tbl"><table>
+<thead><tr><th>Przykazanie</th><th>Dlaczego</th></tr></thead>
+<tbody>
+<tr><td>Badacz znający hipotezy <strong>nie prowadzi</strong> wywiadu.</td><td>efekt oczekiwań interpersonalnych badacza (Rosenthal); zwolennik danego paradygmatu „mimo woli” wychwytuje inne treści</td></tr>
+<tr><td>Prowadzący wywiad <strong>nie kwantyfikuje</strong> odpowiedzi.</td><td>mógłby „podrasować” dane intuicją i informacjami niewerbalnymi; trzeba oddzielić zbieranie danych od ich przetwarzania</td></tr>
+<tr><td>Przekładu na liczby dokonują niezależnie <strong>co najmniej dwaj sędziowie kompetentni</strong> (nie badacz i nie prowadzący wywiady).</td><td>zgodność sędziów jest miarą rzetelności skali</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Trening sędziów (Ryans, 1960)</strong>: omówienie zasad i narzędzi → samodzielne zapoznanie się → wspólne próbne obserwacje i niezależne oszacowania → porównanie i dyskusja → powtórka → na koniec obserwacja tych samych osób w różnym czasie. Zgodność z instruktorem 0,80–0,90.</li>
+<li><strong>Skale szacunkowe</strong>: numeryczne, graficzne, z wymuszonym wyborem, skumulowanych ocen; w EPF najlepsze dwie pierwsze, najlepiej z <strong>dokładnie opisanymi wszystkimi punktami</strong> (np. skala 29 Bandury i Waltersa: punitywność rodzica wobec chęci spędzania z nim czasu, od 1 „nie występuje” do 5 „w wielu wypadkach stosuje kary”).</li>
+<li><strong>Rzetelność skali</strong> = zgodność sędziów: dwaj – korelacja (np. tau Kendalla), trzech i więcej – <strong>W Kendalla</strong>. Skale o niskiej zgodności się odrzuca; Ryans akceptował 0,80.</li>
+</ul>
+</div>
+</details>
+<details class="sec" open="">
+<summary>Wady i zalety EPF <span class="src">Brzeziński, s. 449–452</span></summary>
+<div class="body">
+<div class="tbl"><table>
+<thead><tr><th>Wady</th><th>Zalety</th></tr></thead>
+<tbody>
+<tr><td>brak manipulacji i randomizacji; X zadziałało w przeszłości, a jego wpływ mogły przykryć późniejsze zmienne lub interakcje; „grube” metody (wywiady, skale) z dużą wariancją błędu; ryzyko uznania za istotny tylko <strong>korelatu</strong> zmiennej istotnej; celowy dobór grup z dużej, wstępnie przebadanej próby; częste porównania procentów z progiem „dostatecznie duża różnica”</td><td>pozwala badać to, czego nie wolno lub nie da się manipulować (nie można losowo umieścić dzieci w skrajnej izolacji społecznej); Kerlinger: inteligencja, zdolności, wychowanie w rodzinie czy atmosfera szkoły są niemanipulowalne, więc wiele ważnych problemów można badać tylko ex post</td></tr>
+</tbody>
+</table></div>
+<p>Typowy test w EPF to <strong>χ²</strong>, a siłę związku opisują φ, Q Kendalla lub lambda.</p>
+</div>
+</details>
+<p class="sch-part">C. Rzetelność i błąd standardowy</p><div class="st-check"><button data-check="metodologia/wyklad-8-fiszki:2ff68e9b,metodologia/wyklad-8-fiszki:3cbc2c28,metodologia/wyklad-8-fiszki:59c8a0b3" data-title="Model ex post facto" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>3 pytania</span></span></button></div>
+<!-- 8 -->
+<h2 id="s8">Rzetelność w klasycznej teorii testów</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> rzetelność to <strong>dokładność pomiaru</strong>. Model Gulliksena: <strong>wynik otrzymany = wynik prawdziwy + błąd</strong>. Rzetelność r<sub>tt</sub> to stosunek wariancji prawdziwej do otrzymanej, czyli 1 − var<sub>e</sub>/var<sub>t</sub>. Z niej liczy się <strong>błąd standardowy pomiaru</strong> SEM = SD·√(1 − r<sub>tt</sub>), a z SEM – przedział ufności dla wyniku prawdziwego.</p>
+<figure class="sch">
+<ol class="sch-flow"><li><b>X<sub>t</sub> = X<sub>∞</sub> + X<sub>e</sub></b><span>wynik otrzymany = prawdziwy + błąd</span></li><li><b>var<sub>t</sub> = var<sub>∞</sub> + var<sub>e</sub></b><span>bo błąd nie koreluje z wynikiem prawdziwym</span></li><li><b>r<sub>tt</sub> = var<sub>∞</sub> / var<sub>t</sub> = 1 − var<sub>e</sub> / var<sub>t</sub></b><span>udział wariancji prawdziwej</span></li><li class="hi"><b>SEM = SD<sub>t</sub> · √(1 − r<sub>tt</sub>)</b><span>błąd standardowy pomiaru</span></li></ol>
+</figure>
+<details class="sec" open="">
+<summary>Test, wynik prawdziwy i założenia <span class="src">Brzeziński, s. 455–461</span></summary>
+<div class="body">
+<ul>
+<li><strong>Test psychologiczny</strong> (Choynowski): zbiór pytań lub sytuacji wywołujących obserwowalne reakcje, będące w miarę możności <strong>reprezentatywnymi próbkami zachowania</strong>. Podstawowe kryteria: <strong>rzetelność</strong> i <strong>trafność</strong>; do tego obiektywność, standaryzacja, normalizacja i wysoka moc dyskryminacyjna pozycji. Posługiwać się testami może tylko psycholog, bo wynik trzeba osadzić w teorii psychologicznej.</li>
+<li><strong>Wynik prawdziwy</strong>: granica średniej wyników osoby w nieskończenie wielu testach równoległych (Gulliksen) albo wynik w idealnych warunkach idealnym narzędziem (Guilford). Błąd to wartość dodatnia lub ujemna zależna od warunków konkretnego badania.</li>
+<li><strong>Trzy założenia Gulliksena</strong>: (1) średnia błędów = 0; (2) korelacja wyniku prawdziwego z błędem = 0; (3) korelacja błędów dwóch testów równoległych = 0. Z (1) wynika, że średnia wyników otrzymanych równa się średniej prawdziwych; z (2), że wariancje się sumują.</li>
+<li><strong>Reguła maksyminowa</strong>: var<sub>t</sub> → max, var<sub>e</sub> → min. Zmienność wyników ma odzwierciedlać różnice indywidualne, nie błąd (np. niejasne sformułowania pozycji).</li>
+<li>Model klasyczny jest najstarszy, ale na nim opierają się m.in. skale Wechslera, MMPI, 16 PF, kwestionariusze Eysencka, STAI. Nowsze: Lord i Novick, teoria uniwersalizacji Cronbacha, IRT.</li>
+</ul>
+</div>
+</details>
+<details class="sec">
+<summary>Pięć błędów standardowych <span class="src">Brzeziński, s. 461–463</span></summary>
+<div class="body">
+<div class="tbl"><table>
+<thead><tr><th>Błąd</th><th>Czego dotyczy</th></tr></thead>
+<tbody>
+<tr><td><strong>SEM</strong> – pomiaru wyniku otrzymanego</td><td>odchylenie standardowe różnic X<sub>t</sub> − X<sub>∞</sub>; SEM = SD<sub>t</sub>√(1 − r<sub>tt</sub>); najczęściej liczony</td></tr>
+<tr><td><strong>SEE</strong> – estymacji wyniku prawdziwego</td><td>niedokładność odtworzenia wyniku prawdziwego z oszacowania; SEE = SEM·√r<sub>tt</sub></td></tr>
+<tr><td><strong>SEM<sub>∞</sub></strong> – pomiaru wyniku prawdziwego</td><td>rozrzut oszacowań u osób o identycznym wyniku prawdziwym; = r<sub>tt</sub>·SEM</td></tr>
+<tr><td><strong>SEP</strong> – prognozy</td><td>przewidywanie wyniku w teście równoległym z wyniku w danym teście</td></tr>
+<tr><td><strong>SES</strong> – zastąpienia</td><td>przyjęcie, że wynik w teście równoległym równa się wynikowi w danym teście; SES = SEM·√2</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>Przy r<sub>tt</sub> &lt; 1 (symulacja Machowskiego): <strong>SEM<sub>∞</sub> &lt; SEE &lt; SEM &lt; SEP &lt; SES</strong>. Przy idealnej rzetelności wszystkie wynoszą zero.</li>
+<li>SEM, SEP i SES rosną, gdy rzetelność spada; SEE jest największy przy r<sub>tt</sub> = 0,5.</li>
+<li>Machowski: <strong>r<sub>tt</sub> = 0,5 to dolna dopuszczalna granica rzetelności</strong>, i ma to uzasadnienie teoretyczne, a nie „magiczne”.</li>
+</ul>
+</div>
+</details>
+<details class="sec" open="">
+<summary>Estymacja punktowa i przedziałowa wyniku prawdziwego <span class="src">Brzeziński, s. 464–466</span></summary>
+<div class="body">
+<ul>
+<li><strong>Punktowa</strong> (regresja liniowa): X′<sub>∞</sub> = r<sub>tt</sub>·X<sub>t</sub> + (1 − r<sub>tt</sub>)·M. Gdy r<sub>tt</sub> = 1, oszacowanie = wynik otrzymany; gdy r<sub>tt</sub> = 0, oszacowanie = średnia. Wynik poniżej średniej daje oszacowanie wyższe od otrzymanego, a wynik powyżej średniej – niższe (<strong>przesunięcie ku średniej</strong>). Nie wiadomo jednak, o ile wynik różni się od prawdziwego, dlatego woli się estymację przedziałową.</li>
+<li><strong>Przedziałowa</strong>: potrzebne są wynik otrzymany, rzetelność i błąd standardowy. W praktyce buduje się przedział <strong>wokół wyniku otrzymanego</strong>: X<sub>t</sub> ± z·SEM. Psychometrzy (Nunnally, Machowski) zalecają przedział <strong>wokół oszacowanego wyniku prawdziwego</strong>: X′<sub>∞</sub> ± z·SEE (dla r<sub>tt</sub> &gt; 0,5), bo wśród wysokich wyników przeważają dodatnie błędy, a wśród niskich ujemne.</li>
+<li>Różnica jest zwykle mała: dla skali neurotyczności MPI (r<sub>tt</sub> = 0,88, SEM = 4) przedział 95% wyniósł 22–37 pkt wokół wyniku otrzymanego i 22–38 pkt wokół oszacowanego wyniku prawdziwego (Choynowski).</li>
+<li><strong>Precyzja a pewność</strong>: wyższy poziom ufności (99%, z = 2,58) daje dłuższy przedział; krótszy (68%, z = 1) jest precyzyjniejszy, ale mniej pewny. Gdy wynik nie grozi osobie przykrymi skutkami lub badanie jest pilotażowe, można wybrać krótszy przedział; przy 68% wystarczy dodać i odjąć jeden SEM.</li>
+<li>Poziomy i z: 0,68 – 1,00; 0,85 – 1,44; 0,90 – 1,64; 0,95 – 1,96; 0,99 – 2,58; 0,999 – 3,29. Standard APA: interpretować raczej <strong>przedziały ufności</strong> niż pojedyncze wartości.</li>
+</ul>
+</div>
+</details><div class="st-check"><button data-check="metodologia/wyklad-8-fiszki:301733e1,metodologia/wyklad-8-fiszki:1ef46781" data-title="Rzetelność w klasycznej teorii testów" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>2 pytania</span></span></button></div>
+<!-- 9 -->
+<h2 id="s9">Metody szacowania rzetelności</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> sześć grup metod: <strong>test-retest</strong>, <strong>formy równoległe</strong>, <strong>połówkowa</strong>, <strong>zgodność wewnętrzna</strong> (KR-20, KR-21, alfa Cronbacha), związek pozycji z wynikiem ogólnym, <strong>zgodność sędziów</strong>. Żadna nie jest uniwersalna, a pełne badanie rzetelności wymaga kilku uzupełniających się metod, nie jednego współczynnika z programu.</p>
+<details class="sec" open="">
+<summary>Sześć grup metod <span class="src">Brzeziński, s. 466–468</span></summary>
+<div class="body">
+<div class="tbl"><table>
+<thead><tr><th>Metoda</th><th>Na czym polega</th><th>Uwagi</th></tr></thead>
+<tbody>
+<tr><td><strong>1. Test-retest</strong></td><td>dwukrotne badanie tym samym testem; korelacja wyników</td><td>zaraz po sobie – <strong>wiarygodność</strong>; po przerwie – <strong>stabilność bezwzględna</strong> (stałość). Zawodne: pamięć, wprawa, zmęczenie, brak standardu przerwy</td></tr>
+<tr><td><strong>2. Formy równoległe</strong></td><td>dwie równoważne wersje testu</td><td>równe średnie, wariancje i interkorelacje pozycji (i ta sama korelacja z kryterium); badanie z przerwą (stabilność względna) daje dolną granicę rzetelności – metoda „najostrożniejsza” (Choynowski)</td></tr>
+<tr><td><strong>3. Połówkowa</strong></td><td>korelacja dwóch połówek testu + korekta</td><td>zwykle pozycje parzyste i nieparzyste (odd-even); tylko testy mocy i jednorodne</td></tr>
+<tr><td><strong>4. Zgodność wewnętrzna</strong></td><td>statystyczne właściwości pozycji</td><td>KR-20, KR-21, alfa Cronbacha, Hoyt (ANOVA); nie dla testów szybkości</td></tr>
+<tr><td><strong>5. Związek pozycji z wynikiem ogólnym</strong></td><td>np. Spearman-Brown dla narzędzia jednorodnego</td><td>zakłada jednorodność czynnikową</td></tr>
+<tr><td><strong>6. Zgodność sędziów</strong></td><td>oceny kilku sędziów kompetentnych</td><td>W Kendalla, analiza wariancji</td></tr>
+</tbody>
+</table></div>
+</div>
+</details>
+<details class="sec" open="">
+<summary>Test-retest i formy równoległe: dlaczego zawodne <span class="src">Brzeziński, s. 468–470</span></summary>
+<div class="body">
+<ul>
+<li>Im krótsza przerwa, tym wyższa korelacja – zwłaszcza w testach angażujących pamięć. Przykład: student nie zna roku publikacji artykułu Cronbacha o alfie, sprawdza w domu, że to <strong>1951</strong>, i w retescie po dwóch tygodniach odpowiada dobrze.</li>
+<li>Wynik zależy więc od decyzji badacza (kiedy powtórzyć), od pamięci badanego i od niemożności odtworzenia warunków. APA: pamięć staje się <strong>systematycznym źródłem wariancji</strong>, a korelacja może wyjść wyższa niż przy formach równoległych.</li>
+<li>Test-retest bez przerwy ma sens, gdy pamięć nie gra roli (np. czas reakcji).</li>
+<li>Przy formach równoległych dochodzi wariancja wynikająca z <strong>różnej treści pozycji</strong>. Pozycje powinny być losowane z dużej puli; dopasowywanie pozycji parami lub przeredagowanie sztucznie zawyża rzetelność.</li>
+</ul>
+</div>
+</details>
+<details class="sec" open="">
+<summary>Metoda połówkowa i wzory <span class="src">Brzeziński, s. 471–472</span></summary>
+<div class="body">
+<ul>
+<li>Połówki muszą być podobne pod względem trudności, wariancji i treści, więc traktuje się je jak testy równoległe. Po uporządkowaniu pozycji według trudności dzieli się je na nieparzyste i parzyste; w teście heterogenicznym – parami według trudności i treści.</li>
+<li><strong>Nie dzieli się</strong> na pierwsze i drugie 50% pozycji (pierwsza połowa bywa łatwiejsza). Metoda <strong>nie nadaje się do testów szybkości</strong> (nie wszyscy dojdą do tych samych pozycji) ani do testów niejednorodnych treściowo.</li>
+<li><strong>Spearman-Brown</strong>: r<sub>tt</sub> = 2r<sub>oe</sub> / (1 + r<sub>oe</sub>), gdzie r<sub>oe</sub> – korelacja połówek (współczynnik równoważności międzypołówkowej).</li>
+<li><strong>Rulon</strong> (bez założenia równych wariancji połówek): r<sub>tt</sub> = 1 − var<sub>d</sub> / var<sub>c</sub> (wariancja różnic połówek / wariancja całego testu). <strong>Guttman</strong>: r<sub>tt</sub> = 2[1 − (var<sub>o</sub> + var<sub>e</sub>) / var<sub>c</sub>]. Według Cronbacha te dwa wzory dają najlepsze oszacowanie.</li>
+</ul>
+</div>
+</details>
+<details class="sec" open="">
+<summary>Zgodność wewnętrzna: KR-20, KR-21, alfa Cronbacha <span class="src">Brzeziński, s. 473–475</span></summary>
+<div class="body">
+<ul>
+<li><strong>Zgodność wewnętrzna</strong>: stopień, w jakim test jest „czystą miarą” zmiennej i pozycje mierzą to samo co wynik ogólny. Jest wyższa, gdy (Guilford): korelacje między zadaniami są wysokie, wariancja zadań jest duża (największa przy p = 0,50) i zadania mają podobną trudność.</li>
+<li>APA zaleca liczenie zgodności wewnętrznej dla każdego testu (poza testami szybkości), ale <strong>nie zastępuje ona</strong> innych miar.</li>
+<li><strong>KR-20</strong> (Kuder i Richardson, 1937): test dzielony na n części, czyli pojedyncze pozycje punktowane 0–1; zakłada równoległość pozycji. Wariancja pozycji = p·q, maksymalna przy p = q = 0,5 (0,25). KR-20 = n/(n − 1) · (1 − Σp<sub>i</sub>q<sub>i</sub> / var<sub>c</sub>).</li>
+<li><strong>KR-21</strong>: gdy trudność poszczególnych pozycji jest nieznana i można przyjąć, że jest zbliżona (Σp<sub>i</sub>q<sub>i</sub> zastępuje n·p̄q̄).</li>
+<li>Słabości: obciążone wyniki dla <strong>krótkich testów</strong> (9–18 pozycji) z wysokimi interkorelacjami (Brogden); nie stosować przy limicie czasu. Ferguson rozszerzył KR-20 na pozycje wielokategorialne.</li>
+<li><strong>Alfa Cronbacha (1951)</strong>: uogólnienie KR-20 na pozycje punktowane dowolnie (np. „tak – nie wiem – nie”, skale zgody), stosowane w skalach postaw i kwestionariuszach osobowości: α = n/(n − 1) · (1 − Σvar<sub>i</sub> / var<sub>c</sub>).</li>
+</ul>
+<p class="sch-note">Brzeziński przestrzega: zbadanie rzetelności nie polega na wpisaniu danych do programu i odczytaniu jednego dostępnego współczynnika (w SPSS – alfy Cronbacha).</p>
+</div>
+</details><div class="st-check"><button data-check="metodologia/wyklad-8-fiszki:c14c67c2,metodologia/wyklad-8-fiszki:23d8b6fc,metodologia/wyklad-8-fiszki:8dbdbaa2" data-title="Metody szacowania rzetelności" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>3 pytania</span></span></button></div>
+<div class="st-check unit"><button data-check="metodologia/wyklad-8-fiszki:704e6970,metodologia/wyklad-8-fiszki:c66c835f,metodologia/wyklad-8-fiszki:1d12849d,metodologia/wyklad-8-fiszki:84c245df,metodologia/wyklad-8-fiszki:fb017f9a,metodologia/wyklad-8-fiszki:d631c3bd,metodologia/wyklad-8-fiszki:434e4561,metodologia/wyklad-8-fiszki:7b730772,metodologia/wyklad-8-fiszki:ed7fea5f,metodologia/wyklad-8-fiszki:3f012ffc,metodologia/wyklad-8-fiszki:187d22a9,metodologia/wyklad-8-fiszki:badb0d48,metodologia/wyklad-8-fiszki:99701a38,metodologia/wyklad-8-fiszki:9d9b6d88,metodologia/wyklad-8-fiszki:d7ff9588,metodologia/wyklad-8-fiszki:8a9e2a50,metodologia/wyklad-8-fiszki:fc9fe4f9,metodologia/wyklad-8-fiszki:9d827b3b,metodologia/wyklad-8-fiszki:29f09f80,metodologia/wyklad-8-fiszki:e7220768,metodologia/wyklad-8-fiszki:010cfd24,metodologia/wyklad-8-fiszki:1d09a232,metodologia/wyklad-8-fiszki:eddaf598,metodologia/wyklad-8-fiszki:37384af2,metodologia/wyklad-8-fiszki:2ff68e9b,metodologia/wyklad-8-fiszki:3cbc2c28,metodologia/wyklad-8-fiszki:59c8a0b3,metodologia/wyklad-8-fiszki:301733e1,metodologia/wyklad-8-fiszki:1ef46781,metodologia/wyklad-8-fiszki:c14c67c2,metodologia/wyklad-8-fiszki:23d8b6fc,metodologia/wyklad-8-fiszki:8dbdbaa2" data-title="Wykład 8" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź cały wykład</b><span>32 pytania</span></span></button></div><footer class="sources">
+<p>Shaughnessy, J. J., Zechmeister, E. B. i Zechmeister, J. S. (2002). <em>Metody badawcze w psychologii</em> (rozdz. 2: Etyka badań psychologicznych, s. 59–100). GWP.</p>
+<p>Brzeziński, J. <em>Metodologia badań psychologicznych</em> (rozdz. 14: Model ex post facto; rozdz. 15: Rzetelność i błąd standardowy, s. 431–475). PWN.</p>
+</footer>
+</main>
+</div>
+<script src="../assets/srs.js?v=304c63b2"></script><script src="../assets/flashcards.js?v=76b8deb4"></script><script src="cards.js?v=0e01c86d"></script><script src="../assets/check.js?v=23cf51fb"></script><script data-back="./" data-back-label="Metodologia" data-home="../" data-title="Wykład 8" src="../assets/reader.js?v=ac31faef"></script>
+<script src="../assets/pro.js?v=a4b6b162"></script>
+<script src="../assets/sesja.js?v=90983177"></script>
+<script src="../assets/glossary-index.js?v=40861600"></script>
+<script src="../assets/pojecia.js?v=35bf4e0d"></script>
+<script src="../assets/czytanie.js?v=007bd1ac"></script>
+</body>
+</html>

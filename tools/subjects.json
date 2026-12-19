@@ -253,6 +253,19 @@
         "plan": []
       },
       {
+        "key": "wyklad-8",
+        "kind": "wyk",
+        "label": "Wykład 8",
+        "file": "wyklad-8.html",
+        "title": "Etyka badań, model ex post facto, rzetelność",
+        "src": "Shaughnessy i in., rozdz. 2, s. 59–100 · Brzeziński, rozdz. 14–15, s. 431–475",
+        "sub_short": "wykład 19.12 · Kodeks APA, IRB, bilans zagrożeń, świadoma zgoda, maskowanie, debriefing, plagiat; model EPF; rzetelność, SEM, alfa Cronbacha",
+        "hand": true,
+        "plan": [
+          8
+        ]
+      },
+      {
         "key": "cw-2",
         "kind": "cw",
         "label": "Ćwiczenia 2",
@@ -347,6 +360,12 @@
         "title": "Fiszki · Wykład 7",
         "sub": "Testy, moc, wielkość efektu · 25",
         "href": "wyklad-7-fiszki.html"
+      },
+      {
+        "kind": "cards",
+        "title": "Fiszki · Wykład 8",
+        "sub": "Etyka, EPF, rzetelność · 32",
+        "href": "wyklad-8-fiszki.html"
       },
       {
         "kind": "cards",

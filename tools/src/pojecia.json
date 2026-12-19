@@ -1153,5 +1153,27 @@
    "d Cohena",
    "Siła efektu w testach t: 0,2 słaby, 0,5 umiarkowany, 0,8 silny. Raportowana bez minusa."
   ]
+ ],
+ "metodologia/wyklad-8.html": [
+  [
+   "Świadoma zgoda",
+   "Dobrowolna zgoda na udział w badaniu, wyrażona po zrozumieniu jego natury i ryzyka; można ją wycofać w każdej chwili."
+  ],
+  [
+   "Maskowanie",
+   "Celowe ukrywanie lub fałszowanie informacji o badaniu; dopuszczalne tylko, gdy uzasadnia je wartość badania i brak innych metod."
+  ],
+  [
+   "Bilans zagrożeń i korzyści",
+   "Subiektywna ocena ryzyka dla uczestników i korzyści dla nich i społeczeństwa, rozstrzygana przez osoby niezaangażowane w badanie."
+  ],
+  [
+   "Model ex post facto",
+   "Badanie, w którym zmienne niezależne identyfikuje się po fakcie, bez manipulacji i randomizacji."
+  ],
+  [
+   "Rzetelność",
+   "Dokładność pomiaru: udział wariancji prawdziwej w wariancji wyników otrzymanych; z niej liczy się błąd standardowy pomiaru."
+  ]
  ]
 }
