@@ -136,8 +136,10 @@ body.focus [data-block].is-active{opacity:1}
 body.focus .tldr,body.focus .def,body.focus .note,body.focus .tbl,body.focus .script{background:transparent;border-color:var(--st-sep)}
 body.focus table th{background:transparent}
 body.focus .hero{opacity:.45}
-[data-block].is-active{background:var(--st-tint-soft);box-shadow:0 0 0 6px var(--st-tint-soft)}
-body:not(.focus):not(.tts-on) [data-block].is-active{background:transparent;box-shadow:none}
+[data-block].is-active:not(.hi):not(.end){background:var(--st-tint-soft);box-shadow:0 0 0 6px var(--st-tint-soft)}
+[data-block].is-active:is(.hi,.end){box-shadow:0 0 0 4px var(--st-tint-soft)}
+body:not(.focus):not(.tts-on) [data-block].is-active:not(.hi):not(.end){background:transparent;box-shadow:none}
+body:not(.focus):not(.tts-on) [data-block].is-active:is(.hi,.end){box-shadow:none}
 
 /* ---------- podświetlenie lektora ---------- */
 ::highlight(tts-sentence){background-color:var(--st-hl);color:var(--st-ink)}
