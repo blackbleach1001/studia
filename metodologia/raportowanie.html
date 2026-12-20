@@ -34,16 +34,53 @@
 .rp-nav ul>li::before{display:none!important}
 .rp-nav a{display:inline-block;padding:5px 10px;border-radius:999px;background:var(--tint-soft);color:var(--ink);font-size:.85rem;font-weight:600;line-height:1.3;text-decoration:none}
 .rp-nav a:hover,.rp-nav a:focus-visible{background:var(--tint);color:#fff}
-.rp-tree{list-style:none;margin:.4em 0 1.4em;padding:0;display:flex;flex-direction:column;gap:30px}
-.rp-tree>li{position:relative;display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center;margin:0!important;padding:10px 14px;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);min-width:0}
-.rp-tree>li+li::before{content:attr(data-go) " ↓";position:absolute;top:-22px;left:18px;font-size:.75rem;font-weight:700;color:var(--tint);line-height:1}
-.rp-tree .q{font-weight:650;font-size:.95rem;line-height:1.4}
-.rp-tree .q small{display:block;margin-top:2px;font-weight:400;font-size:.82rem;opacity:.8}
-.rp-tree .side{font-size:.85rem;white-space:nowrap}
-.rp-tree .side a,.rp-tree>li.end a{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--tint-soft);color:var(--ink);font-weight:700;text-decoration:none}
-.rp-tree>li.end{grid-template-columns:1fr;background:var(--tint);color:#fff;box-shadow:none}
-.rp-tree>li.end a{background:#fff;color:var(--tint)}
-@media (max-width:560px){.rp-tree>li{grid-template-columns:1fr}.rp-tree .side{white-space:normal}}
+.rp-tree{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:26px}
+.rp-tree>li{position:relative;display:block;margin:0!important;padding:9px 12px;border-radius:10px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);min-width:0}
+.rp-tree>li::before{display:none}
+.rp-tree>li+li::before{display:block;content:attr(data-go) " ↓";position:absolute;top:-21px;left:14px;font-size:.75rem;font-weight:700;color:var(--tint);line-height:1}
+.rp-tree .q{display:block;font-weight:650;font-size:.92rem;line-height:1.35}
+.rp-tree .q small{display:block;margin-top:2px;font-weight:400;font-size:.8rem;opacity:.8}
+.rp-tree .side{display:block;margin-top:6px;font-size:.82rem}
+.rp-tree>li.end{background:var(--tint);color:#fff;box-shadow:none}
+.rp-t-p,.rp-t-np{display:inline-block;padding:3px 9px;border-radius:999px;font-weight:700;font-size:.82rem;line-height:1.35;text-decoration:none!important}
+.rp-t-p{background:hsl(150,30%,90%);color:hsl(150,40%,22%)}
+.rp-t-np{background:hsl(36,85%,89%);color:hsl(30,60%,26%)}
+.rp-tree>li.end .rp-t-p,.rp-tree>li.end .rp-t-np{background:#fff}
+.rp-legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0 0 14px;font-size:.82rem}
+.rp-map{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin:0 0 22px;padding:0;list-style:none}
+.rp-map>li{margin:0!important;padding:0!important;min-width:0}
+.rp-map>li::before{display:none!important}
+.rp-map a.go,.rp-map a.go *{text-decoration:none!important}
+.rp-map a.go{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);color:inherit;text-decoration:none}
+.rp-map a.go:hover,.rp-map a.go:focus-visible{box-shadow:inset 0 0 0 2px var(--tint)}
+.rp-map b{color:var(--ink);display:flex;gap:8px;align-items:center;font-size:.92rem;line-height:1.3}
+.rp-map small{display:block;margin:4px 0 6px;font-size:.8rem;opacity:.8;line-height:1.35}
+.rp-map .ts{display:flex;flex-wrap:wrap;gap:4px}
+.rp-ico{flex:none;display:inline-grid;place-items:center;min-width:2.1em;height:2.1em;padding:0 4px;box-sizing:border-box;border-radius:999px;background:var(--tint);color:#fff;font-weight:700;font-size:.72rem;letter-spacing:.02em}
+.rp-fam{container-type:inline-size;margin:0 0 22px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;scroll-margin-top:70px}
+.rp-fam>header{display:flex;gap:10px;align-items:center;padding:10px 14px;background:var(--tint-soft)}
+.rp-fam>header b{display:block;font-size:1rem;line-height:1.3}
+.rp-fam>header small{display:block;font-size:.8rem;opacity:.8}
+.rp-fam-body{display:grid;gap:16px;padding:14px}
+@container (min-width:600px){.rp-fam-body{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.rp-fam h4{margin:0 0 8px;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--tint)}
+.rp-out{list-style:none;margin:0;padding:0;display:flex!important;flex-direction:column!important;gap:8px;grid-template-columns:none!important}
+.rp-out>li{margin:0!important;padding:8px 11px 9px!important;border-radius:10px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);border-left:4px solid hsl(150,35%,40%);min-width:0}
+.rp-out>li::before{display:none!important}
+.rp-out>li.np{border-left-color:hsl(34,80%,50%)}
+.rp-out dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:6px 0 0;font-size:.84rem;line-height:1.4}
+.rp-out dt{font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;opacity:.65;padding-top:.15em}
+.rp-out dd{margin:0;overflow-wrap:anywhere}
+.rp-small{margin:10px 0 0;font-size:.82rem;line-height:1.45;opacity:.85}
+.rp-why{margin:0 0 22px;padding:14px 16px;border-radius:14px;background:hsl(36,85%,95%);box-shadow:inset 0 0 0 1px hsl(36,60%,80%);scroll-margin-top:70px}
+.rp-why h3{margin:0 0 6px;font-size:1rem}
+.rp-why p{margin:.5em 0 0;font-size:.9rem;line-height:1.5}
+.rp-why .tbl{margin:.7em 0 0}
+.rp-why ul{margin:.5em 0 0;padding-left:1.2em}
+.rp-why li{font-size:.9rem!important;line-height:1.5!important;margin:.3em 0!important}
+.rp-why table{font-size:.84rem}
+.rp-two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start}
+.rp-two>*{min-width:0;margin:0}
 .rp-up{margin:.8em 0 0;font-size:.8rem;text-align:right}
 .rp-up a{text-decoration:none}
 details.sec:target>summary,details.sec.flash>summary{box-shadow:inset 3px 0 0 var(--tint)}
@@ -58,67 +95,190 @@ details.sec:target>summary,details.sec.flash>summary{box-shadow:inset 3px 0 0 va
 <main>
 <nav class="rp-nav" id="nav" aria-label="Nawigacja po materiałach">
 <p>Wybór testu</p>
-<ul><li><a href="#s0">Od pytania do testu</a></li><li><a href="#d-ind">Dwie grupy niezależne</a></li><li><a href="#d-zal">Dwa pomiary tych samych osób</a></li><li><a href="#d-zw">Związek dwóch zmiennych</a></li><li><a href="#d-norm">Czy rozkład jest normalny</a></li></ul>
+<ul><li><a href="#s0">Mapa pytań</a></li><li><a href="#d-norm">Opis i normalność</a></li><li><a href="#d-zw">Związek</a></li><li><a href="#d-ref">Grupa a populacja / proporcje</a></li><li><a href="#d-ind">Dwie grupy niezależne</a></li><li><a href="#d-zal">Dwa pomiary tych samych osób</a></li></ul>
 <p>Wzory raportów</p>
 <ul><li><a href="#t-opis">opisowe</a></li><li><a href="#t-sw">Shapiro-Wilk</a></li><li><a href="#t-r">r / rho</a></li><li><a href="#t-chi22">χ² 2×2</a></li><li><a href="#t-chi">χ² większa tabela</a></li><li><a href="#t-t1">t jednej próby</a></li><li><a href="#t-zg">χ² zgodności</a></li><li><a href="#t-t">t Studenta / Welcha</a></li><li><a href="#t-u">U Manna-Whitneya</a></li><li><a href="#t-tz">t prób zależnych</a></li><li><a href="#t-wil">Wilcoxon</a></li></ul>
 <p>Zasady i ćwiczenia</p>
-<ul><li><a href="#s1">10 reguł zapisu</a></li><li><a href="#s2">schemat raportu</a></li><li><a href="#s3">tabela testów i siła efektu</a></li><li><a href="#df">stopnie swobody</a></li><li><a href="#s4">decyzja o hipotezie</a></li><li><a href="#s6">znajdź błędy</a></li></ul>
+<ul><li><a href="#s1">10 reguł zapisu</a></li><li><a href="#s2">schemat raportu</a></li><li><a href="#zal">testy założeń: dlaczego niskie p = problem</a></li><li><a href="#ef">siła efektu</a></li><li><a href="#df">stopnie swobody</a></li><li><a href="#tab">wszystkie testy w tabeli</a></li><li><a href="#s4">decyzja o hipotezie</a></li><li><a href="#s6">znajdź błędy</a></li></ul>
 </nav>
 
 <!-- 0 -->
-<h2 id="s0">Drzewa decyzyjne: który test wybrać</h2>
-<p class="tldr"><span class="lbl">W skrócie</span> najpierw <strong>pytanie badawcze</strong> (opis, związek, różnica, zgodność z proporcjami), potem <strong>poziom pomiaru</strong>, na końcu <strong>założenia</strong>. Każdy liść drzewa prowadzi do wzoru raportu.</p>
-<figure class="sch">
-<p class="sch-part">Od pytania do testu</p>
-<ul class="rp-grid">
-<li><b class="rp-t">Jak wygląda jedna zmienna?</b><p><a href="#t-opis">statystyki opisowe</a> i <a href="#t-sw">Shapiro-Wilk</a>; czy rozkład jest normalny: <a href="#d-norm">drzewo normalności</a></p></li>
-<li><b class="rp-t">Czy dwie zmienne się wiążą?</b><p>„im więcej X, tym…”, „X wiąże się z Y” → <a href="#d-zw">drzewo związku</a></p></li>
-<li><b class="rp-t">Czy grupa różni się od populacji?</b><p>średnia grupy a znana średnia z literatury → <a href="#t-t1">t dla jednej próby</a></p></li>
-<li><b class="rp-t">Czy grupy mają zakładane proporcje?</b><p>liczebności obserwowane a oczekiwane (np. 1 : 1 : 1) → <a href="#t-zg">test zgodności χ²</a></p></li>
-<li><b class="rp-t">Czy dwie grupy różnych osób się różnią?</b><p>np. kontrolna a eksperymentalna, pracujący a niepracujący → <a href="#d-ind">drzewo grup niezależnych</a></p></li>
-<li><b class="rp-t">Czy dwa pomiary tych samych osób się różnią?</b><p>przed a po, albo dwie zmienne u tych samych osób → <a href="#d-zal">drzewo prób zależnych</a></p></li>
+<h2 id="s0">Wybór testu i co trafia do raportu</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> najpierw <strong>pytanie badawcze</strong>, potem <strong>poziom pomiaru</strong>, na końcu <strong>założenia</strong> (normalność, wariancje, liczebność grup). Przy każdym pytaniu obok drzewa stoi to, co trafia do raportu: statystyki, siła efektu i stopnie swobody. Nazwa testu prowadzi do gotowego wzoru zdania.</p>
+<p class="rp-legend"><span class="rp-t-p">test parametryczny</span><span class="rp-t-np">test nieparametryczny</span><span>Kliknięcie pytania przenosi do drzewa.</span></p>
+<ul class="rp-map">
+<li><a class="go" href="#d-norm"><b><span class="rp-ico">M SD</span>Jak wygląda jedna zmienna?</b><small>średnia, rozproszenie, czy rozkład jest normalny</small><span class="ts"><span class="rp-t-p">opisowe</span><span class="rp-t-p">Shapiro-Wilk</span></span></a></li>
+<li><a class="go" href="#d-zw"><b><span class="rp-ico">X↔Y</span>Czy dwie zmienne się wiążą?</b><small>„im więcej X, tym…”, „X wiąże się z Y”</small><span class="ts"><span class="rp-t-p">r Pearsona</span><span class="rp-t-np">rho Spearmana</span><span class="rp-t-np">chi-kwadrat</span></span></a></li>
+<li><a class="go" href="#d-ref"><b><span class="rp-ico">1:μ</span>Czy grupa odbiega od punktu odniesienia?</b><small>średnia z populacji albo zakładane proporcje grup</small><span class="ts"><span class="rp-t-p">t jednej próby</span><span class="rp-t-np">χ² zgodności</span></span></a></li>
+<li><a class="go" href="#d-ind"><b><span class="rp-ico">A≠B</span>Czy dwie grupy różnych osób się różnią?</b><small>np. kontrolna a eksperymentalna, pracujący a niepracujący</small><span class="ts"><span class="rp-t-p">t Studenta</span><span class="rp-t-p">t Welcha</span><span class="rp-t-np">U Manna-Whitneya</span></span></a></li>
+<li><a class="go" href="#d-zal"><b><span class="rp-ico">1→2</span>Czy dwa pomiary tych samych osób się różnią?</b><small>przed a po, albo dwie zmienne u tych samych osób</small><span class="ts"><span class="rp-t-p">t zależnych</span><span class="rp-t-np">Wilcoxon</span></span></a></li>
 </ul>
-</figure>
-<figure class="sch">
-<p class="sch-part">Dwie grupy niezależne (ćw. 4)</p>
-<ol class="rp-tree" id="d-ind">
-<li><span class="q">Czy zmienna zależna jest ilościowa?</span><span class="side">nie (porządkowa) → <a href="#t-u">U Manna-Whitneya</a></span></li>
-<li data-go="tak"><span class="q">Czy grupy są równoliczne?<small>test zgodności χ², <em class="sym">p</em> &gt; 0,05</small></span><span class="side">nie → <a href="#t-u">U Manna-Whitneya</a></span></li>
-<li data-go="tak"><span class="q">Czy rozkład w obu grupach jest zbliżony do normalnego?<small><em class="sym">n</em> ≤ 30: Shapiro-Wilk, <em class="sym">p</em> &gt; 0,05; <em class="sym">n</em> &gt; 30: skośność i kurtoza od −2 do 2</small></span><span class="side">nie → <a href="#t-u">U Manna-Whitneya</a></span></li>
-<li data-go="tak"><span class="q">Czy wariancje są jednorodne?<small>test Levene’a, <em class="sym">p</em> &gt; 0,05</small></span><span class="side">nie → <a href="#t-t">t Welcha</a></span></li>
-<li class="end" data-go="tak"><span class="q"><a href="#t-t">t Studenta dla prób niezależnych</a></span></li>
+<section class="rp-fam" id="d-norm">
+<header><span class="rp-ico">M SD</span><div><b>Opis jednej zmiennej i normalność rozkładu</b><small>ćw. 2 · normalność sprawdza się też przed każdym testem z ćw. 3–5</small></div></header>
+<div class="rp-fam-body">
+<div><h4>Jak sprawdzić normalność</h4>
+<ol class="rp-tree">
+<li><span class="q">Histogram<small>jeden wierzchołek, w miarę symetryczny kształt, brak pojedynczych skrajnych wyników</small></span><span class="side"></span></li>
+<li data-go="dalej"><span class="q">Ile osób w grupie lub pomiarze?<small>normalność sprawdza się osobno w każdej grupie albo w każdym pomiarze</small></span><span class="side"><em class="sym">n</em> ≤ 30 → <a href="#t-sw" class="rp-t-p">Shapiro-Wilk</a>: <em class="sym">p</em> &gt; 0,05 = rozkład zbliżony do normalnego</span></li>
+<li data-go="dalej"><span class="q"><em class="sym">n</em> &gt; 30</span><span class="side">skośność i kurtoza od −2 do 2 = rozkład zbliżony do normalnego (podejście liberalne)</span></li>
+<li class="end" data-go="dalej"><span class="q">wszędzie w normie → test parametryczny; choć raz poza normą → nieparametryczny</span></li>
 </ol>
-<p class="sch-note">Siła efektu: przy teście <em class="sym">t</em> jest to <em class="sym">d</em> Cohena, przy teście <em class="sym">U</em> korelacja <em class="sym">r<sub>rb</sub></em>. Obie bez minusa.</p>
-</figure>
-<figure class="sch">
-<p class="sch-part">Dwa pomiary tych samych osób (ćw. 5)</p>
-<ol class="rp-tree" id="d-zal">
-<li><span class="q">Czy zmienna jest ilościowa?<small>np. zmęczenie na skali 1–5 to zmienna porządkowa</small></span><span class="side">nie → <a href="#t-wil">Wilcoxon</a></span></li>
-<li data-go="tak"><span class="q">Czy rozkład w obu pomiarach jest zbliżony do normalnego?<small><em class="sym">N</em> ≤ 30: Shapiro-Wilk, <em class="sym">p</em> dla obu &gt; 0,05; <em class="sym">N</em> &gt; 30: skośność i kurtoza od −2 do 2</small></span><span class="side">choć jeden nie → <a href="#t-wil">Wilcoxon</a></span></li>
-<li class="end" data-go="tak"><span class="q"><a href="#t-tz">t Studenta dla prób zależnych</a></span></li>
+</div>
+<div><h4>Co trafia do raportu</h4>
+<ul class="rp-out">
+<li><a href="#t-opis" class="rp-t-p">statystyki opisowe</a><dl><dt>raport</dt><dd><em class="sym">N</em>, <em class="sym">M</em>, <em class="sym">SD</em> (skośność); w podgrupach <em class="sym">n</em></dd><dt>efekt</dt><dd>–</dd><dt>df</dt><dd>–</dd></dl></li>
+<li><a href="#t-sw" class="rp-t-p">test Shapiro-Wilka</a><dl><dt>raport</dt><dd><em class="sym">W</em>(<em class="sym">df</em>), <em class="sym">p</em></dd><dt>efekt</dt><dd>–</dd><dt>df</dt><dd>w nawiasie, z tabeli Jamovi</dd><dt>uwaga</dt><dd><em class="sym">p</em> &lt; 0,05 = rozkład <strong>odbiega</strong> od normalnego; pisze się „zbliżony do normalnego”, nie „normalny”. Na ćw. 2 liczony dla grup &lt; 100.</dd></dl></li>
+</ul>
+</div>
+</div>
+</section>
+<section class="rp-fam" id="d-zw">
+<header><span class="rp-ico">X↔Y</span><div><b>Związek dwóch zmiennych</b><small>ćw. 3 · korelacje i tabele krzyżowe</small></div></header>
+<div class="rp-fam-body">
+<div><h4>Drzewo decyzji</h4>
+<ol class="rp-tree">
+<li><span class="q">Czy obie zmienne są nominalne?<small>np. płeć, tryb studiów, tak / nie</small></span><span class="side">tak → <a href="#t-chi22" class="rp-t-np">chi-kwadrat</a></span></li>
+<li data-go="nie"><span class="q">Czy obie zmienne są ilościowe?</span><span class="side">nie (porządkowa) → <a href="#t-r" class="rp-t-np">rho Spearmana</a></span></li>
+<li data-go="tak"><span class="q">Rozkłady zbliżone do normalnego, związek liniowy, brak przypadków odstających?</span><span class="side">nie → <a href="#t-r" class="rp-t-np">rho Spearmana</a></span></li>
+<li class="end" data-go="tak"><span class="q">tak → <a href="#t-r" class="rp-t-p">r Pearsona</a></span></li>
 </ol>
-<p class="sch-note">Tu nie ma testu Levene’a ani sprawdzania równoliczności: porównuje się te same osoby. Ten sam schemat dotyczy dwóch różnych zmiennych mierzonych u tych samych osób (np. motywacja wewnętrzna a zewnętrzna).</p>
-</figure>
-<figure class="sch">
-<p class="sch-part">Związek dwóch zmiennych (ćw. 3)</p>
-<ol class="rp-tree" id="d-zw">
-<li><span class="q">Czy obie zmienne są nominalne?<small>np. płeć, tryb studiów, tak / nie</small></span><span class="side">tak → <a href="#t-chi22">chi-kwadrat</a></span></li>
-<li data-go="nie"><span class="q">Czy obie zmienne są ilościowe?</span><span class="side">nie (porządkowa) → <a href="#t-r">rho Spearmana</a></span></li>
-<li data-go="tak"><span class="q">Czy rozkłady są zbliżone do normalnego, związek liniowy i brak przypadków odstających?</span><span class="side">nie → <a href="#t-r">rho Spearmana</a></span></li>
-<li class="end" data-go="tak"><span class="q"><a href="#t-r">r Pearsona</a></span></li>
+</div>
+<div><h4>Co trafia do raportu</h4>
+<ul class="rp-out">
+<li><a href="#t-r" class="rp-t-p">r Pearsona</a><dl><dt>raport</dt><dd><em class="sym">N</em>, <em class="sym">r</em>, <em class="sym">p</em></dd><dt>efekt</dt><dd>sam <em class="sym">r</em>: siła i kierunek</dd><dt>df</dt><dd>– (w raporcie nie ma nawiasu z <em class="sym">df</em>)</dd></dl></li>
+<li class="np"><a href="#t-r" class="rp-t-np">rho Spearmana</a><dl><dt>raport</dt><dd><em class="sym">N</em>, rho, <em class="sym">p</em></dd><dt>efekt</dt><dd>sam rho: siła i kierunek</dd><dt>df</dt><dd>–</dd></dl></li>
+<li class="np"><a href="#t-chi22" class="rp-t-np">chi-kwadrat niezależności</a><dl><dt>raport</dt><dd>χ²(<em class="sym">df</em>, <em class="sym">N</em>), <em class="sym">p</em>; przy 2×2 zdanie, na czym polega związek</dd><dt>efekt</dt><dd>phi (2×2) albo <em class="sym">V</em> Cramera (większa tabela)</dd><dt>df</dt><dd>(wiersze − 1) × (kolumny − 1); 2×2 → χ²(1, 56)</dd></dl></li>
+</ul>
+</div>
+</div>
+</section>
+<section class="rp-fam" id="d-ref">
+<header><span class="rp-ico">1:μ</span><div><b>Jedna grupa a punkt odniesienia</b><small>ćw. 5 · średnia z populacji albo zakładane proporcje</small></div></header>
+<div class="rp-fam-body">
+<div><h4>Drzewo decyzji</h4>
+<ol class="rp-tree">
+<li><span class="q">Z czym porównuje się grupę?</span><span class="side">zakładane proporcje liczebności grup (np. 1 : 1 : 1, 50% / 30% / 20%) → <a href="#t-zg" class="rp-t-np">test zgodności χ²</a></span></li>
+<li data-go="średnia"><span class="q">Znana średnia populacji (z literatury, np. <em class="sym">M</em> = 50) i zmienna ilościowa</span><span class="side">założenie: rozkład zbliżony do normalnego (<a href="#d-norm">normalność</a>)</span></li>
+<li class="end" data-go="średnia"><span class="q"><a href="#t-t1" class="rp-t-p">t dla jednej próby</a></span></li>
 </ol>
-<p class="sch-note">Przy chi-kwadrat tabela 2×2 → phi, większa tabela → <em class="sym">V</em> Cramera (<a href="#t-chi">wzór</a>). Przy <em class="sym">r</em> i rho sam współczynnik jest miarą siły i kierunku.</p>
-</figure>
-<figure class="sch" id="d-norm">
-<p class="sch-part">Czy rozkład jest zbliżony do normalnego (ćw. 2, 4, 5)</p>
-<ol class="sch-flow v">
-<li><b>1. Histogram</b><span>pierwszy rzut oka: jeden wierzchołek, w miarę symetryczny kształt, brak pojedynczych skrajnych wyników</span></li>
-<li><b>2. Mała grupa: <em class="sym">n</em> ≤ 30</b><span>test Shapiro-Wilka; <em class="sym">p</em> &gt; 0,05 → rozkład zbliżony do normalnego, <em class="sym">p</em> &lt; 0,05 → odbiega (<a href="#t-sw">wzór</a>)</span></li>
-<li><b>3. Większa grupa: <em class="sym">n</em> &gt; 30</b><span>skośność i kurtoza od −2 do 2 → rozkład zbliżony do normalnego (podejście liberalne)</span></li>
-<li class="hi"><b>4. Wniosek</b><span>normalność we wszystkich grupach lub pomiarach → test parametryczny; choć jedna poza normą → odpowiednik nieparametryczny</span></li>
+</div>
+<div><h4>Co trafia do raportu</h4>
+<ul class="rp-out">
+<li><a href="#t-t1" class="rp-t-p">t dla jednej próby</a><dl><dt>raport</dt><dd><em class="sym">N</em>, <em class="sym">M</em>, <em class="sym">SD</em>; <em class="sym">t</em>(<em class="sym">df</em>), <em class="sym">p</em></dd><dt>efekt</dt><dd><em class="sym">d</em> Cohena, bez minusa</dd><dt>df</dt><dd><em class="sym">N</em> − 1; <em class="sym">N</em> = 86 → <em class="sym">t</em>(85)</dd></dl></li>
+<li class="np"><a href="#t-zg" class="rp-t-np">test zgodności χ²</a><dl><dt>raport</dt><dd>χ²(<em class="sym">df</em>, <em class="sym">N</em>), <em class="sym">p</em>; które grupy są za duże, a które za małe</dd><dt>efekt</dt><dd>–</dd><dt>df</dt><dd>liczba kategorii − 1; 3 tryby → χ²(2, <em class="sym">N</em> = 86)</dd><dt>uwaga</dt><dd>tu „dobry” wynik to <em class="sym">p</em> &gt; 0,05: proporcje spełnione; niskie <em class="sym">p</em> = grupy nie mają zakładanych proporcji (<a href="#zal">dlaczego</a>)</dd></dl></li>
+</ul>
+</div>
+</div>
+</section>
+<section class="rp-fam" id="d-ind">
+<header><span class="rp-ico">A≠B</span><div><b>Dwie grupy różnych osób</b><small>ćw. 4 · próby niezależne</small></div></header>
+<div class="rp-fam-body">
+<div><h4>Drzewo decyzji</h4>
+<ol class="rp-tree">
+<li><span class="q">Czy zmienna zależna jest ilościowa?</span><span class="side">nie (porządkowa) → <a href="#t-u" class="rp-t-np">U Manna-Whitneya</a></span></li>
+<li data-go="tak"><span class="q">Czy grupy są równoliczne?<small>test zgodności χ², <em class="sym">p</em> &gt; 0,05 (<a href="#zal">dlaczego</a>)</small></span><span class="side">nie → <a href="#t-u" class="rp-t-np">U Manna-Whitneya</a></span></li>
+<li data-go="tak"><span class="q">Rozkład w obu grupach zbliżony do normalnego?<small><em class="sym">n</em> ≤ 30: Shapiro-Wilk, <em class="sym">p</em> &gt; 0,05; <em class="sym">n</em> &gt; 30: skośność i kurtoza od −2 do 2</small></span><span class="side">nie → <a href="#t-u" class="rp-t-np">U Manna-Whitneya</a></span></li>
+<li data-go="tak"><span class="q">Czy wariancje są jednorodne?<small>test Levene’a, <em class="sym">p</em> &gt; 0,05 (<a href="#zal">dlaczego</a>)</small></span><span class="side">nie → <a href="#t-t" class="rp-t-p">t Welcha</a></span></li>
+<li class="end" data-go="tak"><span class="q">tak → <a href="#t-t" class="rp-t-p">t Studenta</a></span></li>
 </ol>
-<p class="sch-note">Normalność sprawdza się osobno w każdej grupie (próby niezależne) albo w każdym pomiarze (próby zależne). Na ćw. 2 Shapiro-Wilka liczono dla grup mniejszych niż 100; w drzewach z ćw. 4 i 5 granicą jest <em class="sym">n</em> = 30.</p>
+</div>
+<div><h4>Co trafia do raportu</h4>
+<ul class="rp-out">
+<li><a href="#t-t" class="rp-t-p">t Studenta</a><dl><dt>raport</dt><dd><em class="sym">n</em>, <em class="sym">M</em>, <em class="sym">SD</em> w każdej grupie; <em class="sym">t</em>(<em class="sym">df</em>), <em class="sym">p</em></dd><dt>efekt</dt><dd><em class="sym">d</em> Cohena, bez minusa</dd><dt>df</dt><dd><em class="sym">N</em> − 2; <em class="sym">N</em> = 100 → <em class="sym">t</em>(98)</dd></dl></li>
+<li><a href="#t-t" class="rp-t-p">t Welcha</a><dl><dt>raport</dt><dd>jak przy <em class="sym">t</em> Studenta</dd><dt>efekt</dt><dd><em class="sym">d</em> Cohena, bez minusa</dd><dt>df</dt><dd>ułamkowe z wiersza Welcha, np. <em class="sym">t</em>(56,54)</dd></dl></li>
+<li class="np"><a href="#t-u" class="rp-t-np">U Manna-Whitneya</a><dl><dt>raport</dt><dd><strong><em class="sym">Me</em></strong> w grupach; <em class="sym">U</em>, <em class="sym">p</em></dd><dt>efekt</dt><dd><em class="sym">r<sub>rb</sub></em>, bez minusa</dd><dt>df</dt><dd>brak, <em class="sym">U</em> bez nawiasu</dd></dl></li>
+</ul>
+</div>
+</div>
+</section>
+<section class="rp-fam" id="d-zal">
+<header><span class="rp-ico">1→2</span><div><b>Dwa pomiary tych samych osób</b><small>ćw. 5 · próby zależne, także dwie zmienne u tych samych osób</small></div></header>
+<div class="rp-fam-body">
+<div><h4>Drzewo decyzji</h4>
+<ol class="rp-tree">
+<li><span class="q">Czy zmienna jest ilościowa?<small>np. zmęczenie na skali 1–5 to zmienna porządkowa</small></span><span class="side">nie → <a href="#t-wil" class="rp-t-np">Wilcoxon</a></span></li>
+<li data-go="tak"><span class="q">Rozkład w obu pomiarach zbliżony do normalnego?<small><em class="sym">N</em> ≤ 30: Shapiro-Wilk, <em class="sym">p</em> &gt; 0,05 dla obu; <em class="sym">N</em> &gt; 30: skośność i kurtoza od −2 do 2</small></span><span class="side">choć jeden nie → <a href="#t-wil" class="rp-t-np">Wilcoxon</a></span></li>
+<li class="end" data-go="tak"><span class="q">tak → <a href="#t-tz" class="rp-t-p">t dla prób zależnych</a></span></li>
+</ol>
+<p class="rp-small">Bez testu Levene’a i bez sprawdzania równoliczności: porównuje się te same osoby.</p>
+</div>
+<div><h4>Co trafia do raportu</h4>
+<ul class="rp-out">
+<li><a href="#t-tz" class="rp-t-p">t dla prób zależnych</a><dl><dt>raport</dt><dd><em class="sym">N</em>; <em class="sym">M</em>, <em class="sym">SD</em> obu pomiarów; <em class="sym">t</em>(<em class="sym">df</em>), <em class="sym">p</em></dd><dt>efekt</dt><dd><em class="sym">d</em> Cohena, bez minusa</dd><dt>df</dt><dd><em class="sym">N</em> − 1; <em class="sym">N</em> = 27 → <em class="sym">t</em>(26)</dd></dl></li>
+<li class="np"><a href="#t-wil" class="rp-t-np">Wilcoxon</a><dl><dt>raport</dt><dd><em class="sym">N</em>; <strong><em class="sym">Me</em></strong> obu pomiarów; <em class="sym">W</em>, <em class="sym">p</em></dd><dt>efekt</dt><dd><em class="sym">r<sub>rb</sub></em>, bez minusa</dd><dt>df</dt><dd>brak, <em class="sym">W</em> bez nawiasu</dd></dl></li>
+</ul>
+</div>
+</div>
+</section>
+<div class="rp-why" id="zal">
+<h3>Dlaczego niskie <em class="sym">p</em> oznacza, że grupy <u>nie</u> są równoliczne</h3>
+<p>Każdy test zaczyna od hipotezy zerowej, czyli założenia „nie ma różnicy”. W teście zgodności χ² ta hipoteza brzmi: <strong>liczebności obserwowane są takie, jak zakładane</strong> (np. grupy równoliczne). <em class="sym">p</em> mówi, jak prawdopodobna byłaby tak duża rozbieżność między liczebnością obserwowaną a oczekiwaną, gdyby proporcje naprawdę były zakładane.</p>
+<ul>
+<li><strong><em class="sym">p</em> &lt; 0,05</strong>: rozbieżność jest za duża, żeby była przypadkiem, więc hipotezę „grupy są takie, jak zakładano” się odrzuca. Grupy <strong>nie</strong> są równoliczne (nie mają zakładanych proporcji).</li>
+<li><strong><em class="sym">p</em> &gt; 0,05</strong>: rozbieżność mieści się w granicach przypadku. Nie ma podstaw, żeby twierdzić, że proporcje są inne, więc grupy uznaje się za równoliczne (proporcje spełnione).</li>
+</ul>
+<p>W skrócie: <strong>istotny wynik = jest różnica</strong>. W testach hipotez „różnica” to dobra wiadomość, w testach założeń zła, bo różnica oznacza złamanie założenia. Ta sama logika obowiązuje w teście Shapiro-Wilka i Levene’a.</p>
+<div class="tbl"><table>
+<tr><th>Test założenia</th><th>Hipoteza zerowa: „wszystko w porządku”</th><th><em class="sym">p</em> &gt; 0,05</th><th><em class="sym">p</em> &lt; 0,05</th></tr>
+<tr><td>test zgodności χ²</td><td>liczebności zgodne z zakładanymi proporcjami</td><td>grupy równoliczne / proporcje spełnione</td><td>grupy <strong>nie</strong> są równoliczne → przy dwóch grupach <span class="rp-t-np">U Manna-Whitneya</span></td></tr>
+<tr><td>Shapiro-Wilk</td><td>rozkład nie różni się od normalnego</td><td>rozkład zbliżony do normalnego</td><td>rozkład <strong>odbiega</strong> od normalnego → test nieparametryczny</td></tr>
+<tr><td>Levene</td><td>wariancje w grupach się nie różnią</td><td>wariancje jednorodne → <span class="rp-t-p">t Studenta</span></td><td>wariancje <strong>niejednorodne</strong> → <span class="rp-t-p">t Welcha</span></td></tr>
+</table></div>
+<p><strong>Przykład z Jamovi</strong> (tryb studiów, zakładane proporcje: stacjonarny 30%, hybrydowy 50%, zdalny 20%): obserwowane 31 / 27 / 28, oczekiwane 25,80 / 43,00 / 17,20; χ²(2, <em class="sym">N</em> = 86) = 13,78; <em class="sym">p</em> = 0,001. Wynik istotny, więc liczebność grup <strong>nie odpowiada</strong> zakładanym proporcjom. Za mało jest studentów hybrydowych (27 zamiast 43), za dużo zdalnych (28 zamiast 17,20) i nieco za dużo stacjonarnych (31 zamiast 25,80). Grupy, w których liczebność obserwowana jest większa od oczekiwanej, są za duże, a te z mniejszą za małe.</p>
+</div>
+<div class="rp-two">
+<figure class="sch" id="ef">
+<p class="sch-part">Opis siły efektu (skala z ćwiczeń)</p>
+<div class="tbl"><table>
+<tr><th>|<em class="sym">r</em>|, |rho|, phi, <em class="sym">V</em></th><th>Opis</th></tr>
+<tr><td>0–0,20</td><td>brak lub bardzo słaby</td></tr>
+<tr><td>0,21–0,30</td><td>słaby</td></tr>
+<tr><td>0,31–0,50</td><td>umiarkowany</td></tr>
+<tr><td>0,51–0,70</td><td>silny</td></tr>
+<tr><td>0,71–1</td><td>bardzo silny</td></tr>
+</table></div>
+<div class="tbl"><table>
+<tr><th><em class="sym">d</em> Cohena</th><th>Opis</th></tr>
+<tr><td>od 0,2</td><td>słaby</td></tr>
+<tr><td>od 0,5</td><td>umiarkowany</td></tr>
+<tr><td>od 0,8</td><td>silny (może przekraczać 1)</td></tr>
+</table></div>
+<p class="sch-note"><em class="sym">d</em> Cohena i <em class="sym">r<sub>rb</sub></em> podaje się <strong>bez minusa</strong>. Minus przy <em class="sym">t</em> zostaje: mówi tylko, która grupa była wpisana pierwsza. Sprawdzenie na zadaniu: phi = 0,43 mieści się w 0,31–0,50, więc związek jest umiarkowany; <em class="sym">r</em> = 0,29 to korelacja słaba.</p>
 </figure>
+<figure class="sch" id="df">
+<p class="sch-part">Stopnie swobody</p>
+<div class="tbl"><table>
+<tr><th>Test</th><th>Ile</th><th>Przykład</th></tr>
+<tr><td><em class="sym">t</em> dla jednej próby, <em class="sym">t</em> dla prób zależnych</td><td><em class="sym">N</em> − 1</td><td><em class="sym">N</em> = 86 → <em class="sym">t</em>(85); <em class="sym">N</em> = 27 → <em class="sym">t</em>(26)</td></tr>
+<tr><td><em class="sym">t</em> Studenta dla prób niezależnych</td><td><em class="sym">N</em> − 2</td><td><em class="sym">N</em> = 100 → <em class="sym">t</em>(98)</td></tr>
+<tr><td><em class="sym">t</em> Welcha</td><td>ułamkowe, z wiersza Welcha</td><td><em class="sym">t</em>(56,54)</td></tr>
+<tr><td>chi-kwadrat niezależności</td><td>(wiersze − 1) × (kolumny − 1)</td><td>2×2 → χ²(1, 56)</td></tr>
+<tr><td>test zgodności χ²</td><td>liczba kategorii − 1</td><td>3 tryby studiów → χ²(2, <em class="sym">N</em> = 86)</td></tr>
+<tr><td><em class="sym">U</em> Manna-Whitneya, Wilcoxon</td><td>brak</td><td><em class="sym">U</em> = 530,00; <em class="sym">W</em> = 64,00 (bez nawiasu)</td></tr>
+</table></div>
+
+</figure>
+</div>
+<details class="sec" id="tab">
+<summary>Wszystkie testy w jednej tabeli <span class="src">ćw. 2–5</span></summary>
+<div class="body">
+<div class="tbl"><table>
+<tr><th>Sytuacja</th><th>Test</th><th>W raporcie</th><th>Siła efektu</th></tr>
+<tr><td>opis jednej zmiennej</td><td>statystyki opisowe</td><td><em class="sym">N</em>, <em class="sym">M</em>, <em class="sym">SD</em> (skośność)</td><td>–</td></tr>
+<tr><td>czy rozkład jest normalny (grupa &lt; 100)</td><td>Shapiro-Wilk</td><td><em class="sym">W</em>(<em class="sym">df</em>), <em class="sym">p</em></td><td>–</td></tr>
+<tr><td>związek dwóch zmiennych ilościowych, rozkłady normalne</td><td><em class="sym">r</em> Pearsona</td><td><em class="sym">N</em>, <em class="sym">r</em>, <em class="sym">p</em></td><td>sam <em class="sym">r</em> (siła i kierunek)</td></tr>
+<tr><td>związek, gdy zmienna porządkowa albo rozkład nienormalny</td><td>rho Spearmana</td><td><em class="sym">N</em>, rho, <em class="sym">p</em></td><td>sam rho</td></tr>
+<tr><td>związek dwóch zmiennych nominalnych</td><td>chi-kwadrat</td><td>χ²(<em class="sym">df</em>, <em class="sym">N</em>), <em class="sym">p</em></td><td>phi (2×2) albo <em class="sym">V</em> Cramera (większe tabele)</td></tr>
+<tr><td>różnica między 2 grupami, założenia spełnione</td><td><em class="sym">t</em> Studenta</td><td><em class="sym">n</em>, <em class="sym">M</em>, <em class="sym">SD</em> w grupach; <em class="sym">t</em>(<em class="sym">df</em>), <em class="sym">p</em></td><td><em class="sym">d</em> Cohena</td></tr>
+<tr><td>jak wyżej, ale Levene <em class="sym">p</em> &lt; 0,05</td><td><em class="sym">t</em> Welcha</td><td>jak wyżej, <em class="sym">df</em> ułamkowe, np. <em class="sym">t</em>(56,54)</td><td><em class="sym">d</em> Cohena</td></tr>
+<tr><td>2 grupy, brak normalności, zmienna porządkowa albo nierówne grupy</td><td><em class="sym">U</em> Manna-Whitneya</td><td><strong><em class="sym">Me</em></strong> w grupach; <em class="sym">U</em>, <em class="sym">p</em></td><td><em class="sym">r<sub>rb</sub></em></td></tr>
+<tr><td>średnia grupy a znana średnia populacji</td><td><em class="sym">t</em> dla jednej próby</td><td><em class="sym">N</em>, <em class="sym">M</em>, <em class="sym">SD</em>; <em class="sym">t</em>(<em class="sym">df</em>), <em class="sym">p</em></td><td><em class="sym">d</em> Cohena</td></tr>
+<tr><td>liczebności grup a zakładane proporcje</td><td>test zgodności χ²</td><td>χ²(<em class="sym">df</em>, <em class="sym">N</em>), <em class="sym">p</em></td><td>–</td></tr>
+<tr><td>te same osoby, dwa pomiary, rozkład normalny</td><td><em class="sym">t</em> dla prób zależnych</td><td><em class="sym">N</em>; <em class="sym">M</em>, <em class="sym">SD</em> obu pomiarów; <em class="sym">t</em>(<em class="sym">df</em>), <em class="sym">p</em></td><td><em class="sym">d</em> Cohena</td></tr>
+<tr><td>te same osoby, zmienna porządkowa albo brak normalności</td><td>Wilcoxon</td><td><em class="sym">N</em>; <strong><em class="sym">Me</em></strong> obu pomiarów; <em class="sym">W</em>, <em class="sym">p</em></td><td><em class="sym">r<sub>rb</sub></em></td></tr>
+</table></div>
+</div>
+</details>
 
 <!-- 1 -->
 <h2 id="s1">Zasady zapisu: dziesięć reguł</h2>
@@ -176,53 +336,6 @@ details.sec:target>summary,details.sec.flash>summary{box-shadow:inset 3px 0 0 va
 <li><b>5. Na czym polega</b> kto częściej / u kogo wyższy wynik (tabela 2×2, porównanie grup)</li>
 <li class="hi"><b>6. Decyzja</b> „Hipotezę badawczą można przyjąć.” albo „Nie ma podstaw do przyjęcia hipotezy badawczej.”</li>
 </ol>
-</figure>
-
-<!-- 3 -->
-<h2 id="s3">Który test i co trafia do raportu</h2>
-<p class="tldr"><span class="lbl">W skrócie</span> o teście decyduje <strong>pytanie</strong> (związek czy różnica), <strong>poziom pomiaru</strong> zmiennych i <strong>założenia</strong> (normalność, wariancje, liczebność grup). Od testu zależy, co trafia do nawiasu.</p>
-<div class="tbl"><table>
-<tr><th>Sytuacja</th><th>Test</th><th>W raporcie</th><th>Siła efektu</th></tr>
-<tr><td>opis jednej zmiennej</td><td>statystyki opisowe</td><td><em class="sym">N</em>, <em class="sym">M</em>, <em class="sym">SD</em> (skośność)</td><td>–</td></tr>
-<tr><td>czy rozkład jest normalny (grupa &lt; 100)</td><td>Shapiro-Wilk</td><td><em class="sym">W</em>(<em class="sym">df</em>), <em class="sym">p</em></td><td>–</td></tr>
-<tr><td>związek dwóch zmiennych ilościowych, rozkłady normalne</td><td><em class="sym">r</em> Pearsona</td><td><em class="sym">N</em>, <em class="sym">r</em>, <em class="sym">p</em></td><td>sam <em class="sym">r</em> (siła i kierunek)</td></tr>
-<tr><td>związek, gdy zmienna porządkowa albo rozkład nienormalny</td><td>rho Spearmana</td><td><em class="sym">N</em>, rho, <em class="sym">p</em></td><td>sam rho</td></tr>
-<tr><td>związek dwóch zmiennych nominalnych</td><td>chi-kwadrat</td><td>χ²(<em class="sym">df</em>, <em class="sym">N</em>), <em class="sym">p</em></td><td>phi (2×2) albo <em class="sym">V</em> Cramera (większe tabele)</td></tr>
-<tr><td>różnica między 2 grupami, założenia spełnione</td><td><em class="sym">t</em> Studenta</td><td><em class="sym">n</em>, <em class="sym">M</em>, <em class="sym">SD</em> w grupach; <em class="sym">t</em>(<em class="sym">df</em>), <em class="sym">p</em></td><td><em class="sym">d</em> Cohena</td></tr>
-<tr><td>jak wyżej, ale Levene <em class="sym">p</em> &lt; 0,05</td><td><em class="sym">t</em> Welcha</td><td>jak wyżej, <em class="sym">df</em> ułamkowe, np. <em class="sym">t</em>(56,54)</td><td><em class="sym">d</em> Cohena</td></tr>
-<tr><td>2 grupy, brak normalności, zmienna porządkowa albo nierówne grupy</td><td><em class="sym">U</em> Manna-Whitneya</td><td><strong><em class="sym">Me</em></strong> w grupach; <em class="sym">U</em>, <em class="sym">p</em></td><td><em class="sym">r<sub>rb</sub></em></td></tr>
-<tr><td>średnia grupy a znana średnia populacji</td><td><em class="sym">t</em> dla jednej próby</td><td><em class="sym">N</em>, <em class="sym">M</em>, <em class="sym">SD</em>; <em class="sym">t</em>(<em class="sym">df</em>), <em class="sym">p</em></td><td><em class="sym">d</em> Cohena</td></tr>
-<tr><td>liczebności grup a zakładane proporcje</td><td>test zgodności χ²</td><td>χ²(<em class="sym">df</em>, <em class="sym">N</em>), <em class="sym">p</em></td><td>–</td></tr>
-<tr><td>te same osoby, dwa pomiary, rozkład normalny</td><td><em class="sym">t</em> dla prób zależnych</td><td><em class="sym">N</em>; <em class="sym">M</em>, <em class="sym">SD</em> obu pomiarów; <em class="sym">t</em>(<em class="sym">df</em>), <em class="sym">p</em></td><td><em class="sym">d</em> Cohena</td></tr>
-<tr><td>te same osoby, zmienna porządkowa albo brak normalności</td><td>Wilcoxon</td><td><em class="sym">N</em>; <strong><em class="sym">Me</em></strong> obu pomiarów; <em class="sym">W</em>, <em class="sym">p</em></td><td><em class="sym">r<sub>rb</sub></em></td></tr>
-</table></div>
-<div class="tbl" id="df"><table>
-<tr><th>Stopnie swobody</th><th>Ile</th><th>Przykład</th></tr>
-<tr><td><em class="sym">t</em> dla jednej próby, <em class="sym">t</em> dla prób zależnych</td><td><em class="sym">N</em> − 1</td><td><em class="sym">N</em> = 86 → <em class="sym">t</em>(85); <em class="sym">N</em> = 27 → <em class="sym">t</em>(26)</td></tr>
-<tr><td><em class="sym">t</em> Studenta dla prób niezależnych</td><td><em class="sym">N</em> − 2</td><td><em class="sym">N</em> = 100 → <em class="sym">t</em>(98)</td></tr>
-<tr><td><em class="sym">t</em> Welcha</td><td>ułamkowe, z wiersza Welcha</td><td><em class="sym">t</em>(56,54)</td></tr>
-<tr><td>chi-kwadrat niezależności</td><td>(wiersze − 1) × (kolumny − 1)</td><td>2×2 → χ²(1, 56)</td></tr>
-<tr><td>test zgodności χ²</td><td>liczba kategorii − 1</td><td>3 tryby studiów → χ²(2, <em class="sym">N</em> = 86)</td></tr>
-<tr><td><em class="sym">U</em> Manna-Whitneya, Wilcoxon</td><td>brak</td><td><em class="sym">U</em> = 530,00; <em class="sym">W</em> = 64,00 (bez nawiasu)</td></tr>
-</table></div>
-
-<figure class="sch">
-<p class="sch-part">Opis siły efektu (skala z ćwiczeń)</p>
-<div class="tbl"><table>
-<tr><th>|<em class="sym">r</em>|, |rho|, phi, <em class="sym">V</em></th><th>Opis</th></tr>
-<tr><td>0–0,20</td><td>brak lub bardzo słaby</td></tr>
-<tr><td>0,21–0,30</td><td>słaby</td></tr>
-<tr><td>0,31–0,50</td><td>umiarkowany</td></tr>
-<tr><td>0,51–0,70</td><td>silny</td></tr>
-<tr><td>0,71–1</td><td>bardzo silny</td></tr>
-</table></div>
-<div class="tbl"><table>
-<tr><th><em class="sym">d</em> Cohena</th><th>Opis</th></tr>
-<tr><td>od 0,2</td><td>słaby</td></tr>
-<tr><td>od 0,5</td><td>umiarkowany</td></tr>
-<tr><td>od 0,8</td><td>silny (może przekraczać 1)</td></tr>
-</table></div>
-<p class="sch-note"><em class="sym">d</em> Cohena i <em class="sym">r<sub>rb</sub></em> podaje się <strong>bez minusa</strong>. Minus przy <em class="sym">t</em> zostaje: mówi tylko, która grupa była wpisana pierwsza. Sprawdzenie na zadaniu: phi = 0,43 mieści się w 0,31–0,50, więc związek jest umiarkowany; <em class="sym">r</em> = 0,29 to korelacja słaba.</p>
 </figure>
 
 <!-- 4 -->
@@ -340,7 +453,7 @@ details.sec:target>summary,details.sec.flash>summary{box-shadow:inset 3px 0 0 va
 <div class="body">
 <p class="must"><span class="must-h">p &lt; 0,05: proporcje niespełnione</span> Liczebność grup nie odpowiada zakładanym proporcjom: χ²(<span class="slot">2</span>, <em class="sym">N</em> = <span class="slot">86</span>) = <span class="slot">10,19</span>; <em class="sym">p</em> = <span class="slot">0,006</span>. <span class="slot">Studentów stacjonarnych jest mniej, a zdalnych więcej niż zakładano.</span></p>
 <p class="def"><strong>p &gt; 0,05: proporcje spełnione</strong> (tryb studiów, 1 : 1 : 1): Liczebność grup odpowiada zakładanym proporcjom: χ²(2) = 0,30; <em class="sym">p</em> = 0,860. Grupy są równoliczne.</p>
-<p>Odwrotnie niż w większości testów „dobry” wynik to <em class="sym">p</em> &gt; 0,05, tak jak w teście Shapiro-Wilka. Grupy z liczebnością obserwowaną większą od oczekiwanej są za duże, z mniejszą za małe. Slajdy nie podają gotowego zdania; powyższy zapis stosuje reguły zapisu χ². Na slajdach strzałki przy wynikach mają odwrócone znaki, ale obowiązuje reguła: <em class="sym">p</em> &gt; 0,05 = proporcja spełniona.</p>
+<p><a href="#zal">Dlaczego niskie <em class="sym">p</em> oznacza, że proporcje nie są spełnione</a> (z przykładem z Jamovi). Odwrotnie niż w większości testów „dobry” wynik to <em class="sym">p</em> &gt; 0,05, tak jak w teście Shapiro-Wilka. Grupy z liczebnością obserwowaną większą od oczekiwanej są za duże, z mniejszą za małe. Slajdy nie podają gotowego zdania; powyższy zapis stosuje reguły zapisu χ². Na slajdach strzałki przy wynikach mają odwrócone znaki, ale obowiązuje reguła: <em class="sym">p</em> &gt; 0,05 = proporcja spełniona.</p>
 <p class="rp-up"><a href="#nav">↑ nawigacja</a></p>
 </div>
 </details>
