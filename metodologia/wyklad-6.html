@@ -305,19 +305,111 @@
 <p class="sch-note">W podręcznikach (np. <a href="#s4">sekcja 4</a>) p definiuje się ściślej: to prawdopodobieństwo uzyskania takiego lub bardziej skrajnego wyniku, <em>gdyby H₀ była prawdziwa</em>. Na egzaminie z wykładu bezpieczniej użyć definicji z wykładu, ale warto znać obie.</p>
 </div>
 </details>
-<div class="st-check unit"><button data-check="metodologia/wyklad-6-fiszki:f09e5d3c,metodologia/wyklad-6-fiszki:7e3b70ea,metodologia/wyklad-6-fiszki:c3e76525,metodologia/wyklad-6-fiszki:e8498734,metodologia/wyklad-6-fiszki:99208a32,metodologia/wyklad-6-fiszki:7f3dbf2d,metodologia/wyklad-6-fiszki:c16adabc,metodologia/wyklad-6-fiszki:80a1e533,metodologia/wyklad-6-fiszki:f4c63269,metodologia/wyklad-6-fiszki:7b76485c,metodologia/wyklad-6-fiszki:c1df07f5,metodologia/wyklad-6-fiszki:fff0d1de,metodologia/wyklad-6-fiszki:f320bf51,metodologia/wyklad-6-fiszki:31ad65d6,metodologia/wyklad-6-fiszki:35a8a16f,metodologia/wyklad-6-fiszki:20e4df22,metodologia/wyklad-6-fiszki:8efab5ba,metodologia/wyklad-6-fiszki:11e2d140,metodologia/wyklad-6-fiszki:ab1d1f02,metodologia/wyklad-6-fiszki:64e18ad0,metodologia/wyklad-6-fiszki:5a79b3b6,metodologia/wyklad-6-fiszki:9a837775,metodologia/wyklad-6-fiszki:d297c07a,metodologia/wyklad-6-fiszki:0e2ccc56,metodologia/wyklad-6-fiszki:eaa57a1a,metodologia/wyklad-6-fiszki:06bfc366,metodologia/wyklad-6-fiszki:0bc310f4,metodologia/wyklad-6-fiszki:03e89a4d,metodologia/wyklad-6-fiszki:b158c325,metodologia/wyklad-6-fiszki:c9846b56,metodologia/wyklad-6-fiszki:74e1cdc5,metodologia/wyklad-6-fiszki:aaf4ccee" data-title="Wykład 6" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź cały wykład</b><span>32 pytania</span></span></button></div><footer class="sources">
+<!-- zr -->
+<h2 id="zr">Definicje rozłożone na części</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> najwięcej pytań „na rozumienie” dotyczy tego, <strong>czym jest p</strong>, <strong>co oznacza decyzja o H₀</strong> i <strong>który błąd jest którym</strong>. Pomaga jedna zasada: całe wnioskowanie liczy się <strong>przy założeniu, że H₀ jest prawdziwa</strong>.</p>
+<details class="sec">
+<summary>Wartość p: definicja słowo po słowie <span class="src">uzupełnienie do sekcji 4–5</span></summary>
+<div class="body">
+<p><strong>p</strong> to prawdopodobieństwo uzyskania wyniku <strong>co najmniej tak skrajnego</strong> jak otrzymany, <strong>gdyby H₀ była prawdziwa</strong>.</p>
+<ul>
+<li><strong>„Co najmniej tak skrajnego”</strong>: nie chodzi o szansę dokładnie tego wyniku, tylko tego lub jeszcze bardziej odległego od H₀.</li>
+<li><strong>„Gdyby H₀ była prawdziwa”</strong>: p jest liczone w świecie, w którym efektu nie ma. Dlatego p mówi, jak bardzo dane do tego świata <strong>nie pasują</strong>.</li>
+</ul>
+<div class="tbl"><table>
+<tr><th>p <strong>nie</strong> jest…</th><th>dlaczego</th></tr>
+<tr><td>prawdopodobieństwem, że H₀ jest prawdziwa</td><td>p zakłada prawdziwość H₀, więc nie może jej jednocześnie oceniać</td></tr>
+<tr><td>prawdopodobieństwem, że H₁ jest prawdziwa (1 − p)</td><td>j.w.; H₁ nie ma w ogóle w obliczeniach p</td></tr>
+<tr><td>miarą wielkości efektu</td><td>małe p może wynikać z ogromnej próby przy znikomym efekcie</td></tr>
+<tr><td>szansą, że wynik się zreplikuje</td><td>replikacja zależy od mocy kolejnego badania</td></tr>
+</table></div>
+<p class="note"><strong>Wersja potoczna dopuszczalna na kolokwium:</strong> p to szacowane ryzyko, że uzyskany efekt jest przypadkowy (tak ujmuje to wykład). Pamiętać, że to skrót myślowy dla definicji wyżej.</p>
+</div>
+</details>
+<details class="sec">
+<summary>Decyzja o H₀ i dwa rodzaje błędów <span class="src">uzupełnienie do sekcji 2 i 7</span></summary>
+<div class="body">
+<div class="tbl"><table>
+<tr><th>Decyzja ↓ / Rzeczywistość →</th><th>H₀ prawdziwa (efektu nie ma)</th><th>H₀ fałszywa (efekt jest)</th></tr>
+<tr><td>odrzucam H₀</td><td><strong>błąd I rodzaju</strong> (fałszywy alarm), ryzyko α</td><td>trafna decyzja; prawdopodobieństwo = moc (1 − β)</td></tr>
+<tr><td>nie odrzucam H₀</td><td>trafna decyzja (1 − α)</td><td><strong>błąd II rodzaju</strong> (przeoczenie), ryzyko β</td></tr>
+</table></div>
+<p><strong>Skojarzenie:</strong> błąd I rodzaju = „widzę efekt, którego nie ma” (lekarz diagnozuje chorobę u zdrowego). Błąd II rodzaju = „nie widzę efektu, który jest” (lekarz przeocza chorobę).</p>
+<ul>
+<li>Błąd I rodzaju można popełnić tylko wtedy, gdy <strong>odrzucamy</strong> H₀; błąd II rodzaju tylko wtedy, gdy jej <strong>nie odrzucamy</strong>.</li>
+<li>Obniżenie α (np. z 0,05 do 0,01) zmniejsza ryzyko błędu I rodzaju, ale przy tej samej próbie zwiększa ryzyko błędu II rodzaju.</li>
+<li>Jedynym sposobem, by zmniejszyć oba naraz, jest większa próba (lub dokładniejszy pomiar).</li>
+</ul>
+<p class="note"><strong>„Nie odrzucamy” ≠ „przyjmujemy, że efektu nie ma”.</strong> Nieistotny wynik znaczy tylko, że dane nie dały podstaw do odrzucenia H₀; efekt może istnieć, a badanie mogło mieć za małą moc.</p>
+</div>
+</details>
+<details class="sec">
+<summary>α, p i wartość krytyczna: trzy liczby, jedna decyzja <span class="src">uzupełnienie do sekcji 4</span></summary>
+<div class="body">
+<ul>
+<li><strong>α</strong> ustala badacz <strong>przed</strong> badaniem: ile ryzyka błędu I rodzaju akceptuje (zwykle 0,05).</li>
+<li><strong>p</strong> wychodzi <strong>z danych</strong>.</li>
+<li>Decyzja: p &lt; α → odrzucamy H₀ (wynik istotny statystycznie).</li>
+<li>Równoważnie: statystyka testowa (t, χ²…) przekracza <strong>wartość krytyczną</strong>, czyli wpada w <strong>obszar krytyczny</strong>. Obie drogi dają tę samą decyzję.</li>
+</ul>
+<p class="note"><strong>Kierunek nierówności:</strong> im <em>większa</em> statystyka testowa (co do wartości bezwzględnej), tym <em>mniejsze</em> p. Duże t i małe p oznaczają to samo: dane słabo pasują do H₀.</p>
+</div>
+</details>
+<details class="sec">
+<summary>Przedział ufności: co znaczy „95%” <span class="src">uzupełnienie do sekcji 3</span></summary>
+<div class="body">
+<p>95% opisuje <strong>metodę</strong>, a nie jeden konkretny przedział: gdyby badanie powtarzać wiele razy, około 95% tak skonstruowanych przedziałów zawierałoby prawdziwą wartość parametru.</p>
+<ul>
+<li>Węższy przedział = dokładniejsze oszacowanie. Zwęża go <strong>większa próba</strong> i mniejszy rozrzut wyników; poszerza go <strong>wyższy poziom ufności</strong> (99% jest szerszy niż 95%).</li>
+<li>Związek z testem: jeśli 95% przedział ufności dla różnicy średnich <strong>nie zawiera zera</strong>, różnica jest istotna na poziomie α = 0,05.</li>
+<li>Przedział nie mówi, gdzie leży 95% <strong>wyników osób</strong>; to przedział dla parametru (np. średniej), a nie dla pojedynczych wyników.</li>
+</ul>
+</div>
+</details>
+<details class="sec">
+<summary>Chi-kwadrat: zgodność czy niezależność <span class="src">uzupełnienie do sekcji 6 · wykład 4, sekcja 10</span></summary>
+<div class="body">
+<div class="tbl"><table>
+<tr><th></th><th>χ² zgodności</th><th>χ² niezależności</th></tr>
+<tr><td>Ile zmiennych</td><td>jedna nominalna</td><td>dwie nominalne (tabela krzyżowa)</td></tr>
+<tr><td>Pytanie</td><td>czy rozkład w próbie zgadza się z oczekiwanym (np. kwoty 50/50)?</td><td>czy rozkład jednej zmiennej zależy od kategorii drugiej?</td></tr>
+<tr><td>H₀</td><td>rozkład zgodny z oczekiwanym</td><td>zmienne niezależne (te same proporcje w każdej grupie)</td></tr>
+</table></div>
+<p>W obu wersjach χ² mierzy, jak bardzo liczebności <strong>obserwowane</strong> odbiegają od <strong>oczekiwanych</strong>. Im większa różnica, tym większe χ² i mniejsze p.</p>
+</div>
+</details><div class="st-check"><button data-check="metodologia/wyklad-6-fiszki:af7ba888,metodologia/wyklad-6-fiszki:724ef39c,metodologia/wyklad-6-fiszki:a5fe267d,metodologia/wyklad-6-fiszki:ae489dcc" data-title="Definicje rozłożone na części" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>4 pytania</span></span></button></div>
+<!-- pt -->
+<h2 id="pt">Pułapki w pytaniach testowych</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> sformułowania o istotności, które brzmią poprawnie, a nie są. Przy każdym: gdzie leży błąd.</p>
+<details class="sec">
+<summary>Dziewięć częstych pułapek <span class="src">uzupełnienie · treść wykładu 6</span></summary>
+<div class="body">
+<ol>
+<li><strong>„p = 0,03, więc z prawdopodobieństwem 97% H₁ jest prawdziwa.”</strong> Fałsz: p nie jest prawdopodobieństwem hipotezy.</li>
+<li><strong>„Wynik nieistotny dowodzi braku różnicy.”</strong> Fałsz: brak podstaw do odrzucenia H₀ to nie dowód H₀.</li>
+<li><strong>„p = 0,06 to prawie istotne / tendencja.”</strong> Przy α = 0,05 wynik jest nieistotny; decyzja jest zero-jedynkowa.</li>
+<li><strong>„p &lt; 0,001, więc efekt jest bardzo duży.”</strong> Fałsz: o wielkości mówi miara efektu (d, r, η²).</li>
+<li><strong>„Błąd I rodzaju to przyjęcie fałszywej H₀.”</strong> To błąd II rodzaju. I rodzaju = odrzucenie prawdziwej H₀.</li>
+<li><strong>„Obniżenie α zmniejsza oba błędy.”</strong> Zmniejsza błąd I rodzaju, a zwiększa ryzyko błędu II rodzaju.</li>
+<li><strong>„H₀ to hipoteza badacza.”</strong> Zwykle odwrotnie: hipoteza badawcza odpowiada H₁, a H₀ mówi „brak efektu / brak różnicy / brak związku”.</li>
+<li><strong>„95% przedział ufności zawiera 95% wyników badanych.”</strong> Fałsz: dotyczy parametru (np. średniej), nie pojedynczych wyników.</li>
+<li><strong>„Odrzucamy H₁.”</strong> Test dotyczy H₀: ją się odrzuca albo nie odrzuca.</li>
+</ol>
+</div>
+</details>
+<div class="st-check unit"><button data-check="metodologia/wyklad-6-fiszki:f09e5d3c,metodologia/wyklad-6-fiszki:7e3b70ea,metodologia/wyklad-6-fiszki:c3e76525,metodologia/wyklad-6-fiszki:e8498734,metodologia/wyklad-6-fiszki:99208a32,metodologia/wyklad-6-fiszki:7f3dbf2d,metodologia/wyklad-6-fiszki:c16adabc,metodologia/wyklad-6-fiszki:80a1e533,metodologia/wyklad-6-fiszki:f4c63269,metodologia/wyklad-6-fiszki:7b76485c,metodologia/wyklad-6-fiszki:c1df07f5,metodologia/wyklad-6-fiszki:fff0d1de,metodologia/wyklad-6-fiszki:f320bf51,metodologia/wyklad-6-fiszki:31ad65d6,metodologia/wyklad-6-fiszki:35a8a16f,metodologia/wyklad-6-fiszki:20e4df22,metodologia/wyklad-6-fiszki:8efab5ba,metodologia/wyklad-6-fiszki:11e2d140,metodologia/wyklad-6-fiszki:ab1d1f02,metodologia/wyklad-6-fiszki:64e18ad0,metodologia/wyklad-6-fiszki:5a79b3b6,metodologia/wyklad-6-fiszki:9a837775,metodologia/wyklad-6-fiszki:d297c07a,metodologia/wyklad-6-fiszki:0e2ccc56,metodologia/wyklad-6-fiszki:eaa57a1a,metodologia/wyklad-6-fiszki:06bfc366,metodologia/wyklad-6-fiszki:0bc310f4,metodologia/wyklad-6-fiszki:03e89a4d,metodologia/wyklad-6-fiszki:b158c325,metodologia/wyklad-6-fiszki:c9846b56,metodologia/wyklad-6-fiszki:74e1cdc5,metodologia/wyklad-6-fiszki:aaf4ccee,metodologia/wyklad-6-fiszki:af7ba888,metodologia/wyklad-6-fiszki:724ef39c,metodologia/wyklad-6-fiszki:a5fe267d,metodologia/wyklad-6-fiszki:ae489dcc" data-title="Wykład 6" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź cały wykład</b><span>36 pytań</span></span></button></div><footer class="sources">
 <p>Józefacka, N. M., Kołek, M. F. i Arciszewska-Leszczuk, A. (2023). <em>Metodologia i statystyka. Tom 1</em> (s. 167–195). PWN.</p>
 <p>Bedyńska, S. i Cypryańska, M. (red.) (2013). <em>Statystyczny drogowskaz 1</em> (s. 136–140). Wydawnictwo Akademickie Sedno.</p>
 <p>Józefacka, N. M., Kołek, M. F. i Arciszewska-Leszczuk, A. (2026). <em>Metodologia i statystyka. Tom 2</em> (rozdz. o testach nieparametrycznych, s. 141–209). PWN.</p>
 </footer>
 </main>
 </div>
-<script src="../assets/srs.js?v=304c63b2"></script><script src="../assets/flashcards.js?v=76b8deb4"></script><script src="cards.js?v=e80be735"></script><script src="../assets/check.js?v=23cf51fb"></script><script data-back="./" data-back-label="Metodologia" data-home="../" data-title="Wykład 6" src="../assets/reader.js?v=ac31faef"></script>
+<script src="../assets/srs.js?v=304c63b2"></script><script src="../assets/flashcards.js?v=76b8deb4"></script><script src="cards.js?v=5958f7d6"></script><script src="../assets/check.js?v=23cf51fb"></script><script data-back="./" data-back-label="Metodologia" data-home="../" data-title="Wykład 6" src="../assets/reader.js?v=ac31faef"></script>
 <script src="../assets/pro.js?v=a4b6b162"></script>
 <script src="../assets/sesja.js?v=90983177"></script>
 <script src="../assets/glossary-index.js?v=40861600"></script>
 <script src="../assets/pojecia.js?v=35bf4e0d"></script>
 <script src="../assets/czytanie.js?v=007bd1ac"></script>
-<script src="../assets/offline.js?v=92bb17d1"></script>
+<script src="../assets/offline.js?v=5ba93420"></script>
 </body>
 </html>

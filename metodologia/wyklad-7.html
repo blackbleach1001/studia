@@ -226,19 +226,100 @@
 </ul>
 </div>
 </details>
-<div class="st-check unit"><button data-check="metodologia/wyklad-7-fiszki:67052c55,metodologia/wyklad-7-fiszki:5d5f763c,metodologia/wyklad-7-fiszki:3ac0c274,metodologia/wyklad-7-fiszki:a951d9c9,metodologia/wyklad-7-fiszki:8b9240ab,metodologia/wyklad-7-fiszki:b2773284,metodologia/wyklad-7-fiszki:75dde06f,metodologia/wyklad-7-fiszki:ecad6e66,metodologia/wyklad-7-fiszki:70d5c6f8,metodologia/wyklad-7-fiszki:c00b33c1,metodologia/wyklad-7-fiszki:4011302e,metodologia/wyklad-7-fiszki:d73b7369,metodologia/wyklad-7-fiszki:ef125729,metodologia/wyklad-7-fiszki:58439127,metodologia/wyklad-7-fiszki:450e9757,metodologia/wyklad-7-fiszki:2b5a2c0f,metodologia/wyklad-7-fiszki:f418659f,metodologia/wyklad-7-fiszki:911f7d8e,metodologia/wyklad-7-fiszki:5e405835,metodologia/wyklad-7-fiszki:33b18ec8,metodologia/wyklad-7-fiszki:7b2e4de7,metodologia/wyklad-7-fiszki:398bd164,metodologia/wyklad-7-fiszki:0e5aa10d,metodologia/wyklad-7-fiszki:785bb5c0,metodologia/wyklad-7-fiszki:135ced9f" data-title="Wykład 7" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź cały wykład</b><span>25 pytań</span></span></button></div><footer class="sources">
+<!-- zr -->
+<h2 id="zr">Definicje rozłożone na części</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> trzy pojęcia tego wykładu odpowiadają na trzy różne pytania: <strong>p</strong> – czy efekt jest (nie przypadkiem)? <strong>wielkość efektu</strong> – jak duży? <strong>moc</strong> – jaką szansę miało badanie, żeby efekt w ogóle zauważyć? Pytania testowe często podstawiają jedno pod drugie.</p>
+<details class="sec">
+<summary>Moc testu: od czego zależy i dlaczego <span class="src">uzupełnienie do sekcji 1</span></summary>
+<div class="body">
+<p><strong>Moc = 1 − β</strong>: prawdopodobieństwo, że test wykryje efekt, który naprawdę istnieje. Moc ma sens tylko przy założeniu, że efekt jest; nie mówi nic o tym, czy jest.</p>
+<div class="tbl"><table>
+<tr><th>Czynnik</th><th>Kierunek</th><th>Dlaczego</th></tr>
+<tr><td>liczebność próby ↑</td><td>moc ↑</td><td>mniejszy błąd standardowy, więc ta sama różnica daje większą statystykę testową</td></tr>
+<tr><td>wielkość efektu ↑</td><td>moc ↑</td><td>duży efekt trudniej przeoczyć</td></tr>
+<tr><td>α ↑ (np. 0,10 zamiast 0,05)</td><td>moc ↑</td><td>łagodniejszy próg; ceną jest większe ryzyko błędu I rodzaju</td></tr>
+<tr><td>rozrzut wyników ↓ (dokładniejszy pomiar)</td><td>moc ↑</td><td>efekt mniej „ginie” w szumie</td></tr>
+<tr><td>test parametryczny zamiast rangowego</td><td>moc ↑</td><td>korzysta z odległości między wynikami, nie tylko z kolejności</td></tr>
+<tr><td>pomiary powtarzane zamiast grup niezależnych</td><td>moc ↑</td><td>każda osoba jest swoją kontrolą, więc różnice indywidualne nie zaszumiają porównania</td></tr>
+<tr><td>test jednostronny (przy zgodnym kierunku)</td><td>moc ↑</td><td>cały obszar krytyczny leży po jednej stronie</td></tr>
+</table></div>
+<p class="note"><strong>Za mała i za duża moc.</strong> Za mała: istniejący efekt zostaje przeoczony (błąd II rodzaju). Za duża (ogromna próba): istotne stają się różnice bez znaczenia praktycznego (82 zł różnicy w pensjach). Stąd analiza mocy <strong>przed</strong> badaniem, żeby dobrać rozsądną liczebność.</p>
+</div>
+</details>
+<details class="sec">
+<summary>Wielkość efektu: która miara do którego testu <span class="src">uzupełnienie do sekcji 2 i 6</span></summary>
+<div class="body">
+<div class="tbl"><table>
+<tr><th>Analiza</th><th>Miara efektu</th><th>Jak czytać</th></tr>
+<tr><td>t-Studenta (2 średnie)</td><td>d Cohena</td><td>różnica średnich w jednostkach SD; 0,2 / 0,5 / 0,8</td></tr>
+<tr><td>U Manna-Whitneya, Wilcoxon</td><td>r = Z/√N (lub rrb)</td><td>siła różnicy w rangach</td></tr>
+<tr><td>korelacja</td><td>r (i r²)</td><td>r² = część wspólnej zmienności</td></tr>
+<tr><td>regresja</td><td>R²</td><td>procent wariancji Y wyjaśniony przez model</td></tr>
+<tr><td>ANOVA, Kruskal-Wallis</td><td>η² (eta²)</td><td>procent wariancji wyjaśniony przez podział na grupy</td></tr>
+<tr><td>χ²</td><td>phi (2×2), V Cramera</td><td>siła związku zmiennych nominalnych</td></tr>
+</table></div>
+<p><strong>Dlaczego d dzieli przez SD:</strong> ta sama różnica 2 sekund znaczy dużo, gdy wyniki są mało zróżnicowane (bieg na 100 m: d = 0,8), a mało, gdy bardzo (1000 m: d = 0,2). Wielkość efektu pokazuje różnicę na tle zmienności.</p>
+</div>
+</details>
+<details class="sec">
+<summary>Dlaczego nie robić wielu testów t: problem porównań wielokrotnych <span class="src">uzupełnienie do sekcji 5</span></summary>
+<div class="body">
+<p>Każdy test przy α = 0,05 ma 5% ryzyka fałszywego alarmu. Przy wielu testach ryzyka się kumulują: szansa, że <strong>przynajmniej jeden</strong> z k niezależnych testów da fałszywie istotny wynik, wynosi 1 − 0,95<sup>k</sup>.</p>
+<ul>
+<li>3 grupy = 3 porównania par → ok. 14%.</li>
+<li>5 grup = 10 porównań → ok. 40%.</li>
+</ul>
+<p>Dlatego przy 3+ grupach najpierw robi się <strong>jeden test omnibus</strong> (ANOVA / Kruskal-Wallis / Friedman), który pyta „czy gdziekolwiek jest różnica?”. Dopiero gdy jest istotny, testy <strong>post hoc</strong> sprawdzają, które pary się różnią, z korektą α (Bonferroni: α / liczba porównań; przy 3 porównaniach 0,05 / 3 ≈ 0,017).</p>
+<p class="note">Istotny test omnibus nie mówi, <strong>które</strong> grupy się różnią; nieistotny – że nie ma podstaw szukać różnic między parami.</p>
+</div>
+</details>
+<details class="sec">
+<summary>Parametryczny a nieparametryczny: logika zamiast listy <span class="src">uzupełnienie do sekcji 3–4</span></summary>
+<div class="body">
+<p>Test parametryczny porównuje <strong>średnie</strong> i zakłada, że rozkład w populacji ma określony kształt (normalny), opisany parametrami (μ, σ). Stąd wymagania: skala ilościowa, rozkład zbliżony do normalnego, przy grupach niezależnych równe wariancje. Test nieparametryczny pracuje na <strong>rangach</strong> (kolejności), więc nie potrzebuje założeń o kształcie rozkładu i wystarcza mu skala porządkowa.</p>
+<div class="tbl"><table>
+<tr><th>Plan</th><th>Parametryczny</th><th>Nieparametryczny</th></tr>
+<tr><td>2 grupy niezależne</td><td>t dla prób niezależnych</td><td>U Manna-Whitneya</td></tr>
+<tr><td>2 pomiary zależne</td><td>t dla prób zależnych</td><td>Wilcoxon</td></tr>
+<tr><td>3+ grupy niezależne</td><td>ANOVA jednoczynnikowa</td><td>Kruskal-Wallis</td></tr>
+<tr><td>3+ pomiary zależne</td><td>ANOVA z powtarzanym pomiarem</td><td>Friedman</td></tr>
+<tr><td>związek dwóch zmiennych</td><td>r-Pearsona</td><td>rho Spearmana, tau Kendalla</td></tr>
+</table></div>
+<p class="note"><strong>Cena bezpieczeństwa:</strong> testy rangowe są odporne na outliery i niespełnione założenia, ale mają mniejszą moc. Gdy założenia są spełnione, wybiera się test parametryczny.</p>
+</div>
+</details><div class="st-check"><button data-check="metodologia/wyklad-7-fiszki:1d1993c1,metodologia/wyklad-7-fiszki:dbe58f2b,metodologia/wyklad-7-fiszki:4d0ddaaf" data-title="Definicje rozłożone na części" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>3 pytania</span></span></button></div>
+<!-- pt -->
+<h2 id="pt">Pułapki w pytaniach testowych</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> sformułowania o mocy, efekcie i wyborze testu, które brzmią poprawnie, a nie są.</p>
+<details class="sec">
+<summary>Dziewięć częstych pułapek <span class="src">uzupełnienie · treść wykładu 7</span></summary>
+<div class="body">
+<ol>
+<li><strong>„Moc to prawdopodobieństwo, że efekt istnieje.”</strong> Nie: to szansa jego wykrycia, <em>jeśli</em> istnieje.</li>
+<li><strong>„Moc = 1 − α.”</strong> Moc = 1 − β; 1 − α to szansa trafnego nieodrzucenia prawdziwej H₀.</li>
+<li><strong>„Obniżenie α zwiększa moc.”</strong> Odwrotnie: surowszy próg zmniejsza moc.</li>
+<li><strong>„Istotny = ważny.”</strong> Przy dużej próbie istotna bywa korelacja r = 0,15 (ok. 2% wspólnej wariancji).</li>
+<li><strong>„Wielkość efektu rośnie z liczebnością próby.”</strong> Nie: z n rośnie szansa na istotność, a d, r, η² opisują zjawisko niezależnie od n.</li>
+<li><strong>„Znak d mówi o sile.”</strong> Znak zależy tylko od kolejności grup we wzorze; siłę mówi wartość bezwzględna.</li>
+<li><strong>„Trzy grupy – trzy testy t.”</strong> Zawyża ryzyko błędu I rodzaju; właściwie: ANOVA / Kruskal-Wallis + post hoc z korektą.</li>
+<li><strong>„Liczy się kolumna p nieskorygowanego.”</strong> W post hoc liczy się istotność <strong>skorygowana</strong>; p = 0,014 przy trzech porównaniach (próg ≈ 0,017) jest istotne, ale przy pięciu (próg 0,01) już nie.</li>
+<li><strong>„Nieparametryczny, bo wynik wyszedł nieistotny.”</strong> Test wybiera się na podstawie skali i założeń, nie wyniku; zmiana testu po fakcie to manipulacja analizą.</li>
+</ol>
+</div>
+</details><div class="st-check"><button data-check="metodologia/wyklad-7-fiszki:51f56b10" data-title="Pułapki w pytaniach testowych" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>1 pytanie</span></span></button></div>
+<div class="st-check unit"><button data-check="metodologia/wyklad-7-fiszki:67052c55,metodologia/wyklad-7-fiszki:5d5f763c,metodologia/wyklad-7-fiszki:3ac0c274,metodologia/wyklad-7-fiszki:a951d9c9,metodologia/wyklad-7-fiszki:8b9240ab,metodologia/wyklad-7-fiszki:b2773284,metodologia/wyklad-7-fiszki:75dde06f,metodologia/wyklad-7-fiszki:ecad6e66,metodologia/wyklad-7-fiszki:70d5c6f8,metodologia/wyklad-7-fiszki:c00b33c1,metodologia/wyklad-7-fiszki:4011302e,metodologia/wyklad-7-fiszki:d73b7369,metodologia/wyklad-7-fiszki:ef125729,metodologia/wyklad-7-fiszki:58439127,metodologia/wyklad-7-fiszki:450e9757,metodologia/wyklad-7-fiszki:2b5a2c0f,metodologia/wyklad-7-fiszki:f418659f,metodologia/wyklad-7-fiszki:911f7d8e,metodologia/wyklad-7-fiszki:5e405835,metodologia/wyklad-7-fiszki:33b18ec8,metodologia/wyklad-7-fiszki:7b2e4de7,metodologia/wyklad-7-fiszki:398bd164,metodologia/wyklad-7-fiszki:0e5aa10d,metodologia/wyklad-7-fiszki:785bb5c0,metodologia/wyklad-7-fiszki:135ced9f,metodologia/wyklad-7-fiszki:1d1993c1,metodologia/wyklad-7-fiszki:dbe58f2b,metodologia/wyklad-7-fiszki:4d0ddaaf,metodologia/wyklad-7-fiszki:51f56b10" data-title="Wykład 7" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź cały wykład</b><span>29 pytań</span></span></button></div><footer class="sources">
 <p>Józefacka, N. M., Kołek, M. F. i Arciszewska-Leszczuk, A. (2023). <em>Metodologia i statystyka. Tom 1</em> (s. 167–195). PWN.</p>
 <p>Bedyńska, S. i Cypryańska, M. (red.) (2013). <em>Statystyczny drogowskaz 1</em> (s. 136–140). Wydawnictwo Akademickie Sedno.</p>
 <p>Józefacka, N. M., Kołek, M. F. i Arciszewska-Leszczuk, A. (2026). <em>Metodologia i statystyka. Tom 2</em> (rozdz. o testach nieparametrycznych, s. 141–209). PWN.</p>
 </footer>
 </main>
 </div>
-<script src="../assets/srs.js?v=304c63b2"></script><script src="../assets/flashcards.js?v=76b8deb4"></script><script src="cards.js?v=e80be735"></script><script src="../assets/check.js?v=23cf51fb"></script><script data-back="./" data-back-label="Metodologia" data-home="../" data-title="Wykład 7" src="../assets/reader.js?v=ac31faef"></script>
+<script src="../assets/srs.js?v=304c63b2"></script><script src="../assets/flashcards.js?v=76b8deb4"></script><script src="cards.js?v=5958f7d6"></script><script src="../assets/check.js?v=23cf51fb"></script><script data-back="./" data-back-label="Metodologia" data-home="../" data-title="Wykład 7" src="../assets/reader.js?v=ac31faef"></script>
 <script src="../assets/pro.js?v=a4b6b162"></script>
 <script src="../assets/sesja.js?v=90983177"></script>
 <script src="../assets/glossary-index.js?v=40861600"></script>
 <script src="../assets/pojecia.js?v=35bf4e0d"></script>
 <script src="../assets/czytanie.js?v=007bd1ac"></script>
-<script src="../assets/offline.js?v=92bb17d1"></script>
+<script src="../assets/offline.js?v=5ba93420"></script>
 </body>
 </html>

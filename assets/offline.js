@@ -34,7 +34,7 @@
       var s = e.data;
       if (s.have >= s.total) {
         p.classList.add("ok");
-        p.textContent = "✓ Dostępne offline: wszystkie notatki, fiszki i testy z tego przedmiotu działają bez internetu (także w trybie samolotowym).";
+        p.textContent = "✓ Dostępne offline";
       } else if (tries < 20) {
         p.textContent = "Zapisywanie notatek do użytku offline… " + s.have + " z " + s.total;
         setTimeout(function () { ask(reg, tries + 1); }, 1500);
