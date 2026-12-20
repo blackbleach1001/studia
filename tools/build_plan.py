@@ -59,7 +59,7 @@ popa = json.loads((ROOT / "tools" / "src" / "rozmowa_popa.json").read_text(encod
 c1 = [s for s in plan["sessions"] if s["subj"] == "rozmowa"]
 for s in c1:
     s["grp"], s["alt"] = "c1", True
-# u Popy 5 zajęć: lektura 6. tematu (informacje zwrotne) dołączona do ostatnich zajęć 20.12
+# u Popy: lit_extra pozwala dołączyć lekturę innego tematu do danych zajęć
 for i, x in enumerate(popa["sessions"]):
     src = c1[i] if i < len(c1) else {"topic": "", "lit": []}
     lit = src["lit"] + (c1[x["lit_extra"] - 1]["lit"] if x.get("lit_extra") else [])

@@ -670,8 +670,17 @@
         "kind": "zaj",
         "label": "Zajęcia 5",
         "file": "zajecia-5.html",
-        "title": "Interpretacja rozmowy i informacje zwrotne",
-        "sub_short": "Grzesiak-Feldman · Zalewski · 20.12",
+        "title": "Interpretacja rozmowy",
+        "sub_short": "Grzesiak-Feldman · 20.12",
+        "hand": true
+      },
+      {
+        "key": "zajecia-6",
+        "kind": "zaj",
+        "label": "Zajęcia 6",
+        "file": "zajecia-6.html",
+        "title": "Informacje zwrotne",
+        "sub_short": "Zalewski",
         "hand": true
       },
       {
@@ -680,7 +689,7 @@
         "label": "Najważniejsze",
         "file": "podsumowanie.html",
         "title": "Najważniejsze: ściąga przed wejściówką",
-        "src": "Zajęcia 1–5",
+        "src": "Zajęcia 1–6",
         "sub_short": "Wszystko na jednej stronie · nitka łącząca materiał",
         "hand": true
       },

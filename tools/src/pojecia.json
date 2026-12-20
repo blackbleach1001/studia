@@ -522,10 +522,6 @@
   [
    "Nadinterpretacja",
    "Najczęstszy błąd interpretacji: wyciąganie wniosków ponad to, co uzasadniają dane."
-  ],
-  [
-   "Informacja zwrotna",
-   "Przekazanie klientowi, bez oceniania i doradzania, jaki obraz osoby wytworzył sobie psycholog."
   ]
  ],
  "praca/wyklad-1.html": [
@@ -1174,6 +1170,28 @@
   [
    "Rzetelność",
    "Dokładność pomiaru: udział wariancji prawdziwej w wariancji wyników otrzymanych; z niej liczy się błąd standardowy pomiaru."
+  ]
+ ],
+ "rozmowa/zajecia-6.html": [
+  [
+   "Informacja zwrotna",
+   "Przekazanie klientowi, bez oceniania i doradzania, jaki obraz osoby wytworzył sobie psycholog."
+  ],
+  [
+   "Trzy naczelne zasady",
+   "Nie radzić, nie uświadamiać powiązań, których klient nie widzi, nie proponować zmian."
+  ],
+  [
+   "Osobiste spostrzeżenie",
+   "Mówienie o własnym wrażeniu („Odniosłem wrażenie, że…”) zamiast orzekania, jaki klient jest."
+  ],
+  [
+   "Małe porcje",
+   "Informacje podawane stopniowo, z miejscem na reakcję; trudne treści w środku rozmowy."
+  ],
+  [
+   "BHP diagnosty",
+   "Przyglądanie się własnym emocjom wobec klienta, np. na superwizji, żeby nie wpływały na informacje zwrotne."
   ]
  ]
 }
