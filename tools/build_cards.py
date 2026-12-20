@@ -79,7 +79,7 @@ DECKS = [
      "manual": {1: 's1', 2: 's1', 3: 's1', 4: 's2', 5: 's2', 6: 's2', 7: 's2', 8: 's3', 9: 's3', 10: 's3', 11: 's3', 12: 's3', 13: 's4', 14: 's5', 15: 's5', 16: 's6', 17: 's6', 18: 's6', 19: 's6', 20: 's7', 21: 's7', 22: 's7', 23: 's7', 24: 's8', 25: 's8', 26: 's9', 27: 's9', 28: 's9', 29: 's9', 30: 's9', 31: 's9', 32: 's9', 33: 's10', 34: 's10', 35: 's10', 36: 's10', 37: 's11', 38: 's11', 39: 's11', 40: 's11', 41: 's11', 42: 's11', 43: 's11', 44: 's11', 45: 's11', 46: 's11', 47: 's12', 48: 's12', 49: 's12', 50: 's12', 51: 's13', 52: 's13', 53: 's13', 54: 's13', 55: 's14', 56: 's14', 57: 's14', 58: 's14', 59: 's15', 60: 's15', 61: 's16', 62: 's16', 63: 's16', 64: 's16', 65: 's17', 66: 's17', 67: 's18', 68: 's18', 69: 's19', 70: 's19', 71: 's19', 72: 's20', 73: 's20', 74: 's20', 75: 's21', 76: 's21', 77: 's22', 78: 's22', 79: 's22', 80: 's23', 81: 's24', 82: 's24', 83: 's24', 84: 's25', 85: 's25'}},
     {"dir": "kliniczna", "file": "wyklad-5-fiszki.html", "units": ["wyklad-5.html"],
      "manual": {1: 's1', 2: 's1', 3: 's2', 4: 's2', 5: 's2', 6: 's2', 7: 's3', 8: 's3', 9: 's3', 10: 's3', 11: 's4', 12: 's4', 13: 's4', 14: 's4', 15: 's4', 16: 's4', 17: 's5', 18: 's5', 19: 's5', 20: 's5', 21: 's5', 22: 's5', 23: 's5', 24: 's6', 25: 's6', 26: 's6', 27: 's7', 28: 's7', 29: 's7', 30: 's7', 31: 's8', 32: 's8', 33: 's8', 34: 's9', 35: 's9', 36: 's9', 37: 's9', 38: 's10', 39: 's10', 40: 's10', 41: 's11', 42: 's11', 43: 's11', 44: 's12', 45: 's12'}},
-    {"dir": "kliniczna", "file": "spoza-fiszki.html", "units": ["spoza.html"],
+    {"dir": "kliniczna", "file": "spoza-fiszki.html", "units": ["spoza.html"], "baza": True,
      "manual": {1: 's1', 2: 's1', 3: 's1', 4: 's1', 5: 's1', 6: 's1', 7: 's1', 8: 's1', 9: 's1', 10: 's1', 11: 's1', 12: 's1', 13: 's1', 14: 's1', 15: 's1', 16: 's1', 17: 's1', 18: 's1', 19: 's1', 20: 's1', 21: 's2', 22: 's2', 23: 's2', 24: 's2', 25: 's3', 26: 's3', 27: 's3', 28: 's3', 29: 's3', 30: 's3', 31: 's3', 32: 's3', 33: 's3', 34: 's3', 35: 's3', 36: 's3', 37: 's3', 38: 's4', 39: 's4', 40: 's4', 41: 's4', 42: 's4', 43: 's4', 44: 's4', 45: 's4', 46: 's4', 47: 's4', 48: 's4', 49: 's4', 50: 's4', 51: 's4', 52: 's4', 53: 's4', 54: 's4', 55: 's4', 56: 's4', 57: 's4', 58: 's5', 59: 's5', 60: 's5', 61: 's5', 62: 's5', 63: 's5', 64: 's5', 65: 's5', 66: 's5', 67: 's5', 68: 's5', 69: 's5', 70: 's5', 71: 's5', 72: 's5', 73: 's6', 74: 's6', 75: 's6', 76: 's6', 77: 's6', 78: 's6', 79: 's7', 80: 's7', 81: 's7', 82: 's7', 83: 's7', 84: 's7', 85: 's7', 86: 's7', 87: 's8', 88: 's8', 89: 's8', 90: 's8', 91: 's8', 92: 's8', 93: 's8', 94: 's8', 95: 's8', 96: 's8', 97: 's8', 98: 's8', 99: 's8', 100: 's8', 101: 's8', 102: 's8', 103: 's8', 104: 's8', 105: 's8', 106: 's8', 107: 's8'}},
     {"dir": "kliniczna", "file": "cwiczenia-1-fiszki.html", "units": ["cwiczenia-1.html"],
      "manual": {1: 's5', 2: 's5', 3: 's4', 4: 's2', 5: 's3', 6: 's3', 7: 's4', 8: 's2', 9: 's6', 10: 's6', 11: 's6', 12: 's6', 13: 's6', 14: 's6', 15: 's7', 16: 's7', 17: 's7', 18: 's7', 19: 's7', 20: 's7', 21: 's7', 22: 's7', 23: 's8', 24: 's8', 25: 's9', 26: 's9', 27: 's9', 28: 's9', 29: 's10', 30: 's10', 31: 's11', 32: 's12', 33: 's13'}},
@@ -299,8 +299,9 @@ for deck in DECKS:
 
     # u, s — wykład i sekcja (powtórki prowadzą do notatek, dystraktory z tego samego wykładu)
     # k — kluczowe punkty odpowiedzi (wpisane w talii): po odsłonięciu zaznaczasz, które pamiętałaś/eś
+    # b — fiszka z bazy egzaminacyjnej (nie z materiałów); test z materiałów jej nie losuje
     by_dir[d].extend({k: c[k] for k in ("id", "q", "a", "src", "k") if c.get(k)} | {"u": c["unit"], "s": c.get("sec") or ""}
-                     for c in cards)
+                     | ({"b": 1} if deck.get("baza") else {}) for c in cards)
     sec_index = []
     for u in unit_files:
         unit_meta = next((x for x in SUBJECTS[d]["units"] if x["file"] == u), {"label": "", "title": ""})
@@ -317,6 +318,10 @@ for deck in DECKS:
     mapped = sum(1 for c in cards if c.get("sec"))
     print(f"{deck_name}: {len(cards)} fiszek, {mapped} przypisanych do sekcji")
 
+# przełącznik źródła pytań: odpytywanie z materiałów ↔ baza egzaminacyjna (ten sam w build_baza.py)
+SRC_NAV = ('<nav class="st-src" aria-label="Źródło pytań"><a href="test.html"{mat}>Z materiałów</a>'
+           '<a href="baza.html"{baza}>Z bazy egzaminacyjnej</a></nav>\n')
+
 for d, all_cards in by_dir.items():
     (ROOT / d / "cards.js").write_text(
         "window.STUDIA_CARDS=" + json.dumps(all_cards, ensure_ascii=False) + ";\n", encoding="utf-8")
@@ -326,6 +331,8 @@ for d, all_cards in by_dir.items():
     units = [{"u": u["file"], "label": u["label"], "title": u["title"]} for u in subj["units"] if u["kind"] not in ("info", "sum")]
     # długości testu: domyślnie 10/20/wszystkie; Rozmowa ma też 2 pytania jak na wejściówce
     lens = f' data-lengths="{",".join(map(str, subj["test_lengths"]))}"' if subj.get("test_lengths") else ""
+    n_mat = sum(1 for c in all_cards if not c.get("b"))
+    src_nav = SRC_NAV.format(mat=' aria-current="page"', baza="") if (ROOT / "tools" / "src" / "baza" / f"{d}.json").exists() else ""
     (ROOT / d / "test.html").write_text(f"""<!doctype html>
 <html lang="pl">
 <head>
@@ -341,9 +348,9 @@ for d, all_cards in by_dir.items():
 <div class="page">
 <header class="hero">
 <h1>Odpytywanie</h1>
-<p class="meta">{subj["name"]} · {len(all_cards)} {pl_q(len(all_cards))}</p>
+<p class="meta">{subj["name"]} · {n_mat} {pl_q(n_mat)} z materiałów</p>
 </header>
-<main id="test"></main>
+{src_nav}<main id="test"></main>
 </div>
 <script id="test-units" type="application/json"{lens}>{json.dumps(units, ensure_ascii=False)}</script>
 <script src="../assets/srs.js"></script>

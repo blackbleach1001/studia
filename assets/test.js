@@ -8,7 +8,7 @@
 (function () {
   "use strict";
   var el = document.getElementById("test"), data = document.getElementById("test-units");
-  var cards = window.STUDIA_CARDS || [];
+  var cards = (window.STUDIA_CARDS || []).filter(function (c) { return !c.b; });   // b — z bazy egzaminacyjnej: osobno, na baza.html
   if (!el || !data || !cards.length || !window.StudiaDeck) return;
   el.classList.add("st-deck");
   var dir = cards[0].id.split("/")[0];

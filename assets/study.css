@@ -484,3 +484,11 @@ ul.rk-legend li{font-size:.9375rem;line-height:1.5}
 ul.rk-legend .rk,ul.rk-legend .rk *{display:inline;font-size:inherit}
 ul.rk-legend .rk em.sym{font-size:1.1em}
 ul.rk-legend .rk sub{font-size:.72em;vertical-align:sub}
+
+/* przełącznik źródła pytań: odpytywanie z materiałów ↔ baza egzaminacyjna */
+.st-src{display:flex;gap:2px;margin:0 0 20px;padding:2px;border-radius:10px;background:#f3ece2;box-shadow:inset 0 0 0 .5px var(--st-sep,rgba(0,0,0,.12))}
+.st-src a{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:44px;padding:4px 12px;border-radius:8px;color:var(--st-ink-2,#555);font:600 .9375rem/1.2 "Atkinson Hyperlegible",system-ui,sans-serif;text-align:center;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.st-src a[aria-current="page"]{background:#fff;color:var(--st-ink,#1c1c1e);box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px var(--st-sep,rgba(0,0,0,.12))}
+/* tryb offline: komunikat na stronie przedmiotu */
+.st-offline{margin:10px 0 0;font-size:.875rem;line-height:1.45;color:var(--st-ink-3,#777)}
+.st-offline.ok{color:hsl(150,35%,30%)}

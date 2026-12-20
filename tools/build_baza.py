@@ -40,6 +40,7 @@ for src in sorted((ROOT / "tools" / "src" / "baza").glob("*.json")):
 <h1>{html.escape(data["title"])}</h1>
 <p class="meta">{html.escape(data["sub"])} · {n} {plq(n)}</p>
 </header>
+<nav class="st-src" aria-label="Źródło pytań"><a href="test.html">Z materiałów</a><a href="baza.html" aria-current="page">Z bazy egzaminacyjnej</a></nav>
 <main id="baza"></main>
 </div>
 <script id="baza-data" type="application/json">{blob}</script>
