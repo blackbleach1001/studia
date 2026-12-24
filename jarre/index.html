@@ -2,86 +2,17 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<title>Bilet pod choinkę</title>
+<title>Dostałeś bilet</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#062a3a">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#f2f0ed">
 <style>
-:root{color-scheme:dark;--deep:#062a3a;--sea:#0d5c70;--ice:#d9fbff;--beam:#5ff0e6;--pink:#ff5c8a;--ink:#062a3a}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0;min-height:100%}
-body{background:var(--deep);color:var(--ice);font:17px/1.45 Outfit,system-ui,sans-serif;overflow-x:clip}
-h1,h2,b{font-family:Unbounded,Outfit,system-ui,sans-serif}
-h1,h2,p,dl,dd{margin:0}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html,body{margin:0;background:#f2f0ed}
+main{min-height:100vh;min-height:100svh;display:grid;place-items:center}
+img{display:block;width:100%;height:auto;max-width:max(56.25vh,340px)}
 </style>
 </head>
 <body>
-<style>
-main{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:24px;padding:clamp(28px,6vh,64px) 18px 24px;isolation:isolate;overflow:hidden}
-.show{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-header{text-align:center;text-shadow:0 2px 18px #062a3a}
-header p{font-size:18px}
-h1{font-size:clamp(34px,10vw,52px);line-height:1.05;font-weight:800;margin-top:8px;text-wrap:balance}
-.beam{animation:sway 5s ease-in-out infinite alternate}
-.beam:nth-child(2n){animation-duration:7s;animation-direction:alternate-reverse}
-@keyframes sway{from{opacity:.95}to{opacity:.35}}
-</style>
-<main data-document-role="page">
-<svg class="show" viewBox="0 0 400 860" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs>
-<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#062a3a"/><stop offset=".62" stop-color="#0d5c70"/><stop offset="1" stop-color="#062a3a"/></linearGradient>
-<linearGradient id="ray" gradientUnits="userSpaceOnUse" x1="0" y1="500" x2="0" y2="0"><stop stop-color="#d9fbff"/><stop offset=".25" stop-color="#5ff0e6" stop-opacity=".8"/><stop offset="1" stop-color="#5ff0e6" stop-opacity=".05"/></linearGradient>
-<linearGradient id="rose" gradientUnits="userSpaceOnUse" x1="0" y1="500" x2="0" y2="0"><stop stop-color="#ffe0ea"/><stop offset=".25" stop-color="#ff5c8a" stop-opacity=".8"/><stop offset="1" stop-color="#ff5c8a" stop-opacity=".05"/></linearGradient>
-<radialGradient id="glow"><stop stop-color="#d9fbff" stop-opacity=".85"/><stop offset="1" stop-color="#5ff0e6" stop-opacity="0"/></radialGradient>
-</defs>
-<rect x="-900" width="2200" height="860" fill="url(#sky)"/>
-<g id="stars" fill="#d9fbff"></g>
-<g id="beams"></g>
-<ellipse cx="200" cy="498" rx="260" ry="90" fill="url(#glow)"/>
-<path d="M-900 500H1300V860H-900Z" fill="#0a4557"/>
-<g id="crowd"></g>
-</svg>
-<header><p>Wesołych Świąt!</p><h1>Dostałeś bilet na koncert</h1></header>
-<style>
-.ticket{width:min(100%,430px);color:var(--ink);filter:drop-shadow(0 18px 22px #03182299)}
-.top,.stub{background:#effdff;padding:24px 24px 22px}
-.top{border-radius:18px 18px 0 0;-webkit-mask:radial-gradient(circle 13px at 0 100%,#0000 98%,#000) 0/51% 100% no-repeat,radial-gradient(circle 13px at 100% 100%,#0000 98%,#000) 100%/51% 100% no-repeat;mask:radial-gradient(circle 13px at 0 100%,#0000 98%,#000) 0/51% 100% no-repeat,radial-gradient(circle 13px at 100% 100%,#0000 98%,#000) 100%/51% 100% no-repeat}
-.stub{background:var(--pink);border-radius:0 0 18px 18px;position:relative;-webkit-mask:radial-gradient(circle 13px at 0 0,#0000 98%,#000) 0/51% 100% no-repeat,radial-gradient(circle 13px at 100% 0,#0000 98%,#000) 100%/51% 100% no-repeat;mask:radial-gradient(circle 13px at 0 0,#0000 98%,#000) 0/51% 100% no-repeat,radial-gradient(circle 13px at 100% 0,#0000 98%,#000) 100%/51% 100% no-repeat}
-.stub::before{content:"";position:absolute;top:-1px;left:22px;right:22px;border-top:3px dotted var(--ink)}
-h2{font-size:clamp(25px,7.6vw,34px);line-height:1.08;font-weight:800}
-.tour{font-size:19px;font-weight:600;margin-top:10px}
-dl{display:grid;grid-template-columns:1.5fr 1fr;gap:14px 16px}
-dt{font-size:15px}
-dd b{font-size:20px;line-height:1.2;font-weight:800;display:block}
-.wide{grid-column:1/-1}
-footer{font-size:15px;text-align:center;margin-top:14px;color:var(--ice)}
-</style>
-<div>
-<section class="ticket">
-<div class="top"><h2>Jean-Michel Jarre</h2><p class="tour">Oxygene &amp; Beyond Tour</p></div>
-<dl class="stub">
-<div><dt>środa</dt><dd><b>22.09.2027</b></dd></div>
-<div><dt>godzina</dt><dd><b>18:00</b></dd></div>
-<div class="wide"><dt>miejsce</dt><dd><b>Atlas Arena, Łódź</b></dd></div>
-</dl>
-</section>
-<footer>Prezent świąteczny dla Ciebie</footer>
-</div>
-</main>
-<script>
-{
-const $=i=>document.getElementById(i);
-let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
-$('stars').innerHTML=Array.from({length:110},()=>`<circle cx="${(r()*1800-700).toFixed()}" cy="${(r()*420).toFixed()}" r="${(.5+r()*1.1).toFixed(1)}" opacity="${(.3+r()*.6).toFixed(2)}"/>`).join('');
-$('beams').innerHTML=Array.from({length:13},(_,i)=>{const k=i-6,x=200+k*13,t=200+k*105;return `<path class="beam" d="M${x-1.2} 500L${t-7} -20H${t+7}L${x+1.2} 500Z" fill="url(#${i%4==2?'rose':'ray'})"/>`}).join('');
-const row=(y,h,c,step)=>{let o='';for(let x=-700;x<1100;x+=step){const j=r()*9,q=h*(.9+r()*.25),X=x+r()*6,Y=y+j;
-o+=`<circle cx="${X}" cy="${Y}" r="${q}"/><path d="M${X-q*2} ${Y+q*4}q0-${q*2.7} ${q*2}-${q*2.7}t${q*2} ${q*2.7}V900H${X-q*2}Z"/>`;
-if(r()>.62)o+=`<path d="M${X+q*1.5} ${Y+q*2.4}L${X+q*2} ${Y-q*2.6}" stroke="${c}" stroke-width="${q*.75}" stroke-linecap="round"/>`}
-return `<g fill="${c}">${o}</g>`};
-$('crowd').innerHTML=row(512,5,'#0b5063',19)+row(545,9,'#083b4c',34)+row(600,15,'#052431',56);
-}
-</script>
+<main data-document-role="page"><img src="plakat.jpg" width="1620" height="2880" alt="Dostałeś bilet w prezencie na święta. Jean-Michel Jarre, Oxygene &amp; Beyond Tour. Środa, 22 września 2027, godzina 18:00, Atlas Arena, Łódź."></main>
 </body>
 </html>
