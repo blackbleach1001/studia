@@ -77,15 +77,31 @@
 <figure class="sch dt-fig">
 <div class="dt-legend"><span class="p"><i></i>parametryczny</span><span class="w"><i></i>parametryczny z poprawką</span><span class="np"><i></i>nieparametryczny</span></div>
 <ol class="dt">
-<li><div class="dt-node"><b>Zmienna porównywana ilościowa?</b><span class="dt-how">porządkowa (np. skala 1–5) = „nie”; normalności wtedy się nie sprawdza</span></div><div class="dt-no"><span class="dt-lbl">nie</span><span class="dt-leaf np">U Manna-Whitneya<small>nieparametryczny</small></span></div></li>
+<li><div class="dt-node"><b>Zmienna zależna ilościowa?</b><span class="dt-how">porządkowa (np. skala 1–5) = „nie”; wtedy nie sprawdza się równoliczności, normalności ani jednorodności wariancji</span></div><div class="dt-no"><span class="dt-lbl">nie</span><span class="dt-leaf np">U Manna-Whitneya<small>nieparametryczny</small></span></div></li>
 <li><div class="dt-node"><b>Grupy równoliczne?</b><span class="dt-how">test zgodności χ² (Analizy → Częstości → N wartości, zmienna grupująca); <em class="sym">p</em> &gt; 0,05 = tak, <em class="sym">p</em> &lt; 0,05 = nie</span></div><div class="dt-no"><span class="dt-lbl">nie</span><span class="dt-leaf np">U Manna-Whitneya<small>nieparametryczny</small></span></div></li>
-<li><div class="dt-node"><b>Rozkład w obu grupach zbliżony do normalnego?*</b><span class="dt-how"><em class="sym">n</em> ≤ 30: Shapiro-Wilk, <em class="sym">p</em> &gt; 0,05 w obu grupach = tak; <em class="sym">n</em> &gt; 30: skośność i kurtoza obu grup od −2 do 2 = tak; choć jedna wartość poza = nie</span></div><div class="dt-no"><span class="dt-lbl">nie</span><span class="dt-leaf np">U Manna-Whitneya<small>nieparametryczny</small></span></div></li>
-<li><div class="dt-node"><b>Wariancje jednorodne?</b><span class="dt-how">test Levene’a (Test homogeniczności w oknie testu t); <em class="sym">p</em> &gt; 0,05 = tak, <em class="sym">p</em> &lt; 0,05 = nie</span></div><div class="dt-no"><span class="dt-lbl">nie</span><span class="dt-leaf w">test Welcha<small>parametryczny · wiersz Welch w tej samej tabeli</small></span></div></li>
+<li><div class="dt-node"><b>Rozkład w obu grupach zbliżony do normalnego?*</b><span class="dt-how">osobno w każdej grupie. W którejkolwiek grupie <em class="sym">n</em> ≤ 30: Shapiro-Wilk, <em class="sym">p</em> &gt; 0,05 w obu grupach = tak. W obu grupach <em class="sym">n</em> &gt; 30: skośność i kurtoza obu grup od −2 do +2 = tak. Odchylenie w którejkolwiek grupie = nie</span></div><div class="dt-no"><span class="dt-lbl">nie</span><span class="dt-leaf np">U Manna-Whitneya<small>nieparametryczny</small></span></div></li>
+<li><div class="dt-node"><b>Wariancje jednorodne?</b><span class="dt-how">test Levene’a (Test homogeniczności w oknie testu t); nieistotny (<em class="sym">p</em> &gt; 0,05) = tak, istotny (<em class="sym">p</em> &lt; 0,05) = nie</span></div><div class="dt-no"><span class="dt-lbl">nie</span><span class="dt-leaf w">test Welcha<small>parametryczny · wiersz Welch w tej samej tabeli</small></span></div></li>
 <li class="dt-end"><span class="dt-leaf p">test t Studenta dla prób niezależnych<small>parametryczny · raport: <em class="sym">t</em>(df), <em class="sym">p</em>, <em class="sym">d</em> Cohena</small></span></li>
 </ol>
 <p class="dt-foot">* dla grup <em class="sym">N</em> ≤ 30 wykonujemy test Shapiro-Wilka, dla grup <em class="sym">N</em> &gt; 30 sprawdzamy skośność i kurtozę.</p>
 <figcaption>Grupy niezależne: drzewo ze slajdu „Porównywanie grup” (ćw. 4). Każde „nie” przy pierwszych trzech pytaniach kończy się testem U Manna-Whitneya.</figcaption>
 </figure>
+<details class="sec" open="">
+<summary>Drogowskazy do ćwiczeń 4 <span class="src">Ćw. 4</span></summary>
+<div class="body">
+<ol>
+<li>Jeżeli zmienna zależna jest <strong>porządkowa</strong>, zastosuj test <strong>U Manna-Whitney’a</strong>. Nie sprawdzamy wtedy równoliczności grup, normalności rozkładu ani jednorodności wariancji.</li>
+<li>Jeżeli zmienna zależna jest <strong>ilościowa</strong>, najpierw sprawdź <strong>równoliczność grup</strong> za pomocą testu zgodności chi-kwadrat.</li>
+<li>Jeżeli test zgodności chi-kwadrat jest <strong>istotny</strong>, traktujemy grupy jako nierównoliczne i stosujemy test <strong>U Manna-Whitney’a</strong>.</li>
+<li>Jeżeli grupy można traktować jako równoliczne, sprawdź <strong>normalność rozkładu</strong> zmiennej zależnej <strong>osobno w każdej grupie</strong>.</li>
+<li>Jeżeli w <strong>którejkolwiek</strong> grupie <em class="sym">n</em> ≤ 30, normalność sprawdzamy testem <strong>Shapiro-Wilka</strong>.</li>
+<li>Jeżeli w <strong>obu</strong> grupach <em class="sym">n</em> &gt; 30, sprawdzamy <strong>skośność i kurtozę</strong>. Wszystkie wartości powinny mieścić się w przedziale od −2 do +2.</li>
+<li>Jeżeli rozkład odbiega od normalnego w którejkolwiek z grup, stosujemy test <strong>U Manna-Whitney’a</strong>.</li>
+<li>Jeżeli rozkłady można uznać za zbliżone do normalnego, sprawdzamy <strong>jednorodność wariancji</strong> testem Levene’a.</li>
+<li>Jeżeli test Levene’a jest <strong>nieistotny</strong>, stosujemy test <strong>t Studenta dla prób niezależnych</strong>. Jeżeli test Levene’a jest <strong>istotny</strong>, stosujemy test <strong>t Welcha</strong>.</li>
+</ol>
+</div>
+</details>
 <details class="sec" open="">
 <summary>Sprawdzanie założeń: jak czytać p <span class="src">Slajd ćw. 4 „Sprawdzanie założeń”</span></summary>
 <div class="body">
