@@ -7,7 +7,7 @@
 <meta content="noindex, nofollow" name="robots"/>
 <title>Ćwiczenia 3 · Podstawy metodologii i statystyki</title>
 <link href="../assets/icon-180.png" rel="apple-touch-icon"/>
-<link href="../assets/study.css?v=09c5f1c1" rel="stylesheet"/>
+<link href="../assets/study.css?v=e385028f" rel="stylesheet"/>
 <link href="../assets/pro.css?v=ec8e35d0" rel="stylesheet"/>
 <link href="../assets/sesja.css?v=bb6035fa" rel="stylesheet"/>
 <link href="../assets/czytanie.css?v=e8186382" rel="stylesheet"/>
@@ -97,13 +97,14 @@
 <tr><td>Zmienne</td><td>2 ilościowe, zależność liniowa</td><td>co najmniej 1 porządkowa</td></tr>
 <tr><td>Rozkład</td><td>obu zmiennych zbliżony do normalnego</td><td>rozkład choć 1 zmiennej odbiega od normalnego</td></tr>
 </table></div>
-<ol>
-<li>Czy obie zmienne są ilościowe? <strong>Nie</strong> (choć jedna porządkowa, np. jakość snu na skali 1–5) → <strong>rho Spearmana</strong>.</li>
-<li>Tak → sprawdź normalność obu zmiennych (Statystyki opisowe):
-<ul><li><strong>N ≤ 30</strong> – kryterium <strong>restrykcyjne</strong>: test <strong>Shapiro-Wilka</strong>; p &gt; 0,05 dla obu → r Pearsona; p &lt; 0,05 dla choć jednej → rho Spearmana.</li>
-<li><strong>N &gt; 30</strong> – kryterium <strong>liberalne</strong>: <strong>skośność i kurtoza</strong> obu zmiennych w przedziale <strong>od −2 do 2</strong> → r Pearsona; choć jedna wartość poza → rho Spearmana.</li></ul></li>
-<li>Obejrzyj <strong>wykres rozrzutu</strong>: dla r Pearsona zależność powinna być liniowa.</li>
+<div class="dt-legend"><span class="p"><i></i>parametryczny</span><span class="np"><i></i>nieparametryczny</span></div>
+<ol class="dt">
+<li><div class="dt-node"><b>Obie zmienne ilościowe?</b><span class="dt-how">choć jedna porządkowa (np. jakość snu na skali 1–5) = nie</span></div><div class="dt-no"><span class="dt-lbl">nie</span><span class="dt-leaf np">rho Spearmana<small>nieparametryczny</small></span></div></li>
+<li><div class="dt-node"><b>Rozkład obu zmiennych zbliżony do normalnego?*</b><span class="dt-how"><em class="sym">N</em> ≤ 30 (kryterium restrykcyjne): Shapiro-Wilk, <em class="sym">p</em> &gt; 0,05 dla obu = tak; <em class="sym">N</em> &gt; 30 (kryterium liberalne): skośność i kurtoza obu zmiennych od −2 do 2 = tak</span></div><div class="dt-no"><span class="dt-lbl">nie</span><span class="dt-leaf np">rho Spearmana<small>nieparametryczny</small></span></div></li>
+<li><div class="dt-node"><b>Zależność liniowa na wykresie rozrzutu?</b><span class="dt-how">elipsa punktów bez wyraźnego zakrzywienia i bez wpływowych obserwacji odstających</span></div><div class="dt-no"><span class="dt-lbl">nie</span><span class="dt-leaf go">r Pearsona nie opisze związku<small>związek nieliniowy wymaga innych metod</small></span></div></li>
+<li class="dt-end"><span class="dt-leaf p">r Pearsona<small>parametryczny · raport: <em class="sym">r</em>(df = <em class="sym">N</em> − 2) = …; <em class="sym">p</em></small></span></li>
 </ol>
+<p class="dt-foot">* dla grup <em class="sym">N</em> ≤ 30 wykonujemy test Shapiro-Wilka, dla grup <em class="sym">N</em> &gt; 30 sprawdzamy skośność i kurtozę.</p>
 </div>
 </details><div class="st-check"><button data-check="metodologia/cwiczenia-3-fiszki:68946033,metodologia/cwiczenia-3-fiszki:61e76074,metodologia/cwiczenia-3-fiszki:de33aab0,metodologia/cwiczenia-3-fiszki:0e3e3d82,metodologia/cwiczenia-3-fiszki:9fdfdf5f,metodologia/cwiczenia-3-fiszki:d5ef2020" data-title="Założenia korelacji r Pearsona" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="14" x="3" y="7"></rect><path d="M7 4h12a2 2 0 0 1 2 2v11"></path></svg><span class="st-check-tx"><b>Sprawdź tę sekcję</b><span>6 pytań</span></span></button></div>
 <!-- 4 -->

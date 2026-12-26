@@ -492,3 +492,51 @@ ul.rk-legend .rk sub{font-size:.72em;vertical-align:sub}
 /* tryb offline: komunikat na stronie przedmiotu */
 .st-offline{margin:10px 0 0;font-size:.875rem;line-height:1.45;color:var(--st-ink-3,#777)}
 .st-offline.ok{color:hsl(150,35%,30%)}
+/* ---------- drzewo decyzyjne (dt): pytania w dół z „tak”, odgałęzienia „nie” w bok ---------- */
+.dt{list-style:none;margin:.2em 0 .6em;padding:0;display:flex;flex-direction:column;gap:30px;counter-reset:dtq}
+.dt>li{position:relative;margin:0!important;padding:0!important;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:8px 16px;align-items:center;min-width:0}
+.dt>li::before{display:none}
+.dt>li+li::after{content:"tak ↓";position:absolute;top:-23px;left:16px;font-size:.78rem;font-weight:700;color:hsl(65,45%,32%);line-height:1}
+.dt-node{counter-increment:dtq;position:relative;padding:10px 12px 10px 40px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1.5px hsl(65,35%,62%);min-width:0}
+.dt-node::before{content:counter(dtq);position:absolute;left:10px;top:10px;width:1.55em;height:1.55em;border-radius:50%;background:hsl(65,45%,36%);color:#fff;font-size:.78rem;font-weight:700;display:grid;place-items:center}
+.dt-node b{display:block;font-size:.97rem;line-height:1.35;color:hsl(65,45%,22%)}
+.dt-how{display:block;margin-top:4px;font-size:.84rem;line-height:1.45;color:var(--ink,#333)}
+.dt-how em.sym{font-style:italic}
+.dt-no{display:flex;align-items:center;gap:8px;min-width:0}
+.dt-no .dt-lbl{flex:none;font-size:.78rem;font-weight:700;color:hsl(355,50%,42%);white-space:nowrap}
+.dt-no .dt-lbl::after{content:" →"}
+.dt-leaf{display:block;flex:1 1 auto;min-width:0;padding:8px 11px;border-radius:10px;font-weight:700;font-size:.92rem;line-height:1.3;text-decoration:none!important}
+.dt-leaf small{display:block;font-weight:500;font-size:.76rem;opacity:.85;margin-top:1px}
+.dt-leaf.np{background:hsl(355,60%,94%);color:hsl(355,55%,32%);box-shadow:inset 0 0 0 1.5px hsl(355,45%,70%)}
+.dt-leaf.w{background:hsl(212,70%,94%);color:hsl(212,65%,30%);box-shadow:inset 0 0 0 1.5px hsl(212,50%,70%)}
+.dt-leaf.p{background:hsl(65,45%,90%);color:hsl(65,50%,20%);box-shadow:inset 0 0 0 1.5px hsl(65,35%,55%)}
+.dt-leaf.go{background:#fff;color:var(--ink,#222);box-shadow:inset 0 0 0 1.5px var(--line,#ccc)}
+a.dt-leaf:hover,a.dt-leaf:focus-visible{filter:brightness(.96);box-shadow:inset 0 0 0 2.5px currentColor}
+.dt>li.dt-end{grid-template-columns:minmax(0,1fr)}
+.dt>li.dt-end .dt-leaf{font-size:1rem;padding:11px 14px}
+.dt-foot{margin:.5em 0 0;font-size:.82rem;line-height:1.45;opacity:.85}
+.dt-legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 12px;font-size:.8rem}
+.dt-legend span{display:inline-flex;align-items:center;gap:5px}
+.dt-legend i{display:inline-block;width:.9em;height:.9em;border-radius:3px}
+.dt-legend .p i{background:hsl(65,45%,80%)}.dt-legend .w i{background:hsl(212,70%,85%)}.dt-legend .np i{background:hsl(355,60%,86%)}
+/* rozwidlenie na starcie: kilka równoległych pytań */
+.dt-fork{list-style:none;margin:.2em 0 .6em;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.dt-fork>li{margin:0!important;padding:10px 12px!important;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--line,#ddd);display:flex;flex-direction:column;gap:8px;min-width:0}
+.dt-fork>li::before{display:none}
+.dt-fork b{font-size:.93rem;line-height:1.35}
+.dt-fork .dt-how{margin:0}
+.dt-fork .dt-leaf{flex:none;margin-top:auto}
+.dt-fork .dt-leaf::before{content:"→ ";font-weight:700}
+.dt-ex{font-size:.86rem}
+.dt-ex td:last-child{font-weight:600}
+@media (max-width:620px){
+  .dt>li{grid-template-columns:minmax(0,1fr)}
+  .dt-no{padding-left:22px}
+  .dt>li+li::after{top:-22px}
+}
+.dt-h{font-size:1rem;margin:1.4em 0 .6em;padding-top:.8em;border-top:1px solid var(--line,#ddd)}
+.dt-pair{align-items:start}
+.dt-pair>figure,.dt-pair>div{margin:0;min-width:0}
+.dt-pair .dt>li{grid-template-columns:minmax(0,1fr)}
+.dt-pair .dt-no{padding-left:22px}
+.dt-fig .dt-legend{margin-top:2px}

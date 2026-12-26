@@ -7,7 +7,7 @@
 <meta content="noindex, nofollow" name="robots"/>
 <title>Ćwiczenia 5 · Podstawy metodologii i statystyki</title>
 <link href="../assets/icon-180.png" rel="apple-touch-icon"/>
-<link href="../assets/study.css?v=09c5f1c1" rel="stylesheet"/>
+<link href="../assets/study.css?v=e385028f" rel="stylesheet"/>
 <link href="../assets/pro.css?v=ec8e35d0" rel="stylesheet"/>
 <link href="../assets/sesja.css?v=bb6035fa" rel="stylesheet"/>
 <link href="../assets/czytanie.css?v=e8186382" rel="stylesheet"/>
@@ -24,15 +24,44 @@
 <!-- 1 -->
 <h2 id="s1">Który test wybrać</h2>
 <p class="tldr"><span class="lbl">W skrócie</span> jedna grupa i średnia z populacji → <strong>t dla jednej próby</strong>. Liczebności grup a zakładane proporcje → <strong>test zgodności χ²</strong>. Dwa pomiary lub dwie zmienne u tych samych osób → <strong>t dla prób zależnych</strong> (rozkłady normalne) albo <strong>Wilcoxon</strong> (zmienna porządkowa lub rozkład odbiega od normalnego).</p>
-<figure class="sch">
-<figcaption>Próby zależne: drzewo decyzji ze slajdu</figcaption>
-<ol class="sch-flow v">
-<li><b>1. Czy zmienna jest ilościowa?</b> porządkowa (np. Zmeczenie_przed/po na skali 1–5) → od razu <strong>test Wilcoxona</strong></li>
-<li><b>2. Czy rozkład w obu pomiarach jest zbliżony do normalnego?</b> <em class="sym">N</em> ≤ 30: Shapiro-Wilk, <em class="sym">p</em> &gt; 0,05 dla <strong>obu</strong> zmiennych; <em class="sym">N</em> &gt; 30: skośność i kurtoza obu zmiennych od −2 do 2</li>
-<li class="hi"><b>3. Decyzja</b> wszystko spełnione → <strong>t Studenta dla prób zależnych</strong>; choć jedna zmienna poza normą → <strong>test Wilcoxona</strong></li>
+<figure class="sch dt-fig">
+<figcaption>Od czego zacząć: jakie pytanie zadaje zadanie</figcaption>
+<ol class="dt-fork">
+<li><b>Jedna grupa a znana średnia populacji?</b><a class="dt-leaf p" href="#dt-one">t dla jednej próby</a></li>
+<li><b>Liczebności grup a zamierzone proporcje?</b><a class="dt-leaf go" href="#dt-prop">test zgodności χ²</a></li>
+<li><b>Te same osoby: dwa pomiary albo dwie zmienne tej samej kategorii i skali?</b><a class="dt-leaf p" href="#dt-dep">drzewo prób zależnych</a></li>
+<li><b>Dwie grupy różnych osób (zmienna grupująca)?</b><a class="dt-leaf p" href="cwiczenia-4.html#s3">drzewo prób niezależnych (ćw. 4)</a></li>
 </ol>
-<p class="sch-note">Przy próbach zależnych <strong>nie ma testu Levene’a</strong>: porównujemy te same osoby, więc nie sprawdza się jednorodności wariancji między grupami.</p>
 </figure>
+<figure class="sch dt-fig" id="dt-dep">
+<div class="dt-legend"><span class="p"><i></i>parametryczny</span><span class="w"><i></i>parametryczny z poprawką</span><span class="np"><i></i>nieparametryczny</span></div>
+<ol class="dt">
+<li><div class="dt-node"><b>Zmienna ilościowa?</b><span class="dt-how">porządkowa (np. Zmeczenie_przed / po na skali 1–5) = od razu Wilcoxon, normalności się nie sprawdza</span></div><div class="dt-no"><span class="dt-lbl">porządkowa</span><span class="dt-leaf np">test Wilcoxona<small>nieparametryczny</small></span></div></li>
+<li><div class="dt-node"><b>Rozkład w obu pomiarach zbliżony do normalnego?*</b><span class="dt-how"><em class="sym">n</em> ≤ 30: Shapiro-Wilk (bezpośrednio przy teście t), <em class="sym">p</em> &gt; 0,05 dla obu pomiarów = tak; <em class="sym">n</em> &gt; 30: skośność i kurtoza obu pomiarów od −2 do 2 = tak; choć jedna wartość poza = nie</span></div><div class="dt-no"><span class="dt-lbl">nie</span><span class="dt-leaf np">test Wilcoxona<small>nieparametryczny</small></span></div></li>
+<li class="dt-end"><span class="dt-leaf p">test t Studenta dla prób zależnych<small>parametryczny · raport: <em class="sym">t</em>(df = <em class="sym">N</em> − 1), <em class="sym">p</em>, <em class="sym">d</em> Cohena</small></span></li>
+</ol>
+<p class="dt-foot">* dla grup <em class="sym">N</em> ≤ 30 wykonujemy test Shapiro-Wilka, dla grup <em class="sym">N</em> &gt; 30 sprawdzamy skośność i kurtozę.</p>
+<p class="sch-note">Przy próbach zależnych <strong>nie ma testu Levene’a</strong>: porównujemy te same osoby, więc nie sprawdza się jednorodności wariancji między grupami. Nie ma też sprawdzania równoliczności, bo w obu pomiarach są te same osoby.</p>
+<figcaption>Próby zależne: drzewo ze slajdu „Porównywanie grup” (ćw. 5).</figcaption>
+</figure>
+<div class="sch-cols c2 dt-pair">
+<figure class="sch dt-fig" id="dt-one">
+<ol class="dt">
+<li><div class="dt-node"><b>Znana średnia w populacji?</b><span class="dt-how">z poprzedniego badania, literatury itp.; wpisuje się ją w polu Porównywana wartość</span></div><div class="dt-no"><span class="dt-lbl">nie</span><span class="dt-leaf go">bez tej wartości testu nie da się wykonać</span></div></li>
+<li><div class="dt-node"><b>Rozkład zmiennej zbliżony do normalnego?*</b><span class="dt-how"><em class="sym">N</em> ≤ 30: Shapiro-Wilk (Test normalności w oknie testu t), <em class="sym">p</em> &gt; 0,05 = tak; <em class="sym">N</em> &gt; 30: skośność i kurtoza od −2 do 2 (Analizy → Eksploracja → Statystyki opisowe)</span></div><div class="dt-no"><span class="dt-lbl">nie</span><span class="dt-leaf go">założenie niespełnione<small>slajdy ćw. 5 nie podają testu zastępczego</small></span></div></li>
+<li class="dt-end"><span class="dt-leaf p">test t dla jednej próby<small>parametryczny · raport: <em class="sym">t</em>(df = <em class="sym">N</em> − 1), <em class="sym">p</em>, <em class="sym">d</em> Cohena</small></span></li>
+</ol>
+<p class="dt-foot">* dla grup <em class="sym">N</em> ≤ 30 wykonujemy test Shapiro-Wilka, dla grup <em class="sym">N</em> &gt; 30 sprawdzamy skośność i kurtozę.</p>
+<figcaption>Test t dla jednej próby (slajdy ćw. 5: założenia).</figcaption>
+</figure>
+<figure class="sch dt-fig" id="dt-prop">
+<ol class="dt">
+<li><div class="dt-node"><b>Czy liczebności grup odpowiadają zamierzonym proporcjom?</b><span class="dt-how">test zgodności χ² (Analizy → Częstości → N wartości → Proporcje oczekiwane); H₀: liczebności nie różnią się od oczekiwanych</span></div><div class="dt-no"><span class="dt-lbl"><em class="sym">p</em> &lt; 0,05</span><span class="dt-leaf np"><em class="sym">p</em> &lt; 0,05: proporcje nie odpowiadają zamierzonym<small>za duże są grupy, w których liczebność obserwowana przewyższa oczekiwaną</small></span></div></li>
+<li class="dt-end"><span class="dt-leaf p"><em class="sym">p</em> &gt; 0,05: proporcje odpowiadają zamierzonym<small>raport: χ²(df, <em class="sym">N</em>) = …; <em class="sym">p</em> = …</small></span></li>
+</ol>
+<figcaption>Zamierzone proporcje grup (slajdy ćw. 5).</figcaption>
+</figure>
+</div>
 <details class="sec" open="">
 <summary>Wszystkie testy z ćwiczeń 4 i 5 w jednej tabeli</summary>
 <div class="body">
@@ -231,6 +260,59 @@
 <!-- 8 -->
 <h2 id="s8">Przed kolokwium: sprawdź się</h2>
 <p class="tldr"><span class="lbl">W skrócie</span> kolokwium 9.01 jest w programie statystycznym: dobór testu, analiza w Jamovi i raport. Najpierw spróbuj odpowiedzieć sama, potem rozwiń.</p>
+<details class="sec dt-all" id="drzewa" open="">
+<summary>Wszystkie drzewa decyzyjne z ćwiczeń 3–5 <span class="src">Slajdy ćw. 3, 4, 5</span></summary>
+<div class="body">
+<div class="dt-legend"><span class="p"><i></i>parametryczny</span><span class="w"><i></i>parametryczny z poprawką</span><span class="np"><i></i>nieparametryczny</span></div>
+<p><strong>Krok 0.</strong> Związek dwóch zmiennych czy różnica? Związek → korelacja (A) albo χ² niezależności dla dwóch zmiennych nominalnych (tabela krzyżowa, ćw. 3). Różnica → B, C, D, E.</p>
+<h3 class="dt-h">A. Związek dwóch zmiennych: r Pearsona czy rho Spearmana</h3>
+<ol class="dt">
+<li><div class="dt-node"><b>Obie zmienne ilościowe?</b><span class="dt-how">choć jedna porządkowa (np. jakość snu na skali 1–5) = nie</span></div><div class="dt-no"><span class="dt-lbl">nie</span><span class="dt-leaf np">rho Spearmana<small>nieparametryczny</small></span></div></li>
+<li><div class="dt-node"><b>Rozkład obu zmiennych zbliżony do normalnego?*</b><span class="dt-how"><em class="sym">N</em> ≤ 30 (kryterium restrykcyjne): Shapiro-Wilk, <em class="sym">p</em> &gt; 0,05 dla obu = tak; <em class="sym">N</em> &gt; 30 (kryterium liberalne): skośność i kurtoza obu zmiennych od −2 do 2 = tak</span></div><div class="dt-no"><span class="dt-lbl">nie</span><span class="dt-leaf np">rho Spearmana<small>nieparametryczny</small></span></div></li>
+<li><div class="dt-node"><b>Zależność liniowa na wykresie rozrzutu?</b><span class="dt-how">elipsa punktów bez wyraźnego zakrzywienia i bez wpływowych obserwacji odstających</span></div><div class="dt-no"><span class="dt-lbl">nie</span><span class="dt-leaf go">r Pearsona nie opisze związku<small>związek nieliniowy wymaga innych metod</small></span></div></li>
+<li class="dt-end"><span class="dt-leaf p">r Pearsona<small>parametryczny · raport: <em class="sym">r</em>(df = <em class="sym">N</em> − 2) = …; <em class="sym">p</em></small></span></li>
+</ol>
+<p class="dt-foot">* dla grup <em class="sym">N</em> ≤ 30 wykonujemy test Shapiro-Wilka, dla grup <em class="sym">N</em> &gt; 30 sprawdzamy skośność i kurtozę.</p>
+<h3 class="dt-h">B. Dwie grupy różnych osób (próby niezależne)</h3>
+<ol class="dt">
+<li><div class="dt-node"><b>Zmienna porównywana ilościowa?</b><span class="dt-how">porządkowa (np. skala 1–5) = „nie”; normalności wtedy się nie sprawdza</span></div><div class="dt-no"><span class="dt-lbl">nie</span><span class="dt-leaf np">U Manna-Whitneya<small>nieparametryczny</small></span></div></li>
+<li><div class="dt-node"><b>Grupy równoliczne?</b><span class="dt-how">test zgodności χ² (Analizy → Częstości → N wartości, zmienna grupująca); <em class="sym">p</em> &gt; 0,05 = tak, <em class="sym">p</em> &lt; 0,05 = nie</span></div><div class="dt-no"><span class="dt-lbl">nie</span><span class="dt-leaf np">U Manna-Whitneya<small>nieparametryczny</small></span></div></li>
+<li><div class="dt-node"><b>Rozkład w obu grupach zbliżony do normalnego?*</b><span class="dt-how"><em class="sym">n</em> ≤ 30: Shapiro-Wilk, <em class="sym">p</em> &gt; 0,05 w obu grupach = tak; <em class="sym">n</em> &gt; 30: skośność i kurtoza obu grup od −2 do 2 = tak; choć jedna wartość poza = nie</span></div><div class="dt-no"><span class="dt-lbl">nie</span><span class="dt-leaf np">U Manna-Whitneya<small>nieparametryczny</small></span></div></li>
+<li><div class="dt-node"><b>Wariancje jednorodne?</b><span class="dt-how">test Levene’a (Test homogeniczności w oknie testu t); <em class="sym">p</em> &gt; 0,05 = tak, <em class="sym">p</em> &lt; 0,05 = nie</span></div><div class="dt-no"><span class="dt-lbl">nie</span><span class="dt-leaf w">test Welcha<small>parametryczny · wiersz Welch w tej samej tabeli</small></span></div></li>
+<li class="dt-end"><span class="dt-leaf p">test t Studenta dla prób niezależnych<small>parametryczny · raport: <em class="sym">t</em>(df), <em class="sym">p</em>, <em class="sym">d</em> Cohena</small></span></li>
+</ol>
+<p class="dt-foot">* dla grup <em class="sym">N</em> ≤ 30 wykonujemy test Shapiro-Wilka, dla grup <em class="sym">N</em> &gt; 30 sprawdzamy skośność i kurtozę.</p>
+<h3 class="dt-h">C. Te same osoby, dwa pomiary (próby zależne)</h3>
+<ol class="dt">
+<li><div class="dt-node"><b>Zmienna ilościowa?</b><span class="dt-how">porządkowa (np. Zmeczenie_przed / po na skali 1–5) = od razu Wilcoxon, normalności się nie sprawdza</span></div><div class="dt-no"><span class="dt-lbl">porządkowa</span><span class="dt-leaf np">test Wilcoxona<small>nieparametryczny</small></span></div></li>
+<li><div class="dt-node"><b>Rozkład w obu pomiarach zbliżony do normalnego?*</b><span class="dt-how"><em class="sym">n</em> ≤ 30: Shapiro-Wilk (bezpośrednio przy teście t), <em class="sym">p</em> &gt; 0,05 dla obu pomiarów = tak; <em class="sym">n</em> &gt; 30: skośność i kurtoza obu pomiarów od −2 do 2 = tak; choć jedna wartość poza = nie</span></div><div class="dt-no"><span class="dt-lbl">nie</span><span class="dt-leaf np">test Wilcoxona<small>nieparametryczny</small></span></div></li>
+<li class="dt-end"><span class="dt-leaf p">test t Studenta dla prób zależnych<small>parametryczny · raport: <em class="sym">t</em>(df = <em class="sym">N</em> − 1), <em class="sym">p</em>, <em class="sym">d</em> Cohena</small></span></li>
+</ol>
+<p class="dt-foot">* dla grup <em class="sym">N</em> ≤ 30 wykonujemy test Shapiro-Wilka, dla grup <em class="sym">N</em> &gt; 30 sprawdzamy skośność i kurtozę.</p>
+<div class="sch-cols c2 dt-pair">
+<div><h3 class="dt-h">D. Jedna grupa a średnia populacji</h3>
+<ol class="dt">
+<li><div class="dt-node"><b>Znana średnia w populacji?</b><span class="dt-how">z poprzedniego badania, literatury itp.; wpisuje się ją w polu Porównywana wartość</span></div><div class="dt-no"><span class="dt-lbl">nie</span><span class="dt-leaf go">bez tej wartości testu nie da się wykonać</span></div></li>
+<li><div class="dt-node"><b>Rozkład zmiennej zbliżony do normalnego?*</b><span class="dt-how"><em class="sym">N</em> ≤ 30: Shapiro-Wilk (Test normalności w oknie testu t), <em class="sym">p</em> &gt; 0,05 = tak; <em class="sym">N</em> &gt; 30: skośność i kurtoza od −2 do 2 (Analizy → Eksploracja → Statystyki opisowe)</span></div><div class="dt-no"><span class="dt-lbl">nie</span><span class="dt-leaf go">założenie niespełnione<small>slajdy ćw. 5 nie podają testu zastępczego</small></span></div></li>
+<li class="dt-end"><span class="dt-leaf p">test t dla jednej próby<small>parametryczny · raport: <em class="sym">t</em>(df = <em class="sym">N</em> − 1), <em class="sym">p</em>, <em class="sym">d</em> Cohena</small></span></li>
+</ol>
+<p class="dt-foot">* dla grup <em class="sym">N</em> ≤ 30 wykonujemy test Shapiro-Wilka, dla grup <em class="sym">N</em> &gt; 30 sprawdzamy skośność i kurtozę.</p></div>
+<div><h3 class="dt-h">E. Zamierzone proporcje grup</h3>
+<ol class="dt">
+<li><div class="dt-node"><b>Czy liczebności grup odpowiadają zamierzonym proporcjom?</b><span class="dt-how">test zgodności χ² (Analizy → Częstości → N wartości → Proporcje oczekiwane); H₀: liczebności nie różnią się od oczekiwanych</span></div><div class="dt-no"><span class="dt-lbl"><em class="sym">p</em> &lt; 0,05</span><span class="dt-leaf np"><em class="sym">p</em> &lt; 0,05: proporcje nie odpowiadają zamierzonym<small>za duże są grupy, w których liczebność obserwowana przewyższa oczekiwaną</small></span></div></li>
+<li class="dt-end"><span class="dt-leaf p"><em class="sym">p</em> &gt; 0,05: proporcje odpowiadają zamierzonym<small>raport: χ²(df, <em class="sym">N</em>) = …; <em class="sym">p</em> = …</small></span></li>
+</ol></div>
+</div>
+<h3 class="dt-h">Jak czytać p testów założeń</h3>
+<div class="tbl"><table class="dt-ex">
+<tr><th>Założenie</th><th>Test w Jamovi</th><th>H₀</th><th><em class="sym">p</em> &gt; 0,05</th><th><em class="sym">p</em> &lt; 0,05</th></tr>
+<tr><td>normalność rozkładu</td><td>Shapiro-Wilk (<em class="sym">n</em> ≤ 30)</td><td>rozkład nie różni się od normalnego</td><td>rozkład zbliżony do normalnego</td><td>rozkład odbiega od normalnego</td></tr>
+<tr><td>równoliczność grup</td><td>test zgodności χ²</td><td>liczebności grup nie różnią się</td><td>grupy równoliczne</td><td>grupy nierównoliczne</td></tr>
+<tr><td>jednorodność wariancji</td><td>test Levene’a</td><td>wariancje w obu grupach są takie same</td><td>wariancje jednorodne</td><td>wariancje niejednorodne → Welch</td></tr>
+</table></div>
+<p class="sch-note">Przy założeniach „dobry” wynik to wynik <strong>nieistotny</strong> (<em class="sym">p</em> &gt; 0,05): brak podstaw do odrzucenia H₀, czyli założenie spełnione. Przy hipotezie badawczej jest odwrotnie: <em class="sym">p</em> &lt; 0,05 → H₀ odrzucona, H1 przyjęta. Normalność przy <em class="sym">n</em> &gt; 30 sprawdza się bez testu: skośność i kurtoza od −2 do 2.</p>
+</div>
+</details>
 <details class="sec"><summary>Średnia samooceny w grupie <em class="sym">N</em> = 25 a średnia populacji 50. Jaki test i co sprawdzasz najpierw?</summary><div class="body"><p>Test t dla jednej próby. Przy <em class="sym">N</em> ≤ 30 najpierw Shapiro-Wilk (Test normalności w tym samym oknie); <em class="sym">p</em> &gt; 0,05 → można liczyć test t. W polu Porównywana wartość wpisujesz 50.</p></div></details>
 <details class="sec"><summary>Lęk przed i po treningu relaksacji, <em class="sym">N</em> = 60, w postteście kurtoza 2,8. Jaki test?</summary><div class="body"><p>Test Wilcoxona: próby zależne, a przy <em class="sym">N</em> &gt; 30 kurtoza poza przedziałem od −2 do 2. Raportujesz mediany, <em class="sym">W</em>, <em class="sym">p</em> i <em class="sym">r</em><sub>rb</sub>.</p></div></details>
 <details class="sec"><summary>Satysfakcja na skali 1–5 przed i po zmianie grafiku. Jaki test?</summary><div class="body"><p>Od razu test Wilcoxona, bo zmienna jest porządkowa. Normalności nie trzeba sprawdzać.</p></div></details>
