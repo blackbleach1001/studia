@@ -177,7 +177,7 @@ details.sec:target>summary,details.sec.flash>summary{box-shadow:inset 3px 0 0 va
 <ol class="rp-tree">
 <li><span class="q">Czy zmienna zależna jest ilościowa?</span><span class="side">nie (porządkowa) → <a href="#t-u" class="rp-t-np">U Manna-Whitneya</a></span></li>
 <li data-go="tak"><span class="q">Czy grupy są równoliczne?<small>test zgodności χ², <em class="sym">p</em> &gt; 0,05 (<a href="#zal">dlaczego</a>)</small></span><span class="side">nie → <a href="#t-u" class="rp-t-np">U Manna-Whitneya</a></span></li>
-<li data-go="tak"><span class="q">Rozkład w obu grupach zbliżony do normalnego?<small><em class="sym">n</em> ≤ 30: Shapiro-Wilk, <em class="sym">p</em> &gt; 0,05; <em class="sym">n</em> &gt; 30: skośność i kurtoza od −2 do 2</small></span><span class="side">nie → <a href="#t-u" class="rp-t-np">U Manna-Whitneya</a></span></li>
+<li data-go="tak"><span class="q">Rozkład w obu grupach zbliżony do normalnego?<small>osobno w każdej grupie; w którejkolwiek <em class="sym">n</em> ≤ 30: Shapiro-Wilk, <em class="sym">p</em> &gt; 0,05; w obu <em class="sym">n</em> &gt; 30: skośność i kurtoza od −2 do +2</small></span><span class="side">nie → <a href="#t-u" class="rp-t-np">U Manna-Whitneya</a></span></li>
 <li data-go="tak"><span class="q">Czy wariancje są jednorodne?<small>test Levene’a, <em class="sym">p</em> &gt; 0,05 (<a href="#zal">dlaczego</a>)</small></span><span class="side">nie → <a href="#t-t" class="rp-t-p">t Welcha</a></span></li>
 <li class="end" data-go="tak"><span class="q">tak → <a href="#t-t" class="rp-t-p">t Studenta</a></span></li>
 </ol>
@@ -186,7 +186,7 @@ details.sec:target>summary,details.sec.flash>summary{box-shadow:inset 3px 0 0 va
 <ul class="rp-out">
 <li><a href="#t-t" class="rp-t-p">t Studenta</a><dl><dt>raport</dt><dd><em class="sym">n</em>, <em class="sym">M</em>, <em class="sym">SD</em> w każdej grupie; <em class="sym">t</em>(<em class="sym">df</em>), <em class="sym">p</em></dd><dt>efekt</dt><dd><em class="sym">d</em> Cohena, bez minusa</dd><dt>df</dt><dd><em class="sym">N</em> − 2; <em class="sym">N</em> = 100 → <em class="sym">t</em>(98)</dd></dl></li>
 <li><a href="#t-t" class="rp-t-p">t Welcha</a><dl><dt>raport</dt><dd>jak przy <em class="sym">t</em> Studenta</dd><dt>efekt</dt><dd><em class="sym">d</em> Cohena, bez minusa</dd><dt>df</dt><dd>ułamkowe z wiersza Welcha, np. <em class="sym">t</em>(56,54)</dd></dl></li>
-<li class="np"><a href="#t-u" class="rp-t-np">U Manna-Whitneya</a><dl><dt>raport</dt><dd><strong><em class="sym">Me</em></strong> w grupach; <em class="sym">U</em>, <em class="sym">p</em></dd><dt>efekt</dt><dd><em class="sym">r<sub>rb</sub></em>, bez minusa</dd><dt>df</dt><dd>brak, <em class="sym">U</em> bez nawiasu</dd></dl></li>
+<li class="np"><a href="#t-u" class="rp-t-np">U Manna-Whitneya</a><dl><dt>raport</dt><dd><em class="sym">n</em> i <strong><em class="sym">Me</em></strong> w grupach; <em class="sym">U</em>, <em class="sym">p</em></dd><dt>efekt</dt><dd><em class="sym">r<sub>rb</sub></em>, bez minusa</dd><dt>df</dt><dd>brak, <em class="sym">U</em> bez nawiasu</dd></dl></li>
 </ul>
 </div>
 </div>
@@ -429,10 +429,10 @@ details.sec:target>summary,details.sec.flash>summary{box-shadow:inset 3px 0 0 va
 <details class="sec" id="t-u">
 <summary>Test U Manna-Whitneya <span class="src">ćw. 4</span></summary>
 <div class="body">
-<p class="must"><span class="must-h">Wzór</span> <span class="slot">Studenci pracujący</span> (<em class="sym">Me</em> = <span class="slot">58,70</span>) są bardziej zaangażowani w studia niż <span class="slot">niepracujący</span> (<em class="sym">Me</em> = <span class="slot">49,27</span>): <em class="sym">U</em> = <span class="slot">530,00</span>; <em class="sym">p</em> &lt; 0,001; <em class="sym">r<sub>rb</sub></em> = <span class="slot">0,50</span>. Hipotezę badawczą można przyjąć.</p>
-<p class="def"><strong>Nieistotny:</strong> Studenci stacjonarni (<em class="sym">Me</em> = 36,38) i hybrydowi (<em class="sym">Me</em> = 34,43) nie różnią się poziomem stresu: <em class="sym">U</em> = 1109,00; <em class="sym">p</em> = 0,359 (n.i.). Nie ma podstaw do przyjęcia hipotezy badawczej.</p>
-<p>Przy <em class="sym">U</em> podaje się <strong>mediany</strong>, nie <em class="sym">M</em> i <em class="sym">SD</em>. <em class="sym">U</em> nie ma stopni swobody, więc nie ma nawiasu.</p>
-<p class="sch-note">Na slajdzie wynik dla zaangażowania zapisano bez przypisania median do grup. Przypisanie median do grup trzeba sprawdzić w tabeli Jamovi.</p>
+<p class="must"><span class="must-h">Wzór</span> Wśród <span class="slot">osób niepracujących</span> (<em class="sym">n</em> = <span class="slot">70</span>) <span class="slot">zaangażowanie w studia</span> (<em class="sym">Me</em> = <span class="slot">49,27</span>) jest <span class="slot">niższe</span> niż wśród <span class="slot">osób pracujących</span> (<em class="sym">n</em> = <span class="slot">30</span>; <em class="sym">Me</em> = <span class="slot">58,70</span>): <em class="sym">U</em> = <span class="slot">530,00</span>; <em class="sym">p</em> &lt; 0,001; <em class="sym">r<sub>rb</sub></em> = <span class="slot">0,50</span> (efekt umiarkowany). Można przyjąć hipotezę badawczą.</p>
+<p class="def"><strong>Nieistotny:</strong> Osoby studiujące stacjonarnie (<em class="sym">n</em> = 54) nie różnią się pod względem postrzeganego stresu (<em class="sym">Me</em> = 36,38) od osób studiujących hybrydowo (<em class="sym">n</em> = 46; <em class="sym">Me</em> = 34,43): <em class="sym">U</em> = 1109,00; <em class="sym">p</em> = 0,359 (n.i.). Nie ma podstaw do przyjęcia hipotezy badawczej.</p>
+<p>Przy <em class="sym">U</em> podaje się <strong>liczebność każdej grupy</strong> (<em class="sym">n</em>) i <strong>mediany</strong>, nie <em class="sym">M</em> i <em class="sym">SD</em>. <em class="sym">U</em> nie ma stopni swobody, więc nie ma nawiasu. Przy wyniku nieistotnym nie podaje się <em class="sym">r<sub>rb</sub></em>.</p>
+<p class="sch-note">Kolejność jak na slajdach ćw. 4: najpierw <em class="sym">n</em> grupy, potem jej mediana; przy drugiej grupie oba w jednym nawiasie, rozdzielone średnikiem.</p>
 <p class="rp-up"><a href="#nav">↑ nawigacja</a></p>
 </div>
 </details>
@@ -527,8 +527,8 @@ details.sec:target>summary,details.sec.flash>summary{box-shadow:inset 3px 0 0 va
 <details class="sec">
 <summary>6. Pracujący (M = 58,70; SD = 9,12) są bardziej zaangażowani niż niepracujący (M = 49,27; SD = 8,40): U(98) = 530,00; p &lt; 0,001; d Cohena = 0,50.</summary>
 <div class="body">
-<p class="rp-q"><strong>3 błędy:</strong> przy <em class="sym">U</em> podajemy mediany, nie <em class="sym">M</em> i <em class="sym">SD</em>; <em class="sym">U</em> nie ma stopni swobody; siła efektu to <em class="sym">r<sub>rb</sub></em>, nie <em class="sym">d</em> Cohena. Brak też decyzji. Wartości <em class="sym">SD</em> są wymyślone do ćwiczenia.</p>
-<span class="rp-good">Pracujący (<em class="sym">Me</em> = 58,70) są bardziej zaangażowani niż niepracujący (<em class="sym">Me</em> = 49,27): <em class="sym">U</em> = 530,00; <em class="sym">p</em> &lt; 0,001; <em class="sym">r<sub>rb</sub></em> = 0,50. Hipotezę badawczą można przyjąć.</span>
+<p class="rp-q"><strong>3 błędy:</strong> przy <em class="sym">U</em> podajemy mediany, nie <em class="sym">M</em> i <em class="sym">SD</em>; <em class="sym">U</em> nie ma stopni swobody; siła efektu to <em class="sym">r<sub>rb</sub></em>, nie <em class="sym">d</em> Cohena. Brak też decyzji i liczebności grup (<em class="sym">n</em>). Wartości <em class="sym">SD</em> są wymyślone do ćwiczenia.</p>
+<span class="rp-good">Pracujący (<em class="sym">n</em> = 30; <em class="sym">Me</em> = 58,70) są bardziej zaangażowani niż niepracujący (<em class="sym">n</em> = 70; <em class="sym">Me</em> = 49,27): <em class="sym">U</em> = 530,00; <em class="sym">p</em> &lt; 0,001; <em class="sym">r<sub>rb</sub></em> = 0,50. Hipotezę badawczą można przyjąć.</span>
 </div>
 </details>
 
