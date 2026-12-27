@@ -691,3 +691,49 @@
   init();
   if (!done) { document.addEventListener("DOMContentLoaded", init); addEventListener("load", init); setTimeout(init, 300); setTimeout(init, 1200); }
 })();
+
+/* Kopiowanie bez formatowania strony: do schowka idzie czysty tekst,
+   a w wersji HTML zostaje tylko kursywa (symbole statystyczne: n, M, SD, t, p…)
+   oraz indeksy dolne/górne. Bez czcionki, koloru, tła i pogrubień. */
+(function () {
+  if (window.__plainCopy) return; window.__plainCopy = true;
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function walk(node, out) {
+    for (var c = node.firstChild; c; c = c.nextSibling) {
+      if (c.nodeType === 3) { out.push(esc(c.nodeValue.replace(/\s+/g, " "))); continue; }
+      if (c.nodeType !== 1) continue;
+      var t = c.tagName, cs = null;
+      if (t === "SCRIPT" || t === "STYLE" || t === "BUTTON" || t === "SVG" || t === "svg") continue;
+      try { cs = getComputedStyle(c); } catch (e) {}
+      if (cs && cs.display === "none") continue;
+      if (c.classList && (c.classList.contains("must-h") || c.classList.contains("lbl") || c.classList.contains("st-check"))) continue;  // etykiety bloków nie trafiają do schowka
+      var italic = t === "EM" || t === "I" || (cs && cs.fontStyle === "italic");
+      var block = /^(P|DIV|LI|H[1-6]|TR|DT|DD|BLOCKQUOTE|FIGCAPTION)$/.test(t);
+      if (t === "BR") { out.push("<br>"); continue; }
+      if (block && out.length) out.push("<br>");
+      if (t === "SUB" || t === "SUP") { out.push("<" + t.toLowerCase() + ">"); walk(c, out); out.push("</" + t.toLowerCase() + ">"); }
+      else if (italic) { out.push("<i>"); walk(c, out); out.push("</i>"); }
+      else walk(c, out);
+      if (t === "TD" || t === "TH") out.push(" ");
+    }
+  }
+  document.addEventListener("copy", function (e) {
+    var sel = window.getSelection && window.getSelection();
+    if (!sel || sel.isCollapsed || !e.clipboardData) return;
+    var a = document.activeElement;
+    if (a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA" || a.isContentEditable)) return;
+    var box = document.createElement("div");
+    for (var i = 0; i < sel.rangeCount; i++) box.appendChild(sel.getRangeAt(i).cloneContents());
+    // wklejamy do niewidocznego kontenera w dokumencie, żeby działał getComputedStyle (kursywa z CSS)
+    box.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0;pointer-events:none";
+    document.body.appendChild(box);
+    var out = []; walk(box, out); document.body.removeChild(box);
+    var html = out.join("").replace(/(<br>\s*)+$/, "").replace(/^(\s*<br>)+/, "").replace(/(<br>\s*){3,}/g, "<br><br>");
+    var tmp = document.createElement("div"); tmp.innerHTML = html.replace(/<br>/g, "\n");
+    var text = (tmp.textContent || "").replace(/[ \t\u00a0]+/g, " ").replace(/ *\n */g, "\n").trim();
+    if (!text) return;
+    e.clipboardData.setData("text/plain", text);
+    e.clipboardData.setData("text/html", html);
+    e.preventDefault();
+  });
+})();
