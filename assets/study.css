@@ -540,3 +540,15 @@ a.dt-leaf:hover,a.dt-leaf:focus-visible{filter:brightness(.96);box-shadow:inset 
 .dt-pair .dt>li{grid-template-columns:minmax(0,1fr)}
 .dt-pair .dt-no{padding-left:22px}
 .dt-fig .dt-legend{margin-top:2px}
+/* drogowskazy: lista „Jeżeli…” obok drzewa */
+.dt-drog{margin:.8em 0 1em;padding:12px 16px 10px;border-radius:12px;background:var(--tint-soft,#f3f5ea);border-left:4px solid hsl(65,40%,45%)}
+.dt-drog-h{margin:0 0 .4em!important;font-weight:700;font-size:.9rem;color:hsl(65,45%,25%)}
+.dt-drog-h:empty{display:none}
+.dt-drog ul{margin:0;padding-left:1.1em}
+.dt-drog li{margin:0 0 .45em!important;line-height:1.5;font-size:.94rem}
+.dt-drog li:last-child{margin-bottom:0!important}
+.dt-pair>.dt-drog{margin:0}
+details.rp-drog{margin:10px 0 0;border-top:1px dashed var(--line,#ddd);padding-top:8px}
+details.rp-drog>summary{cursor:pointer;font-weight:700;font-size:.9rem}
+details.rp-drog .dt-drog{margin-top:8px}
+.dt-drog ul>li::marker{color:hsl(65,40%,40%)}

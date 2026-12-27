@@ -7,7 +7,7 @@
 <meta content="noindex, nofollow" name="robots"/>
 <title>Ćwiczenia 5 · Podstawy metodologii i statystyki</title>
 <link href="../assets/icon-180.png" rel="apple-touch-icon"/>
-<link href="../assets/study.css?v=e385028f" rel="stylesheet"/>
+<link href="../assets/study.css?v=9ef314c6" rel="stylesheet"/>
 <link href="../assets/pro.css?v=ec8e35d0" rel="stylesheet"/>
 <link href="../assets/sesja.css?v=bb6035fa" rel="stylesheet"/>
 <link href="../assets/czytanie.css?v=e8186382" rel="stylesheet"/>
@@ -44,6 +44,15 @@
 <p class="sch-note">Przy próbach zależnych <strong>nie ma testu Levene’a</strong>: porównujemy te same osoby, więc nie sprawdza się jednorodności wariancji między grupami. Nie ma też sprawdzania równoliczności, bo w obu pomiarach są te same osoby.</p>
 <figcaption>Próby zależne: drzewo ze slajdu „Porównywanie grup” (ćw. 5).</figcaption>
 </figure>
+<div class="dt-drog"><p class="dt-drog-h">Drogowskazy: próby zależne</p><ul>
+<li>Jeżeli zmienna jest <strong>porządkowa</strong>, zastosuj test <strong>Wilcoxona</strong>. Nie sprawdzamy wtedy normalności rozkładu.</li>
+<li>Jeżeli zmienna jest <strong>ilościowa</strong>, sprawdź <strong>normalność rozkładu</strong> <strong>osobno w każdym pomiarze</strong>.</li>
+<li>Jeżeli <em class="sym">N</em> ≤ 30, normalność sprawdzamy testem <strong>Shapiro-Wilka</strong> (bezpośrednio przy teście t).</li>
+<li>Jeżeli <em class="sym">N</em> &gt; 30, sprawdzamy <strong>skośność i kurtozę</strong> obu pomiarów. Wszystkie wartości powinny mieścić się w przedziale od −2 do +2.</li>
+<li>Jeżeli rozkład odbiega od normalnego w którymkolwiek z pomiarów, stosujemy test <strong>Wilcoxona</strong>.</li>
+<li>Jeżeli rozkłady w obu pomiarach można uznać za zbliżone do normalnego, stosujemy test <strong>t Studenta dla prób zależnych</strong>.</li>
+<li>Nie sprawdzamy równoliczności grup ani jednorodności wariancji: w obu pomiarach są te same osoby.</li>
+</ul></div>
 <div class="sch-cols c2 dt-pair">
 <figure class="sch dt-fig" id="dt-one">
 <ol class="dt">
@@ -62,6 +71,16 @@
 <figcaption>Zamierzone proporcje grup (slajdy ćw. 5).</figcaption>
 </figure>
 </div>
+<div class="sch-cols c2 dt-pair"><div class="dt-drog"><p class="dt-drog-h">Drogowskazy: t dla jednej próby</p><ul>
+<li>Test t dla jednej próby wymaga <strong>znanej średniej w populacji</strong> (z poprzedniego badania, literatury itp.). Wpisuje się ją w polu Porównywana wartość.</li>
+<li>Jeżeli <em class="sym">N</em> ≤ 30, normalność sprawdzamy testem <strong>Shapiro-Wilka</strong> (można go wykonać bezpośrednio w teście t).</li>
+<li>Jeżeli <em class="sym">N</em> &gt; 30, sprawdzamy <strong>skośność i kurtozę</strong> (Analizy → Eksploracja → Statystyki opisowe). Wszystkie wartości powinny mieścić się w przedziale od −2 do +2.</li>
+<li>Jeżeli rozkład można uznać za zbliżony do normalnego, stosujemy test <strong>t dla jednej próby</strong>.</li>
+</ul></div><div class="dt-drog"><p class="dt-drog-h">Drogowskazy: zamierzone proporcje</p><ul>
+<li>Zamierzone proporcje sprawdzamy <strong>testem zgodności chi-kwadrat</strong>: Analizy → Częstości → N wartości, proporcje wpisuje się w Proporcje oczekiwane.</li>
+<li>Jeżeli test zgodności chi-kwadrat jest <strong>nieistotny</strong> (<em class="sym">p</em> &gt; 0,05), liczebności grup odpowiadają zamierzonym proporcjom.</li>
+<li>Jeżeli test zgodności chi-kwadrat jest <strong>istotny</strong> (<em class="sym">p</em> &lt; 0,05), liczebności nie odpowiadają zamierzonym proporcjom. Za duże są grupy, w których liczebność obserwowana przewyższa oczekiwaną.</li>
+</ul></div></div>
 <details class="sec" open="">
 <summary>Wszystkie testy z ćwiczeń 4 i 5 w jednej tabeli</summary>
 <div class="body">
@@ -273,6 +292,14 @@
 <li class="dt-end"><span class="dt-leaf p">r Pearsona<small>parametryczny · raport: <em class="sym">r</em>(df = <em class="sym">N</em> − 2) = …; <em class="sym">p</em></small></span></li>
 </ol>
 <p class="dt-foot">* dla grup <em class="sym">N</em> ≤ 30 wykonujemy test Shapiro-Wilka, dla grup <em class="sym">N</em> &gt; 30 sprawdzamy skośność i kurtozę.</p>
+<div class="dt-drog"><p class="dt-drog-h">Drogowskazy</p><ul>
+<li>Jeżeli choć jedna zmienna jest <strong>porządkowa</strong>, zastosuj <strong>rho Spearmana</strong>. Nie sprawdzamy wtedy normalności rozkładu.</li>
+<li>Jeżeli obie zmienne są <strong>ilościowe</strong>, sprawdź <strong>normalność rozkładu</strong> każdej z nich.</li>
+<li>Jeżeli <em class="sym">N</em> ≤ 30, normalność sprawdzamy testem <strong>Shapiro-Wilka</strong> (kryterium restrykcyjne).</li>
+<li>Jeżeli <em class="sym">N</em> &gt; 30, sprawdzamy <strong>skośność i kurtozę</strong> obu zmiennych (kryterium liberalne). Wszystkie wartości powinny mieścić się w przedziale od −2 do +2.</li>
+<li>Jeżeli rozkład choć jednej zmiennej odbiega od normalnego, stosujemy <strong>rho Spearmana</strong>.</li>
+<li>Jeżeli obie zmienne mają rozkład zbliżony do normalnego, a wykres rozrzutu pokazuje zależność liniową, stosujemy <strong>r Pearsona</strong>.</li>
+</ul></div>
 <h3 class="dt-h">B. Dwie grupy różnych osób (próby niezależne)</h3>
 <ol class="dt">
 <li><div class="dt-node"><b>Zmienna zależna ilościowa?</b><span class="dt-how">porządkowa (np. skala 1–5) = „nie”; wtedy nie sprawdza się równoliczności, normalności ani jednorodności wariancji</span></div><div class="dt-no"><span class="dt-lbl">nie</span><span class="dt-leaf np">U Manna-Whitneya<small>nieparametryczny</small></span></div></li>
@@ -282,7 +309,17 @@
 <li class="dt-end"><span class="dt-leaf p">test t Studenta dla prób niezależnych<small>parametryczny · raport: <em class="sym">t</em>(df), <em class="sym">p</em>, <em class="sym">d</em> Cohena</small></span></li>
 </ol>
 <p class="dt-foot">* dla grup <em class="sym">N</em> ≤ 30 wykonujemy test Shapiro-Wilka, dla grup <em class="sym">N</em> &gt; 30 sprawdzamy skośność i kurtozę.</p>
-<p class="sch-note">Drogowskazy do ćw. 4: przy porządkowej zmiennej zależnej nie sprawdza się żadnych założeń; Shapiro-Wilk, gdy w <strong>którejkolwiek</strong> grupie <em class="sym">n</em> ≤ 30; skośność i kurtoza tylko wtedy, gdy w <strong>obu</strong> grupach <em class="sym">n</em> &gt; 30. <a href="cwiczenia-4.html#s3">Pełna lista na stronie ćwiczeń 4</a>.</p>
+<div class="dt-drog"><p class="dt-drog-h">Drogowskazy</p><ul>
+<li>Jeżeli zmienna zależna jest <strong>porządkowa</strong>, zastosuj test <strong>U Manna-Whitney’a</strong>. Nie sprawdzamy wtedy równoliczności grup, normalności rozkładu ani jednorodności wariancji.</li>
+<li>Jeżeli zmienna zależna jest <strong>ilościowa</strong>, najpierw sprawdź <strong>równoliczność grup</strong> za pomocą testu zgodności chi-kwadrat.</li>
+<li>Jeżeli test zgodności chi-kwadrat jest <strong>istotny</strong>, traktujemy grupy jako nierównoliczne i stosujemy test <strong>U Manna-Whitney’a</strong>.</li>
+<li>Jeżeli grupy można traktować jako równoliczne, sprawdź <strong>normalność rozkładu</strong> zmiennej zależnej <strong>osobno w każdej grupie</strong>.</li>
+<li>Jeżeli w <strong>którejkolwiek</strong> grupie <em class="sym">n</em> ≤ 30, normalność sprawdzamy testem <strong>Shapiro-Wilka</strong>.</li>
+<li>Jeżeli w <strong>obu</strong> grupach <em class="sym">n</em> &gt; 30, sprawdzamy <strong>skośność i kurtozę</strong>. Wszystkie wartości powinny mieścić się w przedziale od −2 do +2.</li>
+<li>Jeżeli rozkład odbiega od normalnego w którejkolwiek z grup, stosujemy test <strong>U Manna-Whitney’a</strong>.</li>
+<li>Jeżeli rozkłady można uznać za zbliżone do normalnego, sprawdzamy <strong>jednorodność wariancji</strong> testem Levene’a.</li>
+<li>Jeżeli test Levene’a jest <strong>nieistotny</strong>, stosujemy test <strong>t Studenta dla prób niezależnych</strong>. Jeżeli test Levene’a jest <strong>istotny</strong>, stosujemy test <strong>t Welcha</strong>.</li>
+</ul></div>
 <h3 class="dt-h">C. Te same osoby, dwa pomiary (próby zależne)</h3>
 <ol class="dt">
 <li><div class="dt-node"><b>Zmienna ilościowa?</b><span class="dt-how">porządkowa (np. Zmeczenie_przed / po na skali 1–5) = od razu Wilcoxon, normalności się nie sprawdza</span></div><div class="dt-no"><span class="dt-lbl">porządkowa</span><span class="dt-leaf np">test Wilcoxona<small>nieparametryczny</small></span></div></li>
@@ -290,6 +327,15 @@
 <li class="dt-end"><span class="dt-leaf p">test t Studenta dla prób zależnych<small>parametryczny · raport: <em class="sym">t</em>(df = <em class="sym">N</em> − 1), <em class="sym">p</em>, <em class="sym">d</em> Cohena</small></span></li>
 </ol>
 <p class="dt-foot">* dla grup <em class="sym">N</em> ≤ 30 wykonujemy test Shapiro-Wilka, dla grup <em class="sym">N</em> &gt; 30 sprawdzamy skośność i kurtozę.</p>
+<div class="dt-drog"><p class="dt-drog-h">Drogowskazy</p><ul>
+<li>Jeżeli zmienna jest <strong>porządkowa</strong>, zastosuj test <strong>Wilcoxona</strong>. Nie sprawdzamy wtedy normalności rozkładu.</li>
+<li>Jeżeli zmienna jest <strong>ilościowa</strong>, sprawdź <strong>normalność rozkładu</strong> <strong>osobno w każdym pomiarze</strong>.</li>
+<li>Jeżeli <em class="sym">N</em> ≤ 30, normalność sprawdzamy testem <strong>Shapiro-Wilka</strong> (bezpośrednio przy teście t).</li>
+<li>Jeżeli <em class="sym">N</em> &gt; 30, sprawdzamy <strong>skośność i kurtozę</strong> obu pomiarów. Wszystkie wartości powinny mieścić się w przedziale od −2 do +2.</li>
+<li>Jeżeli rozkład odbiega od normalnego w którymkolwiek z pomiarów, stosujemy test <strong>Wilcoxona</strong>.</li>
+<li>Jeżeli rozkłady w obu pomiarach można uznać za zbliżone do normalnego, stosujemy test <strong>t Studenta dla prób zależnych</strong>.</li>
+<li>Nie sprawdzamy równoliczności grup ani jednorodności wariancji: w obu pomiarach są te same osoby.</li>
+</ul></div>
 <div class="sch-cols c2 dt-pair">
 <div><h3 class="dt-h">D. Jedna grupa a średnia populacji</h3>
 <ol class="dt">
@@ -297,12 +343,23 @@
 <li><div class="dt-node"><b>Rozkład zmiennej zbliżony do normalnego?*</b><span class="dt-how"><em class="sym">N</em> ≤ 30: Shapiro-Wilk (Test normalności w oknie testu t), <em class="sym">p</em> &gt; 0,05 = tak; <em class="sym">N</em> &gt; 30: skośność i kurtoza od −2 do 2 (Analizy → Eksploracja → Statystyki opisowe)</span></div><div class="dt-no"><span class="dt-lbl">nie</span><span class="dt-leaf go">założenie niespełnione<small>slajdy ćw. 5 nie podają testu zastępczego</small></span></div></li>
 <li class="dt-end"><span class="dt-leaf p">test t dla jednej próby<small>parametryczny · raport: <em class="sym">t</em>(df = <em class="sym">N</em> − 1), <em class="sym">p</em>, <em class="sym">d</em> Cohena</small></span></li>
 </ol>
-<p class="dt-foot">* dla grup <em class="sym">N</em> ≤ 30 wykonujemy test Shapiro-Wilka, dla grup <em class="sym">N</em> &gt; 30 sprawdzamy skośność i kurtozę.</p></div>
+<p class="dt-foot">* dla grup <em class="sym">N</em> ≤ 30 wykonujemy test Shapiro-Wilka, dla grup <em class="sym">N</em> &gt; 30 sprawdzamy skośność i kurtozę.</p>
+<div class="dt-drog"><p class="dt-drog-h">Drogowskazy</p><ul>
+<li>Test t dla jednej próby wymaga <strong>znanej średniej w populacji</strong> (z poprzedniego badania, literatury itp.). Wpisuje się ją w polu Porównywana wartość.</li>
+<li>Jeżeli <em class="sym">N</em> ≤ 30, normalność sprawdzamy testem <strong>Shapiro-Wilka</strong> (można go wykonać bezpośrednio w teście t).</li>
+<li>Jeżeli <em class="sym">N</em> &gt; 30, sprawdzamy <strong>skośność i kurtozę</strong> (Analizy → Eksploracja → Statystyki opisowe). Wszystkie wartości powinny mieścić się w przedziale od −2 do +2.</li>
+<li>Jeżeli rozkład można uznać za zbliżony do normalnego, stosujemy test <strong>t dla jednej próby</strong>.</li>
+</ul></div></div>
 <div><h3 class="dt-h">E. Zamierzone proporcje grup</h3>
 <ol class="dt">
 <li><div class="dt-node"><b>Czy liczebności grup odpowiadają zamierzonym proporcjom?</b><span class="dt-how">test zgodności χ² (Analizy → Częstości → N wartości → Proporcje oczekiwane); H₀: liczebności nie różnią się od oczekiwanych</span></div><div class="dt-no"><span class="dt-lbl"><em class="sym">p</em> &lt; 0,05</span><span class="dt-leaf np"><em class="sym">p</em> &lt; 0,05: proporcje nie odpowiadają zamierzonym<small>za duże są grupy, w których liczebność obserwowana przewyższa oczekiwaną</small></span></div></li>
 <li class="dt-end"><span class="dt-leaf p"><em class="sym">p</em> &gt; 0,05: proporcje odpowiadają zamierzonym<small>raport: χ²(df, <em class="sym">N</em>) = …; <em class="sym">p</em> = …</small></span></li>
-</ol></div>
+</ol>
+<div class="dt-drog"><p class="dt-drog-h">Drogowskazy</p><ul>
+<li>Zamierzone proporcje sprawdzamy <strong>testem zgodności chi-kwadrat</strong>: Analizy → Częstości → N wartości, proporcje wpisuje się w Proporcje oczekiwane.</li>
+<li>Jeżeli test zgodności chi-kwadrat jest <strong>nieistotny</strong> (<em class="sym">p</em> &gt; 0,05), liczebności grup odpowiadają zamierzonym proporcjom.</li>
+<li>Jeżeli test zgodności chi-kwadrat jest <strong>istotny</strong> (<em class="sym">p</em> &lt; 0,05), liczebności nie odpowiadają zamierzonym proporcjom. Za duże są grupy, w których liczebność obserwowana przewyższa oczekiwaną.</li>
+</ul></div></div>
 </div>
 <h3 class="dt-h">Jak czytać p testów założeń</h3>
 <div class="tbl"><table class="dt-ex">
@@ -332,7 +389,7 @@
 <script src="../assets/sesja.js?v=90983177"></script>
 <script src="../assets/glossary-index.js?v=08db068d"></script>
 <script src="../assets/pojecia.js?v=35bf4e0d"></script>
-<script src="../assets/czytanie.js?v=007bd1ac"></script>
+<script src="../assets/czytanie.js?v=e6c0f17d"></script>
 <script src="../assets/offline.js?v=5ba93420"></script>
 </body>
 </html>
