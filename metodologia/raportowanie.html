@@ -99,6 +99,25 @@ details.sec:target>summary,details.sec.flash>summary{box-shadow:inset 3px 0 0 va
 p.qk-s{margin:3px 0 0!important;font-size:.8rem!important;line-height:1.42!important}
 p.qk-ni{color:var(--ink-soft,#555)}
 .qk-card em.sym{font-size:1.05em}
+
+.qk-wrap{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:1000px){.qk-wrap{grid-template-columns:minmax(0,1fr) 250px;align-items:start}.qk-wrap>.qk{grid-row:1;grid-column:1}.qk-side{grid-column:2;grid-row:1;position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto}.qk-wrap .qk-grid{grid-template-columns:minmax(0,1fr)}}
+.qk-side{background:#fff;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line,#ddd);padding:8px 10px;font-size:.76rem;line-height:1.4}
+p.qk-h{margin:8px 0 4px!important;font-weight:700;font-size:.8rem!important}
+p.qk-h:first-child{margin-top:0!important}
+table.qk-t{width:100%;border-collapse:collapse;margin:0 0 6px;font-size:.76rem}
+table.qk-t th,table.qk-t td{padding:2px 4px;border-bottom:1px solid var(--line,#e5e5e5);text-align:left;vertical-align:top;background:none}
+table.qk-t th{font-weight:700}
+ul.qk-l{margin:0!important;padding-left:1.1em!important;display:block!important}
+ul.qk-l>li{margin:0 0 3px!important;font-size:.76rem;line-height:1.4;display:list-item!important;background:none!important;padding:0!important;box-shadow:none!important;border:0!important}
+p.qk-note{font-size:.7rem!important;color:var(--ink-soft,#666);margin:6px 0 0!important;line-height:1.35!important}
+.qk-side em.sym{font-size:1.05em}
+details.rp-rev{border-top:1px solid var(--line,#ddd);margin:0}
+details.rp-rev:last-of-type{border-bottom:1px solid var(--line,#ddd)}
+details.rp-rev>summary{cursor:pointer;font-weight:700;font-size:1rem;padding:12px 0;list-style:none}
+details.rp-rev>summary::before{content:"▸ ";color:var(--tint,#3d7a5e)}
+details.rp-rev[open]>summary::before{content:"▾ "}
+.rp-rev-b{padding:0 0 16px}
 </style>
 </head>
 <body>
@@ -111,30 +130,66 @@ p.qk-ni{color:var(--ink-soft,#555)}
 <nav class="rp-nav" id="nav" aria-label="Nawigacja po materiałach">
 <p>Wybór testu</p>
 <ul><li><a href="#szybko">szybki podgląd</a></li><li><a href="#s0">Mapa pytań</a></li><li><a href="#d-norm">Opis i normalność</a></li><li><a href="#d-zw">Związek</a></li><li><a href="#d-ref">Grupa a populacja / proporcje</a></li><li><a href="#d-ind">Dwie grupy niezależne</a></li><li><a href="#d-zal">Dwa pomiary tych samych osób</a></li></ul>
-<p>Wzory raportów</p>
+<p>Wzory raportów (karty w szybkim podglądzie)</p>
 <ul><li><a href="#t-opis">opisowe</a></li><li><a href="#t-sw">Shapiro-Wilk</a></li><li><a href="#t-r">r / rho</a></li><li><a href="#t-chi22">χ² 2×2</a></li><li><a href="#t-chi">χ² większa tabela</a></li><li><a href="#t-t1">t jednej próby</a></li><li><a href="#t-zg">χ² zgodności</a></li><li><a href="#t-t">t Studenta / Welcha</a></li><li><a href="#t-u">U Manna-Whitneya</a></li><li><a href="#t-tz">t prób zależnych</a></li><li><a href="#t-wil">Wilcoxon</a></li></ul>
-<p>Zasady i ćwiczenia</p>
+<p>Do powtórki</p>
 <ul><li><a href="#zal">testy założeń: dlaczego niskie p = problem</a></li><li><a href="#ef">siła efektu</a></li><li><a href="#df">stopnie swobody</a></li><li><a href="#tab">wszystkie testy w tabeli</a></li><li><a href="#s1">10 reguł zapisu</a></li><li><a href="#s2">schemat raportu</a></li><li><a href="#s4">decyzja o hipotezie</a></li><li><a href="#s6">znajdź błędy</a></li></ul>
 </nav>
 
 <!-- szybko -->
-<h2 id="szybko">Szybki podgląd: test, kiedy i wzór zdania</h2>
+<h2 id="szybko">Szybki podgląd: test, wzór zdania i siła efektu</h2>
+<div class="qk-wrap">
 <div class="qk">
 <input class="qk-find" type="search" placeholder="Szukaj testu, np. U, Welch, zależnych, proporcje…" aria-label="Szukaj testu"/>
 <div class="qk-grid">
-<div class="qk-card" data-k="t-opis"><div class="qk-top"><a class="qk-name rp-t-p" href="#t-opis">Statystyki opisowe</a><span class="qk-when">opis jednej zmiennej</span></div><div class="qk-naw"><b>W raporcie:</b> <em class="sym">N</em>, <em class="sym">M</em>, <em class="sym">SD</em></div><p class="qk-s">W badanej grupie (<em class="sym">N</em> = 56) średni poziom dobrostanu wyniósł 4,66 (<em class="sym">SD</em> = 0,86). Rozkład jest zbliżony do symetrycznego (skośność = 0,30).</p></div>
-<div class="qk-card" data-k="t-sw"><div class="qk-top"><a class="qk-name rp-t-p" href="#t-sw">Test Shapiro-Wilka</a><span class="qk-when">normalność, gdy w którejkolwiek grupie <em class="sym">n</em> ≤ 30</span></div><div class="qk-naw"><b>W raporcie:</b> <em class="sym">W</em>(df), <em class="sym">p</em></div><p class="qk-s">W badanej grupie test Shapiro-Wilka wykazał, że rozkład zmiennej Ruminacje odbiega od rozkładu normalnego: <em class="sym">W</em>(27) = 0,88; <em class="sym">p</em> = 0,004.</p><p class="qk-s qk-ni"><b><em class="sym">p</em> &gt; 0,05:</b> W grupie mężczyzn rozkład zmiennej Wiek jest zbliżony do normalnego: <em class="sym">W</em>(77) = 0,98; <em class="sym">p</em> = 0,247 (n.i.).</p></div>
-<div class="qk-card" data-k="t-r"><div class="qk-top"><a class="qk-name rp-t-p" href="#t-r">r Pearsona / rho Spearmana</a><span class="qk-when">związek 2 zmiennych; obie ilościowe i normalne → <em class="sym">r</em>; porządkowa lub rozkład nienormalny → rho</span></div><div class="qk-naw"><b>W raporcie:</b> <em class="sym">N</em>; <em class="sym">r</em> lub rho, <em class="sym">p</em></div><p class="qk-s">W badanej grupie (<em class="sym">N</em> = 56) samowspółczucie koreluje słabo dodatnio z dobrostanem (<em class="sym">r</em> = 0,29; <em class="sym">p</em> = 0,015). Hipotezę badawczą można przyjąć.</p><p class="qk-s qk-ni"><b>Brak związku:</b> W badanej grupie (<em class="sym">N</em> = 120) samoocena nie koreluje z czasem spędzanym w mediach społecznościowych (<em class="sym">r</em> = −0,05; <em class="sym">p</em> = 0,616; n.i.). Nie ma podstaw do przyjęcia hipotezy badawczej.</p></div>
-<div class="qk-card" data-k="t-chi22"><div class="qk-top"><a class="qk-name rp-t-np" href="#t-chi22">Chi-kwadrat: tabela 2×2 (phi)</a><span class="qk-when">związek 2 zmiennych nominalnych, tabela 2×2</span></div><div class="qk-naw"><b>W raporcie:</b> χ²(df, <em class="sym">N</em>), <em class="sym">p</em>; phi</div><p class="qk-s">Wcześniejsza psychoterapia wiąże się z gotowością do skorzystania z pomocy psychologicznej: χ²(1, 56) = 10,29; <em class="sym">p</em> = 0,001. Związek ten jest umiarkowany (phi = 0,43). Osoby, które wcześniej korzystały z psychoterapii, częściej są gotowe skorzystać z pomocy psychologicznej niż osoby, które z niej nie korzystały. Hipotezę badawczą można przyjąć.</p></div>
-<div class="qk-card" data-k="t-chi"><div class="qk-top"><a class="qk-name rp-t-np" href="#t-chi">Chi-kwadrat: tabela większa (V Cramera)</a><span class="qk-when">związek 2 zmiennych nominalnych, tabela większa niż 2×2</span></div><div class="qk-naw"><b>W raporcie:</b> χ²(df, <em class="sym">N</em>), <em class="sym">p</em>; <em class="sym">V</em> Cramera</div><p class="qk-s">Forma zamieszkania wiąże się z prowadzeniem rozmów z bliskimi: χ²(2, 84) = 9,00; <em class="sym">p</em> = 0,011. Związek ten jest umiarkowany (<em class="sym">V</em> Cramera = 0,33). Hipotezę badawczą można przyjąć.</p><p class="qk-s qk-ni"><b>Nieistotny:</b> Tryb studiów nie wiąże się z aktualnym korzystaniem z pomocy psychologicznej: χ²(2, 84) = 1,30; <em class="sym">p</em> = 0,521 (n.i.). Nie ma podstaw do przyjęcia hipotezy badawczej.</p></div>
-<div class="qk-card" data-k="t-t1"><div class="qk-top"><a class="qk-name rp-t-p" href="#t-t1">Test t dla jednej próby</a><span class="qk-when">1 grupa a znana średnia populacji; rozkład normalny</span></div><div class="qk-naw"><b>W raporcie:</b> <em class="sym">N</em>, <em class="sym">M</em>, <em class="sym">SD</em>; <em class="sym">t</em>(<em class="sym">N</em> − 1), <em class="sym">p</em>; <em class="sym">d</em></div><p class="qk-s">Badana grupa (<em class="sym">N</em> = 86) ma wyższy poziom samooceny (<em class="sym">M</em> = 54,97; <em class="sym">SD</em> = 8,26) niż populacja: <em class="sym">t</em>(85) = 5,58; <em class="sym">p</em> &lt; 0,001; <em class="sym">d</em> Cohena = 0,60 (efekt umiarkowany). Hipotezę badawczą można przyjąć.</p><p class="qk-s qk-ni"><b>Wynik nieistotny (schemat):</b> Badana grupa (<em class="sym">N</em> = …) nie różni się poziomem … (<em class="sym">M</em> = …; <em class="sym">SD</em> = …) od populacji: <em class="sym">t</em>(…) = …; <em class="sym">p</em> = … (n.i.). Nie ma podstaw do przyjęcia hipotezy badawczej.</p></div>
-<div class="qk-card" data-k="t-zg"><div class="qk-top"><a class="qk-name rp-t-np" href="#t-zg">Test zgodności χ²</a><span class="qk-when">liczebności grup a zamierzone proporcje</span></div><div class="qk-naw"><b>W raporcie:</b> χ²(df, <em class="sym">N</em>), <em class="sym">p</em>; df = kategorie − 1</div><p class="qk-s">Liczebność grup nie odpowiada zakładanym proporcjom: χ²(2, <em class="sym">N</em> = 86) = 10,19; <em class="sym">p</em> = 0,006. Studentów stacjonarnych jest mniej, a zdalnych więcej niż zakładano.</p><p class="qk-s qk-ni"><b><em class="sym">p</em> &gt; 0,05, proporcje spełnione (1 : 1 : 1):</b> Liczebność grup odpowiada zakładanym proporcjom: χ²(2) = 0,30; <em class="sym">p</em> = 0,860. Grupy są równoliczne.</p></div>
-<div class="qk-card" data-k="t-t"><div class="qk-top"><a class="qk-name rp-t-p" href="#t-t">Test t Studenta i t Welcha</a><span class="qk-when">2 grupy różnych osób; ilościowa, równoliczne, normalne; Levene n.i. → Student, istotny → Welch</span></div><div class="qk-naw"><b>W raporcie:</b> <em class="sym">n</em>, <em class="sym">M</em>, <em class="sym">SD</em> w grupach; <em class="sym">t</em>(<em class="sym">N</em> − 2), <em class="sym">p</em>; <em class="sym">d</em></div><p class="qk-s">W grupie kontrolnej (<em class="sym">n</em> = 52) średni poziom odporności psychicznej (<em class="sym">M</em> = 50,00; <em class="sym">SD</em> = 6,35) jest niższy niż w grupie po treningu uważności (<em class="sym">n</em> = 48; <em class="sym">M</em> = 57,93; <em class="sym">SD</em> = 6,34): <em class="sym">t</em>(98) = −6,24; <em class="sym">p</em> &lt; 0,001; <em class="sym">d</em> Cohena = 1,25 (silny efekt). Hipotezę badawczą można przyjąć.</p><p class="qk-s qk-ni"><b>t Welcha (Levene <em class="sym">p</em> &lt; 0,05):</b> W grupie kontrolnej (<em class="sym">n</em> = 52) poziom samooceny (<em class="sym">M</em> = 46,42; <em class="sym">SD</em> = 3,72) jest niższy niż w grupie, która odbyła trening uważności (<em class="sym">n</em> = 48; <em class="sym">M</em> = 52,37; <em class="sym">SD</em> = 11,18): <em class="sym">t</em>(56,54) = −3,51; <em class="sym">p</em> &lt; 0,001; <em class="sym">d</em> Cohena = 0,71 (średnia siła efektu). Hipotezę badawczą można przyjąć.</p></div>
-<div class="qk-card" data-k="t-u"><div class="qk-top"><a class="qk-name rp-t-np" href="#t-u">Test U Manna-Whitneya</a><span class="qk-when">2 grupy różnych osób; porządkowa albo nierównoliczne albo rozkład nienormalny</span></div><div class="qk-naw"><b>W raporcie:</b> <em class="sym">n</em>, <em class="sym">Me</em> w grupach; <em class="sym">U</em>, <em class="sym">p</em>; <em class="sym">r<sub>rb</sub></em>; bez df</div><p class="qk-s">Wśród osób niepracujących (<em class="sym">n</em> = 70) zaangażowanie w studia (<em class="sym">Me</em> = 49,27) jest niższe niż wśród osób pracujących (<em class="sym">n</em> = 30; <em class="sym">Me</em> = 58,70): <em class="sym">U</em> = 530,00; <em class="sym">p</em> &lt; 0,001; <em class="sym">r<sub>rb</sub></em> = 0,50 (efekt umiarkowany). Można przyjąć hipotezę badawczą.</p><p class="qk-s qk-ni"><b>Nieistotny:</b> Osoby studiujące stacjonarnie (<em class="sym">n</em> = 54) nie różnią się pod względem postrzeganego stresu (<em class="sym">Me</em> = 36,38) od osób studiujących hybrydowo (<em class="sym">n</em> = 46; <em class="sym">Me</em> = 34,43): <em class="sym">U</em> = 1109,00; <em class="sym">p</em> = 0,359 (n.i.). Nie ma podstaw do przyjęcia hipotezy badawczej.</p></div>
-<div class="qk-card" data-k="t-tz"><div class="qk-top"><a class="qk-name rp-t-p" href="#t-tz">Test t dla prób zależnych</a><span class="qk-when">te same osoby, 2 pomiary; ilościowa, oba pomiary normalne</span></div><div class="qk-naw"><b>W raporcie:</b> <em class="sym">N</em>; <em class="sym">M</em>, <em class="sym">SD</em> obu pomiarów; <em class="sym">t</em>(<em class="sym">N</em> − 1), <em class="sym">p</em>; <em class="sym">d</em></div><p class="qk-s">W badanej grupie (<em class="sym">N</em> = 86) poziom dobrostanu przy pierwszym pomiarze (<em class="sym">M</em> = 48,13; <em class="sym">SD</em> = 8,19) jest niższy niż poziom tej zmiennej przy drugim pomiarze (<em class="sym">M</em> = 52,66; <em class="sym">SD</em> = 8,82): <em class="sym">t</em>(85) = −7,41; <em class="sym">p</em> &lt; 0,001; <em class="sym">d</em> Cohena = 0,80 (efekt silny). Hipotezę badawczą można przyjąć.</p><p class="qk-s qk-ni"><b>Nieistotny:</b> W badanej grupie (<em class="sym">N</em> = 86) poziom koncentracji nie zmienił się pomiędzy pierwszym (<em class="sym">M</em> = 52,64; <em class="sym">SD</em> = 6,32) a drugim pomiarem (<em class="sym">M</em> = 52,28; <em class="sym">SD</em> = 8,13): <em class="sym">t</em>(85) = 0,61; <em class="sym">p</em> = 0,544 (n.i.). Nie ma podstaw do przyjęcia hipotezy badawczej.</p></div>
-<div class="qk-card" data-k="t-wil"><div class="qk-top"><a class="qk-name rp-t-np" href="#t-wil">Test Wilcoxona</a><span class="qk-when">te same osoby, 2 pomiary; porządkowa albo rozkład nienormalny</span></div><div class="qk-naw"><b>W raporcie:</b> <em class="sym">N</em>; <em class="sym">Me</em> obu pomiarów; <em class="sym">W</em>, <em class="sym">p</em>; <em class="sym">r<sub>rb</sub></em>; bez df</div><p class="qk-s">W badanej grupie (<em class="sym">N</em> = 86) poziom stresu przed praktyką medytacji (<em class="sym">Me</em> = 40,89) był wyższy niż przy drugim pomiarze (<em class="sym">Me</em> = 31,06): <em class="sym">W</em> = 3640,00; <em class="sym">p</em> &lt; 0,001; <em class="sym">r<sub>rb</sub></em> = 0,95 (duża siła efektu). Hipotezę badawczą można przyjąć.</p><p class="qk-s qk-ni"><b>Nieistotny:</b> W badanej grupie (<em class="sym">N</em> = 86) zmęczenie przy pierwszym pomiarze (<em class="sym">Me</em> = 3,00) było takie samo jak przy drugim pomiarze (<em class="sym">Me</em> = 3,00): <em class="sym">W</em> = 188,50; <em class="sym">p</em> = 0,715 (n.i.). Nie ma podstaw do przyjęcia hipotezy badawczej.</p></div>
+<div class="qk-card" id="t-opis" data-k="t-opis"><div class="qk-top"><span class="qk-name rp-t-p">Statystyki opisowe</span><span class="qk-when">opis jednej zmiennej</span></div><div class="qk-naw"><b>W raporcie:</b> <em class="sym">N</em>, <em class="sym">M</em>, <em class="sym">SD</em></div><p class="qk-s">W badanej grupie (<em class="sym">N</em> = 56) średni poziom dobrostanu wyniósł 4,66 (<em class="sym">SD</em> = 0,86). Rozkład jest zbliżony do symetrycznego (skośność = 0,30).</p></div>
+<div class="qk-card" id="t-sw" data-k="t-sw"><div class="qk-top"><span class="qk-name rp-t-p">Test Shapiro-Wilka</span><span class="qk-when">normalność, gdy w którejkolwiek grupie <em class="sym">n</em> ≤ 30</span></div><div class="qk-naw"><b>W raporcie:</b> <em class="sym">W</em>(df), <em class="sym">p</em></div><p class="qk-s">W badanej grupie test Shapiro-Wilka wykazał, że rozkład zmiennej Ruminacje odbiega od rozkładu normalnego: <em class="sym">W</em>(27) = 0,88; <em class="sym">p</em> = 0,004.</p><p class="qk-s qk-ni"><b><em class="sym">p</em> &gt; 0,05:</b> W grupie mężczyzn rozkład zmiennej Wiek jest zbliżony do normalnego: <em class="sym">W</em>(77) = 0,98; <em class="sym">p</em> = 0,247 (n.i.).</p></div>
+<div class="qk-card" id="t-r" data-k="t-r"><div class="qk-top"><span class="qk-name rp-t-p">r Pearsona / rho Spearmana</span><span class="qk-when">związek 2 zmiennych; obie ilościowe i normalne → <em class="sym">r</em>; porządkowa lub rozkład nienormalny → rho</span></div><div class="qk-naw"><b>W raporcie:</b> <em class="sym">N</em>; <em class="sym">r</em> lub rho, <em class="sym">p</em></div><p class="qk-s">W badanej grupie (<em class="sym">N</em> = 56) samowspółczucie koreluje słabo dodatnio z dobrostanem (<em class="sym">r</em> = 0,29; <em class="sym">p</em> = 0,015). Hipotezę badawczą można przyjąć.</p><p class="qk-s qk-ni"><b>Brak związku:</b> W badanej grupie (<em class="sym">N</em> = 120) samoocena nie koreluje z czasem spędzanym w mediach społecznościowych (<em class="sym">r</em> = −0,05; <em class="sym">p</em> = 0,616; n.i.). Nie ma podstaw do przyjęcia hipotezy badawczej.</p></div>
+<div class="qk-card" id="t-chi22" data-k="t-chi22"><div class="qk-top"><span class="qk-name rp-t-np">Chi-kwadrat: tabela 2×2 (phi)</span><span class="qk-when">związek 2 zmiennych nominalnych, tabela 2×2</span></div><div class="qk-naw"><b>W raporcie:</b> χ²(df, <em class="sym">N</em>), <em class="sym">p</em>; phi</div><p class="qk-s">Wcześniejsza psychoterapia wiąże się z gotowością do skorzystania z pomocy psychologicznej: χ²(1, 56) = 10,29; <em class="sym">p</em> = 0,001. Związek ten jest umiarkowany (phi = 0,43). Osoby, które wcześniej korzystały z psychoterapii, częściej są gotowe skorzystać z pomocy psychologicznej niż osoby, które z niej nie korzystały. Hipotezę badawczą można przyjąć.</p></div>
+<div class="qk-card" id="t-chi" data-k="t-chi"><div class="qk-top"><span class="qk-name rp-t-np">Chi-kwadrat: tabela większa (V Cramera)</span><span class="qk-when">związek 2 zmiennych nominalnych, tabela większa niż 2×2</span></div><div class="qk-naw"><b>W raporcie:</b> χ²(df, <em class="sym">N</em>), <em class="sym">p</em>; <em class="sym">V</em> Cramera</div><p class="qk-s">Forma zamieszkania wiąże się z prowadzeniem rozmów z bliskimi: χ²(2, 84) = 9,00; <em class="sym">p</em> = 0,011. Związek ten jest umiarkowany (<em class="sym">V</em> Cramera = 0,33). Hipotezę badawczą można przyjąć.</p><p class="qk-s qk-ni"><b>Nieistotny:</b> Tryb studiów nie wiąże się z aktualnym korzystaniem z pomocy psychologicznej: χ²(2, 84) = 1,30; <em class="sym">p</em> = 0,521 (n.i.). Nie ma podstaw do przyjęcia hipotezy badawczej.</p></div>
+<div class="qk-card" id="t-t1" data-k="t-t1"><div class="qk-top"><span class="qk-name rp-t-p">Test t dla jednej próby</span><span class="qk-when">1 grupa a znana średnia populacji; rozkład normalny</span></div><div class="qk-naw"><b>W raporcie:</b> <em class="sym">N</em>, <em class="sym">M</em>, <em class="sym">SD</em>; <em class="sym">t</em>(<em class="sym">N</em> − 1), <em class="sym">p</em>; <em class="sym">d</em></div><p class="qk-s">Badana grupa (<em class="sym">N</em> = 86) ma wyższy poziom samooceny (<em class="sym">M</em> = 54,97; <em class="sym">SD</em> = 8,26) niż populacja: <em class="sym">t</em>(85) = 5,58; <em class="sym">p</em> &lt; 0,001; <em class="sym">d</em> Cohena = 0,60 (efekt umiarkowany). Hipotezę badawczą można przyjąć.</p><p class="qk-s qk-ni"><b>Wynik nieistotny (schemat):</b> Badana grupa (<em class="sym">N</em> = …) nie różni się poziomem … (<em class="sym">M</em> = …; <em class="sym">SD</em> = …) od populacji: <em class="sym">t</em>(…) = …; <em class="sym">p</em> = … (n.i.). Nie ma podstaw do przyjęcia hipotezy badawczej.</p></div>
+<div class="qk-card" id="t-zg" data-k="t-zg"><div class="qk-top"><span class="qk-name rp-t-np">Test zgodności χ²</span><span class="qk-when">liczebności grup a zamierzone proporcje</span></div><div class="qk-naw"><b>W raporcie:</b> χ²(df, <em class="sym">N</em>), <em class="sym">p</em>; df = kategorie − 1</div><p class="qk-s">Liczebność grup nie odpowiada zakładanym proporcjom: χ²(2, <em class="sym">N</em> = 86) = 10,19; <em class="sym">p</em> = 0,006. Studentów stacjonarnych jest mniej, a zdalnych więcej niż zakładano.</p><p class="qk-s qk-ni"><b><em class="sym">p</em> &gt; 0,05, proporcje spełnione (1 : 1 : 1):</b> Liczebność grup odpowiada zakładanym proporcjom: χ²(2) = 0,30; <em class="sym">p</em> = 0,860. Grupy są równoliczne.</p></div>
+<div class="qk-card" id="t-t" data-k="t-t"><div class="qk-top"><span class="qk-name rp-t-p">Test t Studenta i t Welcha</span><span class="qk-when">2 grupy różnych osób; ilościowa, równoliczne, normalne; Levene n.i. → Student, istotny → Welch</span></div><div class="qk-naw"><b>W raporcie:</b> <em class="sym">n</em>, <em class="sym">M</em>, <em class="sym">SD</em> w grupach; <em class="sym">t</em>(<em class="sym">N</em> − 2), <em class="sym">p</em>; <em class="sym">d</em></div><p class="qk-s">W grupie kontrolnej (<em class="sym">n</em> = 52) średni poziom odporności psychicznej (<em class="sym">M</em> = 50,00; <em class="sym">SD</em> = 6,35) jest niższy niż w grupie po treningu uważności (<em class="sym">n</em> = 48; <em class="sym">M</em> = 57,93; <em class="sym">SD</em> = 6,34): <em class="sym">t</em>(98) = −6,24; <em class="sym">p</em> &lt; 0,001; <em class="sym">d</em> Cohena = 1,25 (silny efekt). Hipotezę badawczą można przyjąć.</p><p class="qk-s qk-ni"><b>t Welcha (Levene <em class="sym">p</em> &lt; 0,05):</b> W grupie kontrolnej (<em class="sym">n</em> = 52) poziom samooceny (<em class="sym">M</em> = 46,42; <em class="sym">SD</em> = 3,72) jest niższy niż w grupie, która odbyła trening uważności (<em class="sym">n</em> = 48; <em class="sym">M</em> = 52,37; <em class="sym">SD</em> = 11,18): <em class="sym">t</em>(56,54) = −3,51; <em class="sym">p</em> &lt; 0,001; <em class="sym">d</em> Cohena = 0,71 (średnia siła efektu). Hipotezę badawczą można przyjąć.</p></div>
+<div class="qk-card" id="t-u" data-k="t-u"><div class="qk-top"><span class="qk-name rp-t-np">Test U Manna-Whitneya</span><span class="qk-when">2 grupy różnych osób; porządkowa albo nierównoliczne albo rozkład nienormalny</span></div><div class="qk-naw"><b>W raporcie:</b> <em class="sym">n</em>, <em class="sym">Me</em> w grupach; <em class="sym">U</em>, <em class="sym">p</em>; <em class="sym">r<sub>rb</sub></em>; bez df</div><p class="qk-s">Wśród osób niepracujących (<em class="sym">n</em> = 70) zaangażowanie w studia (<em class="sym">Me</em> = 49,27) jest niższe niż wśród osób pracujących (<em class="sym">n</em> = 30; <em class="sym">Me</em> = 58,70): <em class="sym">U</em> = 530,00; <em class="sym">p</em> &lt; 0,001; <em class="sym">r<sub>rb</sub></em> = 0,50 (efekt umiarkowany). Można przyjąć hipotezę badawczą.</p><p class="qk-s qk-ni"><b>Nieistotny:</b> Osoby studiujące stacjonarnie (<em class="sym">n</em> = 54) nie różnią się pod względem postrzeganego stresu (<em class="sym">Me</em> = 36,38) od osób studiujących hybrydowo (<em class="sym">n</em> = 46; <em class="sym">Me</em> = 34,43): <em class="sym">U</em> = 1109,00; <em class="sym">p</em> = 0,359 (n.i.). Nie ma podstaw do przyjęcia hipotezy badawczej.</p></div>
+<div class="qk-card" id="t-tz" data-k="t-tz"><div class="qk-top"><span class="qk-name rp-t-p">Test t dla prób zależnych</span><span class="qk-when">te same osoby, 2 pomiary; ilościowa, oba pomiary normalne</span></div><div class="qk-naw"><b>W raporcie:</b> <em class="sym">N</em>; <em class="sym">M</em>, <em class="sym">SD</em> obu pomiarów; <em class="sym">t</em>(<em class="sym">N</em> − 1), <em class="sym">p</em>; <em class="sym">d</em></div><p class="qk-s">W badanej grupie (<em class="sym">N</em> = 86) poziom dobrostanu przy pierwszym pomiarze (<em class="sym">M</em> = 48,13; <em class="sym">SD</em> = 8,19) jest niższy niż poziom tej zmiennej przy drugim pomiarze (<em class="sym">M</em> = 52,66; <em class="sym">SD</em> = 8,82): <em class="sym">t</em>(85) = −7,41; <em class="sym">p</em> &lt; 0,001; <em class="sym">d</em> Cohena = 0,80 (efekt silny). Hipotezę badawczą można przyjąć.</p><p class="qk-s qk-ni"><b>Nieistotny:</b> W badanej grupie (<em class="sym">N</em> = 86) poziom koncentracji nie zmienił się pomiędzy pierwszym (<em class="sym">M</em> = 52,64; <em class="sym">SD</em> = 6,32) a drugim pomiarem (<em class="sym">M</em> = 52,28; <em class="sym">SD</em> = 8,13): <em class="sym">t</em>(85) = 0,61; <em class="sym">p</em> = 0,544 (n.i.). Nie ma podstaw do przyjęcia hipotezy badawczej.</p></div>
+<div class="qk-card" id="t-wil" data-k="t-wil"><div class="qk-top"><span class="qk-name rp-t-np">Test Wilcoxona</span><span class="qk-when">te same osoby, 2 pomiary; porządkowa albo rozkład nienormalny</span></div><div class="qk-naw"><b>W raporcie:</b> <em class="sym">N</em>; <em class="sym">Me</em> obu pomiarów; <em class="sym">W</em>, <em class="sym">p</em>; <em class="sym">r<sub>rb</sub></em>; bez df</div><p class="qk-s">W badanej grupie (<em class="sym">N</em> = 86) poziom stresu przed praktyką medytacji (<em class="sym">Me</em> = 40,89) był wyższy niż przy drugim pomiarze (<em class="sym">Me</em> = 31,06): <em class="sym">W</em> = 3640,00; <em class="sym">p</em> &lt; 0,001; <em class="sym">r<sub>rb</sub></em> = 0,95 (duża siła efektu). Hipotezę badawczą można przyjąć.</p><p class="qk-s qk-ni"><b>Nieistotny:</b> W badanej grupie (<em class="sym">N</em> = 86) zmęczenie przy pierwszym pomiarze (<em class="sym">Me</em> = 3,00) było takie samo jak przy drugim pomiarze (<em class="sym">Me</em> = 3,00): <em class="sym">W</em> = 188,50; <em class="sym">p</em> = 0,715 (n.i.). Nie ma podstaw do przyjęcia hipotezy badawczej.</p></div>
 </div>
 <p class="qk-none" hidden>Brak testu pasującego do wyszukiwania.</p>
+</div>
+<aside class="qk-side" aria-label="Siła efektu i interpretacja">
+<p class="qk-h">Siła efektu: jak opisać</p>
+<table class="qk-t">
+<tr><th>|<em class="sym">r</em>|, |rho|, phi, <em class="sym">V</em></th><th>opis</th></tr>
+<tr><td>0–0,20</td><td>brak lub bardzo słaby</td></tr>
+<tr><td>0,21–0,30</td><td>słaby</td></tr>
+<tr><td>0,31–0,50</td><td>umiarkowany</td></tr>
+<tr><td>0,51–0,70</td><td>silny</td></tr>
+<tr><td>0,71–1</td><td>bardzo silny</td></tr>
+</table>
+<table class="qk-t">
+<tr><th><em class="sym">d</em> Cohena</th><th>opis</th></tr>
+<tr><td>od 0,2</td><td>słaby</td></tr>
+<tr><td>od 0,5</td><td>umiarkowany</td></tr>
+<tr><td>od 0,8</td><td>silny (może być &gt; 1)</td></tr>
+</table>
+<p class="qk-h">Która miara do którego testu</p>
+<table class="qk-t">
+<tr><td><em class="sym">t</em> Studenta, Welcha, jednej próby, zależnych</td><td><em class="sym">d</em> Cohena</td></tr>
+<tr><td><em class="sym">U</em> Manna-Whitneya, Wilcoxon</td><td><em class="sym">r<sub>rb</sub></em></td></tr>
+<tr><td><em class="sym">r</em> Pearsona, rho Spearmana</td><td>sam współczynnik</td></tr>
+<tr><td>χ² 2×2</td><td>phi</td></tr>
+<tr><td>χ² większa tabela</td><td><em class="sym">V</em> Cramera</td></tr>
+<tr><td>χ² zgodności, Shapiro-Wilk</td><td>brak</td></tr>
+</table>
+<p class="qk-h">Interpretacja wyniku</p>
+<ul class="qk-l">
+<li><em class="sym">p</em> &lt; 0,05 → wynik istotny, podajemy siłę efektu; „Hipotezę badawczą można przyjąć.”</li>
+<li><em class="sym">p</em> &gt; 0,05 → „(n.i.)”, <strong>bez</strong> siły efektu; „Nie ma podstaw do przyjęcia hipotezy badawczej.”</li>
+<li>Testy założeń (χ² zgodności, Shapiro-Wilk, Levene): <em class="sym">p</em> &gt; 0,05 = założenie spełnione.</li>
+<li><em class="sym">d</em> i <em class="sym">r<sub>rb</sub></em> <strong>bez minusa</strong>; minus przy <em class="sym">t</em> zostaje.</li>
+</ul>
+<p class="qk-note"><em class="sym">r<sub>rb</sub></em>: slajdy nie podają osobnej skali; 0,31 i 0,50 opisano jako umiarkowane, 0,95 jako duży efekt, czyli zgodnie ze skalą dla <em class="sym">r</em>.</p>
+</aside>
 </div>
 
 <!-- 0 -->
@@ -282,125 +337,12 @@ p.qk-ni{color:var(--ink-soft,#555)}
 <li>Nie sprawdzamy równoliczności grup ani jednorodności wariancji: w obu pomiarach są te same osoby.</li>
 </ul></div></details>
 </section>
-<!-- 5 -->
-<h2 id="s5">Gotowe wzory dla każdego testu</h2>
-<p class="tldr"><span class="lbl">W skrócie</span> pod każdym testem jest wzór dla wyniku <strong>istotnego</strong> i <strong>nieistotnego</strong>. <span class="slot">Podświetlone</span> miejsca to miejsca na własne dane. Wzory z ćw. 5 są na końcu.</p>
-
-<details class="sec" id="t-opis" open="">
-<summary>Statystyki opisowe <span class="src">ćw. 2 · zadanie 3</span></summary>
-<div class="body">
-<p class="must"><span class="must-h">Wzór</span> W badanej grupie (<em class="sym">N</em> = <span class="slot">56</span>) średni poziom <span class="slot">dobrostanu</span> wyniósł <span class="slot">4,66</span> (<em class="sym">SD</em> = <span class="slot">0,86</span>). Rozkład jest zbliżony do symetrycznego (skośność = <span class="slot">0,30</span>).</p>
-<p>Z podgrupami: „Wśród kobiet (<em class="sym">n</em> = 79) średnia wieku wyniosła 29,39 (<em class="sym">SD</em> = 4,81), a wśród mężczyzn (<em class="sym">n</em> = 60) 28,07 (<em class="sym">SD</em> = 4,26).” Skośność od −2 do 2 oznacza rozkład zbliżony do normalnego (podejście liberalne).</p>
-<p class="rp-up"><a href="#nav">↑ nawigacja</a></p>
-</div>
-</details>
-
-<details class="sec" id="t-sw" open="">
-<summary>Test Shapiro-Wilka <span class="src">ćw. 2 · zadanie 4</span></summary>
-<div class="body">
-<p class="must"><span class="must-h">p &lt; 0,05: rozkład odbiega od normalnego</span> W badanej grupie test Shapiro-Wilka wykazał, że rozkład zmiennej <span class="slot">Ruminacje</span> odbiega od rozkładu normalnego: <em class="sym">W</em>(<span class="slot">27</span>) = <span class="slot">0,88</span>; <em class="sym">p</em> = <span class="slot">0,004</span>.</p>
-<p class="def"><strong>p &gt; 0,05:</strong> W grupie mężczyzn rozkład zmiennej Wiek jest zbliżony do normalnego: <em class="sym">W</em>(77) = 0,98; <em class="sym">p</em> = 0,247 (n.i.).</p>
-<p>Zamiast „rozkład jest normalny” pisze się „<strong>zbliżony do normalnego</strong>”. Istotny wynik testu = rozkład <strong>odbiega</strong>, czyli tu „istotne” to zła wiadomość dla testów parametrycznych.</p>
-<p class="rp-up"><a href="#nav">↑ nawigacja</a></p>
-</div>
-</details>
-
-<details class="sec" id="t-r" open="">
-<summary>Korelacja r Pearsona / rho Spearmana <span class="src">ćw. 3 · zadanie 6</span></summary>
-<div class="body">
-<p class="must"><span class="must-h">Związek istotny</span> W badanej grupie (<em class="sym">N</em> = <span class="slot">56</span>) <span class="slot">samowspółczucie</span> koreluje <span class="slot">słabo dodatnio</span> z <span class="slot">dobrostanem</span> (<em class="sym">r</em> = <span class="slot">0,29</span>; <em class="sym">p</em> = <span class="slot">0,015</span>). Hipotezę badawczą można przyjąć.</p>
-<p class="def"><strong>Brak związku:</strong> W badanej grupie (<em class="sym">N</em> = 120) samoocena nie koreluje z czasem spędzanym w mediach społecznościowych (<em class="sym">r</em> = −0,05; <em class="sym">p</em> = 0,616; n.i.). Nie ma podstaw do przyjęcia hipotezy badawczej.</p>
-<p>Przy rho Spearmana zdanie jest takie samo, zmienia się tylko symbol: (rho = 0,35; <em class="sym">p</em> = 0,008). Korelacja ujemna: „koreluje umiarkowanie <strong>ujemnie</strong>”. Kolejność myślenia: najpierw istotność, potem siła i kierunek.</p>
-<p class="rp-up"><a href="#nav">↑ nawigacja</a></p>
-</div>
-</details>
-
-<details class="sec" id="t-chi22" open="">
-<summary>Chi-kwadrat: tabela 2×2 (phi) <span class="src">ćw. 3 · zadanie 8</span></summary>
-<div class="body">
-<p class="must"><span class="must-h">Wzór (zadanie 8 po poprawkach)</span> <span class="slot">Wcześniejsza psychoterapia</span> wiąże się z <span class="slot">gotowością do skorzystania z pomocy psychologicznej</span>: χ²(<span class="slot">1</span>, <span class="slot">56</span>) = <span class="slot">10,29</span>; <em class="sym">p</em> = <span class="slot">0,001</span>. Związek ten jest <span class="slot">umiarkowany</span> (phi = <span class="slot">0,43</span>). <span class="slot">Osoby, które wcześniej korzystały z psychoterapii, częściej są gotowe skorzystać z pomocy psychologicznej niż osoby, które z niej nie korzystały.</span> Hipotezę badawczą można przyjąć.</p>
-<p>Co zostało poprawione względem oddanej wersji: dwukropek zamiast kropki, brak spacji przed nawiasem, usunięte słowo „dodatni”, dopisana decyzja o hipotezie. Zdanie o tym, na czym polega związek, odczytuje się z procentów w wierszach tabeli.</p>
-<p class="rp-up"><a href="#nav">↑ nawigacja</a></p>
-</div>
-</details>
-
-<details class="sec" id="t-chi" open="">
-<summary>Chi-kwadrat: większa tabela (V Cramera) i wynik nieistotny <span class="src">ćw. 3</span></summary>
-<div class="body">
-<p class="must"><span class="must-h">Tabela większa niż 2×2</span> Forma zamieszkania wiąże się z prowadzeniem rozmów z bliskimi: χ²(2, 84) = 9,00; <em class="sym">p</em> = 0,011. Związek ten jest umiarkowany (<em class="sym">V</em> Cramera = 0,33). Hipotezę badawczą można przyjąć.</p>
-<p class="def"><strong>Nieistotny:</strong> Tryb studiów nie wiąże się z aktualnym korzystaniem z pomocy psychologicznej: χ²(2, 84) = 1,30; <em class="sym">p</em> = 0,521 (n.i.). Nie ma podstaw do przyjęcia hipotezy badawczej.</p>
-<p>Przy tabeli większej niż 2×2 nie opisuje się, na czym polega związek. Gdy w którejś komórce liczebność oczekiwana jest mniejsza niż 5, w tabeli 2×2 bierze się <em class="sym">p</em> z dokładnego testu Fishera.</p>
-<p class="rp-up"><a href="#nav">↑ nawigacja</a></p>
-</div>
-</details>
-
-<details class="sec" id="t-t" open="">
-<summary>Test t Studenta i t Welcha <span class="src">ćw. 4</span></summary>
-<div class="body">
-<p class="must"><span class="must-h">t Studenta</span> W <span class="slot">grupie kontrolnej</span> (<em class="sym">n</em> = <span class="slot">52</span>) średni poziom <span class="slot">odporności psychicznej</span> (<em class="sym">M</em> = <span class="slot">50,00</span>; <em class="sym">SD</em> = <span class="slot">6,35</span>) jest niższy niż w <span class="slot">grupie po treningu uważności</span> (<em class="sym">n</em> = <span class="slot">48</span>; <em class="sym">M</em> = <span class="slot">57,93</span>; <em class="sym">SD</em> = <span class="slot">6,34</span>): <em class="sym">t</em>(<span class="slot">98</span>) = <span class="slot">−6,24</span>; <em class="sym">p</em> &lt; 0,001; <em class="sym">d</em> Cohena = <span class="slot">1,25</span> (silny efekt). Hipotezę badawczą można przyjąć.</p>
-<p class="def"><strong>t Welcha</strong> (Levene <em class="sym">p</em> &lt; 0,05): W grupie kontrolnej (<em class="sym">n</em> = 52) poziom samooceny (<em class="sym">M</em> = 46,42; <em class="sym">SD</em> = 3,72) jest niższy niż w grupie, która odbyła trening uważności (<em class="sym">n</em> = 48; <em class="sym">M</em> = 52,37; <em class="sym">SD</em> = 11,18): <em class="sym">t</em>(56,54) = −3,51; <em class="sym">p</em> &lt; 0,001; <em class="sym">d</em> Cohena = 0,71 (średnia siła efektu). Hipotezę badawczą można przyjąć.</p>
-<p class="def"><strong>Nieistotny:</strong> …koncentracja w obu grupach jest podobna (<em class="sym">M</em> = 50,36 i <em class="sym">M</em> = 50,23): <em class="sym">t</em>(98) = 0,10; <em class="sym">p</em> = 0,917 (n.i.). Nie ma podstaw do przyjęcia hipotezy badawczej.</p>
-<p><em class="sym">df</em> dla prób niezależnych = <em class="sym">N</em> − 2. W teście Welcha przepisuje się ułamkowe <em class="sym">df</em> z wiersza Welcha.</p>
-<p class="rp-up"><a href="#nav">↑ nawigacja</a></p>
-</div>
-</details>
-
-<details class="sec" id="t-u" open="">
-<summary>Test U Manna-Whitneya <span class="src">ćw. 4</span></summary>
-<div class="body">
-<p class="must"><span class="must-h">Wzór</span> Wśród <span class="slot">osób niepracujących</span> (<em class="sym">n</em> = <span class="slot">70</span>) <span class="slot">zaangażowanie w studia</span> (<em class="sym">Me</em> = <span class="slot">49,27</span>) jest <span class="slot">niższe</span> niż wśród <span class="slot">osób pracujących</span> (<em class="sym">n</em> = <span class="slot">30</span>; <em class="sym">Me</em> = <span class="slot">58,70</span>): <em class="sym">U</em> = <span class="slot">530,00</span>; <em class="sym">p</em> &lt; 0,001; <em class="sym">r<sub>rb</sub></em> = <span class="slot">0,50</span> (efekt umiarkowany). Można przyjąć hipotezę badawczą.</p>
-<p class="def"><strong>Nieistotny:</strong> Osoby studiujące stacjonarnie (<em class="sym">n</em> = 54) nie różnią się pod względem postrzeganego stresu (<em class="sym">Me</em> = 36,38) od osób studiujących hybrydowo (<em class="sym">n</em> = 46; <em class="sym">Me</em> = 34,43): <em class="sym">U</em> = 1109,00; <em class="sym">p</em> = 0,359 (n.i.). Nie ma podstaw do przyjęcia hipotezy badawczej.</p>
-<p>Przy <em class="sym">U</em> podaje się <strong>liczebność każdej grupy</strong> (<em class="sym">n</em>) i <strong>mediany</strong>, nie <em class="sym">M</em> i <em class="sym">SD</em>. <em class="sym">U</em> nie ma stopni swobody, więc nie ma nawiasu. Przy wyniku nieistotnym nie podaje się <em class="sym">r<sub>rb</sub></em>.</p>
-<p class="sch-note">Kolejność jak na slajdach ćw. 4: najpierw <em class="sym">n</em> grupy, potem jej mediana; przy drugiej grupie oba w jednym nawiasie, rozdzielone średnikiem.</p>
-<p class="rp-up"><a href="#nav">↑ nawigacja</a></p>
-</div>
-</details>
-
-<p class="sch-part">Ćwiczenia 5: jedna próba, zgodność, próby zależne</p>
-<details class="sec" id="t-t1" open="">
-<summary>Test t dla jednej próby <span class="src">ćw. 5 · samoocena, N = 86</span></summary>
-<div class="body">
-<p class="must"><span class="must-h">Wynik istotny</span> Badana grupa (<em class="sym">N</em> = <span class="slot">86</span>) ma <span class="slot">wyższy</span> poziom <span class="slot">samooceny</span> (<em class="sym">M</em> = <span class="slot">54,97</span>; <em class="sym">SD</em> = <span class="slot">8,26</span>) niż populacja: <em class="sym">t</em>(<span class="slot">85</span>) = <span class="slot">5,58</span>; <em class="sym">p</em> &lt; 0,001; <em class="sym">d</em> Cohena = <span class="slot">0,60</span> (efekt <span class="slot">umiarkowany</span>). Hipotezę badawczą można przyjąć.</p>
-<p class="def"><strong>Wynik nieistotny (schemat):</strong> Badana grupa (<em class="sym">N</em> = …) nie różni się poziomem … (<em class="sym">M</em> = …; <em class="sym">SD</em> = …) od populacji: <em class="sym">t</em>(…) = …; <em class="sym">p</em> = … (n.i.). Nie ma podstaw do przyjęcia hipotezy badawczej.</p>
-<p>Średnia populacji (na slajdzie 50) pochodzi z wcześniejszych badań lub literatury i wpisuje się ją w Jamovi jako porównywaną wartość. <em class="sym">df</em> = <em class="sym">N</em> − 1. Założenie: rozkład zbliżony do normalnego (<a href="#d-norm">drzewo normalności</a>).</p>
-<p class="rp-up"><a href="#nav">↑ nawigacja</a></p>
-</div>
-</details>
-
-<details class="sec" id="t-zg" open="">
-<summary>Test zgodności χ² (zakładane proporcje) <span class="src">ćw. 5 · tryb studiów, N = 86</span></summary>
-<div class="body">
-<p class="must"><span class="must-h">p &lt; 0,05: proporcje niespełnione</span> Liczebność grup nie odpowiada zakładanym proporcjom: χ²(<span class="slot">2</span>, <em class="sym">N</em> = <span class="slot">86</span>) = <span class="slot">10,19</span>; <em class="sym">p</em> = <span class="slot">0,006</span>. <span class="slot">Studentów stacjonarnych jest mniej, a zdalnych więcej niż zakładano.</span></p>
-<p class="def"><strong>p &gt; 0,05: proporcje spełnione</strong> (tryb studiów, 1 : 1 : 1): Liczebność grup odpowiada zakładanym proporcjom: χ²(2) = 0,30; <em class="sym">p</em> = 0,860. Grupy są równoliczne.</p>
-<p><a href="#zal">Dlaczego niskie <em class="sym">p</em> oznacza, że proporcje nie są spełnione</a> (z przykładem z Jamovi). Odwrotnie niż w większości testów „dobry” wynik to <em class="sym">p</em> &gt; 0,05, tak jak w teście Shapiro-Wilka. Grupy z liczebnością obserwowaną większą od oczekiwanej są za duże, z mniejszą za małe. Slajdy nie podają gotowego zdania; powyższy zapis stosuje reguły zapisu χ². Na slajdach strzałki przy wynikach mają odwrócone znaki, ale obowiązuje reguła: <em class="sym">p</em> &gt; 0,05 = proporcja spełniona.</p>
-<p class="rp-up"><a href="#nav">↑ nawigacja</a></p>
-</div>
-</details>
-
-<details class="sec" id="t-tz" open="">
-<summary>Test t dla prób zależnych <span class="src">ćw. 5 · medytacja N = 86, motywacja N = 27</span></summary>
-<div class="body">
-<p class="must"><span class="must-h">Wynik istotny</span> W badanej grupie (<em class="sym">N</em> = <span class="slot">86</span>) poziom <span class="slot">dobrostanu</span> przy pierwszym pomiarze (<em class="sym">M</em> = <span class="slot">48,13</span>; <em class="sym">SD</em> = <span class="slot">8,19</span>) jest <span class="slot">niższy</span> niż poziom tej zmiennej przy drugim pomiarze (<em class="sym">M</em> = <span class="slot">52,66</span>; <em class="sym">SD</em> = <span class="slot">8,82</span>): <em class="sym">t</em>(<span class="slot">85</span>) = <span class="slot">−7,41</span>; <em class="sym">p</em> &lt; 0,001; <em class="sym">d</em> Cohena = <span class="slot">0,80</span> (efekt <span class="slot">silny</span>). Hipotezę badawczą można przyjąć.</p>
-<p class="def"><strong>Nieistotny:</strong> W badanej grupie (<em class="sym">N</em> = 86) poziom koncentracji nie zmienił się pomiędzy pierwszym (<em class="sym">M</em> = 52,64; <em class="sym">SD</em> = 6,32) a drugim pomiarem (<em class="sym">M</em> = 52,28; <em class="sym">SD</em> = 8,13): <em class="sym">t</em>(85) = 0,61; <em class="sym">p</em> = 0,544 (n.i.). Nie ma podstaw do przyjęcia hipotezy badawczej.</p>
-<p class="def"><strong>Dwie zmienne u tych samych osób:</strong> W badanej grupie (<em class="sym">N</em> = 27) poziom motywacji wewnętrznej (<em class="sym">M</em> = 62,73; <em class="sym">SD</em> = 5,70) jest wyższy od poziomu motywacji zewnętrznej (<em class="sym">M</em> = 56,08; <em class="sym">SD</em> = 6,94): <em class="sym">t</em>(26) = 11,37; <em class="sym">p</em> &lt; 0,001; <em class="sym">d</em> Cohena = 2,19 (silny efekt). Hipotezę badawczą można przyjąć.</p>
-<p><em class="sym">df</em> = <em class="sym">N</em> − 1. Minus przy <em class="sym">t</em> wynika z kolejności pomiarów, <em class="sym">d</em> Cohena podaje się bez minusa. Slajd opisuje <em class="sym">d</em> = 0,80 jako efekt umiarkowany, ale według progów z zajęć (od 0,8) to efekt silny.</p>
-<p class="rp-up"><a href="#nav">↑ nawigacja</a></p>
-</div>
-</details>
-
-<details class="sec" id="t-wil" open="">
-<summary>Test Wilcoxona <span class="src">ćw. 5 · medytacja N = 86, motywacja N = 27</span></summary>
-<div class="body">
-<p class="must"><span class="must-h">Wynik istotny</span> W badanej grupie (<em class="sym">N</em> = <span class="slot">86</span>) poziom <span class="slot">stresu</span> przed praktyką medytacji (<em class="sym">Me</em> = <span class="slot">40,89</span>) był <span class="slot">wyższy</span> niż przy drugim pomiarze (<em class="sym">Me</em> = <span class="slot">31,06</span>): <em class="sym">W</em> = <span class="slot">3640,00</span>; <em class="sym">p</em> &lt; 0,001; <em class="sym">r<sub>rb</sub></em> = <span class="slot">0,95</span> (duża siła efektu). Hipotezę badawczą można przyjąć.</p>
-<p class="def"><strong>Nieistotny:</strong> W badanej grupie (<em class="sym">N</em> = 86) zmęczenie przy pierwszym pomiarze (<em class="sym">Me</em> = 3,00) było takie samo jak przy drugim pomiarze (<em class="sym">Me</em> = 3,00): <em class="sym">W</em> = 188,50; <em class="sym">p</em> = 0,715 (n.i.). Nie ma podstaw do przyjęcia hipotezy badawczej.</p>
-<p class="def"><strong>Dwie zmienne u tych samych osób:</strong> W badanej grupie (<em class="sym">N</em> = 27) poziom motywacji wewnętrznej (<em class="sym">Me</em> = 62,59) jest wyższy od poziomu motywacji introjekcyjnej (<em class="sym">Me</em> = 57,32): <em class="sym">W</em> = 64,00; <em class="sym">p</em> &lt; 0,001; <em class="sym">r<sub>rb</sub></em> = 0,66. Hipotezę badawczą można przyjąć.</p>
-<p>Jak przy <em class="sym">U</em>: <strong>mediany</strong> zamiast <em class="sym">M</em> i <em class="sym">SD</em>, brak stopni swobody, <em class="sym">r<sub>rb</sub></em> bez minusa. Dwa ostatnie raporty mają na slajdach nagłówek „test t Studenta”, ale to wyniki testu Wilcoxona; na slajdzie mediany w ostatnim zdaniu są zamienione, tu podano wartości z tabeli Jamovi.</p>
-<p class="rp-up"><a href="#nav">↑ nawigacja</a></p>
-</div>
-</details>
-
-<!-- 7 -->
-<h2 id="s7">Testy założeń, siła efektu i stopnie swobody</h2>
+<!-- powtorki -->
+<h2 id="powtorki">Do powtórki</h2>
+<p class="tldr"><span class="lbl">W skrócie</span> pełne wyjaśnienia na spokojną naukę: testy założeń, stopnie swobody, zasady zapisu, schemat raportu, decyzja o hipotezie i ćwiczenie „Znajdź błędy”. Kliknięcie tytułu rozwija część.</p>
+<details class="rp-rev" id="s7">
+<summary>Testy założeń, siła efektu i stopnie swobody</summary>
+<div class="rp-rev-b">
 <p class="tldr"><span class="lbl">W skrócie</span> dlaczego przy testach założeń „dobry” wynik to <em class="sym">p</em> &gt; 0,05, jak opisywać siłę efektu, ile wynoszą stopnie swobody i wszystkie testy w jednej tabeli.</p>
 <div class="rp-why" id="zal">
 <h3>Dlaczego niskie <em class="sym">p</em> oznacza, że grupy <u>nie</u> są równoliczne</h3>
@@ -473,8 +415,11 @@ p.qk-ni{color:var(--ink-soft,#555)}
 </details>
 
 
-<!-- 1 -->
-<h2 id="s1">Zasady zapisu: dziesięć reguł</h2>
+</div>
+</details>
+<details class="rp-rev" id="s1">
+<summary>Zasady zapisu: dziesięć reguł</summary>
+<div class="rp-rev-b">
 <p class="tldr"><span class="lbl">W skrócie</span> symbole <strong>kursywą</strong>, <strong>spacje</strong> po obu stronach „=”, <strong>dwukropek</strong> przed wynikiem testu, symbol <strong>bez spacji</strong> przed nawiasem, <strong>średniki</strong> w nawiasie, przy wyniku nieistotnym <strong>(n.i.)</strong>, a na końcu zawsze <strong>decyzja o hipotezie</strong>. Za błędy z kart oznaczonych „z zadania” prowadzący zwracał uwagę lub odejmował punkty.</p>
 <ul class="rp-grid">
 <li class="hi"><span class="rp-n">1</span><b class="rp-t">Symbole kursywą</b><span class="rp-tag">z zadania</span>
@@ -517,8 +462,11 @@ p.qk-ni{color:var(--ink-soft,#555)}
 <p>Statystyki <strong>słownie w zdaniu</strong>, a <strong>symbolami w nawiasie</strong>.</p></li>
 </ul>
 
-<!-- 2 -->
-<h2 id="s2">Schemat każdego raportu</h2>
+</div>
+</details>
+<details class="rp-rev" id="s2">
+<summary>Schemat każdego raportu</summary>
+<div class="rp-rev-b">
 <p class="tldr"><span class="lbl">W skrócie</span> sześć kroków: <strong>kto → wynik słownie → statystyki → siła efektu → na czym polega → decyzja</strong>. Przy wyniku nieistotnym kroki 4 i 5 odpadają.</p>
 <figure class="sch">
 <ol class="sch-flow v">
@@ -531,8 +479,11 @@ p.qk-ni{color:var(--ink-soft,#555)}
 </ol>
 </figure>
 
-<!-- 4 -->
-<h2 id="s4">Decyzja o hipotezie</h2>
+</div>
+</details>
+<details class="rp-rev" id="s4">
+<summary>Decyzja o hipotezie</summary>
+<div class="rp-rev-b">
 <p class="tldr"><span class="lbl">W skrócie</span> hipotezę przyjmuje się tylko wtedy, gdy wynik jest <strong>istotny</strong> i wychodzi <strong>w przewidywaną stronę</strong>. Każdy inny przypadek to „nie ma podstaw do przyjęcia hipotezy badawczej”.</p>
 <figure class="sch">
 <div class="sch-matrix" style="grid-template-columns:auto 1fr 1fr">
@@ -556,8 +507,11 @@ p.qk-ni{color:var(--ink-soft,#555)}
 </div>
 </details>
 
-<!-- 6 -->
-<h2 id="s6">Znajdź błędy: trening przed kolokwium</h2>
+</div>
+</details>
+<details class="rp-rev" id="s6">
+<summary>Znajdź błędy: trening przed kolokwium</summary>
+<div class="rp-rev-b">
 <p class="tldr"><span class="lbl">W skrócie</span> w każdym zdaniu jest od jednego do pięciu błędów. Warto je policzyć przed rozwinięciem odpowiedzi. Zdania 2 i 4 to dokładnie te typy błędów, za które w zadaniu były uwagi.</p>
 
 <details class="sec">
@@ -617,16 +571,18 @@ p.qk-ni{color:var(--ink-soft,#555)}
 </details>
 
 <footer class="sources"><p><strong>Źródła:</strong> uwagi prowadzącego do zadania obowiązkowego 1; slajdy z ćwiczeń 2–5 (wzory raportów i przykłady liczbowe z baz zajęciowych); Bedyńska i Cypryańska, <em>Statystyczny drogowskaz</em>, rozdz. 6. Liczby w zdaniach 3 i 6 oraz rho = 0,35 są wymyślone do ćwiczeń.</p></footer>
+</div>
+</details>
 </main>
 <script>(function(){var q=document.querySelector(".qk-find");if(!q)return;var cs=[].slice.call(document.querySelectorAll(".qk-card")),no=document.querySelector(".qk-none");function n(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l")}q.addEventListener("input",function(){var v=n(q.value.trim()),k=0;cs.forEach(function(c){var ok=!v||n(c.textContent).indexOf(v)>-1;c.hidden=!ok;if(ok)k++});no.hidden=k>0});})();</script>
-<script>(function(){function o(){var h=location.hash.slice(1);if(!h)return;var e=document.getElementById(h);if(e&&e.tagName==="DETAILS")e.open=true;}window.addEventListener("hashchange",o);o();})();</script>
+<script>(function(){function o(){var h=location.hash.slice(1);if(!h)return;var e=document.getElementById(h);if(!e)return;for(var d=e;d;d=d.parentElement){if(d.tagName==="DETAILS")d.open=true;}setTimeout(function(){scrollTo(0,e.getBoundingClientRect().top+scrollY-80)},30);}document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest('a[href^="#"]');if(a&&a.getAttribute("href")===location.hash)o();});window.addEventListener("hashchange",o);o();})();</script>
 </div>
 <script data-back="./" data-back-label="Metodologia" data-home="../" data-title="Raportowanie" src="../assets/reader.js?v=af0fd5ca"></script>
 <script src="../assets/pro.js?v=a4b6b162"></script>
 <script src="../assets/sesja.js?v=90983177"></script>
 <script src="../assets/glossary-index.js?v=08db068d"></script>
 <script src="../assets/pojecia.js?v=35bf4e0d"></script>
-<script src="../assets/czytanie.js?v=e6c0f17d"></script>
+<script src="../assets/czytanie.js?v=e82f9129"></script>
 <script src="../assets/offline.js?v=5ba93420"></script>
 </body>
 </html>

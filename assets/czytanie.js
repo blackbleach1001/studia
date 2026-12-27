@@ -525,7 +525,7 @@
   if (GRID) html.classList.add("rd-2col");
   // listy: krótkie punkty (bez zagnieżdżeń) dostają układ w dwóch kolumnach
   Array.prototype.forEach.call(root.querySelectorAll("ul"), function (ul) {
-    if (ul.closest(".sch, .st-prime, nav, .hl-ui, .st-sheet, table, .cards, .must, .dt-drog")) return;
+    if (ul.closest(".sch, .st-prime, nav, .hl-ui, .st-sheet, table, .cards, .must, .dt-drog, .qk-side")) return;
     var li = ul.children; if (li.length < 3) return;
     var total = 0, mx = 0;
     for (var i = 0; i < li.length; i++) {
