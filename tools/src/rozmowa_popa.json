@@ -35,18 +35,26 @@
    "place": "sala A.309",
    "exam": "Wejściówka: 2 pytania otwarte z literatury (Grzesiak-Feldman)",
    "topic": "Interpretacja rozmowy"
+  },
+  {
+   "date": "2027-01-10",
+   "start": "08:00",
+   "end": "10:30",
+   "place": "sala A.309",
+   "exam": "Wejściówka: 2 pytania otwarte z literatury (Zalewski)",
+   "topic": "Informacje zwrotne"
   }
  ],
  "exams": [
   {
    "date": "2027-01-10",
-   "text": "Projekt: termin oddania nagrania, transkryptu i raportu (niedziela)"
+   "text": "Projekt: termin oddania nagrania, transkryptu i raportu (niedziela, dzień 6. zajęć)"
   },
   {
    "date": "2027-01-31",
    "text": "Projekt: ocena prac do końca stycznia"
   }
  ],
- "note": "6 zajęć: 5. zajęcia 20.12 (interpretacja), 6. zajęcia: informacje zwrotne (termin do uzupełnienia); wejściówki od 2. zajęć, na każdych 2 pytania otwarte z literatury; raport do niedzieli 10.01.2027, ocena do końca stycznia",
- "pass": "Wejściówki od 2. zajęć (8.11, 21.11, 13.12, 20.12 i 6. zajęcia): na każdej 2 pytania otwarte z literatury · projekt: 20–30-minutowa rozmowa + nagranie, transkrypt i raport (min. 36/70), termin: niedziela 10.01.2027, ocena do końca stycznia, −2 pkt za dzień opóźnienia. Dozwolona 1 nieobecność. W projekcie nie wolno bezkrytycznie używać AI. Sylabus: 5 wejściówek po 0–6 pkt, zaliczenie 15/30 łącznie, jedna poprawa po zakończeniu zajęć."
+ "note": "6 zajęć: 5. zajęcia 20.12 (interpretacja), 6. zajęcia 10.01.2027, 8:00–10:30, sala A.309 (informacje zwrotne); wejściówki od 2. zajęć, na każdych 2 pytania otwarte z literatury; raport do niedzieli 10.01.2027, ocena do końca stycznia",
+ "pass": "Wejściówki od 2. zajęć (8.11, 21.11, 13.12, 20.12, 10.01): na każdej 2 pytania otwarte z literatury · projekt: 20–30-minutowa rozmowa + nagranie, transkrypt i raport (min. 36/70), termin: niedziela 10.01.2027, ocena do końca stycznia, −2 pkt za dzień opóźnienia. Dozwolona 1 nieobecność. W projekcie nie wolno bezkrytycznie używać AI. Sylabus: 5 wejściówek po 0–6 pkt, zaliczenie 15/30 łącznie, jedna poprawa po zakończeniu zajęć."
 }
