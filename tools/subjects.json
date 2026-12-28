@@ -711,6 +711,15 @@
         "src": "Slajdy zajęć 2–4 · wzór kontraktu · Stemplewska-Żakowicz · Leahy",
         "sub_short": "Teoria Leahy'ego, hipotezy, wskaźniki, pytania, przebieg i kontrakt",
         "hand": true
+      },
+      {
+        "key": "przewodnik",
+        "kind": "info",
+        "label": "Przewodnik",
+        "file": "przewodnik.html",
+        "title": "Przewodnik rozmowy: ekran na czas nagrania",
+        "sub_short": "Fazy, pytania, kontrakt do odhaczania · laptop i tablet",
+        "hand": true
       }
     ],
     "test_lengths": [
