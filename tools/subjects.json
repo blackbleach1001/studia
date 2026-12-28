@@ -866,10 +866,10 @@
       {
         "key": "zadanie-problemowe",
         "kind": "info",
-        "label": "Zadanie problemowe",
+        "label": "Projekt TechPol",
         "file": "zadanie-problemowe.html",
-        "title": "Pomysły na projekt grupowy",
-        "sub_short": "Interwencje (stres, wypalenie, pracoholizm) i komunikat reklamowy z linkami do teorii",
+        "title": "Projekt grupowy: program dobrostanu w firmie TechPol",
+        "sub_short": "Diagnoza, cele, działania, harmonogram, pomiar i literatura · termin 31.12",
         "hand": true
       }
     ],
