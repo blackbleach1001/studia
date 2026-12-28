@@ -1,124 +1,116 @@
 <!DOCTYPE html>
-<html lang="pl"><head><meta charset="utf-8">
+
+<html lang="pl">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="noindex, nofollow" name="robots"/>
 <title>Przewodnik rozmowy · Rozmowa psychologiczna</title>
-<meta name="robots" content="noindex, nofollow">
-<link rel="apple-touch-icon" href="../assets/icon-180.png">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link href="../assets/icon-180.png" rel="apple-touch-icon"/>
+<link href="../assets/study.css?v=9ef314c6" rel="stylesheet"/>
+<link href="../assets/pro.css?v=ec8e35d0" rel="stylesheet"/>
+<link href="../assets/sesja.css?v=bb6035fa" rel="stylesheet"/>
 <style>
-:root{color-scheme:dark;--bg:#231a1e;--side:#2e2328;--ink:#f6eee8;--soft:#d0c2bb;--line:#51414a;--rose:hsl(345,55%,79%)}
-*{box-sizing:border-box;min-width:0}
+:root{--st-h:345;--st-s:32%;--st-l:60%}
 [hidden]{display:none!important}
-html{font-size:calc(100% * var(--z,1));-webkit-text-size-adjust:100%;background:var(--bg)}
-html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:1.125rem/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
-button,textarea{font:inherit;color:inherit}
-button{cursor:pointer;min-height:44px;border:0;background:none;padding:0;text-align:left;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:6px}
-h1,h2,p,ul{margin:0;padding:0;list-style:none}
-h1{font-size:1.25rem;line-height:1.3;color:var(--rose)}
-h2{font-size:1.0625rem;line-height:1.3;color:var(--rose)}
-.b{border-radius:10px;padding:9px 18px;font-weight:700;border:1.5px solid var(--line);text-align:center}
-.main{background:var(--rose);color:#231a1e;border-color:var(--rose)}
-header{display:flex;align-items:center;gap:10px;padding:8px 32px;flex:none}
-header a{color:var(--soft);text-decoration:none;min-height:44px;display:flex;align-items:center;margin-right:12px}
-#clock{font-size:1.375rem;font-weight:700;font-variant-numeric:tabular-nums}
-#hint{color:var(--soft);margin-right:auto;padding-left:6px}
-#strip{display:flex;gap:4px;padding:0 32px;flex:none}
-#strip button{min-height:44px;font-size:1rem;line-height:1.2;color:var(--soft);display:flex;flex-direction:column;gap:7px}
-#strip i{display:block;width:100%;height:6px;flex:none;background:var(--line)}
-#strip i b{display:block;height:100%;background:var(--soft);width:0}
-#strip [aria-current]{color:var(--ink);font-weight:700}
-#strip [aria-current] i{outline:2px solid var(--rose);outline-offset:1px}
-#live{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,340px);min-height:0;margin-top:4px}
-#live.solo{grid-template-columns:minmax(0,1fr)}#live.solo aside{display:none}
-#phase{padding:clamp(14px,3.4vh,40px) 32px;overflow:auto}
-#phase>*{max-width:760px;margin-inline:auto}
-.solo #phase>*{max-width:1120px}
-#items button{display:block;width:100%;padding:clamp(5px,1.1vh,12px) 0;font-size:1.375rem;line-height:1.4;text-wrap:pretty}
-#items .lead{font-size:clamp(1.75rem,1.3rem + 1.6vw,2.25rem);line-height:1.25;font-weight:700;text-wrap:balance;padding:6px 0 clamp(10px,2.4vh,26px)}
-[data-k][aria-pressed=true]{color:var(--rose);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
-.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.6vh,34px) 40px}
-.solo #name{color:var(--ink);font-size:1.5rem}
-.groups h2{padding-bottom:4px;border-bottom:1px solid var(--line);margin-bottom:4px}
-#items .groups button{font-size:1.1875rem;line-height:1.35;padding:6px 0}
-#items .groups .yes{font-weight:700;font-size:1.3125rem}
-#top{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px;margin-bottom:clamp(4px,1.6vh,18px)}
-#tip{color:var(--soft)}
-aside{background:var(--side);padding:clamp(14px,3.4vh,40px) 24px;overflow:auto}
-aside ul{margin:8px 0 24px}
-#hyp li{padding:8px 0 8px 14px;border-left:3px solid transparent;line-height:1.35;color:var(--soft)}
-#hyp b{display:block}
-#hyp .on{border-color:var(--rose);color:var(--ink)}
-#later button{padding:7px 0;line-height:1.35;color:var(--ink);text-decoration:none}
-.empty{color:var(--soft);line-height:1.35}
-footer{display:flex;justify-content:space-between;gap:10px;padding:8px 32px;border-top:1px solid var(--line);flex:none}
-footer .b{min-height:50px;padding-inline:26px}
-@media(max-width:899px){#items .lead{font-size:1.75rem}#strip span{display:none}#strip [aria-current] span{display:block;white-space:nowrap}#strip button:nth-last-child(-n+2) span{align-self:flex-end}.groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){header,#strip,footer{padding-inline:16px}#phase{padding-inline:16px;overflow:visible}#live{display:block;overflow:auto}aside{padding-inline:16px;overflow:visible}.groups{grid-template-columns:minmax(0,1fr)}#hint,header a{display:none}#clock{margin-right:auto}header .b{padding-inline:12px}}
-@media(max-height:760px) and (min-width:900px){#items button{min-height:40px;padding:4px 0;font-size:1.3125rem}#items .lead{font-size:1.875rem;padding-bottom:8px}#items .groups button{min-height:38px}}
-.over{position:fixed;inset:0;background:var(--bg);z-index:5;overflow:auto;padding:28px 24px}
-.over>div{max-width:760px;margin:auto}
-#cover{display:grid;place-items:center;width:100%;color:var(--soft)}
-#after h1{font-size:1.75rem;color:var(--ink);margin-bottom:6px}
-#after h2{margin:28px 0 6px}
-#after li{display:flex;gap:16px;padding:6px 0}
-#after li b{flex:0 0 64px;font-variant-numeric:tabular-nums}
+html{zoom:var(--z,1)}
+.st-nav{padding-right:12px}
+#time{display:flex;align-items:baseline;gap:10px;font:600 1.0625rem/1 var(--mono);font-variant-numeric:tabular-nums}
+#hint{font-weight:400;font-size:.75rem;color:var(--st-ink-3)}
+.tools{justify-self:end;display:flex;align-items:center;gap:2px}
+.ico{width:44px;height:44px;border:0;background:none;color:var(--st-ink-2);cursor:pointer;display:grid;place-items:center;font:600 1rem/1 "Atkinson Hyperlegible",system-ui,sans-serif}
+.ico svg{width:21px;height:21px}
+#run{min-width:88px;min-height:40px;margin-left:6px}
+.ss-segs button{flex-basis:0}
+.wrap{max-width:1000px;margin:0 auto;padding:clamp(18px,4.5vh,44px) 24px 110px 30px;display:grid;grid-template-columns:minmax(0,65ch) minmax(170px,210px);gap:0 48px;justify-content:center}
+#name{font:700 1.625rem/1.2 "Atkinson Hyperlegible",system-ui,sans-serif;letter-spacing:-.015em;padding-bottom:12px;border-bottom:1px solid var(--st-ink)}
+#where{margin:0 0 6px}
+#items button{display:block;width:100%;min-height:44px;padding:clamp(7px,1.3vh,12px) 0;border:0;border-top:.5px solid var(--st-sep);background:none;color:inherit;text-align:left;font:400 1.25rem/1.4 "Atkinson Hyperlegible",system-ui,sans-serif;text-wrap:pretty;cursor:pointer}
+#items .lead{border-top:0;font-size:1.625rem;line-height:1.3;font-weight:700;letter-spacing:-.01em;padding:clamp(12px,2.2vh,20px) 0}
+#items dl{margin:0}
+#items dl>div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:16px;padding:clamp(6px,1.35vh,13px) 0;border-bottom:.5px solid var(--st-sep);line-height:1.5}
+#items dt{font-weight:700}
+#items dd{margin:0}
+#items dd span{cursor:pointer}
+#items .yes{display:table;font-weight:700}
+.ss-segs button.cur::before{background:var(--st-ink-3)}
+[data-k][aria-pressed=true]{background:var(--st-hl)!important}
+aside h2{font:var(--st-label);letter-spacing:.08em;text-transform:uppercase;color:var(--st-ink-3);border-top:1px solid var(--st-ink);padding-top:9px;margin:0 0 4px}
+aside>div{margin-bottom:22px;font-size:.9375rem;line-height:1.45}
+aside p,aside ul{margin:0;padding:0;list-style:none}
+aside li{margin:0;padding:5px 0;color:var(--st-ink-2)}
+aside li b{display:block;color:var(--st-ink)}
+aside button{border:0;padding:3px 0;min-height:36px;color:inherit;font:inherit;text-align:left;cursor:pointer}
+@media(max-width:719px){.wrap{display:block;padding-right:20px}aside{margin-top:28px}#items dl>div{grid-template-columns:minmax(0,1fr);gap:0}#hint{display:none}.st-nav{grid-template-columns:auto 1fr auto;gap:10px}}
+@media(max-height:760px){.wrap{padding-top:16px;padding-bottom:84px}.ss-nav{padding-top:7px;padding-bottom:7px}.ss-nav button{min-height:46px}#name{font-size:1.375rem;padding-bottom:8px}#items .lead{font-size:1.5rem}#items button{font-size:1.1875rem}#items dl{font-size:1rem}}
+.over{position:fixed;inset:0;background:#fff;z-index:70;overflow:auto}
+#cover{width:100%;border:0;font:400 .8125rem/1 var(--mono);color:var(--st-ink-3)}
+#after>div{max-width:calc(65ch + 40px);margin:auto;padding:36px 20px 60px}
+#after h1{font:700 2rem/1.15 "Atkinson Hyperlegible",system-ui,sans-serif;letter-spacing:-.02em;margin-bottom:10px}
+#after h2{font:var(--st-label);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;border-top:1px solid var(--st-ink);padding-top:10px;margin:32px 0 6px;color:var(--st-ink)}
+#after ul{margin:0;padding:0;list-style:none}
+#after li{display:flex;gap:16px;margin:0;padding:5px 0}
+#after li b{flex:0 0 4em;font:400 .875rem/1.7 var(--mono)}
 #after label{display:block;font-weight:700;margin-top:20px}
-#after textarea{width:100%;min-height:110px;padding:12px;border:1.5px solid var(--soft);border-radius:10px;margin-top:6px;background:var(--side)}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body>
-<header>
-  <a href="./" aria-label="Wróć do działu Rozmowa psychologiczna">Rozmowa</a>
-  <span id="clock" role="timer">0:00</span><span id="hint"></span>
-  <button class="b" id="size" aria-label="Zmień rozmiar tekstu">Aa</button>
-  <button class="b" id="hide">Zasłoń</button>
-  <button class="b main" id="run">Start</button>
-</header>
-<nav id="strip" aria-label="Fazy rozmowy"></nav>
-<div id="live">
-  <main id="phase"><div id="top"><h1 id="name"></h1><p id="tip"></p></div><div id="items"></div></main>
-  <aside>
-    <h2>Wróć do tego</h2><ul id="later"></ul>
-    <h2>Czego słuchasz</h2><ul id="hyp"></ul>
-  </aside>
+#after textarea{width:100%;min-height:104px;padding:12px;border:1px solid var(--st-ink);border-radius:3px;margin-top:6px;background:#fff;color:inherit;font:inherit}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.acts .st-btn,#run{padding:0 18px;border:0;font:700 1rem/1 "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer}.acts .st-btn{min-height:46px}
+</style>
+</head>
+<body>
+<header class="st-nav">
+<a class="st-back" href="./"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg>Rozmowa</a>
+<div id="time"><span id="clock" role="timer">0:00</span><span id="hint"></span></div>
+<div class="tools">
+<button aria-label="Zmień rozmiar tekstu" class="ico" id="size" title="Rozmiar tekstu">Aa</button>
+<button aria-label="Zasłoń ekran" class="ico" id="hide" title="Zasłoń ekran"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.500 6-9 6-9-6-9-6z"></path><circle cx="12" cy="12" r="2.600"></circle><path d="M4 4l16 16"></path></svg></button>
+<button class="st-btn primary" id="run">Start</button>
 </div>
-<footer><button class="b" id="prev">Wstecz</button><button class="b main" id="next">Dalej</button></footer>
-<button class="over" id="cover" hidden>Dotknij, żeby wrócić</button>
-<section class="over" id="after" hidden><div>
-  <h1>Zapisz, póki pamiętasz</h1>
-  <p>Wyłącz dyktafon i sprawdź, czy plik się zapisał. Notatki zostają tylko w tej przeglądarce, więc skopiuj je od razu.</p>
-  <label for="obs">Obserwacje: ton, pauzy, postawa, tempo mówienia</label><textarea id="obs"></textarea>
-  <label for="rec">Moje wrażenia: jak się czułam w tej rozmowie</label><textarea id="rec"></textarea>
-  <label for="own">Moje prowadzenie: co wyszło, co zrobić inaczej</label><textarea id="own"></textarea>
-  <h2>Kiedy zaczęła się każda faza</h2><ul id="log"></ul>
-  <div id="noneBox"><h2>Zaznaczone do powrotu</h2><p id="none"></p></div>
-  <div class="row"><button class="b main" id="copy">Kopiuj notatki</button><button class="b" id="resume">Wróć do rozmowy</button><button class="b" id="reset">Wyczyść wszystko</button></div>
+</header>
+<nav aria-label="Części rozmowy" class="ss-bar"><div class="ss-segs" id="strip"></div></nav>
+<div class="wrap" role="main">
+<div><p class="ss-kind" id="where"></p><h1 id="name"></h1><div id="items"></div></div>
+<aside>
+<div><h2 id="sekcja-1">Pamiętaj</h2><p id="tip"></p></div>
+<div id="hypBox"><h2 id="sekcja-2">Czego słuchasz</h2><ul id="hyp"></ul></div>
+<div><h2 id="sekcja-3">Wróć do tego</h2><ul id="later"></ul></div>
+</aside>
+</div>
+<nav aria-label="Nawigacja" class="ss-nav"><button aria-label="Poprzednia część" class="ss-prev" id="prev">←</button><button class="ss-next" id="next">Dalej</button></nav>
+<button class="over" hidden="" id="cover">Dotknij, żeby wrócić</button>
+<section class="over" hidden="" id="after"><div>
+<h1>Zapisz, póki pamiętasz</h1>
+<p>Wyłącz dyktafon i sprawdź, czy plik się zapisał. Notatki zostają tylko w tej przeglądarce, więc skopiuj je od razu.</p>
+<label for="obs">Obserwacje: ton, pauzy, postawa, tempo mówienia</label><textarea id="obs"></textarea>
+<label for="rec">Moje wrażenia: jak się czułam w tej rozmowie</label><textarea id="rec"></textarea>
+<label for="own">Moje prowadzenie: co wyszło, co zrobić inaczej</label><textarea id="own"></textarea>
+<h2>Kiedy zaczęła się każda faza</h2><ul id="log"></ul>
+<div id="noneBox"><h2>Zaznaczone do powrotu</h2><p id="none"></p></div>
+<div class="acts"><button class="st-btn primary" id="copy">Kopiuj notatki</button><button class="st-btn" id="resume">Wróć do rozmowy</button><button class="st-btn" id="reset">Wyczyść wszystko</button></div>
 </div></section>
 <script>
 {
 const P=[
- {n:'Kontrakt',m:2,t:'Zapytaj o dyktafon, włącz go i kliknij Start. Coś pominęłaś? Dotknij tego zdania.',g:[
-  ['Kim jestem',['Studentka psychologii, nie psycholog','Projekt zaliczeniowy, opiekunka mgr Aleksandra Popa']],
-  ['O czym rozmawiamy',['Emocje i zatrzymywanie ich w sobie','Poglądy i doświadczenia','To nie terapia ani diagnoza','Około 20 minut']],
-  ['Nagranie',['Tylko dźwięk, do transkryptu i raportu','Dostęp mamy ja i prowadząca','Po zajęciach nagranie i zapis usuwam','Raport zostaje rok na uczelni']],
-  ['Poufność',['Bez imienia i danych','Administrator danych: Uniwersytet SWPS']],
-  ['Dobrowolność',['Możesz pominąć pytanie','Możesz przerwać i wycofać zgodę']],
+ {n:'Kontrakt',m:2,t:'Zapytaj o dyktafon, włącz go i kliknij Start. Zgody na samym końcu.',g:[
+  ['Kim jestem',['Studentka psychologii, nie psycholog.','Projekt zaliczeniowy, opiekunka mgr Aleksandra Popa.']],
+  ['O czym',['Emocje i zatrzymywanie ich w sobie.','Poglądy i doświadczenia.','To nie terapia ani diagnoza.','Około 20 minut.']],
+  ['Nagranie',['Tylko dźwięk, do transkryptu i raportu.','Dostęp mamy ja i prowadząca.','Po zajęciach nagranie i zapis usuwam, raport zostaje rok na uczelni.']],
+  ['Poufność',['Bez imienia i danych.','Administrator danych: Uniwersytet SWPS.']],
+  ['Dobrowolność',['Możesz pominąć pytanie, przerwać i wycofać zgodę.']],
   ['Zgody',['Czy masz pytania?','*Zgadzasz się na rozmowę?','*Zgadzasz się na nagranie?']]]},
- {n:'Otwarcie',m:2,h:[],t:'Lekko, bez pytań o nią samą.',q:['Gdyby można było usunąć z życia jedną emocję, którą byś wybrała?','Co byś dzięki temu zyskała, a co straciła?','Do czego są nam potrzebne takie emocje?']},
- {n:'Przekonania',m:3,h:[0,1],t:'Pytaj, co znaczą jej słowa.',q:['Czy są emocje, których dorosły nie powinien pokazywać?','Skąd się to bierze?','Jak podchodziło się do złości albo smutku u Ciebie w domu?','Czy dalej tak masz?']},
- {n:'Sytuacja',m:8,h:[0,1,3],t:'Trzymaj się jej słów: „Mówisz, że… Co to dla Ciebie znaczy?”',q:['Przypomnij sobie sytuację, która Cię poruszyła, ale zatrzymałaś to dla siebie. Co się wydarzyło?','Co wtedy pomyślałaś?','Co czułaś? Jak to było w ciele?','Co widzieli inni?','Co sobie mówiłaś o tym, że tak się czujesz?','Co by się stało, gdybyś to pokazała?','Jak by to wyglądało przy kimś bliskim?']},
- {n:'Skutki',m:3,h:[2],t:'Nie przekonuj, że tłumienie szkodzi.',q:['Co się z tym działo później, kiedy wróciłaś do domu?','Co się dzieje z emocjami, których nie pokazujemy?','Czy to, że to zatrzymałaś, miało jakieś skutki? Dla Ciebie, dla relacji?']},
- {n:'Spłycenie',m:2,h:[3],t:'Wychodzicie z trudnych tematów.',q:['Co Ci pomaga w takich chwilach?','Pamiętasz sytuację, w której powiedziałaś komuś, co czujesz? Co się wtedy stało?','Co cenisz w swoim sposobie radzenia sobie z emocjami?']},
- {n:'Koniec',m:2,h:[],t:'Dyktafon wyłącz dopiero po pożegnaniu.',q:['Jeśli dobrze rozumiem, mówiłaś o…','Czy chcesz coś dodać?','Jak się czujesz po naszej rozmowie?','Dziękuję. Zgodę nadal możesz wycofać.']}
+ {n:'Otwarcie',m:2,h:[],t:'Lekko, bez pytań o nią samą.',q:['Gdyby można było usunąć z życia jedną emocję, którą byś wybrała?','Co byś dzięki temu zyskała, a co straciła?','Do czego są nam potrzebne takie emocje jak złość czy smutek?']},
+ {n:'Dom',m:3,h:[0,1],t:'Pytaj, co znaczą jej słowa.',q:['Jak podchodziło się do złości albo smutku u Ciebie w domu?','Pamiętasz jakieś powiedzenia o emocjach?','Czy dalej tak masz?','Czy są emocje, których dorosły nie powinien pokazywać?']},
+ {n:'Sytuacja',m:8,h:[0,1],t:'Trzymaj się jej słów: „Mówisz, że… Co to dla Ciebie znaczy?”',q:['Przypomnij sobie sytuację, która Cię poruszyła, ale zatrzymałaś to dla siebie. Co się wydarzyło?','Co wtedy pomyślałaś?','Co czułaś? Jak to było w ciele?','Co zrobiłaś? Co widzieli inni?','Co sobie mówiłaś o tym, że tak się czujesz?','Co by się stało, gdybyś to pokazała?']},
+ {n:'Skutki',m:3,h:[2,3],t:'Nie przekonuj, że tłumienie szkodzi.',q:['Co się z tym działo później?','Czy to, że to zatrzymałaś, miało jakieś skutki? Dla Ciebie, dla relacji?','Jak by to wyglądało, gdyby był tam ktoś bliski?']},
+ {n:'Spłycenie',m:2,h:[3],t:'Wychodzicie z trudnych tematów.',q:['Co Ci pomaga, kiedy pojawia się złość albo smutek?','Pamiętasz sytuację, w której powiedziałaś komuś, co czujesz? Co się wtedy stało?','Co cenisz w swoim sposobie radzenia sobie z emocjami?']},
+ {n:'Zakończenie',m:2,h:[],t:'Dyktafon wyłącz dopiero po pożegnaniu.',q:['Jeśli dobrze rozumiem, mówiłaś o…','Chcesz coś dodać albo o coś dopytać?','Jak się czujesz po naszej rozmowie?','Zgodę nadal możesz wycofać. Dziękuję.']}
 ];
 P[0].q=P[0].g.flatMap(x=>x[1]);
-const H=[['H1 · Czy wolno tak czuć','Co sobie mówiłaś o tym uczuciu?'],['H3 · Co pomyślą inni','Co by pomyśleli, gdybyś to pokazała?'],['H4 · Co było potem','Co się z tym działo wieczorem?'],['H5 · Zależy, przy kim','Jak to wygląda przy bliskich?']];
-const KEY='rozmowa-przewodnik-2',$=i=>document.getElementById(i),N=['obs','rec','own'];
+const H=[['H1. Czy wolno tak czuć','Co sobie mówiłaś o tym uczuciu?'],['H3. Co pomyślą inni','Co by pomyśleli, gdybyś to pokazała?'],['H4. Co było potem','Co się z tym działo wieczorem?'],['H5. Zależy, przy kim','Jak to wygląda przy bliskich?']];
+const KEY='rozmowa-przewodnik-3',$=i=>document.getElementById(i),N=['obs','rec','own'];
 const fresh=z=>({p:0,acc:0,t0:0,end:0,back:[],at:{},z:z||0,obs:'',rec:'',own:''});
 let S=fresh();
-try{const o=JSON.parse(localStorage.getItem('rozmowa-przewodnik-1')||'{}');for(const i of N)S[i]=o[i]||'';S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+try{for(const v of['2','1']){const o=JSON.parse(localStorage.getItem('rozmowa-przewodnik-'+v)||'{}');for(const i of N)S[i]=S[i]||o[i]||''}S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const now=()=>(S.acc+(S.t0?Date.now()-S.t0:0))/1000;
 const stop=()=>{if(S.t0){S.acc+=Date.now()-S.t0;S.t0=0}};
@@ -126,24 +118,24 @@ const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 /* twarda spacja po krótkich słowach, żeby nie zostawały na końcu wiersza */
 const nb=s=>s.replace(/^\*/,'').replace(/(^|[\s(„])([aiouwzAIOUWZ]|na|od|za|że|Na)\s/g,'$1$2\u00a0');
 const label=k=>{const[a,b]=k.split('.');return nb(P[a].q[b])};
+const say=(k,c)=>`<span role="button" tabindex="0" data-k="${k}" class="${c}" aria-pressed="${S.back.includes(k)}">${label(k)}</span>`;
 const btn=(k,c)=>`<button data-k="${k}" class="${c||''}" aria-pressed="${S.back.includes(k)}">${label(k)}</button>`;
 
-$('strip').innerHTML=P.map((x,i)=>`<button data-p="${i}" style="flex:${x.m} 1 0" aria-label="${x.n}, ${x.m} min"><i><b></b></i><span>${x.n}</span></button>`).join('');
+$('strip').innerHTML=P.map((x,i)=>`<button data-p="${i}" style="flex-grow:${x.m}" title="${x.n}" aria-label="${x.n}, ${x.m} min"><i></i></button>`).join('');
 const tick=()=>{
   const s=now(),m=s/60;
   $('clock').textContent=mmss(s);
-  $('hint').textContent=m>=25?'Czas się pożegnać':m>=15?'Możesz kończyć':'';
-  let a=0;document.querySelectorAll('#strip i b').forEach((b,i)=>{const l=P[i].m*60;b.style.width=Math.max(0,Math.min(1,(s-a)/l))*100+'%';a+=l});
+  $('hint').textContent=m>=25?'czas się pożegnać':m>=15?'możesz kończyć':'';
+  let a=0;document.querySelectorAll('#strip i').forEach((b,i)=>{const l=P[i].m*60;b.style.width=Math.max(0,Math.min(1,(s-a)/l))*100+'%';a+=l});
 };
 const draw=()=>{
   const x=P[S.p];let j=0;
-  $('live').className=S.p?'':'solo';
-  $('name').textContent=x.n;$('tip').textContent=nb(x.t);
-  $('items').innerHTML=x.g?`<div class="groups">${x.g.map(g=>`<section><h2>${g[0]}</h2>${g[1].map(q=>btn('0.'+j++,q[0]==='*'?'yes':'')).join('')}</section>`).join('')}</div>`:x.q.map((_,i)=>btn(S.p+'.'+i,i?'':'lead')).join('');
-  $('hyp').innerHTML=H.map((h,i)=>`<li class="${x.h&&x.h.includes(i)?'on':''}"><b>${h[0]}</b>${nb(h[1])}</li>`).join('');
-  $('later').innerHTML=S.back.map(k=>`<li>${btn(k)}</li>`).join('')||'<li class="empty">Dotknij zdania, które chcesz tu odłożyć.</li>';
-  document.querySelectorAll('#strip button').forEach((b,i)=>i===S.p?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
-  $('prev').style.visibility=S.p?'':'hidden';
+  $('name').textContent=x.n;$('where').textContent=`Część ${S.p+1} z ${P.length}`;$('tip').textContent=nb(x.t);
+  $('items').innerHTML=x.g?`<dl>${x.g.map(g=>`<div><dt>${g[0]}</dt><dd>${g[1].map(q=>say('0.'+j++,q[0]==='*'?'yes':'')).join(' ')}</dd></div>`).join('')}</dl>`:x.q.map((_,i)=>btn(S.p+'.'+i,i?'':'lead')).join('');
+  $('hyp').innerHTML=(x.h||[]).map(i=>`<li><b>${H[i][0]}</b>${nb(H[i][1])}</li>`).join('');$('hypBox').hidden=!(x.h||[]).length;
+  $('later').innerHTML=S.back.map(k=>`<li>${btn(k)}</li>`).join('')||'<li>Dotknij zdania, które pominęłaś.</li>';
+  document.querySelectorAll('#strip button').forEach((b,i)=>i===S.p?(b.className='cur',b.setAttribute('aria-current','step')):(b.className='',b.removeAttribute('aria-current')));
+  $('prev').disabled=!S.p;
   $('next').textContent=S.p<P.length-1?'Dalej: '+P[S.p+1].n:'Zakończ';
   $('run').textContent=S.t0?'Stop':S.acc?'Wznów':'Start';
   $('after').hidden=!S.end;
@@ -156,7 +148,7 @@ const draw=()=>{
   tick();
 };
 const up=()=>{save();draw()};
-const go=p=>{S.p=Math.max(0,Math.min(P.length-1,p));if(!(S.p in S.at))S.at[S.p]=now();up();$('phase').scrollTop=0;$('live').scrollTop=0};
+const go=p=>{S.p=Math.max(0,Math.min(P.length-1,p));if(!(S.p in S.at))S.at[S.p]=now();up();scrollTo(0,0)};
 let lock=null;
 const awake=async()=>{try{if(S.t0)lock=await navigator.wakeLock.request('screen')}catch(e){}};
 document.addEventListener('click',e=>{
@@ -173,13 +165,14 @@ $('cover').onclick=()=>{$('cover').hidden=true;$('hide').focus()};
 $('resume').onclick=()=>{S.end=0;up()};
 let sure=0;
 $('reset').onclick=()=>{if(!sure){sure=1;$('reset').textContent='Na pewno? Dotknij jeszcze raz';setTimeout(()=>{sure=0;$('reset').textContent='Wyczyść wszystko'},4000);return}
-  sure=0;$('reset').textContent='Wyczyść wszystko';S=fresh(S.z);try{localStorage.removeItem('rozmowa-przewodnik-1')}catch(e){}up()};
+  sure=0;$('reset').textContent='Wyczyść wszystko';S=fresh(S.z);try{localStorage.removeItem('rozmowa-przewodnik-1');localStorage.removeItem('rozmowa-przewodnik-2')}catch(e){}up()};
 for(const i of N)$(i).oninput=e=>{S[i]=e.target.value;save()};
 $('copy').onclick=async()=>{
   const t=`Obserwacje:\n${S.obs}\n\nMoje wrażenia:\n${S.rec}\n\nMoje prowadzenie:\n${S.own}\n\nPoczątki faz:\n`+P.map((x,i)=>i in S.at?mmss(S.at[i])+'  '+x.n+'\n':'').join('')+(S.back.length?'\nZaznaczone do powrotu:\n'+S.back.map(label).join('\n'):'');
   try{await navigator.clipboard.writeText(t);$('copy').textContent='Skopiowane'}catch(e){$('copy').textContent='Nie udało się skopiować'}
   setTimeout(()=>$('copy').textContent='Kopiuj notatki',2500)};
 document.addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches('span[data-k]')){e.preventDefault();e.target.click()}
   if(e.key==='Escape')$('cover').hidden=true;
   if(S.end||!$('cover').hidden)return;
   if(e.key==='ArrowRight'&&S.p<P.length-1)go(S.p+1);if(e.key==='ArrowLeft'&&S.p)go(S.p-1)});
@@ -187,5 +180,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){awake();t
 setInterval(tick,500);
 draw();awake();
 }
-</script><script src="../assets/offline.js?v=5ba93420"></script>
-</body></html>
+</script>
+<script src="../assets/offline.js?v=5ba93420"></script>
+</body>
+</html>
