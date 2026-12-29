@@ -32,7 +32,7 @@ html{zoom:var(--z,1)}
 #items dt{font-weight:700}
 #items dd{margin:0}
 #items dd span{cursor:pointer}
-#items .yes{display:table;font-weight:700}
+#items .yes{font-weight:700}#items dl>div:last-child .yes{display:table}
 .ss-segs button.cur::before{background:var(--st-ink-3)}
 [data-k][aria-pressed=true]{background:var(--st-hl)!important}
 aside h2{font:var(--st-label);letter-spacing:.08em;text-transform:uppercase;color:var(--st-ink-3);border-top:1px solid var(--st-ink);padding-top:9px;margin:0 0 4px}
@@ -42,7 +42,10 @@ aside li{margin:0;padding:5px 0;color:var(--st-ink-2)}
 aside li b{display:block;color:var(--st-ink)}
 aside button{border:0;padding:3px 0;min-height:36px;color:inherit;font:inherit;text-align:left;cursor:pointer}
 @media(max-width:719px){.wrap{display:block;padding-right:20px}aside{margin-top:28px}#items dl>div{grid-template-columns:minmax(0,1fr);gap:0}#hint{display:none}.st-nav{grid-template-columns:auto 1fr auto;gap:10px}}
-@media(max-height:760px){.wrap{padding-top:16px;padding-bottom:84px}.ss-nav{padding-top:7px;padding-bottom:7px}.ss-nav button{min-height:46px}#name{font-size:1.375rem;padding-bottom:8px}#items .lead{font-size:1.5rem}#items button{font-size:1.1875rem}#items dl{font-size:1rem}}
+@media(max-height:760px){.wrap{padding-top:16px;padding-bottom:84px}.ss-nav{padding-top:7px;padding-bottom:7px}.ss-nav button{min-height:46px}#name{font-size:1.375rem;padding-bottom:8px}#items .lead{font-size:1.5rem}#items button{font-size:1.1875rem}#items dl{font-size:1rem}#items dl>div{padding:5px 0;line-height:1.4}}
+.wrap.k{display:block;max-width:1080px}.wrap.k aside{display:none}
+#tip2{margin:0;padding:8px 0;color:var(--st-ink-2);border-bottom:.5px solid var(--st-sep);font-size:1rem;line-height:1.4}
+@media(min-width:720px) and (max-width:999px){.wrap.k #items dl>div{padding:9px 0;line-height:1.45}}
 .over{position:fixed;inset:0;background:#fff;z-index:70;overflow:auto}
 #cover{width:100%;border:0;font:400 .8125rem/1 var(--mono);color:var(--st-ink-3)}
 #after>div{max-width:calc(65ch + 40px);margin:auto;padding:36px 20px 60px}
@@ -69,7 +72,7 @@ aside button{border:0;padding:3px 0;min-height:36px;color:inherit;font:inherit;t
 </header>
 <nav aria-label="Części rozmowy" class="ss-bar"><div class="ss-segs" id="strip"></div></nav>
 <div class="wrap" role="main">
-<div><p class="ss-kind" id="where"></p><h1 id="name"></h1><div id="items"></div></div>
+<div><p class="ss-kind" id="where"></p><h1 id="name"></h1><p id="tip2"></p><div id="items"></div></div>
 <aside>
 <div><h2 id="sekcja-1">Pamiętaj</h2><p id="tip"></p></div>
 <div id="hypBox"><h2 id="sekcja-2">Czego słuchasz</h2><ul id="hyp"></ul></div>
@@ -91,13 +94,13 @@ aside button{border:0;padding:3px 0;min-height:36px;color:inherit;font:inherit;t
 <script>
 {
 const P=[
- {n:'Kontrakt',m:2,t:'Zapytaj o dyktafon, włącz go i kliknij Start. Zgody na samym końcu.',g:[
-  ['Kim jestem',['Studentka psychologii, nie psycholog.','Projekt zaliczeniowy, opiekunka mgr Aleksandra Popa.']],
-  ['O czym',['Emocje i zatrzymywanie ich w sobie.','Poglądy i doświadczenia.','To nie terapia ani diagnoza.','Około 20 minut.']],
-  ['Nagranie',['Tylko dźwięk, do transkryptu i raportu.','Dostęp mamy ja i prowadząca.','Po zajęciach nagranie i zapis usuwam, raport zostaje rok na uczelni.']],
-  ['Poufność',['Bez imienia i danych.','Administrator danych: Uniwersytet SWPS.']],
-  ['Dobrowolność',['Możesz pominąć pytanie, przerwać i wycofać zgodę.']],
-  ['Zgody',['Czy masz pytania?','*Zgadzasz się na rozmowę?','*Zgadzasz się na nagranie?']]]},
+ {n:'Kontrakt',m:2,t:'Zapytaj o dyktafon, włącz go i kliknij Start. Na nagraniu nie mów jej imienia..',g:[
+  ['Kim jestem',['Studentka II roku psychologii na SWPS, uczę się prowadzenia rozmowy.','Opiekunka zajęć: mgr&nbsp;Aleksandra Popa.']],
+  ['O czym',['Emocje i zatrzymywanie ich w sobie: przemyślenia, opinie, doświadczenia.','To nie diagnoza ani terapia, nie mam do nich kompetencji.','Około 20 minut.','*Czy temat i cel są zrozumiałe?']],
+  ['Nagranie',['Tylko dźwięk, do transkryptu i raportu na zaliczenie.','Dostęp mamy tylko ja i prowadząca.','Po zajęciach obie usuwamy nagranie i transkrypt, raport zostaje na uczelni przez rok.']],
+  ['Dobrowolność',['Możesz odmówić teraz albo przerwać w każdej chwili.','Możesz pominąć pytanie bez podawania przyczyny.','Także po rozmowie możesz wycofać zgodę, a ja od razu usunę nagranie.','*Czy to jest zrozumiałe?']],
+  ['Poufność',['Nie udostępniam nagrania osobom trzecim.','Bez imienia i danych, także gdy omawiamy rozmowę na zajęciach.','Administrator danych: Uniwersytet SWPS.','*Czy to jest zrozumiałe?']],
+  ['Zgody',['*Zgadzasz się na rozmowę na tych zasadach?','*Zgadzasz się na nagranie i dostęp prowadzącej do niego?']]]},
  {n:'Otwarcie',m:2,h:[],t:'Lekko, bez pytań o nią samą.',q:['Gdyby można było usunąć z życia jedną emocję, którą byś wybrała?','Co byś dzięki temu zyskała, a co straciła?','Do czego są nam potrzebne takie emocje jak złość czy smutek?']},
  {n:'Dom',m:3,h:[0,1],t:'Pytaj, co znaczą jej słowa.',q:['Jak podchodziło się do złości albo smutku u Ciebie w domu?','Pamiętasz jakieś powiedzenia o emocjach?','Czy dalej tak masz?','Czy są emocje, których dorosły nie powinien pokazywać?']},
  {n:'Sytuacja',m:8,h:[0,1],t:'Trzymaj się jej słów: „Mówisz, że… Co to dla Ciebie znaczy?”',q:['Przypomnij sobie sytuację, która Cię poruszyła, ale zatrzymałaś to dla siebie. Co się wydarzyło?','Co wtedy pomyślałaś?','Co czułaś? Jak to było w ciele?','Co zrobiłaś? Co widzieli inni?','Co sobie mówiłaś o tym, że tak się czujesz?','Co by się stało, gdybyś to pokazała?']},
@@ -107,10 +110,10 @@ const P=[
 ];
 P[0].q=P[0].g.flatMap(x=>x[1]);
 const H=[['H1. Czy wolno tak czuć','Co sobie mówiłaś o tym uczuciu?'],['H3. Co pomyślą inni','Co by pomyśleli, gdybyś to pokazała?'],['H4. Co było potem','Co się z tym działo wieczorem?'],['H5. Zależy, przy kim','Jak to wygląda przy bliskich?']];
-const KEY='rozmowa-przewodnik-3',$=i=>document.getElementById(i),N=['obs','rec','own'];
+const KEY='rozmowa-przewodnik-4',$=i=>document.getElementById(i),N=['obs','rec','own'];
 const fresh=z=>({p:0,acc:0,t0:0,end:0,back:[],at:{},z:z||0,obs:'',rec:'',own:''});
 let S=fresh();
-try{for(const v of['2','1']){const o=JSON.parse(localStorage.getItem('rozmowa-przewodnik-'+v)||'{}');for(const i of N)S[i]=S[i]||o[i]||''}S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+try{for(const v of['3','2','1']){const o=JSON.parse(localStorage.getItem('rozmowa-przewodnik-'+v)||'{}');for(const i of N)S[i]=S[i]||o[i]||''}S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const now=()=>(S.acc+(S.t0?Date.now()-S.t0:0))/1000;
 const stop=()=>{if(S.t0){S.acc+=Date.now()-S.t0;S.t0=0}};
@@ -130,7 +133,7 @@ const tick=()=>{
 };
 const draw=()=>{
   const x=P[S.p];let j=0;
-  $('name').textContent=x.n;$('where').textContent=`Część ${S.p+1} z ${P.length}`;$('tip').textContent=nb(x.t);
+  $('name').textContent=x.n;document.querySelector('.wrap').classList.toggle('k',!S.p);$('tip2').hidden=!!S.p;$('tip2').textContent=nb(P[0].t);$('where').textContent=`Część ${S.p+1} z ${P.length}`;$('tip').textContent=nb(x.t);
   $('items').innerHTML=x.g?`<dl>${x.g.map(g=>`<div><dt>${g[0]}</dt><dd>${g[1].map(q=>say('0.'+j++,q[0]==='*'?'yes':'')).join(' ')}</dd></div>`).join('')}</dl>`:x.q.map((_,i)=>btn(S.p+'.'+i,i?'':'lead')).join('');
   $('hyp').innerHTML=(x.h||[]).map(i=>`<li><b>${H[i][0]}</b>${nb(H[i][1])}</li>`).join('');$('hypBox').hidden=!(x.h||[]).length;
   $('later').innerHTML=S.back.map(k=>`<li>${btn(k)}</li>`).join('')||'<li>Dotknij zdania, które pominęłaś.</li>';
@@ -165,7 +168,7 @@ $('cover').onclick=()=>{$('cover').hidden=true;$('hide').focus()};
 $('resume').onclick=()=>{S.end=0;up()};
 let sure=0;
 $('reset').onclick=()=>{if(!sure){sure=1;$('reset').textContent='Na pewno? Dotknij jeszcze raz';setTimeout(()=>{sure=0;$('reset').textContent='Wyczyść wszystko'},4000);return}
-  sure=0;$('reset').textContent='Wyczyść wszystko';S=fresh(S.z);try{localStorage.removeItem('rozmowa-przewodnik-1');localStorage.removeItem('rozmowa-przewodnik-2')}catch(e){}up()};
+  sure=0;$('reset').textContent='Wyczyść wszystko';S=fresh(S.z);try{localStorage.removeItem('rozmowa-przewodnik-1');localStorage.removeItem('rozmowa-przewodnik-2');localStorage.removeItem('rozmowa-przewodnik-3')}catch(e){}up()};
 for(const i of N)$(i).oninput=e=>{S[i]=e.target.value;save()};
 $('copy').onclick=async()=>{
   const t=`Obserwacje:\n${S.obs}\n\nMoje wrażenia:\n${S.rec}\n\nMoje prowadzenie:\n${S.own}\n\nPoczątki faz:\n`+P.map((x,i)=>i in S.at?mmss(S.at[i])+'  '+x.n+'\n':'').join('')+(S.back.length?'\nZaznaczone do powrotu:\n'+S.back.map(label).join('\n'):'');
