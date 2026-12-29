@@ -101,11 +101,11 @@ const P=[
   ['Dobrowolność',['Możesz odmówić teraz albo przerwać w każdej chwili.','Możesz pominąć pytanie bez podawania przyczyny.','Także po rozmowie możesz wycofać zgodę, a ja od razu usunę nagranie.','*Czy to jest zrozumiałe?']],
   ['Poufność',['Nie udostępniam nagrania osobom trzecim.','Bez imienia i danych, także gdy omawiamy rozmowę na zajęciach.','Administrator danych: Uniwersytet SWPS.','*Czy to jest zrozumiałe?']],
   ['Zgody',['*Zgadzasz się na rozmowę na tych zasadach?','*Zgadzasz się na nagranie i dostęp prowadzącej do niego?']]]},
- {n:'Otwarcie',m:2,h:[],t:'Lekko, bez pytań o nią samą.',q:['Gdyby można było usunąć z życia jedną emocję, którą byś wybrała?','Co byś dzięki temu zyskała, a co straciła?','Do czego są nam potrzebne takie emocje jak złość czy smutek?']},
- {n:'Dom',m:3,h:[0,1],t:'Pytaj, co znaczą jej słowa.',q:['Jak podchodziło się do złości albo smutku u Ciebie w domu?','Pamiętasz jakieś powiedzenia o emocjach?','Czy dalej tak masz?','Czy są emocje, których dorosły nie powinien pokazywać?']},
- {n:'Sytuacja',m:8,h:[0,1],t:'Trzymaj się jej słów: „Mówisz, że… Co to dla Ciebie znaczy?”',q:['Przypomnij sobie sytuację, która Cię poruszyła, ale zatrzymałaś to dla siebie. Co się wydarzyło?','Co wtedy pomyślałaś?','Co czułaś? Jak to było w ciele?','Co zrobiłaś? Co widzieli inni?','Co sobie mówiłaś o tym, że tak się czujesz?','Co by się stało, gdybyś to pokazała?']},
- {n:'Skutki',m:3,h:[2,3],t:'Nie przekonuj, że tłumienie szkodzi.',q:['Co się z tym działo później?','Czy to, że to zatrzymałaś, miało jakieś skutki? Dla Ciebie, dla relacji?','Jak by to wyglądało, gdyby był tam ktoś bliski?']},
- {n:'Spłycenie',m:2,h:[3],t:'Wychodzicie z trudnych tematów.',q:['Co Ci pomaga, kiedy pojawia się złość albo smutek?','Pamiętasz sytuację, w której powiedziałaś komuś, co czujesz? Co się wtedy stało?','Co cenisz w swoim sposobie radzenia sobie z emocjami?']},
+ {n:'Otwarcie',m:2,h:[],t:'Lekko, bez pytań o nią samą. Sparafrazuj: „Czyli dla Ciebie…”',q:['Gdyby można było usunąć z życia jedną emocję, którą byś wybrała?','Co byś dzięki temu zyskała, a co straciła?','Do czego są nam potrzebne takie emocje jak złość czy smutek?']},
+ {n:'Dom',m:3,h:[0,1],t:'Klaryfikacja: „Co to dla Ciebie znaczy?” Przykład: „Pamiętasz taką sytuację?”',q:['Jak podchodziło się do złości albo smutku u Ciebie w domu?','Pamiętasz jakieś powiedzenia o emocjach?','Czy dalej tak masz?','Czy są emocje, których dorosły nie powinien pokazywać?']},
+ {n:'Sytuacja',m:8,h:[0,1],t:'Odzwierciedl uczucie, ale jej słowami: „Mam wrażenie, że to było trudne. Dobrze rozumiem?” Gdy milknie, daj jej czas albo zostawcie temat.',q:['Przypomnij sobie sytuację, która Cię poruszyła, ale zatrzymałaś to dla siebie. Co się wydarzyło?','Co wtedy pomyślałaś?','Co czułaś? Jak to było w ciele?','Co zrobiłaś? Co widzieli inni?','Co sobie mówiłaś o tym, że tak się czujesz?','Co by się stało, gdybyś to pokazała?']},
+ {n:'Skutki',m:3,h:[2,3],t:'Rozwinięcie: „Opowiesz o tym więcej?” Bez oceniania i przekonywania, że tłumienie szkodzi.',q:['Co się z tym działo później?','Czy to, że to zatrzymałaś, miało jakieś skutki? Dla Ciebie, dla relacji?','Jak by to wyglądało, gdyby był tam ktoś bliski?']},
+ {n:'Spłycenie',m:2,h:[3],t:'Wychodzicie z trudnych tematów. Nie otwieraj nowych.',q:['Co Ci pomaga, kiedy pojawia się złość albo smutek?','Pamiętasz sytuację, w której powiedziałaś komuś, co czujesz? Co się wtedy stało?','Co cenisz w swoim sposobie radzenia sobie z emocjami?']},
  {n:'Zakończenie',m:2,h:[],t:'Dyktafon wyłącz dopiero po pożegnaniu.',q:['Jeśli dobrze rozumiem, mówiłaś o…','Chcesz coś dodać albo o coś dopytać?','Jak się czujesz po naszej rozmowie?','Zgodę nadal możesz wycofać. Dziękuję.']}
 ];
 P[0].q=P[0].g.flatMap(x=>x[1]);
@@ -128,7 +128,7 @@ $('strip').innerHTML=P.map((x,i)=>`<button data-p="${i}" style="flex-grow:${x.m}
 const tick=()=>{
   const s=now(),m=s/60;
   $('clock').textContent=mmss(s);
-  $('hint').textContent=m>=25?'czas się pożegnać':m>=15?'możesz kończyć':'';
+  $('hint').textContent=m>=25?'czas się pożegnać':m>=20?'możesz kończyć':'';
   let a=0;document.querySelectorAll('#strip i').forEach((b,i)=>{const l=P[i].m*60;b.style.width=Math.max(0,Math.min(1,(s-a)/l))*100+'%';a+=l});
 };
 const draw=()=>{
